@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-10",
+  "as_of": "2026-12-11",
   "preset": {
     "key": "can_bang",
     "name_vi": "Cân bằng (mặc định)",
@@ -14,96 +14,159 @@
     "rebalance_band": 0.1,
     "description_vi": "2 mã động lượng mạnh nhất + rổ xu hướng, không margin, sàn sụt giảm 25%."
   },
-  "nav_vnd": 97326.0,
+  "nav_vnd": 96910.0,
   "governor": {
-    "date": "2026-12-10",
-    "month_to_date": -0.0165,
+    "date": "2026-12-11",
+    "month_to_date": -0.0207,
     "monthly_stop_active": false,
-    "rebalance_day": false,
-    "trend_break_exits": [],
+    "rebalance_day": true,
+    "trend_break_exits": [
+      "AAPL"
+    ],
     "vol_scale": 1.0,
-    "dd_floor_mult": 0.896,
-    "news_throttle": 1.0,
-    "gross_exposure": 0.896,
-    "rolling_peak_nav": 100685.41,
-    "derisk": false
+    "dd_floor_mult": 0.883,
+    "news_throttle": 0.5,
+    "gross_exposure": 0.442,
+    "rolling_peak_nav": 100685.41
   },
   "target_weights": {
-    "AAPL": 0.1696,
-    "MSCI": 0.3138,
-    "XLV": 0.4131
+    "MSCI": 0.2649,
+    "XLV": 0.1766
   },
   "current_weights": {
-    "AAPL": 0.1741,
-    "MSCI": 0.3222,
-    "XLV": 0.424
+    "AAPL": 0.1736,
+    "MSCI": 0.3205,
+    "XLV": 0.4259
   },
-  "tickets": [],
+  "tickets": [
+    {
+      "symbol": "AAPL",
+      "display_name": "Apple Inc.",
+      "side": "SELL",
+      "units": 0.001912,
+      "ref_price_vnd": 8797110.89,
+      "limit_price_vnd": 8770719.56,
+      "notional_vnd": 16820.0,
+      "current_weight": 0.1736,
+      "target_weight": 0.0,
+      "reason_vi": "Thoát vị thế: xu hướng đa khung đã gãy (vote ≤ 0)."
+    },
+    {
+      "symbol": "MSCI",
+      "display_name": "MSCI Inc.",
+      "side": "SELL",
+      "units": 0.000323,
+      "ref_price_vnd": 16637229.99,
+      "limit_price_vnd": 16587318.3,
+      "notional_vnd": 5386.0,
+      "current_weight": 0.3205,
+      "target_weight": 0.2649,
+      "reason_vi": "Giảm tỷ trọng theo tái cân bằng tuần / quản trị rủi ro."
+    },
+    {
+      "symbol": "XLV",
+      "display_name": "Health Care Select Sector SPDR",
+      "side": "SELL",
+      "units": 0.005181,
+      "ref_price_vnd": 4661832.59,
+      "limit_price_vnd": 4647847.1,
+      "notional_vnd": 24154.0,
+      "current_weight": 0.4259,
+      "target_weight": 0.1766,
+      "reason_vi": "Giảm tỷ trọng theo tái cân bằng tuần / quản trị rủi ro."
+    }
+  ],
   "warnings": [],
   "momentum_ranking": [
     {
       "symbol": "MSCI",
       "display_name": "MSCI Inc.",
-      "vote": 1.0,
-      "risk_adj_mom": 0.59,
-      "vol_ann": 0.29,
-      "close_vnd": 16795227.75
-    },
-    {
-      "symbol": "AAPL",
-      "display_name": "Apple Inc.",
-      "vote": 0.2,
-      "risk_adj_mom": 0.18,
-      "vol_ann": 0.23,
-      "close_vnd": 8860449.74
+      "vote": 0.6,
+      "risk_adj_mom": 0.49,
+      "vol_ann": 0.279,
+      "close_vnd": 16637229.99
     },
     {
       "symbol": "XLV",
       "display_name": "Health Care Select Sector SPDR",
       "vote": 0.2,
-      "risk_adj_mom": 0.17,
-      "vol_ann": 0.231,
-      "close_vnd": 4661837.62
+      "risk_adj_mom": 0.13,
+      "vol_ann": 0.22,
+      "close_vnd": 4661832.59
     },
     {
-      "symbol": "EEM",
-      "display_name": "iShares MSCI Emerging Markets",
-      "vote": -0.6,
-      "risk_adj_mom": -0.4,
-      "vol_ann": 0.402,
-      "close_vnd": 1479207.0
+      "symbol": "AAPL",
+      "display_name": "Apple Inc.",
+      "vote": -0.2,
+      "risk_adj_mom": -0.0,
+      "vol_ann": 0.22,
+      "close_vnd": 8797110.89
     },
     {
       "symbol": "QQQ",
       "display_name": "Invesco Nasdaq-100 ETF",
-      "vote": -0.6,
+      "vote": -1.0,
+      "risk_adj_mom": -0.38,
+      "vol_ann": 0.377,
+      "close_vnd": 16640087.08
+    },
+    {
+      "symbol": "EEM",
+      "display_name": "iShares MSCI Emerging Markets",
+      "vote": -1.0,
       "risk_adj_mom": -0.43,
-      "vol_ann": 0.387,
-      "close_vnd": 16416601.97
+      "vol_ann": 0.385,
+      "close_vnd": 1488482.08
     },
     {
       "symbol": "GLD",
       "display_name": "SPDR Gold Shares (XAU Proxy)",
       "vote": -0.6,
-      "risk_adj_mom": -0.46,
-      "vol_ann": 0.361,
-      "close_vnd": 8775071.52
+      "risk_adj_mom": -0.49,
+      "vol_ann": 0.347,
+      "close_vnd": 8852702.05
     },
     {
       "symbol": "ACWI",
       "display_name": "iShares MSCI ACWI ETF",
       "vote": -1.0,
-      "risk_adj_mom": -0.46,
-      "vol_ann": 0.268,
-      "close_vnd": 3800523.87
+      "risk_adj_mom": -0.51,
+      "vol_ann": 0.256,
+      "close_vnd": 3810566.19
     },
     {
       "symbol": "URTH",
       "display_name": "iShares MSCI World ETF",
       "vote": -1.0,
-      "risk_adj_mom": -0.48,
-      "vol_ann": 0.258,
-      "close_vnd": 4975844.88
+      "risk_adj_mom": -0.52,
+      "vol_ann": 0.247,
+      "close_vnd": 4991740.42
+    }
+  ],
+  "paper_fills": [
+    {
+      "date": "2026-12-11",
+      "symbol": "XLV",
+      "side": "SELL",
+      "units": 0.005181,
+      "price_vnd": 4661832.59,
+      "fee_vnd": 14.49
+    },
+    {
+      "date": "2026-12-11",
+      "symbol": "AAPL",
+      "side": "SELL",
+      "units": 0.001912,
+      "price_vnd": 8797110.89,
+      "fee_vnd": 10.93
+    },
+    {
+      "date": "2026-12-11",
+      "symbol": "MSCI",
+      "side": "SELL",
+      "units": 0.000323,
+      "price_vnd": 16637229.99,
+      "fee_vnd": 4.3
     }
   ]
 }
