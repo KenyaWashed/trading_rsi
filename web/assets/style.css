@@ -169,3 +169,11 @@ svg.chart.fc .dot.tang { fill: var(--tang); } svg.chart.fc .dot.tc { fill: var(-
 .fcctl input[type=range] { flex: 1; min-width: 140px; accent-color: var(--san); }
 .fcinfo { font-size: 14.5px; color: var(--fg2); margin: 10px 0 4px; min-height: 2.6em; }
 svg.chart.fc .best { fill: none; stroke: var(--giam); stroke-width: 2; stroke-linejoin: round; }
+
+/* TradingView chart cards */
+.tvtabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.tvtab { font: 500 13px/1 var(--sans); color: var(--muted); background: var(--panel2); border: 1px solid var(--line2); border-radius: 999px; padding: 8px 12px; min-height: 34px; cursor: pointer; }
+.tvtab.active { color: var(--bg); background: var(--fg); border-color: var(--fg); }
+.tvtab:focus-visible { outline: 2px solid var(--san); outline-offset: 2px; }
+.tvchart { height: 440px; border-radius: 8px; overflow: hidden; }
+@media (max-width: 600px) { .tvchart { height: 360px; } }

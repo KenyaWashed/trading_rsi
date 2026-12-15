@@ -131,12 +131,21 @@ ${body}
 <p class="legend-vn"><span class="tran">Trần</span><span class="tang">Tăng</span><span class="tc">Tham chiếu</span><span class="giam">Giảm</span><span class="san">Sàn</span></p>
 <p class="meta">${SITE} · dựng lúc ${esc(new Date().toISOString().slice(0, 16).replace("T", " "))} UTC</p>
 </div></footer>
-<script src="${asset("app.js")}" defer></script>
+<script src="${asset("app.js")}" defer></script>${body.includes('class="card tvbox"') ? `\n<script src="${asset("tv.js")}" defer></script>` : ""}
 </body>
 </html>`;
 }
 
 const missing = (file, how) => `<div class="note warn">Chưa có <code>${esc(file)}</code>. ${how}</div>`;
+// Biểu đồ TradingView cho chỉ số và giá thật (không dùng cho biểu đồ web tự tính).
+// tabs: [[nhãn, mã TradingView, studies?]]. fallback: biểu đồ của web, hiện khi TradingView không tải được.
+const tvUrl = (sym) => "https://www.tradingview.com/symbols/" + sym.replace(":", "-").replace(/!$/, "") + "/";
+function tvCard(title, tabs, fallback = "", note = "") {
+  const data = tabs.map(([label, symbol, studies]) => ({ label, symbol, url: tvUrl(symbol), ...(studies ? { studies } : {}) }));
+  const btns = tabs.length > 1 ? `<div class="tvtabs" role="group" aria-label="Chọn mã">${tabs.map(([l], i) => `<button type="button" class="tvtab${i ? "" : " active"}" aria-pressed="${i ? "false" : "true"}">${esc(l)}</button>`).join("")}</div>` : "";
+  return `<div class="card tvbox" data-tabs="${esc(JSON.stringify(data))}"><h3>${esc(title)}</h3>${btns}<div class="tvchart"></div><div class="tvfallback" hidden><p class="note">Biểu đồ TradingView không tải được ở đây.${fallback ? " Dưới đây là dữ liệu của web." : ""}</p>${fallback}</div><p class="meta">Biểu đồ của TradingView · <a class="tvopen" href="${esc(data[0].url)}" rel="noopener" target="_blank">Mở ${esc(data[0].label)} trên TradingView</a>${note ? " · " + note : ""}</p></div>`;
+}
+const VNINDEX_TV = `<p class="meta">TradingView không cho nhúng dữ liệu sàn HOSE (VN-Index, VN30) vào trang khác, nên biểu đồ này dùng dữ liệu chính thức web tự tải. <a href="https://www.tradingview.com/symbols/HOSE-VNINDEX/" rel="noopener" target="_blank">Xem VN-Index trên TradingView</a></p>`;
 const when = (d) => esc((d || "").slice(0, 16).replace("T", " "));
 const kpi = (label, value, sub = "") => `<div class="card kpi"><div class="label">${esc(label)}</div><div class="value">${value}</div>${sub ? `<div class="sub">${sub}</div>` : ""}</div>`;
 // VN board colour for a price against reference, ceiling and floor.
@@ -213,7 +222,7 @@ function pageMarket() {
   ${kpi("Trên SMA200", `${board.above_sma200}/${board.count}`, `trên SMA50: ${board.above_sma50}/${board.count} mã`)}
 </div>
 <div class="grid g2" style="margin-top:16px">
-  <div class="card"><h3>VN-Index 2 năm</h3>${s.length ? lineChart([{ name: "VN-Index", points: s }], { area: true }) : `<p class="note warn">Chưa có dữ liệu VN-Index. Job <code>python -m trading_channels.market.macro</code> trong GitHub Actions tải VN-Index chính thức của HOSE (qua vnstock), trang sẽ tự hiện sau lần chạy đầu.</p>`}</div>
+  <div class="card"><h3>VN-Index 2 năm</h3>${s.length ? lineChart([{ name: "VN-Index", points: s }], { area: true }) + VNINDEX_TV : `<p class="note warn">Chưa có dữ liệu VN-Index. Job <code>python -m trading_channels.market.macro</code> trong GitHub Actions tải VN-Index chính thức của HOSE (qua vnstock), trang sẽ tự hiện sau lần chạy đầu.</p>${VNINDEX_TV}`}</div>
   <div class="card"><h3>Ngành trong phiên</h3><table class="tbl"><tbody>${sec}</tbody></table><p class="meta">Bình quân theo giá trị giao dịch 20 phiên. Chi tiết ở mục <a href="${link("/co-phieu-vn")}">Cổ phiếu VN</a>.</p></div>
 </div>
 <div class="grid g2" style="margin-top:16px"><div class="card"><h3>Tăng mạnh</h3>${mv(gainers)}</div><div class="card"><h3>Giảm mạnh</h3>${mv(losers)}</div></div>
@@ -221,6 +230,7 @@ function pageMarket() {
 <h2>Thế giới, vàng, tiền số</h2>
 <div class="grid g4">${mini("SPY", "S&P 500 (SPY)")}${mini("VIX", "VIX")}${mini("GLD", "Vàng (GLD)")}${mini("BTC", "Bitcoin")}</div>
 <div class="grid g4" style="margin-top:16px">${mini("QQQ", "Nasdaq-100 (QQQ)")}${mini("EEM", "Mới nổi (EEM)")}${mini("SLV", "Bạc (SLV)")}${mini("USDVND", "USD/VND")}</div>
+<div style="margin-top:16px">${tvCard("Biểu đồ chỉ số", [["Vàng XAUUSD", "OANDA:XAUUSD"], ["S&P 500", "FOREXCOM:SPXUSD"], ["Chỉ số USD", "TVC:DXY"], ["USD/VND", "FX_IDC:USDVND"], ["HNX-Index", "HNX:HNXINDEX"], ["Bitcoin", "BITSTAMP:BTCUSD"]])}</div>
 
 <h2>Tin đáng chú ý</h2>
 <div class="card">${top ? `<ul class="news">${top}</ul><p class="meta"><a href="${link("/tin-tuc")}">Xem tất cả tin</a></p>` : missing("web/data/news.json", "Chạy job tin tức.")}</div>`;
@@ -304,11 +314,10 @@ function pageWorld() {
   const groups = Object.entries(W).map(([g, rows]) => `<h2>${esc(g)}</h2><div class="card">${perfTable(rows)}</div>`).join("");
   const body = `
 <h1>Thế giới</h1>
-<p class="lede">Chỉ số qua các quỹ ETF, cổ phiếu công nghệ lớn và VIX. Dùng ETF thay cho chỉ số: SPY ~ S&amp;P 500, QQQ ~ Nasdaq-100, URTH ~ MSCI World, EEM ~ thị trường mới nổi.</p>
-<div class="grid g2">
-  <div class="card"><h3>Một năm, quy về 100</h3>${lineChart(rebased([["SPY", f("SPY"), "c1"], ["QQQ", f("QQQ"), "c2"], ["EEM", f("EEM"), "c3"], ["URTH", f("URTH"), "c4"]]), { fmt: (v) => nf(v, 0) })}</div>
-  <div class="card"><h3>VIX</h3>${lineChart([{ name: "VIX", points: f("VIX") || [], cls: "c5" }], { fmt: (v) => nf(v, 0) })}<p class="meta">VIX trên 30 thường là giai đoạn hoảng loạn; dưới 15 là thị trường yên.</p></div>
-</div>
+<p class="lede">Biểu đồ chỉ số thật lấy từ TradingView. Các bảng bên dưới dùng quỹ ETF thay cho chỉ số (SPY ~ S&amp;P 500, QQQ ~ Nasdaq-100, URTH ~ MSCI World, EEM ~ thị trường mới nổi) vì web tự tính các con số đó.</p>
+${tvCard("Chỉ số thế giới", [["S&P 500", "FOREXCOM:SPXUSD"], ["Nasdaq 100", "FOREXCOM:NSXUSD"], ["Dow Jones", "FOREXCOM:DJI"], ["VIX", "TVC:VIX"], ["Nikkei 225", "INDEX:NKY"], ["DAX", "INDEX:DEU40"]],
+  `<div class="grid g2"><div>${lineChart(rebased([["SPY", f("SPY"), "c1"], ["QQQ", f("QQQ"), "c2"], ["EEM", f("EEM"), "c3"], ["URTH", f("URTH"), "c4"]]), { fmt: (v) => nf(v, 0) })}</div><div>${lineChart([{ name: "VIX", points: f("VIX") || [], cls: "c5" }], { fmt: (v) => nf(v, 0) })}</div></div>`,
+  "VIX trên 30 thường là giai đoạn hoảng loạn; dưới 15 là thị trường yên.")}
 ${groups}`;
   return layout({ href: "/the-gioi", section: "market", title: "Thế giới", desc: "Chỉ số, cổ phiếu lớn và VIX", body });
 }
@@ -324,13 +333,13 @@ function pageCommod() {
 <h2>Kim loại và hàng hoá</h2>
 <div class="card">${perfTable(c)}</div>
 ${want.length ? `<p class="note">Dầu WTI, đồng và vàng tương lai sẽ có sau lần chạy đầu của job dữ liệu vĩ mô trong GitHub Actions (máy dựng web không tải được các nguồn này).</p>` : ""}
-<div class="grid g2" style="margin-top:16px">
-  <div class="card"><h3>Vàng và bạc 1 năm, quy về 100</h3>${lineChart(rebased([["Vàng (GLD)", g(c, "GLD"), "c3"], ["Bạc (SLV)", g(c, "SLV"), "c4"]]), { fmt: (v) => nf(v, 0) })}</div>
-  <div class="card"><h3>Tỉ lệ vàng/bạc</h3>${gs ? `${lineChart([{ name: "GLD/SLV", points: gs.series, cls: "c1" }], { fmt: (v) => nf(v, 1) })}<p class="meta">Hiện ${nf(gs.last, 2)}, trung bình 3 năm ${nf(gs.avg_3y, 2)}. ${esc(gs.note)}</p>` : '<p class="dim">Chưa có.</p>'}</div>
+<div style="margin-top:16px">${tvCard("Hàng hoá", [["Vàng XAUUSD", "OANDA:XAUUSD"], ["Bạc XAGUSD", "OANDA:XAGUSD"], ["Dầu WTI", "TVC:USOIL"], ["Dầu Brent", "TVC:UKOIL"]], lineChart(rebased([["Vàng (GLD)", g(c, "GLD"), "c3"], ["Bạc (SLV)", g(c, "SLV"), "c4"]]), { fmt: (v) => nf(v, 0) }))}</div>
+<div style="margin-top:16px">
+  <div class="card"><h3>Tỉ lệ vàng/bạc (web tự tính)</h3>${gs ? `${lineChart([{ name: "GLD/SLV", points: gs.series, cls: "c1" }], { fmt: (v) => nf(v, 1) })}<p class="meta">Hiện ${nf(gs.last, 2)}, trung bình 3 năm ${nf(gs.avg_3y, 2)}. ${esc(gs.note)}</p>` : '<p class="dim">Chưa có.</p>'}</div>
 </div>
 <h2>Tiền số</h2>
 <div class="card">${perfTable(k)}</div>
-<div class="card" style="margin-top:16px"><h3>Một năm, quy về 100</h3>${lineChart(rebased([["BTC", g(k, "BTC"), "c1"], ["ETH", g(k, "ETH"), "c2"], ["SOL", g(k, "SOL"), "c5"]], 365), { fmt: (v) => nf(v, 0) })}</div>`;
+<div style="margin-top:16px">${tvCard("Tiền số", [["Bitcoin", "BITSTAMP:BTCUSD"], ["Ethereum", "BITSTAMP:ETHUSD"], ["Solana", "COINBASE:SOLUSD"]], lineChart(rebased([["BTC", g(k, "BTC"), "c1"], ["ETH", g(k, "ETH"), "c2"], ["SOL", g(k, "SOL"), "c5"]], 365), { fmt: (v) => nf(v, 0) }))}</div>`;
   return layout({ href: "/hang-hoa", section: "market", title: "Hàng hoá và tiền số", desc: "Vàng, bạc, hàng hoá, tỉ lệ vàng bạc, tiền số", body });
 }
 
@@ -349,7 +358,7 @@ function pageMacro() {
 <h2>Bảng vĩ mô</h2>
 <div class="card">${perfTable(glob.macro, { peak: false })}</div>
 ${planned.length ? `<p class="note">Chưa có: ${planned.map(([k, n]) => `${esc(n)} (${k})`).join(", ")}. Job <code>python -m trading_channels.market.macro</code> trong GitHub Actions tải các chuỗi này từ Yahoo Finance và FRED rồi trang tự hiện.</p>` : ""}
-${usd ? `<div class="card" style="margin-top:16px"><h3>${esc(usd.name)}</h3>${lineChart([{ name: "USD/VND", points: usd.series, cls: "c3" }], { area: true, fmt: (v) => nf(v, 0) })}<p class="meta">USD/VND tăng làm giá vàng và hàng nhập khẩu quy ra đồng tăng theo, và thường đi cùng áp lực rút vốn ngoại khỏi chứng khoán Việt Nam.</p></div>` : ""}
+<div style="margin-top:16px">${tvCard("Tỷ giá và lãi suất", [["USD/VND", "FX_IDC:USDVND"], ["Chỉ số USD", "TVC:DXY"], ["Lợi suất Mỹ 10 năm", "TVC:US10Y"], ["EUR/USD", "FX_IDC:EURUSD"]], usd ? lineChart([{ name: "USD/VND", points: usd.series, cls: "c3" }], { area: true, fmt: (v) => nf(v, 0) }) : "", "USD/VND tăng làm giá vàng và hàng nhập khẩu quy ra đồng tăng theo, và thường đi cùng áp lực rút vốn ngoại khỏi chứng khoán Việt Nam.")}</div>
 <p class="note">Dự báo 4 tháng cho VN-Index, vàng, USD/VND, S&amp;P 500, VIX và Bitcoin, kèm kiểm chứng với thực tế: <a href="${link("/du-bao-vi-mo")}">Dự báo vĩ mô 4 tháng</a>.</p>
 <h2>Tương quan giữa các tài sản</h2>
 <div class="card scroll">${mat}<p class="meta">${esc(C.note)}</p></div>`;
@@ -517,7 +526,8 @@ ${xd.symbol !== "XAUUSD" ? `<p class="note warn">Đang dùng quỹ GLD thay cho 
   ${kpi("Xu hướng", esc(s.trend), `RSI14 ${nf(s.rsi14, 1)} · cách EMA200 ${pct(s.dist_ema200_pct, 1)}`)}
   ${kpi("Biến động ATR14", nf(s.atr14, 2), `${nf(s.atr14_pct, 2)}% mỗi ngày · cách đỉnh 52 tuần ${pct(s.from_high_pct, 1)}`)}
 </div>
-<div class="card" style="margin-top:16px"><h3>Giá và EMA200, 3 năm</h3>${lineChart([{ name: xd.symbol, points: xd.series, cls: "c3" }, { name: "EMA200", points: xd.ema200 }], { fmt: (v) => nf(v, 0) })}</div>
+<div style="margin-top:16px">${tvCard("XAUUSD kèm RSI 14", [["XAUUSD", "OANDA:XAUUSD", ["STD;RSI"]]], "", "RSI 14 trên 70 thường là mua quá mức, dưới 30 là bán quá mức.")}</div>
+<div class="card" style="margin-top:16px"><h3>Giá và EMA200, 3 năm (web tự tính)</h3>${lineChart([{ name: xd.symbol, points: xd.series, cls: "c3" }, { name: "EMA200", points: xd.ema200 }], { fmt: (v) => nf(v, 0) })}</div>
 <div class="grid g3" style="margin-top:16px">
   <div class="card"><h3>Yếu tố đi cùng nhiều nhất</h3><table class="tbl"><thead><tr><th>Yếu tố</th><th class="n">1 tháng</th><th class="n">Tương quan 1 năm</th></tr></thead><tbody>${top}</tbody></table><p class="meta"><a href="${link("/xauusd-yeu-to")}">Tất cả yếu tố</a></p></div>
   <div class="card"><h3>Dự báo 5 phiên</h3><p>Khả năng tăng ước tính <b>${nf(f.prob_up * 100, 0)}%</b>, nhưng mô hình đúng ${nf(f.hit_rate * 100, 0)}% so với ${nf(f.base_rate * 100, 0)}% nếu luôn đoán tăng, tức chưa có lợi thế.</p><p>Vùng giá 5 phiên tới (80% số lần trong 3 năm): <b>${nf(rb.q10, 2)} – ${nf(rb.q90, 2)}</b>.</p><p class="meta"><a href="${link("/xauusd-du-bao")}">Chi tiết dự báo</a></p></div>

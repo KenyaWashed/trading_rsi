@@ -48,6 +48,10 @@ Khi chưa có `data/macro/` (job vĩ mô chưa chạy), trang vàng dùng quỹ 
 
 Web chỉ dùng VN-Index chính thức của HOSE, tải bằng `vnstock` (nguồn VCI, rồi TCBS) hoặc Yahoo Finance trong job `macro`. Chuỗi `VNINDEX` tự dựng trong `site/data/market_candles.json` không còn được hiện trên web. Khi chưa tải được, các trang ghi rõ là chưa có.
 
+## Biểu đồ TradingView
+
+Biểu đồ chỉ số và giá thật (vàng, S&P 500, Nasdaq 100, VIX, DXY, lợi suất Mỹ 10 năm, USD/VND, HNX-Index, dầu, tiền số) là widget TradingView, tải trong trình duyệt người xem (`web/assets/tv.js`). Biểu đồ web tự tính (dự báo, backtest, EMA200, tỉ lệ vàng/bạc) vẫn là của web. TradingView không cho nhúng dữ liệu sàn HOSE vào widget, nên VN-Index vẫn dùng dữ liệu chính thức job tự tải, kèm link sang TradingView. Khi widget không tải được, thẻ hiện biểu đồ của web thay thế.
+
 ## Chỉ báo nổi trên X
 
 `xsocial.py` đọc bài đăng 7 ngày gần nhất qua X API chính thức, xếp hạng chỉ báo theo số bài và tương tác. X tính phí khoảng 0,005 USD mỗi bài đọc, nên job chỉ chạy khi có secret `X_BEARER_TOKEN` và đọc tối đa `X_MAX_POSTS` bài mỗi ngày (mặc định 100). Workflow `x_indicators.yml` chạy 8:30 sáng giờ Việt Nam.
