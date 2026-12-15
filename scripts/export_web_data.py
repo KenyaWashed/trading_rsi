@@ -24,7 +24,7 @@ from trading_channels.vn_stocks.account import SmallAccountConfig  # noqa: E402
 from trading_channels.vn_stocks.screen import latest_screen  # noqa: E402
 from trading_channels.vn_stocks.strategies import RULES, add_indicators, panel, run_buy_hold_basket, run_rsi_rule  # noqa: E402
 from trading_channels.xauusd.indicators import rsi  # noqa: E402
-from trading_channels.market.export import global_data, load_macro, vn_board, xau_daily  # noqa: E402
+from trading_channels.market.export import global_data, load_macro, macro_forecast, vn_board, xau_daily  # noqa: E402
 from trading_channels.market.news import build as news_build, from_repo_headlines  # noqa: E402
 
 WORLD = ["SPY", "QQQ", "URTH", "ACWI", "EEM", "VIX", "GLD", "SLV", "BTC", "ETH", "SOL", "NVDA", "MSFT", "AAPL", "GOOGL"]
@@ -165,11 +165,13 @@ def main() -> None:
     dump("board.json", {"generated_at_utc": now, **vn_board(candles)})
     dump("global.json", {"generated_at_utc": now, **global_data(candles, macro)})
     dump("xauusd_daily.json", {"generated_at_utc": now, **xau_daily(candles, macro)})
+    (out_dir / "macro_forecast.json").write_text(json.dumps({"generated_at_utc": now, **macro_forecast(candles, macro, ROOT / "data/forecasts/ledger.json")},
+                                                            ensure_ascii=False, separators=(",", ":"), default=_default), encoding="utf-8")
     news_path = out_dir / "news.json"
     if not news_path.exists():
         # Chưa có job tải tin: dựng từ tiêu đề mà pipeline v8.2 đã lưu trong repo.
         dump("news.json", {**news_build(from_repo_headlines(ROOT / "artifacts/v82_state/latest_news.json"), datetime.now(timezone.utc)), "fallback": True})
-    print("wrote web/data/board.json, global.json, xauusd_daily.json, news.json")
+    print("wrote web/data/board.json, global.json, xauusd_daily.json, macro_forecast.json, news.json")
 
 
 def _default(o):

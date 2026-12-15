@@ -223,3 +223,28 @@ def xau_daily(candles: dict, macro: dict[str, pd.DataFrame]) -> dict:
         "monthly_reports": D.weekly_report(o, h, l, c, factors, "ME", 6),
         "seasonality": D.seasonality(c),
     }
+
+
+# ---------- dự báo vĩ mô 3 tháng ----------
+def macro_forecast(candles: dict, macro: dict[str, pd.DataFrame], ledger: Path, keep_vintages: int = 12) -> dict:
+    from .forecast import run
+
+    sm: dict[str, pd.Series] = {}
+    sm["VNINDEX"] = _df(candles["VNINDEX"])["close"].astype(float)
+    if "XAUUSD_D" in macro:
+        sm["XAUUSD"] = macro["XAUUSD_D"]["close"]
+    else:
+        sm["GLD"] = _df(candles["GLD"])["close"].astype(float)
+    sm["USDVND"] = macro["USDVND"]["close"] if "USDVND" in macro else _df(candles["GLD"])["fx"].astype(float)
+    for k in ("DXY", "US10Y", "REAL10Y", "FEDFUNDS", "BREAKEVEN", "OIL"):
+        if k in macro:
+            sm[k] = macro[k]["close"]
+    for k in ("SPY", "EEM", "VIX", "BTC"):
+        if k in candles:
+            sm[k] = _df(candles[k])["close"].astype(float)
+    res = run(sm, ledger)
+    for s in res["series"]:
+        s["vintages"] = s["vintages"][-keep_vintages:]
+    res["note"] = ("Mỗi tháng phát hành một bản dự báo 3 tháng chỉ bằng dữ liệu tới ngày phát hành. Bản phát hành thật được "
+                   "đóng băng trong data/forecasts/ledger.json; bản trước đó được dựng lại theo cùng quy tắc.")
+    return res
