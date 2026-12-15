@@ -1,0 +1,40 @@
+{
+  "read_at": "2026-12-15",
+  "note": "So theo cách đánh và mức minh bạch, không xếp hạng lợi nhuận: hầu hết EA thương mại không công bố số liệu kiểm chứng được. Số liệu của bên thứ ba là do họ tự báo cáo.",
+  "groups": [
+    {
+      "group": "EA của mình (mở mã)",
+      "items": [
+        {"name": "KW RSI PK DCA (bản mở trong repo)", "style": "Theo xu hướng EMA200 H4+H1, vào lệnh hồi RSI M15, nhồi thuận chiều tối đa 6, hoà vốn rồi trailing 3 ATR", "stop_loss": "Có, 1 ATR H1", "grid_martingale": "Không", "verified": "Backtest Python + Strategy Tester do mình chạy", "open_code": true},
+        {"name": "RSI PK · DCA Dương 4.60 (file hl4.ex5)", "style": "Như trên, theo hướng dẫn của người bán", "stop_loss": "Có", "grid_martingale": "Có tuỳ chọn grid DCA âm, mặc định tắt", "verified": "Backtest MT5 của người bán: +71,1% năm 2026, sụt equity 10,23%, PF 1,85", "open_code": false}
+      ]
+    },
+    {
+      "group": "EA vàng phổ biến trên MQL5 Market",
+      "source": "Trang danh sách EA MT5 trên MQL5 Market, đọc ngày 15/12/2026; giá và đánh giá do trang hiển thị",
+      "items": [
+        {"name": "The Gold Reaper MT5", "style": "Nhiều khung thời gian", "price_usd": 949, "rating": "4,36 (116 đánh giá)", "verified": "Có tín hiệu, trang không ghi số"},
+        {"name": "Quantum Titan MT5", "style": "EA vàng", "price_usd": 999.99, "rating": "4,78 (55)", "verified": "Không ghi"},
+        {"name": "Scraper Gold", "style": "4 bộ phá vỡ (breakout)", "price_usd": 125, "rating": "4,83 (52)", "verified": "4 tín hiệu, không ghi số"},
+        {"name": "Smart Gold Hunter", "style": "Một lệnh, không grid/martingale", "price_usd": 299, "rating": "3,98 (86)", "verified": "Có tín hiệu"},
+        {"name": "Gold Beaver", "style": "Không grid/martingale, xét tín hiệu M15", "price_usd": 549, "rating": "4,94 (17)", "verified": "Có tín hiệu"},
+        {"name": "TNG Gold Aldebaran", "style": "Swing scalper, lệnh chờ buy/sell stop", "price_usd": 125, "rating": "3,67 (3)", "verified": "Tự báo: 3.000 → 17.437 USD (+481%)"},
+        {"name": "Quantum Queen MT5", "style": "EA vàng nổi tiếng của nhóm Quantum", "price_usd": 1399.99, "rating": "xem trang sản phẩm", "verified": "xem trang sản phẩm", "url": "https://www.mql5.com/en/market/product/118805"}
+      ]
+    },
+    {
+      "group": "Mô hình mở trên Hugging Face",
+      "items": [
+        {"name": "Kronos (NeoQuasar/Kronos-base)", "style": "Mô hình nền dự báo nến (K-line), 102 triệu tham số, giấy phép MIT, arXiv 2508.02739", "verified": "Bài báo + mã mở; không phải bot giao dịch, cần tự gắn luật vào lệnh", "url": "https://hf.co/NeoQuasar/Kronos-base"},
+        {"name": "Chronos-2 XAUUSD LoRA (menes000)", "style": "LoRA trên amazon/chronos-2 dự báo vàng khung 3 phút", "verified": "Chưa có đánh giá độc lập", "url": "https://hf.co/menes000/chronos-2-xauusd-3m-lora"},
+        {"name": "xauusd-trading-v4-quantum-daily", "style": "Keras ensemble khung ngày, dữ liệu Yahoo", "verified": "Chưa có đánh giá độc lập", "url": "https://hf.co/JonusNattapong/xauusd-trading-v4-quantum-daily"},
+        {"name": "llama-3-8b-Instruct XAUUSD (nixnub)", "style": "LLM 8B tinh chỉnh cho vàng, dạng GGUF", "verified": "Chưa có đánh giá độc lập", "url": "https://hf.co/nixnub/llama-3-8b-Instruct-bnb-4bit-xauusd"}
+      ]
+    }
+  ],
+  "takeaways": [
+    "EA có SL rõ ràng và không nhân lot khi giá đi ngược thì sụt giảm có giới hạn; grid/martingale cho tỉ lệ thắng cao nhưng một con sóng dài có thể cháy tài khoản (xem biến thể negative_grid).",
+    "Mô hình dự báo trên Hugging Face chỉ cho dự báo giá; muốn so công bằng phải đưa dự báo qua cùng một bộ quản lý lệnh và cùng chi phí như EA.",
+    "Ưu tiên tín hiệu live có kiểm chứng (MQL5 Signals, Myfxbook) hơn ảnh chụp backtest."
+  ]
+}

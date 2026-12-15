@@ -1,0 +1,11 @@
+{
+  "name": "trading",
+  "version": "1.0.0",
+  "description": "trading.dktr.workers.dev: kênh chứng khoán VN, kênh XAUUSD, nghiên cứu kỹ thuật và dữ liệu thị trường từ repo trading_rsi",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "build": "node build.js",
+    "preview": "npx wrangler dev"
+  }
+}

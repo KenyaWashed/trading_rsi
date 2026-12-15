@@ -33,7 +33,7 @@ dev = [
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/vn_rsi"]
+packages = ["src/vn_rsi", "src/trading_channels"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

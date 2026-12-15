@@ -20,6 +20,12 @@ Strictly a **Research Topic & Virtual Paper-Trading Prototype (`100,000 VND → 
 
 ---
 
+## Kênh mới: XAUUSD, chứng khoán VN và web trading
+
+Từ tháng 12/2026 repo có thêm các kênh tách riêng trong `src/trading_channels/` và `channels/`: kênh **XAUUSD** (RSI PK · DCA dương M15, engine backtest, EA MQL5 mở, cầu nối MetaTrader 5) và kênh **chứng khoán VN** (luật RSI cho vốn 100.000 đồng). Web 4 tab (Thị trường, Chứng khoán VN, XAUUSD, Nghiên cứu) nằm ở `web/`, chạy trên Cloudflare Worker `trading` tại https://trading.dktr.workers.dev. Xem [`channels/README.md`](channels/README.md).
+
+---
+
 ## MAVE-Q v8.2 (Production) & v10 (Research) — Latest
 
 Research and production are now **separate tracks with different architectures**:

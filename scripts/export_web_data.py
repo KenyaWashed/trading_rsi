@@ -1,0 +1,162 @@
+"""Xuất dữ liệu cho web trading.dktr.workers.dev từ dữ liệu ngày có sẵn trong repo.
+
+Đọc site/data/market_candles.json (được workflow circadian cập nhật mỗi ngày giao dịch) và
+artifacts/v82_state/latest_news.json, ghi ra web/data/vn_stocks.json và web/data/market.json.
+
+  python scripts/export_web_data.py
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from trading_channels.vn_stocks.account import SmallAccountConfig  # noqa: E402
+from trading_channels.vn_stocks.screen import latest_screen  # noqa: E402
+from trading_channels.vn_stocks.strategies import RULES, add_indicators, panel, run_buy_hold_basket, run_rsi_rule  # noqa: E402
+from trading_channels.xauusd.indicators import rsi  # noqa: E402
+
+WORLD = ["SPY", "QQQ", "URTH", "ACWI", "EEM", "VIX", "GLD", "SLV", "BTC", "ETH", "SOL", "NVDA", "MSFT", "AAPL", "GOOGL"]
+
+
+def _series(candles: list[dict]) -> pd.Series:
+    df = pd.DataFrame(candles)
+    return pd.Series(df["close"].astype(float).to_numpy(), index=pd.to_datetime(df["time"])).sort_index()
+
+
+def _chg(s: pd.Series, days: int) -> float | None:
+    t = s.index[-1] - pd.Timedelta(days=days)
+    base = s.asof(t)
+    return round(float((s.iloc[-1] / base - 1) * 100), 2) if np.isfinite(base) and base else None
+
+
+def _ytd(s: pd.Series) -> float | None:
+    prev_year = s[s.index.year < s.index[-1].year]
+    return round(float((s.iloc[-1] / prev_year.iloc[-1] - 1) * 100), 2) if len(prev_year) else None
+
+
+def perf_row(sym: str, s: pd.Series, name: str = "") -> dict:
+    return {
+        "symbol": sym, "name": name, "last": round(float(s.iloc[-1]), 2), "date": s.index[-1].strftime("%Y-%m-%d"),
+        "d1": round(float((s.iloc[-1] / s.iloc[-2] - 1) * 100), 2), "w1": _chg(s, 7), "m1": _chg(s, 30),
+        "ytd": _ytd(s), "y1": _chg(s, 365), "from_peak": round(float((s.iloc[-1] / s.cummax().iloc[-1] - 1) * 100), 2),
+    }
+
+
+def event_study(data: dict[str, pd.DataFrame]) -> list[dict]:
+    """Luật rút ra từ dữ liệu: lợi nhuận trung bình N phiên sau một điều kiện, so với mọi ngày."""
+    conds = {
+        "Mọi phiên (mốc)": lambda d: pd.Series(True, index=d.index),
+        "RSI14 < 30": lambda d: d["rsi14"] < 30,
+        "RSI14 > 70": lambda d: d["rsi14"] > 70,
+        "RSI2 < 10 và trên SMA200": lambda d: (d["rsi2"] < 10) & (d["close"] > d["sma200"]),
+        "RSI2 < 10 và dưới SMA200": lambda d: (d["rsi2"] < 10) & (d["close"] < d["sma200"]),
+        "Đóng cửa chạm trần": lambda d: d["close"] >= d["ceiling"] * 0.999,
+        "Đóng cửa chạm sàn": lambda d: d["close"] <= d["floor"] * 1.001,
+    }
+    out = []
+    for label, fn in conds.items():
+        r5, r20, n = [], [], 0
+        for d in data.values():
+            mask = fn(d).fillna(False).to_numpy()
+            # mua ở giá mở phiên sau, đo đến giá đóng cửa 5 và 20 phiên sau đó
+            o_next = d["open"].shift(-1)
+            f5 = d["close"].shift(-6) / o_next - 1
+            f20 = d["close"].shift(-21) / o_next - 1
+            r5.append(f5[mask].dropna())
+            r20.append(f20[mask].dropna())
+            n += int(mask.sum())
+        a5, a20 = pd.concat(r5), pd.concat(r20)
+        out.append({
+            "condition": label, "events": n,
+            "avg_5d_pct": round(float(a5.mean() * 100), 2) if len(a5) else None,
+            "win_5d_pct": round(float((a5 > 0).mean() * 100), 1) if len(a5) else None,
+            "avg_20d_pct": round(float(a20.mean() * 100), 2) if len(a20) else None,
+            "win_20d_pct": round(float((a20 > 0).mean() * 100), 1) if len(a20) else None,
+        })
+    return out
+
+
+def main() -> None:
+    raw = json.loads((ROOT / "site/data/market_candles.json").read_text(encoding="utf-8"))
+    candles, specs = raw["candles"], raw["asset_specs"]
+    vn_syms = sorted(s for s in raw["symbols"] if s not in specs and s not in ("VNINDEX", "VIX"))
+    data = {s: add_indicators(df) for s, df in panel(candles, vn_syms).items()}
+    rules_yaml = yaml.safe_load((ROOT / "configs/market_rules.yaml").read_text(encoding="utf-8"))
+    out_dir = ROOT / "web/data"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+    # ---- kênh VN: 100k ----
+    scen = {}
+    for label, acc in {
+        "phi_015": SmallAccountConfig(),
+        "mien_phi": SmallAccountConfig(commission_bps=0.0),
+    }.items():
+        res = {name: run_rsi_rule(data, rule, acc, start="2021-01-01") for name, rule in RULES.items()}
+        res["buy_hold_basket"] = run_buy_hold_basket(data, acc, start="2021-01-04")
+        scen[label] = {"account": acc.to_dict(), "results": res}
+    vn = {
+        "generated_at_utc": now,
+        "data_end": max(d.index[-1] for d in data.values()).strftime("%Y-%m-%d"),
+        "universe": vn_syms,
+        "assumption_capital": "100K hiểu là 100.000 VND",
+        "scenarios": scen,
+        "screen": latest_screen(data, SmallAccountConfig()),
+        "event_study": event_study(data),
+        "rules": {
+            "exchanges": rules_yaml["exchanges"], "settlement": rules_yaml["settlement"],
+            "transaction_costs": rules_yaml["transaction_costs"], "short_selling": rules_yaml["short_selling"],
+        },
+    }
+    (out_dir / "vn_stocks.json").write_text(json.dumps(vn, ensure_ascii=False, indent=1), encoding="utf-8")
+
+    # ---- dữ liệu thị trường ----
+    proxy = _series(candles["VNINDEX"])
+    last2y = proxy[proxy.index >= proxy.index[-1] - pd.Timedelta(days=730)]
+    heat = []
+    for s, d in data.items():
+        r = d.iloc[-1]
+        heat.append({"symbol": s, "close": round(float(r["close"])), "d1": round(float((r["close"] / d["close"].iloc[-2] - 1) * 100), 2),
+                     "w1": _chg(d["close"], 7), "value20_bn": round(float(r["value20"]) / 1e9, 1), "rsi14": round(float(r["rsi14"]), 1),
+                     "spark": [round(float(x)) for x in d["close"].iloc[-60:]]})
+    heat.sort(key=lambda x: -x["value20_bn"])
+    world = []
+    for s in WORLD:
+        if s in candles:
+            world.append(perf_row(s, _series(candles[s]), specs.get(s, {}).get("display_name", s)))
+    gld = _series(candles["GLD"])
+    news = json.loads((ROOT / "artifacts/v82_state/latest_news.json").read_text(encoding="utf-8"))
+    market = {
+        "generated_at_utc": now,
+        "proxy_note": "Chuỗi VNINDEX trong repo là chỉ số đại diện tự dựng (provider fallback), không phải VN-Index chính thức của HOSE.",
+        "vn_proxy": {"series": [[d.strftime("%Y-%m-%d"), round(float(v), 2)] for d, v in last2y.items()], **perf_row("VNINDEX*", proxy)},
+        "breadth": {
+            "up": sum(1 for h in heat if h["d1"] > 0), "down": sum(1 for h in heat if h["d1"] < 0),
+            "flat": sum(1 for h in heat if h["d1"] == 0), "total_value20_bn": round(sum(h["value20_bn"] for h in heat), 1),
+        },
+        "heatmap": heat,
+        "top_gainers": sorted(heat, key=lambda x: -x["d1"])[:5],
+        "top_losers": sorted(heat, key=lambda x: x["d1"])[:5],
+        "world": world,
+        "gold": {"gld_series": [[d.strftime("%Y-%m-%d"), round(float(v), 2)] for d, v in gld.iloc[-500:].items()],
+                 "gld_rsi14": round(float(rsi(gld, 14).iloc[-1]), 1), **perf_row("GLD", gld, "SPDR Gold Shares (theo giá vàng thế giới)")},
+        "news": {"fetched_at_utc": news.get("fetched_at_utc"), "tone": news.get("news_regime_tone"),
+                 "items": [{"source": h.get("source"), "title": h.get("title"), "published": h.get("published"), "link": h.get("link"),
+                            "sentiment": h.get("sentiment_score")} for h in news.get("top_headlines", [])[:12]]},
+    }
+    (out_dir / "market.json").write_text(json.dumps(market, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("wrote web/data/vn_stocks.json, web/data/market.json")
+
+
+if __name__ == "__main__":
+    main()

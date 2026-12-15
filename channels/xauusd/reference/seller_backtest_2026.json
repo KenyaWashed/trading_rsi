@@ -1,0 +1,28 @@
+{
+  "source": "Hướng dẫn EA RSI PK · DCA Dương 4.60 (file huong_dan_EA.html do người bán gửi), mục 9",
+  "note": "Số liệu người bán tự báo cáo. Chưa có bản kiểm chứng độc lập; dùng làm mốc so sánh, không phải sự thật đã xác minh.",
+  "tester": "MT5 Strategy Tester, Exness XAUUSDc (tài khoản cent), M15, tick thật 100%",
+  "period": "2026-01-01 → 2026-12-14",
+  "deposit": 10000,
+  "leverage": "1:500",
+  "lot": "1 lot cent cố định mỗi lệnh (tương đương 1 lot chuẩn trên 10.000 USD)",
+  "metrics": {
+    "net_profit_pct": 71.07,
+    "profit_factor": 1.85,
+    "max_equity_dd_pct": 10.23,
+    "max_balance_dd_pct": 6.48,
+    "recovery_factor": 4.80,
+    "trades": 516,
+    "clusters": 259,
+    "trade_win_rate": 39.15,
+    "cluster_win_rate": 24.7,
+    "avg_win_cluster": 214.94,
+    "avg_loss_cluster": -34.09,
+    "clusters_1_order": 150,
+    "clusters_max_orders": 22,
+    "longest_losing_streak": 14,
+    "sharpe_mt5": 4.15
+  },
+  "monthly_pct": {"2026-01": 27.62, "2026-02": -3.28, "2026-03": 20.75, "2026-04": 0.79, "2026-05": -2.51, "2026-06": 3.86,
+                   "2026-07": -2.13, "2026-08": 3.12, "2026-09": 0.01, "2026-10": -2.81, "2026-11": 15.54, "2026-12": -0.77}
+}
