@@ -86,6 +86,9 @@ jobs:
         run: |
           python scripts/export_v7_site_data.py
           python scripts/serve_v7_dashboard.py --check
+          # Web trading: vĩ mô (Yahoo, FRED, XAUUSD ngày từ Hugging Face) và tin tức RSS; lỗi nguồn nào thì bỏ qua nguồn đó.
+          python -m trading_channels.market.macro --out data/macro || true
+          python -m trading_channels.market.news --out web/data/news.json || true
           python scripts/export_web_data.py
 
       - name: Commit updated virtual paper-trading & web state back to branch
@@ -93,7 +96,7 @@ jobs:
           git config user.name "maveq-v81-circadian-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           shopt -s nullglob
-          for p in artifacts/v7_state/*.json artifacts/v81_state/*.json artifacts/v82_state/*.json logs/v7_live_signals_ledger.jsonl logs/v81_multimarket_signals_ledger.jsonl logs/v82_production_ledger.jsonl site/data web/data; do
+          for p in artifacts/v7_state/*.json artifacts/v81_state/*.json artifacts/v82_state/*.json logs/v7_live_signals_ledger.jsonl logs/v81_multimarket_signals_ledger.jsonl logs/v82_production_ledger.jsonl site/data web/data data/macro; do
             if [ -e "$p" ]; then
               git add -f "$p"
             fi

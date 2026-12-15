@@ -2,7 +2,7 @@
 // No dependencies: reads JSON written by the Python channels and writes plain HTML to ./dist.
 //   node build.js            -> dist/
 // Data inputs (all optional, a page says so when one is missing):
-//   web/data/market.json            scripts/export_web_data.py
+//   web/data/market.json, board.json, global.json, xauusd_daily.json, news.json   scripts/export_web_data.py
 //   web/data/vn_stocks.json         scripts/export_web_data.py
 //   web/data/xauusd_backtest.json   scripts/xauusd_backtest.py (GitHub Actions, weekly)
 //   channels/xauusd/reference/*.json
@@ -64,7 +64,7 @@ function lineChart(series, opt = {}) {
     body += `<polyline class="${s.cls || (si === 0 ? "line" : "line2")}" points="${pts.join(" ")}"/>`;
   });
   if (opt.zero && lo < 0 && hi > 0) body += `<line x1="${P.l}" x2="${W - P.r}" y1="${y(0).toFixed(1)}" y2="${y(0).toFixed(1)}" stroke="var(--line2)"/>`;
-  const legend = series.length > 1 ? `<div class="legend">${series.map((s, i) => `<span><i class="${i ? "d" : ""}"></i>${esc(s.name)}</span>`).join("")}</div>` : "";
+  const legend = series.length > 1 ? `<div class="legend">${series.map((s, i) => `<span><i class="${s.cls || (i ? "d" : "")}"></i>${esc(s.name)}</span>`).join("")}</div>` : "";
   return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opt.label || series[0].name)}">${g}${body}${xl}</svg>${legend}`;
 }
 
@@ -83,39 +83,49 @@ function barRow(label, value, max, cls) {
 }
 
 // ---------- layout ----------
+// Top tabs; Thị trường and XAUUSD each have their own row of sub-tabs.
 const NAV = [
-  ["/", "Thị trường"],
-  ["/chung-khoan-vn", "Chứng khoán VN"],
-  ["/xauusd", "XAUUSD"],
-  ["/nghien-cuu", "Nghiên cứu"],
+  ["/", "Thị trường", "market"],
+  ["/tin-tuc", "Tin tức", "news"],
+  ["/chung-khoan-vn", "Chứng khoán VN", "vn"],
+  ["/xauusd", "XAUUSD", "xau"],
+  ["/nghien-cuu", "Nghiên cứu", "research"],
 ];
+const SUB = {
+  market: [["/", "Tổng quan"], ["/co-phieu-vn", "Cổ phiếu VN"], ["/the-gioi", "Thế giới"], ["/hang-hoa", "Hàng hoá và tiền số"], ["/vi-mo", "Vĩ mô và tỷ giá"]],
+  xau: [["/xauusd", "Tổng quan"], ["/xauusd-yeu-to", "Yếu tố ảnh hưởng"], ["/xauusd-du-bao", "Dự báo"], ["/xauusd-backtest", "Backtest"], ["/xauusd-bao-cao", "Báo cáo tuần, tháng"], ["/xauusd-bot", "So sánh bot"]],
+};
 
-function layout({ href, title, desc, body, before = "" }) {
-  const nav = NAV.map(([h, t]) => `<a href="${link(h)}"${h === href ? ' class="active" aria-current="page"' : ""}>${esc(t)}</a>`).join("");
+function layout({ href, section, title, desc, body, before = "" }) {
+  const nav = NAV.map(([h, t, s]) => `<a href="${link(h)}"${s === section ? ' class="active" aria-current="page"' : ""}>${esc(t)}</a>`).join("");
+  const sub = SUB[section] ? `<nav class="subnav" aria-label="Mục con"><div class="inner">${SUB[section].map(([h, t]) => `<a href="${link(h)}"${h === href ? ' class="active" aria-current="page"' : ""}>${esc(t)}</a>`).join("")}</div></nav>` : "";
   return `<!doctype html>
 <html lang="vi" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)} · trading</title>
-<meta name="description" content="${esc(desc)}">${REL ? `\n<meta name="claude:search" content="Bản xem trước web trading: bảng theo dõi thị trường Việt Nam, thế giới và vàng; kênh chứng khoán Việt Nam với luật RSI cho vốn 100.000 đồng; kênh XAUUSD so sánh EA RSI DCA với các bot vàng; trang nghiên cứu kỹ thuật. Nền tối đen trắng, bảng số và biểu đồ đường.">` : ""}
+<meta name="description" content="${esc(desc)}">${REL ? `\n<meta name="claude:search" content="Bản xem trước web trading: theo dõi thị trường Việt Nam (bảng giá màu trần, tăng, tham chiếu, giảm, sàn), thế giới, hàng hoá, tiền số, vĩ mô; tin tức đáng chú ý; chứng khoán Việt Nam với vốn 100.000 đồng; XAUUSD với yếu tố ảnh hưởng, dự báo, backtest ngày và M15, báo cáo tuần tháng, so sánh bot; nghiên cứu kỹ thuật.">` : ""}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:wght@400;700&family=Space+Grotesk:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="${asset("style.css")}">
 <script>try{var t=localStorage.getItem("tr-theme");if(t)document.documentElement.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: light)").matches)document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 </head>
 <body>
+<div class="stripe" aria-hidden="true"></div>
 <header class="topbar">
   <a class="brand" href="${link("/")}"><b>KenyaWashed</b><i>trading</i></a>
   <nav class="topnav">${nav}</nav>
   <div class="tools"><button class="iconbtn menu-btn" type="button" aria-label="Mở menu">Menu</button><button class="iconbtn theme-btn" type="button">Sáng</button></div>
 </header>
+${sub}
 ${before}
 <main class="wrap">
 ${body}
 </main>
 <footer><div class="inner">
-<p>Trang này để học và nghiên cứu, không phải lời khuyên đầu tư hay lời mời mua bán. Kết quả backtest là quá khứ, có chi phí giả định và không đảm bảo lợi nhuận tương lai. Mã nguồn: repo <code>trading_rsi</code>.</p>
+<p>Trang này để học và nghiên cứu, không phải lời khuyên đầu tư hay lời mời mua bán. Kết quả backtest và dự báo dựa trên dữ liệu quá khứ, có chi phí giả định và không đảm bảo lợi nhuận tương lai. Mã nguồn: repo <code>trading_rsi</code>.</p>
+<p class="legend-vn"><span class="tran">Trần</span><span class="tang">Tăng</span><span class="tc">Tham chiếu</span><span class="giam">Giảm</span><span class="san">Sàn</span></p>
 <p class="meta">${SITE} · dựng lúc ${esc(new Date().toISOString().slice(0, 16).replace("T", " "))} UTC</p>
 </div></footer>
 <script src="${asset("app.js")}" defer></script>
@@ -123,116 +133,475 @@ ${body}
 </html>`;
 }
 
+const missing = (file, how) => `<div class="note warn">Chưa có <code>${esc(file)}</code>. ${how}</div>`;
+const when = (d) => esc((d || "").slice(0, 16).replace("T", " "));
+const kpi = (label, value, sub = "") => `<div class="card kpi"><div class="label">${esc(label)}</div><div class="value">${value}</div>${sub ? `<div class="sub">${sub}</div>` : ""}</div>`;
+// VN board colour for a price against reference, ceiling and floor.
+const vnCls = (p, ref, ceil, floor) => (p >= ceil ? "tran" : p <= floor ? "san" : p > ref ? "tang" : p < ref ? "giam" : "tc");
+const STATE_NAME = { tran: "Trần", tang: "Tăng", tc: "Tham chiếu", giam: "Giảm", san: "Sàn" };
+function stateBar(st) {
+  const tot = Object.values(st).reduce((a, b) => a + b, 0) || 1;
+  return `<div class="bar big">${["tran", "tang", "tc", "giam", "san"].map((k) => (st[k] ? `<i class="bg-${k}" style="width:${((st[k] / tot) * 100).toFixed(1)}%" title="${STATE_NAME[k]} ${st[k]}"></i>` : "")).join("")}</div>
+<div class="states">${["tran", "tang", "tc", "giam", "san"].map((k) => `<span class="${k}"><b>${st[k] || 0}</b> ${STATE_NAME[k]}</span>`).join("")}</div>`;
+}
+// Rebase several series to 100 at the first common date so they share one chart.
+function rebased(list, n = 260) {
+  return list.map(([name, series, cls]) => {
+    const s = (series || []).slice(-n);
+    const b = s.length ? s[0][1] : 1;
+    return { name, cls, points: s.map((p) => [p[0], (p[1] / b) * 100]) };
+  });
+}
+function perfTable(rows, opt = {}) {
+  const u = (r, v) => (r.rate ? `<span class="${dir(v)}">${v == null ? "–" : (v > 0 ? "+" : "") + nf(v, 2)}</span>` : cpct(v));
+  return `<div class="scroll"><table class="tbl"><thead><tr><th>Tên</th><th class="n">Giá</th><th class="n">Phiên</th><th class="n">1 tuần</th><th class="n">1 tháng</th><th class="n">3 tháng</th><th class="n">Từ đầu năm</th><th class="n">1 năm</th>${opt.peak === false ? "" : '<th class="n">Từ đỉnh</th>'}<th>1 năm qua</th><th class="n">Ngày</th></tr></thead><tbody>${rows.map((r) => `<tr><td><b>${esc(r.name)}</b></td><td class="n">${nf(r.last, r.last > 1000 ? 0 : 2)}</td><td class="n">${u(r, r.d1)}</td><td class="n">${u(r, r.w1)}</td><td class="n">${u(r, r.m1)}</td><td class="n">${u(r, r.m3)}</td><td class="n">${u(r, r.ytd)}</td><td class="n">${u(r, r.y1)}</td>${opt.peak === false ? "" : `<td class="n">${r.rate ? "–" : cpct(r.from_peak)}</td>`}<td>${spark((r.series || []).map((p) => p[1]))}</td><td class="n dim">${esc(r.date)}</td></tr>`).join("")}</tbody></table></div>${opt.rateNote === false ? "" : rows.some((r) => r.rate) ? '<p class="meta">Lãi suất và lợi suất ghi thay đổi theo điểm phần trăm, không phải %.</p>' : ""}`;
+}
+
 // ---------- data ----------
 const market = readJson(path.join(ROOT, "data/market.json"));
 const vn = readJson(path.join(ROOT, "data/vn_stocks.json"));
+const board = readJson(path.join(ROOT, "data/board.json"));
+const glob = readJson(path.join(ROOT, "data/global.json"));
+const xd = readJson(path.join(ROOT, "data/xauusd_daily.json"));
+const news = readJson(path.join(ROOT, "data/news.json"));
 const xau = readJson(path.join(ROOT, "data/xauusd_backtest.json"));
 const bots = readJson(path.join(REPO, "channels/xauusd/reference/bots.json"));
 const seller = (xau && xau.seller_reference) || readJson(path.join(REPO, "channels/xauusd/reference/seller_backtest_2026.json"));
+const EXPORT = "Chạy <code>python scripts/export_web_data.py</code> rồi dựng lại web.";
 
-// ---------- page: Thị trường ----------
+function newsItem(n, opt = {}) {
+  const u = safeUrl(n.link);
+  const t = u ? `<a href="${esc(u)}" rel="noopener nofollow" target="_blank">${esc(n.title)}</a>` : esc(n.title);
+  const tone = n.tone > 0 ? '<span class="pill tang">tích cực</span>' : n.tone < 0 ? '<span class="pill giam">tiêu cực</span>' : "";
+  const topics = opt.topics === false ? "" : (n.topics || []).map((x) => `<span class="pill">${esc(x)}</span>`).join(" ");
+  return `<li>${t}<div class="meta">${esc(n.source || "")} · ${esc((n.published_utc || "").replace("T", " ").slice(0, 16))} UTC ${topics} ${tone}</div></li>`;
+}
+
+// ---------- Thị trường: tổng quan ----------
 function pageMarket() {
-  if (!market) return layout({ href: "/", title: "Thị trường", desc: "Dữ liệu thị trường", body: "<h1>Thị trường</h1><p>Chưa có web/data/market.json. Chạy <code>python scripts/export_web_data.py</code>.</p>" });
-  const w = market.world || [];
-  const tick = w.map((r) => `<span><b>${esc(r.symbol)}</b>${nf(r.last, 2)} ${cpct(r.d1)}</span>`).join("");
+  if (!market || !board) return layout({ href: "/", section: "market", title: "Thị trường", desc: "", body: `<h1>Thị trường</h1>${missing("web/data/market.json, board.json", EXPORT)}` });
+  const wl = glob ? [...Object.values(glob.world).flat(), ...glob.commodities, ...glob.crypto, ...glob.macro] : [];
+  const tick = wl.map((r) => `<span><b>${esc(r.key)}</b>${nf(r.last, r.last > 1000 ? 0 : 2)} ${r.rate ? `<span class="${dir(r.d1)}">${nf(r.d1, 2)}</span>` : cpct(r.d1)}</span>`).join("");
   const before = `<div class="ticker" aria-label="Thế giới">${tick}</div>`;
   const s = market.vn_proxy.series || [];
-  const last = s.length ? s[s.length - 1] : null;
-  const b = market.breadth || {};
-  const tot = (b.up || 0) + (b.down || 0) + (b.flat || 0) || 1;
+  const pick = (k) => wl.find((r) => r.key === k);
+  const mini = (k, label) => {
+    const r = pick(k);
+    if (!r) return "";
+    return `<div class="card kpi"><div class="label">${esc(label)}</div><div class="value">${nf(r.last, r.last > 1000 ? 0 : 2)}</div><div class="sub">${cpct(r.d1)} phiên · ${cpct(r.m1, 1)} 1 tháng</div>${spark(r.series.slice(-90).map((p) => p[1]), 220, 34)}</div>`;
+  };
+  const sec = board.sectors.map((x) => barRow(`${x.sector} (${x.members.length})`, x.d1, Math.max(...board.sectors.map((y) => Math.abs(y.d1))), x.d1 >= 0 ? "up" : "down")).join("");
+  const mv = (rows) => `<table class="tbl"><thead><tr><th>Mã</th><th class="n">Giá</th><th class="n">Phiên</th><th class="n">GT (tỷ)</th><th>3 tháng</th></tr></thead><tbody>${rows.map((r) => `<tr><td><b class="${r.state}">${esc(r.symbol)}</b></td><td class="n ${r.state}">${nf(r.close)}</td><td class="n ${r.state}">${pct(r.d1)}</td><td class="n">${nf(r.value_bn, 0)}</td><td>${spark(r.spark)}</td></tr>`).join("")}</tbody></table>`;
+  const rows = board.rows;
+  const gainers = rows.slice().sort((a, b) => b.d1 - a.d1).slice(0, 5), losers = rows.slice().sort((a, b) => a.d1 - b.d1).slice(0, 5);
+  const top = news ? (news.notable || []).slice(0, 5).map((n) => newsItem(n)).join("") : "";
+  const body = `
+<h1>Thị trường hôm nay</h1>
+<p class="lede">Bảng theo dõi nhanh: rổ cổ phiếu Việt Nam theo màu bảng giá, thế giới, vàng, tiền số và tin đáng chú ý. Bố cục học theo trang dữ liệu của nmquan.vn, số liệu là của repo.</p>
+<p class="meta">Phiên Việt Nam ${esc(board.date)} · xuất lúc ${when(market.generated_at_utc)} UTC</p>
 
-  const heat = (market.heatmap || []).map((r) => {
-    const a = Math.min(Math.abs(r.d1) / 7, 1) * 0.55 + 0.08;
-    const bg = r.d1 > 0 ? `rgba(52,211,153,${a.toFixed(2)})` : r.d1 < 0 ? `rgba(248,113,113,${a.toFixed(2)})` : "var(--panel2)";
-    return `<div class="tile" style="background:${bg}"><b>${esc(r.symbol)}</b>${nf(r.close)}<br>${pct(r.d1)} · 1T ${pct(r.w1, 1)}<br><span class="dim">GT20 ${nf(r.value20_bn, 0)} tỷ</span></div>`;
-  }).join("");
+<h2>Việt Nam</h2>
+<div class="grid g4">
+  ${kpi("Chỉ số đại diện", s.length ? nf(s[s.length - 1][1], 0) : "–", `${cpct(market.vn_proxy.d1)} phiên · không phải VN-Index chính thức`)}
+  <div class="card kpi"><div class="label">Độ rộng ${board.count} mã</div>${stateBar(board.states)}</div>
+  ${kpi("Giá trị giao dịch", nf(board.value_today_bn, 0) + " tỷ", `TB 20 phiên ${nf(board.value20_bn, 0)} tỷ (${pct((board.value_today_bn / board.value20_bn - 1) * 100, 0)})`)}
+  ${kpi("Trên SMA200", `${board.above_sma200}/${board.count}`, `trên SMA50: ${board.above_sma50}/${board.count} mã`)}
+</div>
+<div class="grid g2" style="margin-top:16px">
+  <div class="card"><h3>Chỉ số đại diện 2 năm</h3>${lineChart([{ name: "Chỉ số đại diện", points: s }], { area: true })}<p class="note warn">${esc(market.proxy_note)}</p></div>
+  <div class="card"><h3>Ngành trong phiên</h3><table class="tbl"><tbody>${sec}</tbody></table><p class="meta">Bình quân theo giá trị giao dịch 20 phiên. Chi tiết ở mục <a href="${link("/co-phieu-vn")}">Cổ phiếu VN</a>.</p></div>
+</div>
+<div class="grid g2" style="margin-top:16px"><div class="card"><h3>Tăng mạnh</h3>${mv(gainers)}</div><div class="card"><h3>Giảm mạnh</h3>${mv(losers)}</div></div>
 
-  const moverTbl = (rows) => `<table class="tbl"><thead><tr><th>Mã</th><th class="n">Giá</th><th class="n">Phiên</th><th class="n">1 tuần</th><th>3 tháng</th></tr></thead><tbody>${rows.map((r) => `<tr><td><b>${esc(r.symbol)}</b></td><td class="n">${nf(r.close)}</td><td class="n">${cpct(r.d1)}</td><td class="n">${cpct(r.w1, 1)}</td><td>${spark(r.spark)}</td></tr>`).join("")}</tbody></table>`;
+<h2>Thế giới, vàng, tiền số</h2>
+<div class="grid g4">${mini("SPY", "S&P 500 (SPY)")}${mini("VIX", "VIX")}${mini("GLD", "Vàng (GLD)")}${mini("BTC", "Bitcoin")}</div>
+<div class="grid g4" style="margin-top:16px">${mini("QQQ", "Nasdaq-100 (QQQ)")}${mini("EEM", "Mới nổi (EEM)")}${mini("SLV", "Bạc (SLV)")}${mini("USDVND", "USD/VND")}</div>
 
-  const worldTbl = `<div class="scroll"><table class="tbl"><thead><tr><th>Mã</th><th>Tên</th><th class="n">Giá</th><th class="n">Phiên</th><th class="n">1 tuần</th><th class="n">1 tháng</th><th class="n">Từ đầu năm</th><th class="n">1 năm</th><th class="n">Từ đỉnh</th><th class="n">Ngày</th></tr></thead><tbody>${w.map((r) => `<tr><td><b>${esc(r.symbol)}</b></td><td class="dim">${esc(r.name)}</td><td class="n">${nf(r.last, 2)}</td><td class="n">${cpct(r.d1)}</td><td class="n">${cpct(r.w1)}</td><td class="n">${cpct(r.m1)}</td><td class="n">${cpct(r.ytd)}</td><td class="n">${cpct(r.y1)}</td><td class="n">${cpct(r.from_peak)}</td><td class="n dim">${esc(r.date)}</td></tr>`).join("")}</tbody></table></div>`;
+<h2>Tin đáng chú ý</h2>
+<div class="card">${top ? `<ul class="news">${top}</ul><p class="meta"><a href="${link("/tin-tuc")}">Xem tất cả tin</a></p>` : missing("web/data/news.json", "Chạy job tin tức.")}</div>`;
+  return layout({ href: "/", section: "market", title: "Thị trường", desc: "Tổng quan thị trường Việt Nam, thế giới, vàng và tiền số", body, before });
+}
 
-  const g = market.gold || {};
-  const gs = (g.gld_series || []);
-  const news = ((market.news || {}).items || []).map((n) => {
-    const u = safeUrl(n.link);
-    const t = u ? `<a href="${esc(u)}" rel="noopener nofollow" target="_blank">${esc(n.title)}</a>` : esc(n.title);
-    return `<li>${t}<br><span class="meta">${esc(n.source)} · ${esc((n.published || "").slice(0, 22))} · cảm xúc ${cpct(n.sentiment * 100, 0)}</span></li>`;
-  }).join("");
-
+// ---------- Thị trường: cổ phiếu VN ----------
+function pageVNBoard() {
+  if (!board) return layout({ href: "/co-phieu-vn", section: "market", title: "Cổ phiếu VN", desc: "", body: `<h1>Cổ phiếu Việt Nam</h1>${missing("web/data/board.json", EXPORT)}` });
+  const r52 = (r) => {
+    const w = ((r.close - r.low_52w) / ((r.high_52w - r.low_52w) || 1)) * 100;
+    return `<div class="range52" title="Thấp ${nf(r.low_52w)} · cao ${nf(r.high_52w)}"><i style="left:${Math.max(0, Math.min(100, w)).toFixed(0)}%"></i></div>`;
+  };
+  const p = (v, r) => `<td class="n ${vnCls(v, r.ref, r.ceiling, r.floor)}">${nf(v)}</td>`;
+  const rows = board.rows.map((r) => `<tr data-sector="${esc(r.sector)}"><td><b class="${r.state}">${esc(r.symbol)}</b><div class="meta">${esc(r.sector)}</div></td><td class="n tran">${nf(r.ceiling)}</td><td class="n san">${nf(r.floor)}</td><td class="n tc">${nf(r.ref)}</td>${p(r.open, r)}${p(r.high, r)}${p(r.low, r)}<td class="n hl ${r.state}">${nf(r.close)}</td><td class="n ${r.state}">${r.chg > 0 ? "+" : ""}${nf(r.chg)}</td><td class="n ${r.state}">${pct(r.d1)}</td><td class="n">${nf(r.volume)}</td><td class="n">${nf(r.value_bn, 1)}</td><td class="n${(r.vol_ratio || 0) >= 1.5 ? " tang" : ""}">${nf(r.vol_ratio, 2)}</td><td class="n${r.rsi14 < 30 ? " san" : r.rsi14 > 70 ? " tran" : ""}">${nf(r.rsi14, 0)}</td><td class="n">${cpct(r.w1, 1)}</td><td class="n">${cpct(r.m1, 1)}</td><td class="n">${cpct(r.ytd, 1)}</td><td>${r52(r)}</td><td class="n">${r.above_sma200 ? '<span class="tang">trên</span>' : '<span class="giam">dưới</span>'}</td></tr>`).join("");
+  const sectorOpts = board.sectors.map((x) => `<button type="button" class="chip" data-filter="${esc(x.sector)}">${esc(x.sector)}</button>`).join("");
+  const maxS = Math.max(...board.sectors.map((x) => Math.abs(x.m1)));
+  const secTbl = `<table class="tbl"><thead><tr><th>Ngành</th><th class="n">Phiên</th><th class="n">1 tuần</th><th class="n">1 tháng</th><th class="n">Từ đầu năm</th><th class="n">Tăng/giảm</th><th class="n">GT20 (tỷ)</th><th>1 tháng</th></tr></thead><tbody>${board.sectors.map((x) => `<tr><td><b>${esc(x.sector)}</b><div class="meta">${esc(x.members.join(" "))}</div></td><td class="n">${cpct(x.d1)}</td><td class="n">${cpct(x.w1)}</td><td class="n">${cpct(x.m1)}</td><td class="n">${cpct(x.ytd, 1)}</td><td class="n"><span class="tang">${x.up}</span>/<span class="giam">${x.down}</span></td><td class="n">${nf(x.value20_bn, 0)}</td><td style="width:18%"><div class="bar"><i style="width:${((Math.abs(x.m1) / (maxS || 1)) * 100).toFixed(0)}%;background:var(--${x.m1 >= 0 ? "up" : "down"})"></i></div></td></tr>`).join("")}</tbody></table>`;
+  const heat = board.sectors.map((x) => `<div class="hgroup"><div class="hname">${esc(x.sector)}</div><div class="heat">${board.rows.filter((r) => r.sector === x.sector).map((r) => `<div class="tile bg-${r.state}" style="--a:${(Math.min(Math.abs(r.d1) / 7, 1) * 0.6 + 0.18).toFixed(2)}"><b>${esc(r.symbol)}</b>${nf(r.close)}<br>${pct(r.d1)}</div>`).join("")}</div></div>`).join("");
+  const rb = board.rsi_bins, rbt = Object.values(rb).reduce((a, b) => a + b, 0) || 1;
+  const small = (list, f) => (list.length ? `<table class="tbl"><tbody>${list.map((r) => `<tr><td><b class="${r.state}">${esc(r.symbol)}</b></td><td class="n ${r.state}">${nf(r.close)}</td><td class="n">${f(r)}</td></tr>`).join("")}</tbody></table>` : '<p class="dim">Không có mã nào.</p>');
   const es = (vn && vn.event_study) || [];
   const esTbl = es.length ? `<div class="scroll"><table class="tbl"><thead><tr><th>Điều kiện cuối phiên</th><th class="n">Số lần</th><th class="n">TB 5 phiên</th><th class="n">Tỉ lệ tăng 5p</th><th class="n">TB 20 phiên</th><th class="n">Tỉ lệ tăng 20p</th></tr></thead><tbody>${es.map((r) => `<tr><td>${esc(r.condition)}</td><td class="n">${nf(r.events)}</td><td class="n">${cpct(r.avg_5d_pct)}</td><td class="n">${nf(r.win_5d_pct, 1)}%</td><td class="n">${cpct(r.avg_20d_pct)}</td><td class="n">${nf(r.win_20d_pct, 1)}%</td></tr>`).join("")}</tbody></table></div>` : "";
-
   const body = `
 <div class="dash">
 <aside class="side">
-  <div class="grp">Việt Nam</div><a href="#tong-quan">Tổng quan</a><a href="#ban-do-nhiet">Bản đồ nhiệt</a><a href="#tang-giam">Tăng/giảm mạnh</a>
-  <div class="grp">Thế giới</div><a href="#the-gioi">Chỉ số và cổ phiếu lớn</a><a href="#vang">Vàng</a>
-  <div class="grp">Học từ dữ liệu</div><a href="#luat-san">Luật sàn VN</a><a href="#luat-du-lieu">Luật rút ra từ dữ liệu</a>
-  <div class="grp">Tin</div><a href="#tin">Tin vĩ mô</a>
+  <a href="#bang-gia">Bảng giá</a><a href="#nganh">Ngành</a><a href="#ban-do">Bản đồ nhiệt</a><a href="#tin-hieu">Tín hiệu kỹ thuật</a><a href="#luat-san">Luật sàn</a><a href="#luat-du-lieu">Luật rút ra từ dữ liệu</a>
 </aside>
 <div>
-<h1>Thị trường</h1>
-<p class="lede">Bảng theo dõi nhanh từ dữ liệu của repo: rổ cổ phiếu Việt Nam, chỉ số và ETF thế giới, vàng và tin vĩ mô. Bố cục học theo trang dữ liệu thị trường của nmquan.vn, số liệu là của repo.</p>
-<p class="meta">Dữ liệu tới ${esc(last ? last[0] : "?")} · xuất lúc ${esc((market.generated_at_utc || "").slice(0, 16).replace("T", " "))} UTC</p>
-
-<h2 id="tong-quan">Tổng quan Việt Nam</h2>
-<div class="grid g4">
-  <div class="card kpi"><div class="label">Chỉ số đại diện</div><div class="value">${last ? nf(last[1], 0) : "–"}</div><div class="sub">không phải VN-Index chính thức</div></div>
-  <div class="card kpi"><div class="label">Mã tăng / giảm / đứng</div><div class="value"><span class="up">${b.up || 0}</span> / <span class="down">${b.down || 0}</span> / <span class="flat">${b.flat || 0}</span></div><div class="bar" style="margin-top:8px"><i style="width:${((b.up || 0) / tot) * 100}%;background:var(--up)"></i><i style="width:${((b.flat || 0) / tot) * 100}%;background:var(--flat)"></i><i style="width:${((b.down || 0) / tot) * 100}%;background:var(--down)"></i></div></div>
-  <div class="card kpi"><div class="label">Giá trị GD TB 20 phiên</div><div class="value">${nf(b.total_value20_bn, 0)}</div><div class="sub">tỷ đồng, cộng cả rổ</div></div>
-  <div class="card kpi"><div class="label">Tâm lý tin</div><div class="value" style="font-size:18px">${esc(((market.news || {}).tone || "–").replace(/_/g, " "))}</div><div class="sub">theo điểm cảm xúc tiêu đề</div></div>
-</div>
-<div class="card" style="margin-top:16px">
-  <h3>Chỉ số đại diện 2 năm</h3>
-  ${lineChart([{ name: "Chỉ số đại diện", points: s.map((p) => [p[0], p[1]]) }], { area: true, label: "Chỉ số đại diện" })}
-  <p class="note warn">${esc(market.proxy_note)}</p>
+<h1>Cổ phiếu Việt Nam</h1>
+<p class="lede">Bảng giá ${board.count} mã vốn hoá lớn trong rổ của repo, tô màu như bảng điện: tím là trần, xanh là tăng, vàng là tham chiếu, đỏ là giảm, xanh lơ là sàn.</p>
+<p class="meta">Phiên ${esc(board.date)} · ${esc(board.note)}</p>
+<div class="grid g3" style="margin-top:12px">
+  <div class="card kpi"><div class="label">Độ rộng</div>${stateBar(board.states)}</div>
+  ${kpi("Giá trị giao dịch", nf(board.value_today_bn, 0) + " tỷ", `TB 20 phiên ${nf(board.value20_bn, 0)} tỷ`)}
+  <div class="card kpi"><div class="label">Phân bố RSI14</div><div class="bar big"><i class="bg-san" style="width:${(rb["<30"] / rbt) * 100}%"></i><i class="bg-giam" style="width:${(rb["30-50"] / rbt) * 100}%"></i><i class="bg-tang" style="width:${(rb["50-70"] / rbt) * 100}%"></i><i class="bg-tran" style="width:${(rb[">70"] / rbt) * 100}%"></i></div><div class="states"><span class="san"><b>${rb["<30"]}</b> &lt;30</span><span class="giam"><b>${rb["30-50"]}</b> 30–50</span><span class="tang"><b>${rb["50-70"]}</b> 50–70</span><span class="tran"><b>${rb[">70"]}</b> &gt;70</span></div></div>
 </div>
 
-<h2 id="ban-do-nhiet">Bản đồ nhiệt rổ cổ phiếu</h2>
-<p class="dim">Màu theo % thay đổi phiên gần nhất, xếp theo giá trị giao dịch bình quân 20 phiên (GT20).</p>
-<div class="heat">${heat}</div>
+<h2 id="bang-gia">Bảng giá</h2>
+<div class="chips"><button type="button" class="chip active" data-filter="">Tất cả</button>${sectorOpts}</div>
+<div class="card scroll board"><table class="tbl" id="board"><thead><tr><th>Mã</th><th class="n">Trần</th><th class="n">Sàn</th><th class="n">TC</th><th class="n">Mở</th><th class="n">Cao</th><th class="n">Thấp</th><th class="n">Khớp</th><th class="n">+/−</th><th class="n">%</th><th class="n">KL</th><th class="n">GT (tỷ)</th><th class="n">KL/TB20</th><th class="n">RSI14</th><th class="n">1 tuần</th><th class="n">1 tháng</th><th class="n">Từ đầu năm</th><th>Vị trí 52 tuần</th><th class="n">SMA200</th></tr></thead><tbody>${rows}</tbody></table></div>
+<p class="meta">Giá đồng/cổ phiếu, dữ liệu cuối phiên (không phải giá chạy trong phiên). Trần, sàn tính theo biên độ HOSE ±7% từ giá tham chiếu và làm tròn theo bước giá. KL/TB20 là khối lượng phiên so với trung bình 20 phiên trước.</p>
 
-<h2 id="tang-giam">Tăng và giảm mạnh nhất</h2>
-<div class="grid g2"><div class="card"><h3>Tăng mạnh</h3>${moverTbl(market.top_gainers || [])}</div><div class="card"><h3>Giảm mạnh</h3>${moverTbl(market.top_losers || [])}</div></div>
+<h2 id="nganh">Ngành</h2>
+<div class="card scroll">${secTbl}</div>
 
-<h2 id="the-gioi">Thế giới</h2>
-<div class="card">${worldTbl}<p class="meta">Dùng ETF thay cho chỉ số: SPY ~ S&amp;P 500, QQQ ~ Nasdaq-100, URTH ~ MSCI World, EEM ~ thị trường mới nổi.</p></div>
+<h2 id="ban-do">Bản đồ nhiệt theo ngành</h2>
+<div class="card">${heat}</div>
 
-<h2 id="vang">Vàng</h2>
-<div class="grid g4">
-  <div class="card kpi"><div class="label">${esc(g.symbol || "GLD")}</div><div class="value">${nf(g.last, 2)}</div><div class="sub">${cpct(g.d1)} phiên</div></div>
-  <div class="card kpi"><div class="label">1 tháng</div><div class="value">${cpct(g.m1)}</div></div>
-  <div class="card kpi"><div class="label">Từ đầu năm</div><div class="value">${cpct(g.ytd)}</div></div>
-  <div class="card kpi"><div class="label">RSI14 ngày</div><div class="value">${nf(g.gld_rsi14, 1)}</div><div class="sub">&lt;30 quá bán, &gt;70 quá mua</div></div>
+<h2 id="tin-hieu">Tín hiệu kỹ thuật</h2>
+<div class="grid g3">
+  <div class="card"><h3>Khối lượng đột biến</h3>${small(board.volume_spikes, (r) => `${nf(r.vol_ratio, 1)} lần TB20`)}</div>
+  <div class="card"><h3>Gần đỉnh 52 tuần</h3>${small(board.near_high, (r) => cpct(r.from_high_pct, 1) + " từ đỉnh")}</div>
+  <div class="card"><h3>RSI14 dưới 35</h3>${small(board.rows.filter((r) => r.rsi14 < 35).sort((a, b) => a.rsi14 - b.rsi14), (r) => "RSI " + nf(r.rsi14, 0))}</div>
 </div>
-<div class="card" style="margin-top:16px">${lineChart([{ name: "GLD", points: gs }], { area: true, fmt: (v) => nf(v, 0) })}<p class="meta">GLD là quỹ ETF vàng, đi theo giá vàng thế giới. Giá XAUUSD M15 dùng cho backtest ở tab XAUUSD.</p></div>
 
 <h2 id="luat-san">Luật sàn Việt Nam cần nhớ</h2>
 <div class="grid g3">
-  <div class="card"><h3>Biên độ giá</h3><p>HOSE ±7%, HNX ±10%, UPCoM ±15% mỗi phiên. Ngày đầu niêm yết rộng hơn (HOSE ±20%).</p></div>
+  <div class="card"><h3>Biên độ và bước giá</h3><p>HOSE ±7%, HNX ±10%, UPCoM ±15% mỗi phiên. Bước giá HOSE: 10 đồng dưới 10.000, 50 đồng từ 10.000 tới dưới 50.000, 100 đồng từ 50.000.</p></div>
   <div class="card"><h3>Lô và lô lẻ</h3><p>Lô chẵn 100 cổ phiếu. Lô lẻ 1–99 cổ phiếu, khớp ở bảng riêng, thanh khoản mỏng và giá thường kém hơn vài bước giá.</p></div>
   <div class="card"><h3>Thanh toán và chi phí</h3><p>T+2,5: mua hôm nay thì sớm nhất chiều T+2 mới bán được. Không bán khống. Thuế bán 0,1%, phí môi giới thường 0–0,15% mỗi chiều.</p></div>
 </div>
 
 <h2 id="luat-du-lieu">Luật rút ra từ dữ liệu</h2>
-<p class="dim">Đo lợi nhuận từ giá mở cửa phiên kế tiếp sau mỗi điều kiện, trên rổ ${esc(((vn && vn.universe) || []).length)} mã từ 2021, chưa trừ phí. So với dòng “Mọi phiên” để biết điều kiện có hơn ngẫu nhiên không.</p>
+<p class="dim">Lợi nhuận từ giá mở cửa phiên kế tiếp sau mỗi điều kiện, trên rổ từ 2021, chưa trừ phí. So với dòng “Mọi phiên” để biết điều kiện có hơn ngẫu nhiên không.</p>
 <div class="card">${esTbl}</div>
 <ul class="tight">
   <li>RSI2 dưới 10 chỉ có lợi thế khi giá còn trên SMA200: +0,63% sau 5 phiên so với −0,11% khi dưới SMA200. Lọc xu hướng quan trọng hơn bản thân RSI.</li>
-  <li>RSI14 dưới 30 tăng tỉ lệ thắng 20 phiên lên 59%, nhưng sau 5 phiên gần như không hơn ngẫu nhiên. Đây là tín hiệu cho kỳ nắm giữ vài tuần, không phải lướt.</li>
-  <li>Phiên đóng cửa giảm sàn thường hồi trong 20 phiên tiếp theo (trung bình +6%), nhưng mẫu nhỏ (308 lần) và có thiên lệch sống sót vì rổ là các mã lớn còn tồn tại.</li>
-  <li>Một vòng mua bán lô lẻ tốn khoảng 1% (phí, thuế, chênh giá), lớn hơn lợi thế 5 phiên của mọi điều kiện ở trên. Vì vậy với vốn nhỏ, ít lệnh mà giữ lâu tốt hơn lướt nhiều.</li>
+  <li>RSI14 dưới 30 tăng tỉ lệ thắng 20 phiên lên 59%, nhưng sau 5 phiên gần như không hơn ngẫu nhiên. Đây là tín hiệu cho kỳ nắm giữ vài tuần.</li>
+  <li>Phiên đóng cửa giảm sàn thường hồi trong 20 phiên tiếp theo (trung bình +6%), nhưng mẫu nhỏ và có thiên lệch sống sót vì rổ là các mã lớn còn tồn tại.</li>
+  <li>Một vòng mua bán lô lẻ tốn khoảng 1%, lớn hơn lợi thế 5 phiên của mọi điều kiện ở trên, nên với vốn nhỏ ít lệnh mà giữ lâu tốt hơn lướt nhiều.</li>
 </ul>
-
-<h2 id="tin">Tin vĩ mô</h2>
-<div class="card"><ul class="news">${news || "<li class=dim>Chưa có tin.</li>"}</ul><p class="meta">Tiêu đề và đường dẫn lấy từ nguồn RSS mà pipeline của repo đọc. Điểm cảm xúc là ước lượng tự động.</p></div>
 </div></div>`;
-  return layout({ href: "/", title: "Thị trường", desc: "Bảng theo dõi thị trường Việt Nam, thế giới và vàng", body, before });
+  return layout({ href: "/co-phieu-vn", section: "market", title: "Cổ phiếu VN", desc: "Bảng giá màu trần tăng giảm sàn, ngành, bản đồ nhiệt và tín hiệu RSI", body });
+}
+
+// ---------- Thị trường: thế giới ----------
+function pageWorld() {
+  if (!glob) return layout({ href: "/the-gioi", section: "market", title: "Thế giới", desc: "", body: `<h1>Thế giới</h1>${missing("web/data/global.json", EXPORT)}` });
+  const W = glob.world, all = Object.values(W).flat(), f = (k) => (all.find((r) => r.key === k) || {}).series;
+  const groups = Object.entries(W).map(([g, rows]) => `<h2>${esc(g)}</h2><div class="card">${perfTable(rows)}</div>`).join("");
+  const body = `
+<h1>Thế giới</h1>
+<p class="lede">Chỉ số qua các quỹ ETF, cổ phiếu công nghệ lớn và VIX. Dùng ETF thay cho chỉ số: SPY ~ S&amp;P 500, QQQ ~ Nasdaq-100, URTH ~ MSCI World, EEM ~ thị trường mới nổi.</p>
+<div class="grid g2">
+  <div class="card"><h3>Một năm, quy về 100</h3>${lineChart(rebased([["SPY", f("SPY"), "c1"], ["QQQ", f("QQQ"), "c2"], ["EEM", f("EEM"), "c3"], ["URTH", f("URTH"), "c4"]]), { fmt: (v) => nf(v, 0) })}</div>
+  <div class="card"><h3>VIX</h3>${lineChart([{ name: "VIX", points: f("VIX") || [], cls: "c5" }], { fmt: (v) => nf(v, 0) })}<p class="meta">VIX trên 30 thường là giai đoạn hoảng loạn; dưới 15 là thị trường yên.</p></div>
+</div>
+${groups}`;
+  return layout({ href: "/the-gioi", section: "market", title: "Thế giới", desc: "Chỉ số, cổ phiếu lớn và VIX", body });
+}
+
+// ---------- Thị trường: hàng hoá và tiền số ----------
+function pageCommod() {
+  if (!glob) return layout({ href: "/hang-hoa", section: "market", title: "Hàng hoá và tiền số", desc: "", body: `<h1>Hàng hoá và tiền số</h1>${missing("web/data/global.json", EXPORT)}` });
+  const gs = glob.gold_silver, c = glob.commodities, k = glob.crypto, g = (list, key) => (list.find((r) => r.key === key) || {}).series;
+  const want = ["GOLD_FUT", "OIL", "COPPER"].filter((x) => !c.some((r) => r.key === x));
+  const body = `
+<h1>Hàng hoá và tiền số</h1>
+<p class="lede">Vàng, bạc, các hàng hoá khác khi có dữ liệu, tỉ lệ vàng/bạc và tiền số lớn.</p>
+<h2>Kim loại và hàng hoá</h2>
+<div class="card">${perfTable(c)}</div>
+${want.length ? `<p class="note">Dầu WTI, đồng và vàng tương lai sẽ có sau lần chạy đầu của job dữ liệu vĩ mô trong GitHub Actions (máy dựng web không tải được các nguồn này).</p>` : ""}
+<div class="grid g2" style="margin-top:16px">
+  <div class="card"><h3>Vàng và bạc 1 năm, quy về 100</h3>${lineChart(rebased([["Vàng (GLD)", g(c, "GLD"), "c3"], ["Bạc (SLV)", g(c, "SLV"), "c4"]]), { fmt: (v) => nf(v, 0) })}</div>
+  <div class="card"><h3>Tỉ lệ vàng/bạc</h3>${gs ? `${lineChart([{ name: "GLD/SLV", points: gs.series, cls: "c1" }], { fmt: (v) => nf(v, 1) })}<p class="meta">Hiện ${nf(gs.last, 2)}, trung bình 3 năm ${nf(gs.avg_3y, 2)}. ${esc(gs.note)}</p>` : '<p class="dim">Chưa có.</p>'}</div>
+</div>
+<h2>Tiền số</h2>
+<div class="card">${perfTable(k)}</div>
+<div class="card" style="margin-top:16px"><h3>Một năm, quy về 100</h3>${lineChart(rebased([["BTC", g(k, "BTC"), "c1"], ["ETH", g(k, "ETH"), "c2"], ["SOL", g(k, "SOL"), "c5"]], 365), { fmt: (v) => nf(v, 0) })}</div>`;
+  return layout({ href: "/hang-hoa", section: "market", title: "Hàng hoá và tiền số", desc: "Vàng, bạc, hàng hoá, tỉ lệ vàng bạc, tiền số", body });
+}
+
+// ---------- Thị trường: vĩ mô ----------
+function pageMacro() {
+  if (!glob) return layout({ href: "/vi-mo", section: "market", title: "Vĩ mô và tỷ giá", desc: "", body: `<h1>Vĩ mô và tỷ giá</h1>${missing("web/data/global.json", EXPORT)}` });
+  const C = glob.corr;
+  const cell = (v) => (v == null ? '<td class="n dim">–</td>' : `<td class="n" style="background:${v >= 0 ? `rgba(34,197,94,${(Math.abs(v) * 0.55).toFixed(2)})` : `rgba(239,68,68,${(Math.abs(v) * 0.55).toFixed(2)})`}">${nf(v, 2)}</td>`);
+  const mat = `<table class="tbl corr"><thead><tr><th></th>${C.keys.map((x) => `<th class="n">${esc(x)}</th>`).join("")}</tr></thead><tbody>${C.matrix.map((row, i) => `<tr><th>${esc(C.keys[i])}</th>${row.map(cell).join("")}</tr>`).join("")}</tbody></table>`;
+  const usd = glob.macro.find((r) => r.key === "USDVND");
+  const have = new Set(glob.macro_available || []);
+  const planned = [["DXY", "Chỉ số USD"], ["US10Y", "Lợi suất Mỹ 10 năm"], ["REAL10Y", "Lợi suất thực 10 năm"], ["BREAKEVEN", "Lạm phát kỳ vọng 10 năm"], ["FEDFUNDS", "Lãi suất Fed"], ["EURUSD", "EUR/USD"]].filter(([k]) => !have.has(k));
+  const body = `
+<h1>Vĩ mô và tỷ giá</h1>
+<p class="lede">Những biến số vĩ mô ảnh hưởng tới cả chứng khoán và vàng: USD, lãi suất, lạm phát kỳ vọng, tỷ giá USD/VND, và tương quan giữa các tài sản.</p>
+<h2>Bảng vĩ mô</h2>
+<div class="card">${perfTable(glob.macro, { peak: false })}</div>
+${planned.length ? `<p class="note">Chưa có: ${planned.map(([k, n]) => `${esc(n)} (${k})`).join(", ")}. Job <code>python -m trading_channels.market.macro</code> trong GitHub Actions tải các chuỗi này từ Yahoo Finance và FRED rồi trang tự hiện.</p>` : ""}
+${usd ? `<div class="card" style="margin-top:16px"><h3>${esc(usd.name)}</h3>${lineChart([{ name: "USD/VND", points: usd.series, cls: "c3" }], { area: true, fmt: (v) => nf(v, 0) })}<p class="meta">USD/VND tăng làm giá vàng và hàng nhập khẩu quy ra đồng tăng theo, và thường đi cùng áp lực rút vốn ngoại khỏi chứng khoán Việt Nam.</p></div>` : ""}
+<h2>Tương quan giữa các tài sản</h2>
+<div class="card scroll">${mat}<p class="meta">${esc(C.note)}</p></div>`;
+  return layout({ href: "/vi-mo", section: "market", title: "Vĩ mô và tỷ giá", desc: "USD, lãi suất, lạm phát kỳ vọng, USD/VND, tương quan", body });
+}
+
+// ---------- Tin tức ----------
+function pageNews() {
+  if (!news) return layout({ href: "/tin-tuc", section: "news", title: "Tin tức", desc: "", body: `<h1>Tin tức</h1>${missing("web/data/news.json", "Chạy <code>python -m trading_channels.market.news</code>.")}` });
+  const topics = Object.entries(news.by_topic || {}).filter(([, v]) => v.length);
+  const body = `
+<h1>Tin tức đáng chú ý</h1>
+<p class="lede">Tin từ các nguồn RSS (VnExpress, CafeF, Google News, Yahoo Finance), xếp theo mức quan trọng: chủ đề ảnh hưởng tới giá (Fed, lạm phát, vàng, VN-Index, địa chính trị) và độ mới.</p>
+<p class="meta">${nf(news.count)} tin · cập nhật ${when(news.generated_at_utc)} UTC${news.fallback ? " · đang dùng tiêu đề pipeline v8.2 của repo, job tin tức sẽ thay bằng tin mới mỗi ngày" : ""}</p>
+<h2>Nổi bật</h2>
+<div class="card"><ol class="news big">${(news.notable || []).map((n) => newsItem(n)).join("")}</ol></div>
+<h2>Theo chủ đề</h2>
+<div class="grid g2">${topics.map(([t, v]) => `<div class="card"><h3>${esc(t)} <span class="dim">(${v.length})</span></h3><ul class="news">${v.slice(0, 8).map((n) => newsItem(n, { topics: false })).join("")}</ul></div>`).join("")}</div>
+<p class="note">Tiêu đề và đường dẫn là của nguồn gốc; điểm quan trọng và nhãn tích cực, tiêu cực là ước lượng tự động theo từ khoá, chỉ để sắp xếp.</p>`;
+  return layout({ href: "/tin-tuc", section: "news", title: "Tin tức", desc: "Tin đáng chú ý về vàng, chứng khoán Việt Nam, Fed và vĩ mô", body });
+}
+
+// ---------- XAUUSD ----------
+const xauMissing = () => missing("web/data/xauusd_daily.json", EXPORT);
+const srcNote = () => (xd ? `<p class="meta">Nguồn giá: ${esc(xd.source)} · tới ${esc(xd.snapshot.date)}</p>` : "");
+
+function pageXau() {
+  if (!xd) return layout({ href: "/xauusd", section: "xau", title: "XAUUSD", desc: "", body: `<h1>XAUUSD</h1>${xauMissing()}` });
+  const s = xd.snapshot, f = xd.forecast, rb = f.range_band;
+  const top = xd.factors.slice(0, 4).map((x) => `<tr><td>${esc(x.name)}</td><td class="n">${cpct(x.m1, 1)}</td><td class="n">${nf(x.corr_1y, 2)}</td></tr>`).join("");
+  const body = `
+<h1>XAUUSD</h1>
+<p class="lede">Vàng theo ngày: giá và xu hướng, các yếu tố đang kéo giá, dự báo 5 phiên có kiểm chứng, backtest ngày và EA M15, báo cáo tuần tháng, và so sánh với bot vàng nổi tiếng.</p>
+${srcNote()}
+${xd.symbol !== "XAUUSD" ? `<p class="note warn">Đang dùng quỹ GLD thay cho XAUUSD. Giá GLD bằng khoảng 1/10 giá vàng một ounce trừ phí quỹ, nên % thay đổi gần như trùng XAUUSD nhưng mức giá thì khác.</p>` : ""}
+<div class="grid g4">
+  ${kpi(xd.symbol, nf(s.last, 2), `${cpct(s.d1)} phiên · ${cpct(s.w1)} 1 tuần`)}
+  ${kpi("1 tháng / từ đầu năm", `${cpct(s.m1, 1)}`, `từ đầu năm ${cpct(s.ytd, 1)} · 1 năm ${cpct(s.y1, 1)}`)}
+  ${kpi("Xu hướng", esc(s.trend), `RSI14 ${nf(s.rsi14, 1)} · cách EMA200 ${pct(s.dist_ema200_pct, 1)}`)}
+  ${kpi("Biến động ATR14", nf(s.atr14, 2), `${nf(s.atr14_pct, 2)}% mỗi ngày · cách đỉnh 52 tuần ${pct(s.from_high_pct, 1)}`)}
+</div>
+<div class="card" style="margin-top:16px"><h3>Giá và EMA200, 3 năm</h3>${lineChart([{ name: xd.symbol, points: xd.series, cls: "c3" }, { name: "EMA200", points: xd.ema200 }], { fmt: (v) => nf(v, 0) })}</div>
+<div class="grid g3" style="margin-top:16px">
+  <div class="card"><h3>Yếu tố đi cùng nhiều nhất</h3><table class="tbl"><thead><tr><th>Yếu tố</th><th class="n">1 tháng</th><th class="n">Tương quan 1 năm</th></tr></thead><tbody>${top}</tbody></table><p class="meta"><a href="${link("/xauusd-yeu-to")}">Tất cả yếu tố</a></p></div>
+  <div class="card"><h3>Dự báo 5 phiên</h3><p>Khả năng tăng ước tính <b>${nf(f.prob_up * 100, 0)}%</b>, nhưng mô hình đúng ${nf(f.hit_rate * 100, 0)}% so với ${nf(f.base_rate * 100, 0)}% nếu luôn đoán tăng, tức chưa có lợi thế.</p><p>Vùng giá 5 phiên tới (80% số lần trong 3 năm): <b>${nf(rb.q10, 2)} – ${nf(rb.q90, 2)}</b>.</p><p class="meta"><a href="${link("/xauusd-du-bao")}">Chi tiết dự báo</a></p></div>
+  <div class="card"><h3>Backtest RSI theo ngày</h3><p>Từ ${esc(xd.daily_backtest.start)}: ${cpct(xd.daily_backtest.total_pct, 1)} so với giữ vàng ${cpct(xd.daily_backtest.gold_total_pct, 1)}. Hiện ${esc(xd.daily_backtest.open_position)}.</p><p class="meta"><a href="${link("/xauusd-backtest")}">Backtest ngày và M15</a> · <a href="${link("/xauusd-bao-cao")}">Báo cáo tuần, tháng</a></p></div>
+</div>
+
+<h2>Chiến lược EA đang đánh (M15)</h2>
+<div class="grid g2">
+  <div class="card"><h3>Vào lệnh</h3><ol class="steps">
+    <li>Chỉ đánh cùng chiều EMA200 khung H4 và H1 (giá trên cả hai thì chỉ mua).</li>
+    <li>Mua khi RSI M15 xuống dưới 45 rồi cắt lên lại; bán khi RSI lên trên 55 rồi cắt xuống.</li>
+    <li>Gặp phân kỳ RSI ngược chiều thì tạm dừng chiều đó 20 nến M15.</li>
+    <li>Lệnh đầu đặt dừng lỗ 1 ATR H1.</li>
+  </ol></div>
+  <div class="card"><h3>Nhồi lệnh và thoát</h3><ol class="steps">
+    <li>Mỗi khi giá đóng cửa M15 đi thuận thêm 1 ATR H1, mở thêm 1 lệnh cùng khối lượng, tối đa 6 lệnh.</li>
+    <li>Sau lần nhồi thứ 2, dời dừng lỗ cả cụm về hoà vốn.</li>
+    <li>Sau đó dừng lỗ bám theo giá tốt nhất, cách 3 ATR H1.</li>
+    <li>Cả cụm đóng cùng lúc. Grid DCA âm có trong EA gốc nhưng mặc định tắt.</li>
+  </ol></div>
+</div>
+<p class="note">Kiểu đánh này thua nhiều cụm nhỏ (khoảng 1/4 cụm thắng) và ăn vài cụm lớn khi vàng chạy xu hướng. Chuỗi thua 14 cụm liên tiếp là bình thường với nó.</p>`;
+  return layout({ href: "/xauusd", section: "xau", title: "XAUUSD", desc: "Vàng theo ngày: xu hướng, yếu tố, dự báo, backtest", body });
+}
+
+function pageXauFactors() {
+  if (!xd) return layout({ href: "/xauusd-yeu-to", section: "xau", title: "Yếu tố ảnh hưởng", desc: "", body: `<h1>Yếu tố ảnh hưởng giá vàng</h1>${xauMissing()}` });
+  const rows = xd.factors.map((x) => `<tr><td><b>${esc(x.name)}</b><div class="meta">${esc(x.why)}</div></td><td>${esc(x.expect)}</td><td class="n">${x.unit === "%" ? cpct(x.w1) : nf(x.w1, 2)}</td><td class="n">${x.unit === "%" ? cpct(x.m1) : nf(x.m1, 2)}</td><td class="n">${nf(x.corr_60d, 2)}</td><td class="n"><b>${nf(x.corr_1y, 2)}</b></td><td class="n">${nf(x.corr_3y, 2)}</td><td>${spark((x.corr_roll || []).map((p) => p[1]))}</td></tr>`).join("");
+  const q = xd.qualitative.map((x) => `<div class="card"><h3>${esc(x.name)}</h3><p>${esc(x.why)}</p></div>`).join("");
+  const body = `
+<h1>Yếu tố ảnh hưởng giá vàng</h1>
+<p class="lede">Mỗi yếu tố có cơ chế tác động riêng. Bảng đo tương quan lợi nhuận ngày của vàng với từng yếu tố qua 60 ngày, 1 năm và 3 năm, và đường tương quan trượt 60 ngày trong 2 năm để thấy mối quan hệ thay đổi ra sao.</p>
+${srcNote()}
+<div class="card scroll"><table class="tbl"><thead><tr><th style="width:38%">Yếu tố</th><th>Chiều thường gặp</th><th class="n">1 tuần</th><th class="n">1 tháng</th><th class="n">TQ 60 ngày</th><th class="n">TQ 1 năm</th><th class="n">TQ 3 năm</th><th>TQ trượt 2 năm</th></tr></thead><tbody>${rows}</tbody></table></div>
+<p class="meta">TQ là hệ số tương quan từ −1 tới 1. Lãi suất đo bằng thay đổi theo điểm %. Tương quan cho biết đi cùng nhau, không chứng minh cái này gây ra cái kia.</p>
+${xd.missing_factors.length ? `<p class="note">Chưa có dữ liệu cho ${xd.missing_factors.map(esc).join(", ")}: đây là nhóm quan trọng nhất (USD và lãi suất thực). Job dữ liệu vĩ mô trong GitHub Actions sẽ tải về và bảng tự thêm các dòng này.</p>` : ""}
+<h2>Yếu tố khó đo bằng giá ngày</h2>
+<div class="grid g3">${q}</div>
+<h2>Đọc bảng thế nào</h2>
+<ul class="tight">
+  <li>Tương quan 60 ngày khác xa 1 năm nghĩa là quan hệ đang đổi; đừng dựa vào một con số cố định.</li>
+  <li>USD và lợi suất thực thường là lực kéo ngược chiều mạnh nhất; từ 2022, việc ngân hàng trung ương mua vàng làm quan hệ này yếu đi.</li>
+  <li>Bạc đi cùng vàng gần như luôn luôn, nên bạc không cho thêm thông tin dự báo, chỉ cho biết tâm lý chung của kim loại quý.</li>
+</ul>`;
+  return layout({ href: "/xauusd-yeu-to", section: "xau", title: "Yếu tố ảnh hưởng", desc: "USD, lợi suất, VIX, cổ phiếu, bạc và các yếu tố tác động giá vàng", body });
+}
+
+function pageXauForecast() {
+  if (!xd) return layout({ href: "/xauusd-du-bao", section: "xau", title: "Dự báo", desc: "", body: `<h1>Dự báo vàng</h1>${xauMissing()}` });
+  const f = xd.forecast, rb = f.range_band;
+  const span = rb.q90 - rb.q10 || 1, at = (v) => (((v - rb.q10) / span) * 100).toFixed(1);
+  const body = `
+<h1>Dự báo vàng ${f.horizon} phiên tới</h1>
+<p class="lede">Hai cách nhìn: xác suất tăng từ một mô hình đơn giản được kiểm tra walk-forward, và vùng giá dựa trên biến động thực tế. Trang ghi rõ mô hình có hơn đoán ngẫu nhiên hay không.</p>
+${srcNote()}
+<div class="grid g4">
+  ${kpi("Khả năng tăng ước tính", nf(f.prob_up * 100, 0) + "%", `trong ${f.horizon} phiên tới`)}
+  ${kpi("Tỉ lệ đúng toàn kỳ", nf(f.hit_rate * 100, 1) + "%", `${nf(f.n_eval)} lần kiểm tra`)}
+  ${kpi("Tỉ lệ đúng 1 năm qua", nf(f.hit_rate_1y * 100, 1) + "%", "")}
+  ${kpi("Nếu luôn đoán tăng", nf(f.base_rate * 100, 1) + "%", "mốc so sánh")}
+</div>
+<p class="note warn">${f.hit_rate - f.base_rate < 0.02 ? "Mô hình chưa hơn cách luôn đoán tăng một cách đáng kể, và năm qua còn kém hơn. Con số xác suất ở trên chỉ để tham khảo, không nên dùng làm tín hiệu vào lệnh." : "Mô hình hơn mốc so sánh một chút, nhưng chênh lệch nhỏ; dùng như bộ lọc phụ, không dùng một mình."}</p>
+
+<h2>Vùng giá ${f.horizon} phiên tới</h2>
+<div class="card">
+  <div class="band"><i class="q" style="left:0;width:100%"></i><i class="q2" style="left:${at(rb.q25)}%;width:${(at(rb.q75) - at(rb.q25)).toFixed(1)}%"></i><b style="left:${at(rb.last)}%"></b></div>
+  <div class="bandlbl"><span>${nf(rb.q10, 2)}<br><i>10%</i></span><span>${nf(rb.q25, 2)}<br><i>25%</i></span><span>${nf(rb.q50, 2)}<br><i>giữa</i></span><span>${nf(rb.q75, 2)}<br><i>75%</i></span><span>${nf(rb.q90, 2)}<br><i>90%</i></span></div>
+  <p class="meta">Giá hiện tại ${nf(rb.last, 2)} (vạch trắng). Vùng đậm chứa 50% số lần, cả thanh chứa 80% số lần, theo phân bố lợi nhuận ${f.horizon} phiên trong 3 năm. Dùng để đặt dừng lỗ, chốt lời hợp lý hơn là để đoán hướng.</p>
+</div>
+
+<h2>Xác suất tăng theo thời gian</h2>
+<div class="card">${lineChart([{ name: "Khả năng tăng", points: f.history.map((p) => [p[0], p[1] * 100]), cls: "c2" }], { fmt: (v) => nf(v, 0) + "%" })}</div>
+
+<h2>Cách mô hình làm việc</h2>
+<ul class="tight">
+  <li>Hồi quy logistic có phạt L2, đầu vào: ${esc(f.features.join(", "))}.</li>
+  <li>Huấn luyện lại mỗi 21 phiên chỉ trên dữ liệu đã có tại thời điểm đó (walk-forward), nên tỉ lệ đúng ở trên là tỉ lệ ngoài mẫu.</li>
+  <li>Muốn mô hình mạnh hơn cần thêm USD, lợi suất thực và dòng tiền ETF; xem trang Nghiên cứu về việc thử Kronos và Chronos.</li>
+</ul>`;
+  return layout({ href: "/xauusd-du-bao", section: "xau", title: "Dự báo", desc: "Xác suất tăng 5 phiên có kiểm chứng và vùng giá", body });
+}
+
+function pageXauBacktest() {
+  const presetName = { rsi_pk_dca: "RSI PK + DCA dương (như EA)", no_dca: "Một lệnh, không nhồi", no_filters: "Bỏ lọc EMA và phân kỳ", negative_grid: "Grid DCA âm (rủi ro cao)" };
+  let daily = xauMissing();
+  if (xd) {
+    const b = xd.daily_backtest, r = b.rule;
+    const mrow = b.monthly.slice(0, 12).map((m) => `<tr><td>${esc(m.period)}</td><td class="n">${cpct(m.gold_pct, 1)}</td><td class="n">${cpct(m.strategy_pct, 1)}</td><td class="n">${nf(m.days_in_market)}/${nf(m.days)}</td></tr>`).join("");
+    const wrow = b.weekly.slice(0, 8).map((m) => `<tr><td>${esc(m.start)} → ${esc(m.end)}</td><td class="n">${cpct(m.gold_pct, 1)}</td><td class="n">${cpct(m.strategy_pct, 1)}</td><td class="n">${nf(m.days_in_market)}/${nf(m.days)}</td></tr>`).join("");
+    const days = b.last_days.slice(0, 10).map((d) => `<tr><td>${esc(d.date)}</td><td class="n">${nf(d.close, 2)}</td><td class="n">${cpct(d.gold_pct)}</td><td>${esc(d.pos)}</td><td class="n">${cpct(d.strategy_pct)}</td></tr>`).join("");
+    const tr = b.last_trades.slice(0, 10).map((t) => `<tr><td>${esc(t.side)}</td><td>${esc(t.entry_date)}</td><td class="n">${nf(t.entry, 2)}</td><td>${esc(t.exit_date || "đang giữ")}</td><td class="n">${nf(t.exit, 2)}</td><td class="n">${cpct(t.pnl_pct)}</td></tr>`).join("");
+    daily = `${srcNote()}
+<div class="grid g4">
+  ${kpi("Chiến lược", cpct(b.total_pct, 1), `CAGR ${pct(b.cagr_pct, 1)} · sụt tối đa ${pct(b.max_dd_pct, 1, false)}`)}
+  ${kpi("Giữ vàng", cpct(b.gold_total_pct, 1), `sụt tối đa ${pct(b.gold_max_dd_pct, 1, false)}`)}
+  ${kpi("Lệnh", nf(b.trades), `thắng ${nf(b.win_rate_pct, 1)}% · Sharpe ${nf(b.sharpe, 2)}`)}
+  ${kpi("Thời gian có lệnh", nf(b.time_in_market_pct, 0) + "%", `hiện ${esc(b.open_position)}`)}
+</div>
+<div class="card" style="margin-top:16px"><h3>Tài sản từ ${esc(b.start)} (bắt đầu = 1)</h3>${lineChart([{ name: "Chiến lược RSI ngày", points: b.equity.map((p) => [p[0], p[1]]), cls: "c2" }, { name: "Giữ vàng", points: b.equity.map((p) => [p[0], p[2]]), cls: "c3" }], { fmt: (v) => nf(v, 2) })}</div>
+<p class="note warn">Luật RSI theo ngày chưa thắng được việc giữ vàng trong giai đoạn vàng tăng mạnh: đứng ngoài phần lớn thời gian nên bỏ lỡ các nhịp tăng, và dừng lỗ ${nf(r.sl_atr, 1)} ATR bị quét nhiều. Lợi ích duy nhất là sụt giảm nhỏ hơn. Đây là kết quả thật, giữ nguyên để so.</p>
+<div class="grid g2" style="margin-top:16px">
+  <div class="card"><h3>Theo tuần</h3><table class="tbl"><thead><tr><th>Tuần</th><th class="n">Vàng</th><th class="n">Chiến lược</th><th class="n">Ngày có lệnh</th></tr></thead><tbody>${wrow}</tbody></table></div>
+  <div class="card"><h3>Theo tháng</h3><table class="tbl"><thead><tr><th>Tháng</th><th class="n">Vàng</th><th class="n">Chiến lược</th><th class="n">Ngày có lệnh</th></tr></thead><tbody>${mrow}</tbody></table></div>
+</div>
+<div class="grid g2" style="margin-top:16px">
+  <div class="card"><h3>10 phiên gần nhất</h3><table class="tbl"><thead><tr><th>Ngày</th><th class="n">Giá</th><th class="n">Vàng</th><th>Vị thế</th><th class="n">Chiến lược</th></tr></thead><tbody>${days}</tbody></table></div>
+  <div class="card"><h3>Lệnh gần nhất</h3><div class="scroll"><table class="tbl"><thead><tr><th>Chiều</th><th>Vào</th><th class="n">Giá</th><th>Ra</th><th class="n">Giá</th><th class="n">Lãi/lỗ</th></tr></thead><tbody>${tr}</tbody></table></div></div>
+</div>
+<div class="card" style="margin-top:16px"><h3>Luật theo ngày</h3><p>Mua khi giá trên EMA${r.ema_period} và RSI${r.rsi_period} cắt lên lại ${nf(r.buy_level, 0)}; bán khi giá dưới EMA${r.ema_period} và RSI cắt xuống lại ${nf(r.sell_level, 0)}. Khớp giá mở phiên sau, dừng lỗ ${nf(r.sl_atr, 1)} ATR${r.atr_period}, dừng lỗ bám ${nf(r.trail_atr, 1)} ATR, chi phí ${nf(r.cost_pct, 2)}% mỗi chiều. Đây là bản theo ngày của ý tưởng EA, dùng để xem nhanh hành vi theo tuần, tháng.</p></div>`;
+  }
+  const sm = (seller && seller.metrics) || {};
+  const months = seller ? Object.entries(seller.monthly_pct || {}) : [];
+  const maxM = Math.max(1, ...months.map((m) => Math.abs(m[1])));
+  const monthRows = months.map(([m, v]) => barRow(m, v, maxM, v >= 0 ? "up" : "down")).join("");
+  let ours = `<div class="card"><h3>Kết quả chạy lại của mình</h3><p>Chưa có số. Backtest M15 chạy trong GitHub Actions (workflow <code>xauusd_backtest.yml</code>, dữ liệu OANDA 5 phút trên Hugging Face) và trang này tự cập nhật sau lần chạy đầu. Hoặc chạy bằng MT5 trên máy Windows theo hướng dẫn ở dưới.</p></div>`;
+  if (xau && xau.results) {
+    const rows = Object.entries(xau.results).map(([k, r]) => {
+      const m = r.metrics || {};
+      return `<tr><td><b>${esc(presetName[k] || k)}</b></td><td class="n">${cpct(m.net_profit_pct, 1)}</td><td class="n">${nf(m.profit_factor, 2)}</td><td class="n">${pct(m.max_equity_dd_pct, 2, false)}</td><td class="n">${nf(m.trades)}</td><td class="n">${m.cluster_win_rate == null ? "–" : nf(m.cluster_win_rate, 1) + "%"}</td></tr>`;
+    }).join("");
+    const main = xau.results.rsi_pk_dca || Object.values(xau.results)[0];
+    ours = `<div class="card"><h3>Kết quả chạy lại của mình</h3><p class="meta">${esc(xau.data_source)} · ${esc((xau.period || []).join(" → "))}</p><div class="scroll"><table class="tbl"><thead><tr><th>Cấu hình</th><th class="n">Lãi ròng</th><th class="n">PF</th><th class="n">Sụt equity</th><th class="n">Lệnh</th><th class="n">Cụm thắng</th></tr></thead><tbody>${rows}</tbody></table></div>${lineChart([{ name: "RSI PK + DCA dương", points: (main.equity_daily || []).map((p) => [p[0], p[1]]), cls: "c2" }], { fmt: (v) => nf(v, 0) })}<ul class="tight">${(xau.caveats || []).map((c) => `<li>${esc(c)}</li>`).join("")}</ul></div>`;
+  }
+  const body = `
+<h1>Backtest XAUUSD</h1>
+<p class="lede">Hai tầng: backtest theo ngày để nhìn hành vi theo tuần, tháng; và backtest M15 đúng như EA, so với báo cáo MT5 của người bán.</p>
+<h2>Theo ngày</h2>
+${daily}
+<h2>EA M15: số người bán công bố và số mình chạy lại</h2>
+<div class="grid g2">
+  <div class="card"><h3>Báo cáo MT5 của người bán</h3><p class="meta">${esc(seller ? seller.tester : "")} · ${esc(seller ? seller.period : "")} · vốn ${nf(seller ? seller.deposit : null)} · ${esc(seller ? seller.lot : "")}</p>
+  <div class="grid g2" style="gap:10px">
+    <div class="kpi"><div class="label">Lãi ròng</div><div class="value">${cpct(sm.net_profit_pct, 1)}</div></div>
+    <div class="kpi"><div class="label">Sụt equity</div><div class="value">${pct(sm.max_equity_dd_pct, 2, false)}</div></div>
+    <div class="kpi"><div class="label">Profit factor</div><div class="value">${nf(sm.profit_factor, 2)}</div></div>
+    <div class="kpi"><div class="label">Cụm thắng</div><div class="value">${nf(sm.cluster_win_rate, 1)}%</div><div class="sub">${nf(sm.clusters)} cụm, ${nf(sm.trades)} lệnh</div></div>
+  </div>
+  <table class="tbl" style="margin-top:12px"><tbody>${monthRows}</tbody></table>
+  <p class="note warn">${esc(seller ? seller.note : "")} Lãi tập trung vào tháng 1, 3 và 11; 5 tháng âm nhẹ.</p></div>
+  ${ours}
+</div>
+<h2>Backtest thế nào cho đúng</h2>
+<div class="grid g2">
+  <div class="card"><h3>Engine Python trong repo</h3><ul class="tight">
+    <li>Tín hiệu tính ở giá đóng cửa, khớp ở giá mở nến sau.</li>
+    <li>EMA H1/H4 và ATR H1 chỉ lấy từ nến đã đóng, có test chống nhìn trước tương lai.</li>
+    <li>Ask = Bid + spread; lệnh bán chạm dừng lỗ theo Ask.</li>
+    <li>Giá mở nhảy qua dừng lỗ thì khớp ở giá mở.</li>
+    <li>Sụt equity tính theo điểm xấu nhất trong nến, có mức cháy tài khoản.</li>
+  </ul></div>
+  <div class="card"><h3>Gắn MetaTrader 5</h3><ol class="steps">
+    <li>Mở <code>channels/xauusd/mql5/KW_RSI_PK_DCA.mq5</code> trong MetaEditor, bấm Compile (F7).</li>
+    <li>Strategy Tester: XAUUSD, M15, “Every tick based on real ticks”, cùng kỳ và vốn như người bán.</li>
+    <li>Lưu báo cáo HTML, chạy <code>python scripts/xauusd_compare_mt5.py</code> để so với engine Python.</li>
+    <li>Xuất nến và spread thật của sàn: <code>python scripts/xauusd_mt5_export.py</code> (Windows, gói MetaTrader5).</li>
+  </ol></div>
+</div>`;
+  return layout({ href: "/xauusd-backtest", section: "xau", title: "Backtest XAUUSD", desc: "Backtest theo ngày và EA M15, so với báo cáo MT5", body });
+}
+
+function pageXauReports() {
+  if (!xd) return layout({ href: "/xauusd-bao-cao", section: "xau", title: "Báo cáo", desc: "", body: `<h1>Báo cáo vàng</h1>${xauMissing()}` });
+  const rep = (list, label) => `<div class="scroll"><table class="tbl"><thead><tr><th>${label}</th><th class="n">Đóng kỳ trước</th><th class="n">Cao</th><th class="n">Thấp</th><th class="n">Đóng</th><th class="n">Thay đổi</th><th class="n">Biên độ/ATR</th><th>Ngày tốt nhất</th><th>Ngày xấu nhất</th><th class="n">RSI cuối</th><th>Yếu tố cùng kỳ</th></tr></thead><tbody>${list.map((w) => `<tr><td><b>${esc(w.start)} → ${esc(w.end)}</b></td><td class="n">${nf(w.prev_close, 2)}</td><td class="n">${nf(w.high, 2)}</td><td class="n">${nf(w.low, 2)}</td><td class="n">${nf(w.close, 2)}</td><td class="n">${cpct(w.chg_pct)}</td><td class="n">${nf(w.range_vs_atr, 1)}</td><td>${w.best_day ? `${esc(w.best_day.date.slice(5))} ${cpct(w.best_day.pct)}` : "–"}</td><td>${w.worst_day ? `${esc(w.worst_day.date.slice(5))} ${cpct(w.worst_day.pct)}` : "–"}</td><td class="n">${nf(w.rsi_end, 0)}</td><td class="meta">${(w.factors || []).map((f) => `${esc(f.key)} <span class="${dir(f.chg)}">${f.chg > 0 ? "+" : ""}${nf(f.chg, f.unit === "%" ? 1 : 2)}${f.unit === "%" ? "%" : ""}</span>`).join(" · ")}</td></tr>`).join("")}</tbody></table></div>`;
+  const s = xd.seasonality;
+  const maxM = Math.max(...s.by_month.map((m) => Math.abs(m.avg_pct)));
+  const mo = s.by_month.map((m) => `<tr><td>Tháng ${m.month}</td><td style="width:50%"><div class="bar"><i style="width:${((Math.abs(m.avg_pct) / maxM) * 100).toFixed(0)}%;background:var(--${m.avg_pct >= 0 ? "up" : "down"})"></i></div></td><td class="n">${cpct(m.avg_pct)}</td><td class="n">${nf(m.up_pct, 0)}% tăng</td><td class="n dim">${m.n} năm</td></tr>`).join("");
+  const dw = s.by_dow.map((d) => `<tr><td>${esc(d.dow)}</td><td class="n">${cpct(d.avg_pct, 3)}</td><td class="n">${nf(d.up_pct, 1)}% tăng</td></tr>`).join("");
+  const years = Object.keys(s.calendar).sort().reverse();
+  const cal = `<table class="tbl cal"><thead><tr><th>Năm</th>${[...Array(12)].map((_, i) => `<th class="n">T${i + 1}</th>`).join("")}</tr></thead><tbody>${years.map((y) => `<tr><th>${y}</th>${[...Array(12)].map((_, i) => {
+    const v = s.calendar[y][String(i + 1)];
+    return v == null ? '<td class="n dim">·</td>' : `<td class="n" style="background:${v >= 0 ? `rgba(34,197,94,${Math.min(Math.abs(v) / 10, 1) * 0.6})` : `rgba(239,68,68,${Math.min(Math.abs(v) / 10, 1) * 0.6})`}">${nf(v, 1)}</td>`;
+  }).join("")}</tr>`).join("")}</tbody></table>`;
+  const w0 = xd.weekly_reports[0];
+  const body = `
+<h1>Báo cáo vàng theo tuần và tháng</h1>
+<p class="lede">Mỗi kỳ: giá mở so với đóng kỳ trước, biên độ so với ATR (trên 1,5 là kỳ biến động mạnh), ngày tốt và xấu nhất, RSI cuối kỳ, và các yếu tố đi kèm thay đổi bao nhiêu trong cùng kỳ.</p>
+${srcNote()}
+${w0 ? `<div class="note">Tuần gần nhất (${esc(w0.start)} → ${esc(w0.end)}): vàng ${pct(w0.chg_pct)}, biên độ bằng ${nf(w0.range_vs_atr, 1)} lần ATR ngày, RSI cuối tuần ${nf(w0.rsi_end, 0)}.</div>` : ""}
+<h2>Theo tuần (8 tuần)</h2>
+<div class="card">${rep(xd.weekly_reports, "Tuần")}</div>
+<h2>Theo tháng (6 tháng)</h2>
+<div class="card">${rep(xd.monthly_reports, "Tháng")}</div>
+<h2>Lịch lợi nhuận theo tháng (%)</h2>
+<div class="card scroll">${cal}</div>
+<h2>Tính mùa vụ</h2>
+<div class="grid g2">
+  <div class="card"><h3>Theo tháng trong năm</h3><table class="tbl"><tbody>${mo}</tbody></table></div>
+  <div class="card"><h3>Theo thứ trong tuần</h3><table class="tbl"><tbody>${dw}</tbody></table><p class="meta">Chênh lệch giữa các thứ rất nhỏ so với biến động ngày; không đủ làm căn cứ giao dịch.</p></div>
+</div>
+<p class="note">Số năm ít nên trung bình theo tháng dễ bị một năm đặc biệt kéo lệch; xem cột tỉ lệ tăng và lịch ở trên trước khi tin vào một “tháng tốt”.</p>`;
+  return layout({ href: "/xauusd-bao-cao", section: "xau", title: "Báo cáo tuần, tháng", desc: "Báo cáo vàng theo tuần, tháng, lịch lợi nhuận và mùa vụ", body });
+}
+
+function pageXauBots() {
+  const botGroups = ((bots && bots.groups) || []).map((g) => {
+    const rows = g.items.map((it) => {
+      const u = safeUrl(it.url);
+      const name = u ? `<a href="${esc(u)}" rel="noopener" target="_blank">${esc(it.name)}</a>` : esc(it.name);
+      const extra = [it.price_usd != null ? `${nf(it.price_usd, it.price_usd % 1 ? 2 : 0)} USD` : "", it.rating ? `đánh giá ${esc(it.rating)}` : "", it.stop_loss ? `SL: ${esc(it.stop_loss)}` : "", it.grid_martingale ? `Grid/martingale: ${esc(it.grid_martingale)}` : ""].filter(Boolean).join(" · ");
+      return `<tr><td><b>${name}</b><br><span class="meta">${extra}</span></td><td>${esc(it.style)}</td><td>${esc(it.verified)}</td></tr>`;
+    }).join("");
+    return `<h2>${esc(g.group)}</h2>${g.source ? `<p class="meta">${esc(g.source)}</p>` : ""}<div class="card scroll"><table class="tbl"><thead><tr><th style="width:28%">Tên</th><th>Cách đánh</th><th style="width:30%">Kiểm chứng</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  }).join("");
+  const take = ((bots && bots.takeaways) || []).map((t) => `<li>${esc(t)}</li>`).join("");
+  const body = `
+<h1>So với các bot vàng nổi tiếng</h1>
+<p class="lede">EA vàng bán chạy trên MQL5 Market, các dự án mở trên GitHub và mô hình dự báo trên Hugging Face, đặt cạnh chiến lược RSI PK · DCA dương.</p>
+<p class="dim">${esc(bots ? bots.note : "")}</p>
+${botGroups}
+${take ? `<h2>Rút ra</h2><ul class="tight">${take}</ul>` : ""}`;
+  return layout({ href: "/xauusd-bot", section: "xau", title: "So sánh bot", desc: "EA vàng nổi tiếng, dự án mở và mô hình Hugging Face", body });
 }
 
 // ---------- page: Chứng khoán VN ----------
 function pageVN() {
-  if (!vn) return layout({ href: "/chung-khoan-vn", title: "Chứng khoán VN", desc: "", body: "<h1>Chứng khoán Việt Nam</h1><p>Chưa có web/data/vn_stocks.json.</p>" });
+  if (!vn) return layout({ href: "/chung-khoan-vn", section: "vn", title: "Chứng khoán VN", desc: "", body: "<h1>Chứng khoán Việt Nam</h1><p>Chưa có web/data/vn_stocks.json.</p>" });
   const sc = vn.scenarios.phi_015, free = vn.scenarios.mien_phi;
   const R = sc.results;
   const names = { rsi14_oversold: "RSI14 quá bán", rsi2_pullback: "RSI2 nhịp chỉnh", buy_hold_basket: "Mua và giữ cả rổ" };
@@ -280,7 +649,7 @@ ${lineChart([{ name: "RSI14 quá bán", points: navPts("rsi14_oversold") }, { na
     <li>Mỗi lúc chỉ giữ 1 mã; nhiều tín hiệu thì chọn mã có RSI thấp nhất.</li>
   </ol></div>
   <div class="card"><h3>Vì sao RSI2 lướt ngắn thua</h3><p>RSI2 dưới 10 có lợi thế khoảng 0,6% sau 5 phiên khi giá trên SMA200, nhưng mỗi vòng lô lẻ tốn khoảng 1%. Kết quả ${nf(R.rsi2_pullback.trades)} lệnh trong 6 năm làm tài khoản còn ${vnd(R.rsi2_pullback.final_vnd)}. Muốn dùng RSI2 cần lô chẵn và phí 0%.</p>
-  <h3>Bộ lọc xu hướng</h3><p>Cả hai luật chỉ mua khi giá trên SMA200, vì dữ liệu cho thấy RSI thấp khi giá dưới SMA200 gần như không có lợi thế (xem bảng luật ở tab Thị trường).</p></div>
+  <h3>Bộ lọc xu hướng</h3><p>Cả hai luật chỉ mua khi giá trên SMA200, vì dữ liệu cho thấy RSI thấp khi giá dưới SMA200 gần như không có lợi thế (xem bảng luật ở mục Thị trường, Cổ phiếu VN).</p></div>
 </div>
 
 <h2>Cổ phiếu nên theo dõi</h2>
@@ -297,100 +666,7 @@ ${lineChart([{ name: "RSI14 quá bán", points: navPts("rsi14_oversold") }, { na
   <li>Giá đã điều chỉnh cổ tức và chia tách theo nguồn dữ liệu của repo; khớp lô lẻ thực tế có thể kém hơn giả định.</li>
   <li>Mã nguồn: <code>src/trading_channels/vn_stocks</code>, chạy lại bằng <code>python scripts/export_web_data.py</code>.</li>
 </ul>`;
-  return layout({ href: "/chung-khoan-vn", title: "Chứng khoán VN", desc: "RSI cho tài khoản 100.000 đồng: luật, chi phí, backtest và bộ lọc cổ phiếu", body });
-}
-
-// ---------- page: XAUUSD ----------
-function pageXau() {
-  const sm = (seller && seller.metrics) || {};
-  const months = seller ? Object.entries(seller.monthly_pct || {}) : [];
-  const maxM = Math.max(1, ...months.map((m) => Math.abs(m[1])));
-  const monthRows = months.map(([m, v]) => barRow(m, v, maxM, v >= 0 ? "up" : "down")).join("");
-  const presetName = { rsi_pk_dca: "RSI PK + DCA dương (như EA)", no_dca: "Một lệnh, không nhồi", no_filters: "Bỏ lọc EMA và phân kỳ", negative_grid: "Grid DCA âm (rủi ro cao)" };
-
-  let ours = `<div class="card"><h3>Kết quả chạy lại của mình</h3><p>Chưa có số. Máy dựng web không tải được dữ liệu giá vàng, nên backtest M15 sẽ chạy trong GitHub Actions (workflow <code>xauusd_backtest.yml</code>, dữ liệu OANDA 5 phút trên Hugging Face) và trang này tự cập nhật sau lần chạy đầu. Hoặc chạy bằng MT5 trên máy Windows theo hướng dẫn ở dưới.</p></div>`;
-  if (xau && xau.results) {
-    const rows = Object.entries(xau.results).map(([k, r]) => {
-      const m = r.metrics || {};
-      return `<tr><td><b>${esc(presetName[k] || k)}</b></td><td class="n">${cpct(m.net_profit_pct, 1)}</td><td class="n">${nf(m.profit_factor, 2)}</td><td class="n">${pct(m.max_equity_dd_pct, 2, false)}</td><td class="n">${nf(m.recovery_factor, 2)}</td><td class="n">${nf(m.trades)}</td><td class="n">${nf(m.clusters)}</td><td class="n">${m.cluster_win_rate == null ? "–" : nf(m.cluster_win_rate, 1) + "%"}</td></tr>`;
-    }).join("");
-    const main = xau.results.rsi_pk_dca || Object.values(xau.results)[0];
-    const series = [{ name: "RSI PK + DCA dương", points: (main.equity_daily || []).map((p) => [p[0], p[1]]) }];
-    if (xau.results.no_dca) series.push({ name: "Một lệnh, không nhồi", points: (xau.results.no_dca.equity_daily || []).map((p) => [p[0], p[1]]) });
-    ours = `<div class="card"><h3>Kết quả chạy lại của mình</h3><p class="meta">Nguồn ${esc(xau.data_source)} · ${nf(xau.bars_m15)} nến M15 · ${esc((xau.period || []).join(" → "))} · chạy lúc ${esc(xau.generated_at_utc)}</p>
-<div class="scroll"><table class="tbl"><thead><tr><th>Cấu hình</th><th class="n">Lãi ròng</th><th class="n">PF</th><th class="n">Sụt equity</th><th class="n">RF</th><th class="n">Lệnh</th><th class="n">Cụm</th><th class="n">Cụm thắng</th></tr></thead><tbody>${rows}</tbody></table></div>
-${lineChart(series, { fmt: (v) => nf(v, 0) })}
-<ul class="tight">${(xau.caveats || []).map((c) => `<li>${esc(c)}</li>`).join("")}</ul></div>`;
-  }
-
-  const botGroups = ((bots && bots.groups) || []).map((g) => {
-    const rows = g.items.map((it) => {
-      const u = safeUrl(it.url);
-      const name = u ? `<a href="${esc(u)}" rel="noopener" target="_blank">${esc(it.name)}</a>` : esc(it.name);
-      const extra = [it.price_usd != null ? `${nf(it.price_usd, it.price_usd % 1 ? 2 : 0)} USD` : "", it.rating ? `đánh giá ${esc(it.rating)}` : "", it.stop_loss ? `SL: ${esc(it.stop_loss)}` : "", it.grid_martingale ? `Grid/martingale: ${esc(it.grid_martingale)}` : ""].filter(Boolean).join(" · ");
-      return `<tr><td><b>${name}</b><br><span class="meta">${extra}</span></td><td>${esc(it.style)}</td><td>${esc(it.verified)}</td></tr>`;
-    }).join("");
-    return `<h3>${esc(g.group)}</h3>${g.source ? `<p class="meta">${esc(g.source)}</p>` : ""}<div class="card scroll"><table class="tbl"><thead><tr><th style="width:28%">Tên</th><th>Cách đánh</th><th style="width:30%">Kiểm chứng</th></tr></thead><tbody>${rows}</tbody></table></div>`;
-  }).join("");
-  const take = ((bots && bots.takeaways) || []).map((t) => `<li>${esc(t)}</li>`).join("");
-
-  const body = `
-<h1>XAUUSD</h1>
-<p class="lede">Chiến lược RSI PK · DCA dương trên vàng M15, viết lại thành EA mở và engine backtest Python, so với số người bán công bố, với các EA vàng nổi tiếng trên MQL5 Market và các mô hình trên Hugging Face.</p>
-
-<h2>Chiến lược đang đánh</h2>
-<div class="grid g2">
-  <div class="card"><h3>Vào lệnh</h3><ol class="steps">
-    <li>Chỉ đánh cùng chiều EMA200 khung H4 và H1 (giá trên cả hai thì chỉ mua).</li>
-    <li>Mua khi RSI M15 xuống dưới 45 rồi cắt lên lại; bán khi RSI lên trên 55 rồi cắt xuống.</li>
-    <li>Gặp phân kỳ RSI ngược chiều thì tạm dừng chiều đó 20 nến M15.</li>
-    <li>Lệnh đầu đặt dừng lỗ 1 ATR H1.</li>
-  </ol></div>
-  <div class="card"><h3>Nhồi lệnh và thoát</h3><ol class="steps">
-    <li>Mỗi khi giá đóng cửa M15 đi thuận thêm 1 ATR H1, mở thêm 1 lệnh cùng khối lượng, tối đa 6 lệnh.</li>
-    <li>Sau lần nhồi thứ 2, dời dừng lỗ cả cụm về hoà vốn.</li>
-    <li>Sau đó dừng lỗ bám theo giá tốt nhất, cách 3 ATR H1.</li>
-    <li>Cả cụm đóng cùng lúc. Grid DCA âm có trong EA gốc nhưng mặc định tắt.</li>
-  </ol></div>
-</div>
-<p class="note">Kiểu đánh này thua nhiều cụm nhỏ (chỉ khoảng 1/4 cụm thắng) và ăn vài cụm lớn khi vàng chạy xu hướng. Chuỗi thua 14 cụm liên tiếp là bình thường với nó, nên cần vốn và tâm lý chịu được.</p>
-
-<h2>Số người bán công bố và số mình chạy lại</h2>
-<div class="grid g2">
-  <div class="card"><h3>Báo cáo MT5 của người bán</h3><p class="meta">${esc(seller ? seller.tester : "")} · ${esc(seller ? seller.period : "")} · vốn ${nf(seller ? seller.deposit : null)} · ${esc(seller ? seller.lot : "")}</p>
-  <div class="grid g2" style="gap:10px">
-    <div class="kpi"><div class="label">Lãi ròng</div><div class="value">${cpct(sm.net_profit_pct, 1)}</div></div>
-    <div class="kpi"><div class="label">Sụt equity</div><div class="value">${pct(sm.max_equity_dd_pct, 2, false)}</div></div>
-    <div class="kpi"><div class="label">Profit factor</div><div class="value">${nf(sm.profit_factor, 2)}</div></div>
-    <div class="kpi"><div class="label">Cụm thắng</div><div class="value">${nf(sm.cluster_win_rate, 1)}%</div><div class="sub">${nf(sm.clusters)} cụm, ${nf(sm.trades)} lệnh</div></div>
-  </div>
-  <table class="tbl" style="margin-top:12px"><tbody>${monthRows}</tbody></table>
-  <p class="note warn">${esc(seller ? seller.note : "")} Lãi tập trung vào tháng 1, 3 và 11; 5 tháng âm nhẹ, các tháng còn lại gần hoà vốn.</p></div>
-  ${ours}
-</div>
-
-<h2>Backtest thế nào cho đúng</h2>
-<div class="grid g2">
-  <div class="card"><h3>Engine Python trong repo</h3><ul class="tight">
-    <li>Tín hiệu tính ở giá đóng cửa M15, khớp ở giá mở nến sau.</li>
-    <li>EMA H1/H4 và ATR H1 chỉ lấy từ nến đã đóng, có test chống nhìn trước tương lai.</li>
-    <li>Giá Bid làm nến, Ask = Bid + spread; lệnh bán chạm dừng lỗ theo Ask.</li>
-    <li>Dừng lỗ trong nến; giá mở nhảy qua dừng lỗ thì khớp ở giá mở.</li>
-    <li>Sụt equity tính theo điểm xấu nhất trong nến, có mức cháy tài khoản.</li>
-  </ul></div>
-  <div class="card"><h3>Gắn MetaTrader 5</h3><ol class="steps">
-    <li>Mở <code>channels/xauusd/mql5/KW_RSI_PK_DCA.mq5</code> trong MetaEditor, bấm Compile (F7).</li>
-    <li>Strategy Tester: XAUUSD, M15, “Every tick based on real ticks”, cùng kỳ và vốn như người bán.</li>
-    <li>Lưu báo cáo HTML, chạy <code>python scripts/xauusd_compare_mt5.py</code> để so với engine Python.</li>
-    <li>Xuất nến và spread thật của sàn: <code>python scripts/xauusd_mt5_export.py</code> (Windows, gói MetaTrader5).</li>
-  </ol></div>
-</div>
-
-<h2>So với các bot vàng nổi tiếng</h2>
-<p class="dim">${esc(bots ? bots.note : "")}</p>
-${botGroups}
-${take ? `<h3>Rút ra</h3><ul class="tight">${take}</ul>` : ""}`;
-  return layout({ href: "/xauusd", title: "XAUUSD", desc: "RSI PK DCA trên vàng M15: EA mở, backtest và so sánh với bot vàng nổi tiếng", body });
+  return layout({ href: "/chung-khoan-vn", section: "vn", title: "Chứng khoán VN", desc: "RSI cho tài khoản 100.000 đồng: luật, chi phí, backtest và bộ lọc cổ phiếu", body });
 }
 
 // ---------- page: Nghiên cứu ----------
@@ -425,11 +701,11 @@ function pageResearch() {
   <li>Kiểm tra từng năm 2019–2026 và tính DSR/PBO cho lưới tham số.</li>
   <li>Thử Kronos làm bộ lọc hướng với cùng bộ quản lý lệnh.</li>
 </ol>`;
-  return layout({ href: "/nghien-cuu", title: "Nghiên cứu", desc: "Ý tưởng kỹ thuật và cách kiểm chứng", body });
+  return layout({ href: "/nghien-cuu", section: "research", title: "Nghiên cứu", desc: "Ý tưởng kỹ thuật và cách kiểm chứng", body });
 }
 
 function page404() {
-  return layout({ href: "", title: "Không tìm thấy", desc: "", body: '<h1>Không tìm thấy trang</h1><p><a href="${link("/")}">Về trang Thị trường</a></p>' });
+  return layout({ href: "", title: "Không tìm thấy", desc: "", body: `<h1>Không tìm thấy trang</h1><p><a href="${link("/")}">Về trang Thị trường</a></p>` });
 }
 
 // ---------- write ----------
@@ -438,8 +714,18 @@ fs.mkdirSync(path.join(DIST, "assets"), { recursive: true });
 for (const f of fs.readdirSync(path.join(ROOT, "assets"))) fs.copyFileSync(path.join(ROOT, "assets", f), path.join(DIST, "assets", f));
 const out = {
   "index.html": pageMarket(),
+  "co-phieu-vn.html": pageVNBoard(),
+  "the-gioi.html": pageWorld(),
+  "hang-hoa.html": pageCommod(),
+  "vi-mo.html": pageMacro(),
+  "tin-tuc.html": pageNews(),
   "chung-khoan-vn.html": pageVN(),
   "xauusd.html": pageXau(),
+  "xauusd-yeu-to.html": pageXauFactors(),
+  "xauusd-du-bao.html": pageXauForecast(),
+  "xauusd-backtest.html": pageXauBacktest(),
+  "xauusd-bao-cao.html": pageXauReports(),
+  "xauusd-bot.html": pageXauBots(),
   "nghien-cuu.html": pageResearch(),
   "404.html": page404(),
 };

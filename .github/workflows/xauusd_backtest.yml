@@ -33,17 +33,20 @@ jobs:
           python -m pip install --upgrade pip
           pip install -e . pytest
       - name: Kiểm tra engine
-        run: pytest tests/test_xauusd_channel.py tests/test_vn_stocks_channel.py -q
+        run: pytest tests/test_xauusd_channel.py tests/test_vn_stocks_channel.py tests/test_market_channel.py -q
       - name: Backtest trên dữ liệu OANDA 5 phút (Hugging Face)
         run: |
           python scripts/xauusd_backtest.py --source hf \
             --start "${{ github.event.inputs.start || '2026-01-01' }}" \
             --end "${{ github.event.inputs.end || '2026-12-14' }}"
+          python -m trading_channels.market.macro --out data/macro || true
+          python -m trading_channels.market.news --out web/data/news.json || true
           python scripts/export_web_data.py
       - name: Lưu kết quả cho web
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add web/data/*.json
+          git add -f data/macro 2>/dev/null || true
           git diff --cached --quiet || git commit -m "chore(web): cập nhật backtest XAUUSD và dữ liệu thị trường"
           git push

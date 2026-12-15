@@ -14,3 +14,16 @@
   var menuBtn = document.querySelector(".menu-btn"), nav = document.querySelector(".topnav");
   if (menuBtn && nav) menuBtn.addEventListener("click", function () { nav.classList.toggle("open"); });
 })();
+
+// Price board: filter rows by sector.
+(function () {
+  var chips = document.querySelectorAll(".chip[data-filter]"), rows = document.querySelectorAll("#board tbody tr");
+  if (!chips.length || !rows.length) return;
+  chips.forEach(function (c) {
+    c.addEventListener("click", function () {
+      var f = c.getAttribute("data-filter");
+      chips.forEach(function (x) { x.classList.toggle("active", x === c); });
+      rows.forEach(function (r) { r.style.display = !f || r.getAttribute("data-sector") === f ? "" : "none"; });
+    });
+  });
+})();
