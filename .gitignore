@@ -48,6 +48,8 @@ AUTONOMOUS_STATE*.md
 !/ARCHITECTURE_EVOLUTION_AND_PROOFS.md
 !/TECHNICAL_REPORT_VI.md
 !/VERSION_EVOLUTION_LOG.md
+!/channels/**/README.md
+!/channels/README.md
 
 # Ignore legacy paper/ folder on GitHub; track Research Topic LaTeX/PDF under /topic/
 /paper/
