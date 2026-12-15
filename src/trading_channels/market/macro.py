@@ -4,6 +4,8 @@ Nguồn:
 - Yahoo Finance chart API: DXY, lợi suất 10 năm, dầu WTI, vàng tương lai, đồng, USD/VND, EUR/USD.
 - FRED (Fed St. Louis) file CSV công khai: lợi suất thực 10 năm, lạm phát kỳ vọng 10 năm, lãi suất Fed.
 - Hugging Face bunqi/OANDA_XAUUSD_Gold: nến ngày XAUUSD của OANDA.
+- VN-Index chính thức (HOSE): thư viện vnstock (nguồn VCI, rồi TCBS), dự phòng Yahoo Finance.
+  Không có nguồn nào thì bỏ trống, web ghi rõ là chưa có; không thay bằng chỉ số tự dựng.
 
 Mỗi nguồn lỗi thì bỏ qua và ghi cảnh báo; web vẫn dựng được với phần dữ liệu còn lại.
 
@@ -81,6 +83,44 @@ def fetch_xau_daily(client: httpx.Client) -> pd.DataFrame:
     return df[~df.index.duplicated(keep="last")]
 
 
+VNINDEX_YAHOO = ("^VNINDEX.VN", "^VNINDEX", "VNINDEX.VN")
+
+
+def _check_vnindex(df: pd.DataFrame) -> pd.DataFrame:
+    """VN-Index nằm trong khoảng vài trăm tới vài nghìn điểm; ngoài khoảng đó là dữ liệu sai."""
+    df = df.dropna(subset=["close"]).sort_index()
+    df = df[~df.index.duplicated(keep="last")]
+    med = float(df["close"].median())
+    if len(df) < 500 or not 200 <= med <= 5000:
+        raise ValueError(f"không giống VN-Index: {len(df)} phiên, trung vị {med:.1f}")
+    return df
+
+
+def fetch_vnindex(client: httpx.Client, years: int = 10) -> pd.DataFrame:
+    end = datetime.now(timezone.utc).date()
+    start = end.replace(year=end.year - years)
+    errors = []
+    try:
+        from vnstock import Vnstock  # type: ignore[import-not-found]
+        for src in ("VCI", "TCBS"):
+            try:
+                h = Vnstock().stock(symbol="VNINDEX", source=src).quote.history(start=str(start), end=str(end), interval="1D")
+                df = h.rename(columns={"time": "date"})
+                df["date"] = pd.to_datetime(df["date"]).dt.normalize()
+                df = df.set_index("date")[["open", "high", "low", "close"]].apply(pd.to_numeric, errors="coerce")
+                return _check_vnindex(df)
+            except Exception as exc:  # noqa: BLE001
+                errors.append(f"vnstock {src}: {exc}"[:120])
+    except ImportError:
+        errors.append("vnstock chưa cài")
+    for t in VNINDEX_YAHOO:
+        try:
+            return _check_vnindex(fetch_yahoo(t, client, rng=f"{years}y"))
+        except Exception as exc:  # noqa: BLE001
+            errors.append(f"yahoo {t}: {exc}"[:120])
+    raise RuntimeError("; ".join(errors))
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="data/macro")
@@ -92,6 +132,7 @@ def main() -> None:
         jobs = [(k, lambda t=t: fetch_yahoo(t, client)) for k, t in YAHOO.items()]
         jobs += [(k, lambda s=s: fetch_fred(s, client)) for k, s in FRED.items()]
         jobs += [("XAUUSD_D", lambda: fetch_xau_daily(client))]
+        jobs += [("VNINDEX", lambda: fetch_vnindex(client))]
         for key, fn in jobs:
             try:
                 df = fn()

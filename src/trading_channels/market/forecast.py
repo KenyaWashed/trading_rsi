@@ -1,7 +1,7 @@
-"""Engine dự báo vĩ mô 3 tháng có kiểm chứng.
+"""Engine dự báo vĩ mô 4 tháng có kiểm chứng.
 
 Mỗi tháng (phiên đầu tháng) engine phát hành một "bản dự báo" cho từng chuỗi: đường trung vị và các
-dải 10/25/75/90% cho 63 phiên tới (khoảng 3 tháng). Bản dự báo chỉ dùng dữ liệu tới ngày phát hành,
+dải 10/25/75/90% cho 84 phiên tới (khoảng 4 tháng). Bản dự báo chỉ dùng dữ liệu tới ngày phát hành,
 và một khi đã phát hành thật thì được đóng băng trong sổ `data/forecasts/ledger.json`, không tính lại.
 Sau đó giá thực tế được so với bản dự báo từng phiên: lệch bao nhiêu so với trung vị, có nằm trong
 dải hay không. Các bản trước ngày phát hành thật đầu tiên được dựng lại theo cùng quy tắc
@@ -15,6 +15,10 @@ Mô hình cố ý đơn giản, để dễ kiểm chứng:
 
 Sau đó độ rộng dải được hiệu chỉnh theo kết quả thật của các bản cũ đã kết thúc trước ngày phát hành
 (conformal): nếu dải trước đây quá hẹp thì nới ra, quá rộng thì thu lại.
+
+Ngoài dải, mỗi bản còn có một "đường đỏ": dự báo điểm của mô hình có sai số thấp nhất trong các bản cũ
+đã kết thúc trước ngày phát hành, chọn trong vài mô hình đơn giản (giữ nguyên giá, trung vị, động lượng
+6 tháng, quay về SMA200). Việc chọn chỉ dùng quá khứ nên không nhìn trước.
 """
 
 from __future__ import annotations
@@ -27,8 +31,8 @@ import numpy as np
 import pandas as pd
 
 QS = (0.10, 0.25, 0.50, 0.75, 0.90)
-H_TRADING = 63      # khoảng 3 tháng phiên giao dịch
-H_CALENDAR = 91     # tiền số giao dịch cả tuần
+H_TRADING = 84      # khoảng 4 tháng phiên giao dịch
+H_CALENDAR = 122    # tiền số giao dịch cả tuần
 
 
 @dataclass
@@ -129,6 +133,64 @@ def issue(series: pd.Series, spec: SeriesSpec, asof: pd.Timestamp | None = None,
     }
 
 
+POINT_MODELS = {
+    "giu_nguyen": "Giữ nguyên giá",
+    "trung_vi": "Trung vị của dải",
+    "dong_luong": "Động lượng 6 tháng",
+    "ve_sma200": "Quay về SMA200",
+}
+
+
+def point_paths(series: pd.Series, spec: SeriesSpec, fc: dict) -> dict[str, list[float]]:
+    """Dự báo điểm của từng mô hình đơn giản, chỉ dùng dữ liệu tới ngày phát hành của `fc`."""
+    s = _clean(series)
+    s = s[s.index <= pd.Timestamp(fc["issued"])]
+    H, last = fc["horizon"], float(fc["last"])
+    i = np.arange(1, H + 1)
+    additive = spec.kind == "rate"
+    look = 126 if not spec.daily_calendar else 182
+    past = float(s.iloc[-look - 1]) if len(s) > look else float(s.iloc[0])
+    target = float(s.iloc[-(260 if spec.daily_calendar else 200):].mean())
+    if additive:
+        mom = last + 0.5 * (last - past) / look * i
+        rev = last + 0.5 * (target - last) * i / H
+    else:
+        mom = last * np.exp(0.5 * np.log(last / past) / look * i)
+        rev = last * np.exp(0.5 * np.log(target / last) * i / H)
+    out = {
+        "giu_nguyen": np.full(H, last),
+        "trung_vi": np.array([r[3] for r in fc["path"]], dtype=float),
+        "dong_luong": mom,
+        "ve_sma200": rev,
+    }
+    return {k: [round(float(v), 4) for v in arr] for k, arr in out.items()}
+
+
+def _path_err(points: list[float], actual: list[dict], kind: str) -> float:
+    """Sai số tuyệt đối bình quân trên cả đường (% với giá, điểm % với lãi suất)."""
+    return float(np.mean([abs(_dev(a["actual"], points[j], kind)) for j, a in enumerate(actual)]))
+
+
+def pick_best(fc: dict, past: list[dict], known: pd.Series, min_n: int = 6, recent: int = 24) -> dict:
+    """Chọn mô hình có sai số thấp nhất trên các bản cũ đã kết thúc trước ngày phát hành của `fc`."""
+    asof = pd.Timestamp(fc["issued"])
+    errs: dict[str, list[float]] = {k: [] for k in POINT_MODELS}
+    done = []
+    for v in past:
+        if pd.Timestamp(v["issued"]) >= asof or "points" not in v:
+            continue
+        ck = compare(v, known)
+        if ck.get("done"):
+            done.append((v, ck))
+    for v, ck in done[-recent:]:
+        for k in POINT_MODELS:
+            errs[k].append(_path_err(v["points"][k], ck["actual"], v["kind"]))
+    n = len(done[-recent:])
+    mean = {k: round(float(np.mean(e)), 3) for k, e in errs.items() if e}
+    model = min(mean, key=mean.get) if n >= min_n else "trung_vi"
+    return {"model": model, "name": POINT_MODELS[model], "n": n, "err": mean, "path": fc["points"][model]}
+
+
 def _vol_scale(r: pd.Series, lam: float = 0.94) -> float:
     """Biến động gần đây so với 5 năm: >1 thì dải rộng ra, <1 thì hẹp lại. Giới hạn 0,6–2,0."""
     r = r.dropna()
@@ -156,6 +218,8 @@ def compare(fc: dict, series: pd.Series) -> dict:
             "share_in80": round(sum(r["in80"] for r in rows) / len(rows), 3),
             "naive_dev": _dev(end["actual"], fc["last"], fc["kind"]),
         })
+        if fc.get("best"):
+            out["best_dev_now"] = _dev(end["actual"], fc["best"]["path"][len(rows) - 1], fc["kind"])
         q50 = fc["path"][len(rows) - 1][3]
         if fc["kind"] != "rate" and abs(q50 / fc["last"] - 1) > 1e-4:
             out["dir_hit"] = bool(np.sign(end["actual"] - fc["last"]) == np.sign(q50 - fc["last"]))
@@ -168,14 +232,16 @@ def _dev(v: float, ref: float, kind: str) -> float:
 
 
 def score(vintages: list[dict]) -> dict:
-    """Chấm điểm các bản đã đủ 3 tháng."""
+    """Chấm điểm các bản đã đủ kỳ hạn."""
     done = [v for v in vintages if v["check"].get("done")]
     if not done:
         return {"n": 0}
     dev = np.array([abs(v["check"]["dev_now"]) for v in done])
     naive = np.array([abs(v["check"]["naive_dev"]) for v in done])
     hits = [v["check"]["dir_hit"] for v in done if "dir_hit" in v["check"]]
-    return {
+    best = [abs(v["check"]["best_dev_now"]) for v in done if "best_dev_now" in v["check"]]
+    extra = {"mae_best": round(float(np.mean(best)), 3)} if best else {}
+    return {**extra,
         "n": len(done),
         "cover80_end": round(float(np.mean([v["check"]["in80_now"] for v in done])), 3),
         "cover50_end": round(float(np.mean([v["check"]["in50_now"] for v in done])), 3),
@@ -239,7 +305,14 @@ def calibrated_issue(s: pd.Series, spec: SeriesSpec, asof: pd.Timestamp, past: l
     fc = _widen(raw, k)
     fc["calib_n"] = len(z)
     fc["raw"] = raw
+    fc["points"] = point_paths(s, spec, fc)
+    fc["best"] = pick_best(fc, past, known)
     return fc
+
+
+def past_live_all(frozen: list[dict]) -> list[dict]:
+    """Bản phát hành thật trong sổ, kèm dải gốc (trước hiệu chỉnh) để chấm hiệu chỉnh cho bản sau."""
+    return [dict(v, raw=dict(v, path=v["raw_path"]) if "raw_path" in v else v) for v in frozen]
 
 
 def run(series_map: dict[str, pd.Series], ledger_path: Path, months_back: int = 24, calib_months: int = 48) -> dict:
@@ -263,8 +336,7 @@ def run(series_map: dict[str, pd.Series], ledger_path: Path, months_back: int = 
             built.append(fc)
         cur = s.index[-1].strftime("%Y-%m")
         if not any(v["issued"][:7] == cur for v in frozen):
-            past_live = [dict(v, raw=dict(v, path=v["raw_path"]) if "raw_path" in v else v) for v in frozen]
-            fc = calibrated_issue(s, spec, s.index[-1], built + past_live)
+            fc = calibrated_issue(s, spec, s.index[-1], built + past_live_all(frozen))
             fc["origin"] = "phát hành thật"
             frozen.append({k: v for k, v in fc.items() if k != "raw"} | {"raw_path": fc["raw"]["path"]})
             changed = True
@@ -274,9 +346,11 @@ def run(series_map: dict[str, pd.Series], ledger_path: Path, months_back: int = 
         for v in shown:
             v.pop("raw", None)
             v.pop("raw_path", None)
+            v.pop("points", None)
             v["check"] = compare(v, s)
-        latest = calibrated_issue(s, spec, s.index[-1], built)
+        latest = calibrated_issue(s, spec, s.index[-1], built + past_live_all(frozen))
         latest.pop("raw", None)
+        latest.pop("points", None)
         out.append({
             "key": key, "name": spec.name, "kind": spec.kind, "unit": spec.unit,
             "history": [[d.strftime("%Y-%m-%d"), round(float(v), 4)] for d, v in s.iloc[-400:].items()],

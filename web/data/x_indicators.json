@@ -1,0 +1,12 @@
+{
+ "generated_at_utc": "2026-12-15T06:33:48+00:00",
+ "markets": [
+  "Vàng",
+  "Chứng khoán VN",
+  "Chứng khoán Mỹ"
+ ],
+ "max_posts": 100,
+ "cost_per_post_usd": 0.005,
+ "available": false,
+ "reason": "Chưa có secret X_BEARER_TOKEN trong GitHub Actions."
+}

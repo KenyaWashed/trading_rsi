@@ -123,8 +123,12 @@ def main() -> None:
     (out_dir / "vn_stocks.json").write_text(json.dumps(vn, ensure_ascii=False, indent=1), encoding="utf-8")
 
     # ---- dữ liệu thị trường ----
-    proxy = _series(candles["VNINDEX"])
-    last2y = proxy[proxy.index >= proxy.index[-1] - pd.Timedelta(days=730)]
+    macro = load_macro(ROOT / "data/macro")
+    vn_index = None
+    if "VNINDEX" in macro:  # VN-Index chính thức do job dữ liệu tải; không dùng chỉ số tự dựng của repo
+        vi = macro["VNINDEX"]["close"].astype(float)
+        last2y = vi[vi.index >= vi.index[-1] - pd.Timedelta(days=730)]
+        vn_index = {"series": [[d.strftime("%Y-%m-%d"), round(float(v), 2)] for d, v in last2y.items()], **perf_row("VN-Index", vi)}
     heat = []
     for s, d in data.items():
         r = d.iloc[-1]
@@ -140,8 +144,7 @@ def main() -> None:
     news = json.loads((ROOT / "artifacts/v82_state/latest_news.json").read_text(encoding="utf-8"))
     market = {
         "generated_at_utc": now,
-        "proxy_note": "Chuỗi VNINDEX trong repo là chỉ số đại diện tự dựng (provider fallback), không phải VN-Index chính thức của HOSE.",
-        "vn_proxy": {"series": [[d.strftime("%Y-%m-%d"), round(float(v), 2)] for d, v in last2y.items()], **perf_row("VNINDEX*", proxy)},
+        "vn_index": vn_index,
         "breadth": {
             "up": sum(1 for h in heat if h["d1"] > 0), "down": sum(1 for h in heat if h["d1"] < 0),
             "flat": sum(1 for h in heat if h["d1"] == 0), "total_value20_bn": round(sum(h["value20_bn"] for h in heat), 1),
@@ -160,7 +163,6 @@ def main() -> None:
     print("wrote web/data/vn_stocks.json, web/data/market.json")
 
     # Dữ liệu chi tiết cho các tab thị trường, XAUUSD theo ngày và tin tức.
-    macro = load_macro(ROOT / "data/macro")
     dump = lambda name, obj: (out_dir / name).write_text(json.dumps(obj, ensure_ascii=False, indent=1, default=_default), encoding="utf-8")  # noqa: E731
     dump("board.json", {"generated_at_utc": now, **vn_board(candles)})
     dump("global.json", {"generated_at_utc": now, **global_data(candles, macro)})

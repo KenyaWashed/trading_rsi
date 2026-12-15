@@ -172,8 +172,8 @@ def global_data(candles: dict, macro: dict[str, pd.DataFrame]) -> dict:
     # tương quan lợi nhuận ngày 1 năm
     keys = [k for k in ("SPY", "EEM", "GLD", "SLV", "BTC", "VIX") if k in close]
     rets = {k: close[k].pct_change() for k in keys}
-    vn = _df(candles["VNINDEX"])["close"].astype(float)
-    rets["VN*"] = vn.pct_change()
+    if "VNINDEX" in macro:  # VN-Index chính thức do job dữ liệu tải; không dùng chỉ số tự dựng
+        rets["VNINDEX"] = macro["VNINDEX"]["close"].pct_change()
     for k in ("DXY", "OIL"):
         if k in macro:
             rets[k] = macro[k]["close"].pct_change()
@@ -181,7 +181,8 @@ def global_data(candles: dict, macro: dict[str, pd.DataFrame]) -> dict:
     R = R[R.index >= R.index[-1] - pd.Timedelta(days=365)]
     C = R.corr(min_periods=60).round(2)
     corr = {"keys": list(C.columns), "matrix": [[None if not np.isfinite(v) else float(v) for v in row] for row in C.to_numpy()],
-            "note": "Tương quan lợi nhuận ngày trong 1 năm. VN* là chỉ số đại diện của repo. Giờ giao dịch lệch nhau nên tương quan cùng ngày giữa Việt Nam và Mỹ bị thấp đi."}
+            "note": "Tương quan lợi nhuận ngày trong 1 năm. Giờ giao dịch lệch nhau nên tương quan cùng ngày giữa Việt Nam và Mỹ bị thấp đi."
+                    + ("" if "VNINDEX" in macro else " VN-Index sẽ có mặt sau khi job dữ liệu tải được chỉ số chính thức.")}
     return {"world": world, "commodities": comm, "gold_silver": ratio, "crypto": crypto, "macro": macro_rows, "corr": corr,
             "macro_available": sorted(macro.keys())}
 
@@ -225,12 +226,13 @@ def xau_daily(candles: dict, macro: dict[str, pd.DataFrame]) -> dict:
     }
 
 
-# ---------- dự báo vĩ mô 3 tháng ----------
+# ---------- dự báo vĩ mô 4 tháng ----------
 def macro_forecast(candles: dict, macro: dict[str, pd.DataFrame], ledger: Path, keep_vintages: int = 12) -> dict:
     from .forecast import run
 
     sm: dict[str, pd.Series] = {}
-    sm["VNINDEX"] = _df(candles["VNINDEX"])["close"].astype(float)
+    if "VNINDEX" in macro:  # chỉ dùng VN-Index chính thức
+        sm["VNINDEX"] = macro["VNINDEX"]["close"]
     if "XAUUSD_D" in macro:
         sm["XAUUSD"] = macro["XAUUSD_D"]["close"]
     else:
@@ -245,6 +247,7 @@ def macro_forecast(candles: dict, macro: dict[str, pd.DataFrame], ledger: Path, 
     res = run(sm, ledger)
     for s in res["series"]:
         s["vintages"] = s["vintages"][-keep_vintages:]
-    res["note"] = ("Mỗi tháng phát hành một bản dự báo 3 tháng chỉ bằng dữ liệu tới ngày phát hành. Bản phát hành thật được "
+    res["vnindex_available"] = "VNINDEX" in macro
+    res["note"] = ("Mỗi tháng phát hành một bản dự báo 4 tháng chỉ bằng dữ liệu tới ngày phát hành. Bản phát hành thật được "
                    "đóng băng trong data/forecasts/ledger.json; bản trước đó được dựng lại theo cùng quy tắc.")
     return res

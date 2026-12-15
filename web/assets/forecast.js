@@ -1,4 +1,4 @@
-// trading · Dự báo vĩ mô 3 tháng: dải dự báo và đường thực tế chạy dần. No external libraries.
+// trading · Dự báo vĩ mô 4 tháng: dải dự báo và đường thực tế chạy dần. No external libraries.
 // Data: <script type="application/json" id="fc-data"> written by build.js from web/data/macro_forecast.json.
 (function () {
   var el = document.getElementById("fc-data");
@@ -21,9 +21,9 @@
   // Giải mã dải: hàng [null, q10, q25, q50, q75, q90] theo giá trị thật, và tính lệch, vùng cho từng phiên thực tế.
   D.series.forEach(function (s) {
     function dec(fc) {
-      fc.path = fc.path.map(function (r) {
-        return [null].concat(r.map(function (q) { return s.kind === "rate" ? fc.last + q / 100 : fc.last * (1 + q / 10000); }));
-      });
+      var f = function (q) { return s.kind === "rate" ? fc.last + q / 100 : fc.last * (1 + q / 10000); };
+      fc.path = fc.path.map(function (r) { return [null].concat(r.map(f)); });
+      if (fc.best) fc.best.path = fc.best.path.map(f);
     }
     dec(s.latest);
     s.vint.forEach(function (v) {
@@ -52,7 +52,7 @@
   }
   function dmy(t) { var p = String(t).split("-"); return p.length === 3 ? p[2] + "/" + p[1] + "/" + p[0] : t; }
   function issuedLabel(v) { return "Phát hành " + dmy(v.issued) + " · " + v.origin; }
-  // Bitcoin giao dịch cả cuối tuần nên bản dự báo tính theo 91 ngày, các chuỗi khác 63 phiên.
+  // Bitcoin giao dịch cả cuối tuần nên bản dự báo tính theo 122 ngày, các chuỗi khác 84 phiên.
   function word(fc) { return fc.path.length === D.h ? "phiên" : "ngày"; }
   function node(tag, attrs, text) {
     var n = document.createElementNS(NS, tag);
@@ -61,13 +61,14 @@
     return n;
   }
 
-  // Khung vẽ chung: lịch sử trước ngày phát hành + 63 phiên của bản dự báo.
+  // Khung vẽ chung: lịch sử trước ngày phát hành + 84 phiên (Bitcoin 122 ngày) của bản dự báo.
   function frame(svg, s, fc, actual) {
     while (svg.firstChild) svg.removeChild(svg.firstChild);
     var hist = s.hist.filter(function (p) { return p[0] <= fc.issued; }).slice(-CTX);
     var n0 = hist.length, n = n0 + fc.path.length;
     var vals = hist.map(function (p) { return p[1]; });
     fc.path.forEach(function (r) { vals.push(r[1], r[5]); });
+    if (fc.best) fc.best.path.forEach(function (v) { vals.push(v); });
     (actual || []).forEach(function (a) { vals.push(a[1]); });
     var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
     if (hi === lo) { hi += 1; lo -= 1; }
@@ -95,6 +96,10 @@
     poly(n0, 2, 4, "fan50");
     var med = [x(n0 - 1).toFixed(1) + "," + y(fc.last).toFixed(1)].concat(fc.path.map(function (r, i) { return x(n0 + i).toFixed(1) + "," + y(r[3]).toFixed(1); }));
     svg.appendChild(node("polyline", { "class": "median", points: med.join(" ") }));
+    if (fc.best) {
+      var red = [x(n0 - 1).toFixed(1) + "," + y(fc.last).toFixed(1)].concat(fc.best.path.map(function (v, i) { return x(n0 + i).toFixed(1) + "," + y(v).toFixed(1); }));
+      svg.appendChild(node("polyline", { "class": "best", points: red.join(" ") }));
+    }
     if (hist.length) svg.appendChild(node("polyline", { "class": "hist", points: hist.map(function (p, i) { return x(i).toFixed(1) + "," + y(p[1]).toFixed(1); }).join(" ") }));
     var xi = x(n0 - 1).toFixed(1);
     svg.appendChild(node("line", { "class": "issue", x1: xi, x2: xi, y1: P.t, y2: H - P.b }));
@@ -127,9 +132,14 @@
   function drawNow() {
     var s = cur, fc = s.latest, end = fc.path[fc.path.length - 1], d = digits(s);
     frame(nowSvg, s, fc, null);
-    var ch = s.kind === "rate" ? (end[3] - fc.last).toFixed(2) + " điểm %" : ((end[3] / fc.last - 1) * 100).toFixed(1) + "%";
-    nowInfo.innerHTML = "<b>" + s.name + "</b>: hiện " + nf(fc.last, d) + " " + s.unit + " (" + dmy(fc.issued) + "). Sau " + fc.path.length + " " + word(fc) + " (tới " + dmy(fc.end) + "), trung vị " + nf(end[3], d) +
-      " (" + ch + "), 80% khả năng trong " + nf(end[1], d) + " đến " + nf(end[5], d) + ". Xác suất cao hơn hiện tại: " + Math.round((fc.prob_up || 0) * 100) + "%. Cách tính: " + fc.note + ".";
+    var red = fc.best ? fc.best.path[fc.best.path.length - 1] : end[3];
+    var ch = function (v) { return s.kind === "rate" ? nf(v - fc.last, 2) + " điểm %" : (v >= fc.last ? "+" : "") + nf((v / fc.last - 1) * 100, 1) + "%"; };
+    var unit = s.kind === "rate" ? " điểm %" : "%";
+    nowInfo.innerHTML = "<b>" + s.name + "</b>: hiện " + nf(fc.last, d) + " " + s.unit + " (" + dmy(fc.issued) + "). Sau " + fc.path.length + " " + word(fc) + " (tới " + dmy(fc.end) + "), " +
+      "<b class=\"giam\">đường đỏ " + nf(red, d) + " (" + ch(red) + ")</b>" +
+      (fc.best ? ", theo mô hình " + fc.best.name.toLowerCase() + (fc.best.n ? ", sai số bình quân " + nf(fc.best.err, 1) + unit + " trên " + fc.best.n + " bản trước" : ", chưa đủ bản cũ để chọn nên dùng trung vị") : "") +
+      ". Trung vị " + nf(end[3], d) + " (" + ch(end[3]) + "), 80% khả năng trong " + nf(end[1], d) + " đến " + nf(end[5], d) + "." +
+      (fc.prob_up == null ? "" : " Xác suất cao hơn hiện tại: " + Math.round(fc.prob_up * 100) + "%.") + " Cách tính dải: " + fc.note + ".";
   }
 
   function pickVintage(i) {
@@ -178,7 +188,8 @@
     var wd = word(vin);
     readout.innerHTML = wd.charAt(0).toUpperCase() + wd.slice(1) + " " + step + "/" + vin.path.length + " (" + dmy(r[0]) + "): thực tế <b>" + nf(r[1], d) + "</b>, trung vị dự báo " + nf(q[3], d) +
       ", lệch <b class=\"" + (r[2] > 0 ? "up" : r[2] < 0 ? "down" : "flat") + "\">" + devTxt(cur, r[2]) + "</b>, <span class=\"" + cls + "\">" + zone + "</span>. " +
-      "Tới đây " + inside + "/" + step + " " + wd + " nằm trong vùng 80%." + (step === vin.path.length ? " Bản này đã đủ 3 tháng." : step === a.length ? " Dữ liệu thực tế mới tới đây." : "");
+      (vin.best ? "Đường đỏ (" + vin.best.name.toLowerCase() + ") " + nf(vin.best.path[step - 1], d) + ", lệch " + devTxt(cur, cur.kind === "rate" ? r[1] - vin.best.path[step - 1] : (r[1] / vin.best.path[step - 1] - 1) * 100) + ". " : "") +
+      "Tới đây " + inside + "/" + step + " " + wd + " nằm trong vùng 80%." + (step === vin.path.length ? " Bản này đã đủ 4 tháng." : step === a.length ? " Dữ liệu thực tế mới tới đây." : "");
   }
 
   function tick() {

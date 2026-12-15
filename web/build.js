@@ -4,6 +4,7 @@
 // Data inputs (all optional, a page says so when one is missing):
 //   web/data/market.json, board.json, global.json, xauusd_daily.json, news.json   scripts/export_web_data.py
 //   web/data/macro_forecast.json   scripts/export_web_data.py (bản phát hành thật ở data/forecasts/ledger.json)
+//   web/data/x_indicators.json     python -m trading_channels.market.xsocial (cần secret X_BEARER_TOKEN)
 //   web/data/vn_stocks.json         scripts/export_web_data.py
 //   web/data/xauusd_backtest.json   scripts/xauusd_backtest.py (GitHub Actions, weekly)
 //   channels/xauusd/reference/*.json
@@ -93,7 +94,8 @@ const NAV = [
   ["/nghien-cuu", "Nghiên cứu", "research"],
 ];
 const SUB = {
-  market: [["/", "Tổng quan"], ["/co-phieu-vn", "Cổ phiếu VN"], ["/the-gioi", "Thế giới"], ["/hang-hoa", "Hàng hoá và tiền số"], ["/vi-mo", "Vĩ mô và tỷ giá"], ["/du-bao-vi-mo", "Dự báo vĩ mô 3 tháng"]],
+  news: [["/tin-tuc", "Tin tức"], ["/chi-bao-x", "Chỉ báo nổi trên X"]],
+  market: [["/", "Tổng quan"], ["/co-phieu-vn", "Cổ phiếu VN"], ["/the-gioi", "Thế giới"], ["/hang-hoa", "Hàng hoá và tiền số"], ["/vi-mo", "Vĩ mô và tỷ giá"], ["/du-bao-vi-mo", "Dự báo vĩ mô 4 tháng"]],
   xau: [["/xauusd", "Tổng quan"], ["/xauusd-yeu-to", "Yếu tố ảnh hưởng"], ["/xauusd-du-bao", "Dự báo"], ["/xauusd-backtest", "Backtest"], ["/xauusd-bao-cao", "Báo cáo tuần, tháng"], ["/xauusd-bot", "So sánh bot"]],
 };
 
@@ -165,6 +167,7 @@ const board = readJson(path.join(ROOT, "data/board.json"));
 const glob = readJson(path.join(ROOT, "data/global.json"));
 const xd = readJson(path.join(ROOT, "data/xauusd_daily.json"));
 const mf = readJson(path.join(ROOT, "data/macro_forecast.json"));
+const xi = readJson(path.join(ROOT, "data/x_indicators.json"));
 const news = readJson(path.join(ROOT, "data/news.json"));
 const xau = readJson(path.join(ROOT, "data/xauusd_backtest.json"));
 const bots = readJson(path.join(REPO, "channels/xauusd/reference/bots.json"));
@@ -185,7 +188,7 @@ function pageMarket() {
   const wl = glob ? [...Object.values(glob.world).flat(), ...glob.commodities, ...glob.crypto, ...glob.macro] : [];
   const tick = wl.map((r) => `<span><b>${esc(r.key)}</b>${nf(r.last, r.last > 1000 ? 0 : 2)} ${r.rate ? `<span class="${dir(r.d1)}">${nf(r.d1, 2)}</span>` : cpct(r.d1)}</span>`).join("");
   const before = `<div class="ticker" aria-label="Thế giới">${tick}</div>`;
-  const s = market.vn_proxy.series || [];
+  const vi = market.vn_index, s = vi ? vi.series : [];
   const pick = (k) => wl.find((r) => r.key === k);
   const mini = (k, label) => {
     const r = pick(k);
@@ -204,13 +207,13 @@ function pageMarket() {
 
 <h2>Việt Nam</h2>
 <div class="grid g4">
-  ${kpi("Chỉ số đại diện", s.length ? nf(s[s.length - 1][1], 0) : "–", `${cpct(market.vn_proxy.d1)} phiên · không phải VN-Index chính thức`)}
+  ${vi ? kpi("VN-Index", nf(vi.last, 2), `${cpct(vi.d1)} phiên · ${esc(vi.date)}`) : kpi("VN-Index", "–", "chưa tải được, job dữ liệu sẽ cập nhật")}
   <div class="card kpi"><div class="label">Độ rộng ${board.count} mã</div>${stateBar(board.states)}</div>
   ${kpi("Giá trị giao dịch", nf(board.value_today_bn, 0) + " tỷ", `TB 20 phiên ${nf(board.value20_bn, 0)} tỷ (${pct((board.value_today_bn / board.value20_bn - 1) * 100, 0)})`)}
   ${kpi("Trên SMA200", `${board.above_sma200}/${board.count}`, `trên SMA50: ${board.above_sma50}/${board.count} mã`)}
 </div>
 <div class="grid g2" style="margin-top:16px">
-  <div class="card"><h3>Chỉ số đại diện 2 năm</h3>${lineChart([{ name: "Chỉ số đại diện", points: s }], { area: true })}<p class="note warn">${esc(market.proxy_note)}</p></div>
+  <div class="card"><h3>VN-Index 2 năm</h3>${s.length ? lineChart([{ name: "VN-Index", points: s }], { area: true }) : `<p class="note warn">Chưa có dữ liệu VN-Index. Job <code>python -m trading_channels.market.macro</code> trong GitHub Actions tải VN-Index chính thức của HOSE (qua vnstock), trang sẽ tự hiện sau lần chạy đầu.</p>`}</div>
   <div class="card"><h3>Ngành trong phiên</h3><table class="tbl"><tbody>${sec}</tbody></table><p class="meta">Bình quân theo giá trị giao dịch 20 phiên. Chi tiết ở mục <a href="${link("/co-phieu-vn")}">Cổ phiếu VN</a>.</p></div>
 </div>
 <div class="grid g2" style="margin-top:16px"><div class="card"><h3>Tăng mạnh</h3>${mv(gainers)}</div><div class="card"><h3>Giảm mạnh</h3>${mv(losers)}</div></div>
@@ -347,19 +350,25 @@ function pageMacro() {
 <div class="card">${perfTable(glob.macro, { peak: false })}</div>
 ${planned.length ? `<p class="note">Chưa có: ${planned.map(([k, n]) => `${esc(n)} (${k})`).join(", ")}. Job <code>python -m trading_channels.market.macro</code> trong GitHub Actions tải các chuỗi này từ Yahoo Finance và FRED rồi trang tự hiện.</p>` : ""}
 ${usd ? `<div class="card" style="margin-top:16px"><h3>${esc(usd.name)}</h3>${lineChart([{ name: "USD/VND", points: usd.series, cls: "c3" }], { area: true, fmt: (v) => nf(v, 0) })}<p class="meta">USD/VND tăng làm giá vàng và hàng nhập khẩu quy ra đồng tăng theo, và thường đi cùng áp lực rút vốn ngoại khỏi chứng khoán Việt Nam.</p></div>` : ""}
-<p class="note">Dự báo 3 tháng cho chỉ số Việt Nam, vàng, USD/VND, S&amp;P 500, VIX và Bitcoin, kèm kiểm chứng với thực tế: <a href="${link("/du-bao-vi-mo")}">Dự báo vĩ mô 3 tháng</a>.</p>
+<p class="note">Dự báo 4 tháng cho VN-Index, vàng, USD/VND, S&amp;P 500, VIX và Bitcoin, kèm kiểm chứng với thực tế: <a href="${link("/du-bao-vi-mo")}">Dự báo vĩ mô 4 tháng</a>.</p>
 <h2>Tương quan giữa các tài sản</h2>
 <div class="card scroll">${mat}<p class="meta">${esc(C.note)}</p></div>`;
   return layout({ href: "/vi-mo", section: "market", title: "Vĩ mô và tỷ giá", desc: "USD, lãi suất, lạm phát kỳ vọng, USD/VND, tương quan", body });
 }
 
-// ---------- Dự báo vĩ mô 3 tháng ----------
+// ---------- Dự báo vĩ mô 4 tháng ----------
 // Gọn dữ liệu để nhúng vào trang. Dải dự báo lưu dạng số nguyên so với giá lúc phát hành:
 // phần vạn (giá, VIX) hoặc phần trăm điểm (lãi suất); trang tự giải mã và tự tính lệch, trong vùng hay không.
 const sig = (v) => (v == null || !isFinite(v) ? null : Number(Number(v).toPrecision(5)));
 function slimForecast(m) {
   const enc = (kind, last) => (q) => Math.round(kind === "rate" ? (q - last) * 100 : (q / last - 1) * 10000);
-  const pack = (kind, fc) => ({ issued: fc.issued, last: fc.last, end: fc.path[fc.path.length - 1][0], path: fc.path.map((r) => r.slice(1).map(enc(kind, fc.last))) });
+  const pack = (kind, fc) => {
+    const e = enc(kind, fc.last), b = fc.best;
+    return {
+      issued: fc.issued, last: fc.last, end: fc.path[fc.path.length - 1][0], path: fc.path.map((r) => r.slice(1).map(e)),
+      best: b ? { name: b.name, n: b.n, err: b.err[b.model], path: b.path.map(e) } : null,
+    };
+  };
   return {
     h: m.horizon_trading_days,
     series: m.series.map((s) => ({
@@ -372,65 +381,65 @@ function slimForecast(m) {
 }
 
 function pageForecast() {
-  const T = "Dự báo vĩ mô 3 tháng";
+  const T = "Dự báo vĩ mô 4 tháng";
   if (!mf) return layout({ href: "/du-bao-vi-mo", section: "market", title: T, desc: "", body: `<h1>${T}</h1>${missing("web/data/macro_forecast.json", EXPORT)}` });
   const S = mf.series;
   const dg = (s) => (Math.abs(s.latest.last) >= 1000 ? 0 : Math.abs(s.latest.last) >= 100 ? 1 : 2);
-  const endChg = (s) => {
-    const e = s.latest.path[s.latest.path.length - 1];
-    return s.kind === "rate" ? `${nf(e[3] - s.latest.last, 2)} điểm %` : cpct((e[3] / s.latest.last - 1) * 100, 1);
-  };
+  const endChg = (s, v) => (s.kind === "rate" ? `${nf(v - s.latest.last, 2)} điểm %` : cpct((v / s.latest.last - 1) * 100, 1));
   const sum = S.map((s) => {
     const e = s.latest.path[s.latest.path.length - 1], d = dg(s);
-    return `<tr><td>${esc(s.name)}</td><td class="n">${nf(s.latest.last, d)}</td><td class="n">${nf(e[3], d)}</td><td class="n">${endChg(s)}</td><td class="n">${nf(e[1], d)} – ${nf(e[5], d)}</td><td class="n">${nf((s.latest.prob_up || 0) * 100, 0)}%</td></tr>`;
+    const red = s.latest.best ? s.latest.best.path[s.latest.best.path.length - 1] : e[3];
+    return `<tr><td>${esc(s.name)}</td><td class="n">${nf(s.latest.last, d)}</td><td class="n giam">${nf(red, d)}</td><td class="n">${nf(e[3], d)}</td><td class="n">${endChg(s, red)}</td><td class="n">${nf(e[1], d)} – ${nf(e[5], d)}</td><td class="n">${s.latest.prob_up == null ? "–" : nf(s.latest.prob_up * 100, 0) + "%"}</td></tr>`;
   }).join("");
   const p0 = (x) => (x == null ? "–" : nf(x * 100, 0) + "%");
   const score = S.map((s) => {
     const c = s.score || {};
-    if (!c.n) return `<tr><td>${esc(s.name)}</td><td class="n" colspan="6">chưa có bản nào đủ 3 tháng</td></tr>`;
-    const better = c.mae < c.mae_naive;
+    if (!c.n) return `<tr><td>${esc(s.name)}</td><td class="n" colspan="6">chưa có bản nào đủ 4 tháng</td></tr>`;
     const unit = s.kind === "rate" ? " điểm" : "%";
-    return `<tr><td>${esc(s.name)}</td><td class="n">${c.n}</td><td class="n">${p0(c.cover80_end)}</td><td class="n">${p0(c.cover50_end)}</td><td class="n"><span class="${better ? "up" : "down"}">${nf(c.mae, 1)}${unit}</span> / ${nf(c.mae_naive, 1)}${unit}</td><td class="n">${p0(c.dir_hit)}</td><td class="n">${nf(s.latest.calib, 2)}</td></tr>`;
+    const v = (x) => (x == null ? "–" : `<span class="${x < c.mae_naive ? "up" : "down"}">${nf(x, 1)}${unit}</span>`);
+    return `<tr><td>${esc(s.name)}</td><td class="n">${c.n}</td><td class="n">${p0(c.cover80_end)}</td><td class="n">${p0(c.cover50_end)}</td><td class="n">${v(c.mae_best)} / ${v(c.mae)} / ${nf(c.mae_naive, 1)}${unit}</td><td class="n">${p0(c.dir_hit)}</td><td class="n">${nf(s.latest.calib, 2)}</td></tr>`;
   }).join("");
   const data = JSON.stringify(slimForecast(mf)).replace(/</g, "\\u003c");
   const body = `
 <h1>${T}</h1>
-<p class="lede">Mỗi tháng engine phát hành một bản dự báo cho 63 phiên tới (khoảng 3 tháng), chỉ dùng dữ liệu có tới ngày phát hành. Sau đó đường giá thực tế chạy dần trên dải dự báo để thấy bản đó đúng hay lệch bao nhiêu.</p>
+<p class="lede">Mỗi tháng engine phát hành một bản dự báo cho 84 phiên tới (khoảng 4 tháng), chỉ dùng dữ liệu có tới ngày phát hành. Đường đỏ là dự báo điểm của mô hình có sai số thấp nhất ở các bản trước. Sau đó đường giá thực tế chạy dần trên dải dự báo để thấy bản đó đúng hay lệch bao nhiêu.</p>
+${mf.vnindex_available ? "" : `<p class="note warn">VN-Index chưa có trong dữ liệu nên trang tạm chưa dự báo VN-Index. Job dữ liệu trong GitHub Actions tải VN-Index chính thức của HOSE; sau lần chạy đầu, VN-Index sẽ là chuỗi đầu tiên ở đây.</p>`}
 <p class="meta">Cập nhật ${when(mf.generated_at_utc)} UTC · ${S.length} chuỗi</p>
 <div class="chips" id="fc-chips" role="group" aria-label="Chọn chuỗi">${S.map((s, i) => `<button type="button" class="chip${i ? "" : " active"}" data-key="${esc(s.key)}">${esc(s.name)}</button>`).join("")}</div>
 
-<h2>Dự báo 3 tháng tới</h2>
-<div class="card"><svg class="chart fc" id="fc-now" viewBox="0 0 760 300" role="img" aria-label="Dải dự báo 3 tháng tới"></svg>
-<div class="legend"><span><i></i>Giá đã qua</span><span><i class="d"></i>Trung vị dự báo</span><span><i class="fan50"></i>Vùng 50%</span><span><i class="fan80"></i>Vùng 80%</span></div>
+<h2>Dự báo 4 tháng tới</h2>
+<div class="card"><svg class="chart fc" id="fc-now" viewBox="0 0 760 300" role="img" aria-label="Dải dự báo 4 tháng tới"></svg>
+<div class="legend"><span><i></i>Giá đã qua</span><span><i class="c5"></i>Đường đỏ: dự báo tốt nhất</span><span><i class="d"></i>Trung vị dự báo</span><span><i class="fan50"></i>Vùng 50%</span><span><i class="fan80"></i>Vùng 80%</span></div>
 <p id="fc-now-info" class="fcinfo"></p></div>
 
 <h2>Thực tế chạy dần trên bản dự báo cũ</h2>
 <div class="card">
-<div class="fcctl"><select id="fc-vintage" aria-label="Chọn bản dự báo"></select><button type="button" class="iconbtn" id="fc-play">Chạy</button><input type="range" id="fc-step" min="0" max="63" value="0" aria-label="Phiên"><select id="fc-speed" aria-label="Tốc độ"><option value="160">Chậm</option><option value="70" selected>Vừa</option><option value="25">Nhanh</option></select></div>
+<div class="fcctl"><select id="fc-vintage" aria-label="Chọn bản dự báo"></select><button type="button" class="iconbtn" id="fc-play">Chạy</button><input type="range" id="fc-step" min="0" max="84" value="0" aria-label="Phiên"><select id="fc-speed" aria-label="Tốc độ"><option value="160">Chậm</option><option value="70" selected>Vừa</option><option value="25">Nhanh</option></select></div>
 <svg class="chart fc" id="fc-run" viewBox="0 0 760 300" role="img" aria-label="Thực tế so với dự báo"></svg>
-<div class="legend"><span><i></i>Giá trước ngày phát hành</span><span><i class="c4"></i>Thực tế sau phát hành</span><span><i class="d"></i>Trung vị dự báo</span><span><i class="fan80"></i>Vùng 80%</span></div>
+<div class="legend"><span><i></i>Giá trước ngày phát hành</span><span><i class="c4"></i>Thực tế sau phát hành</span><span><i class="c5"></i>Đường đỏ</span><span><i class="d"></i>Trung vị dự báo</span><span><i class="fan80"></i>Vùng 80%</span></div>
 <p id="fc-readout" class="fcinfo" aria-live="polite"></p>
 <p class="meta">Chấm ở đầu đường thực tế: <span class="tang">xanh</span> là trong vùng 50%, <span class="tc">vàng</span> là trong vùng 80%, <span class="giam">đỏ</span> là ngoài vùng 80%.</p>
 </div>
 
 <h2>Tóm tắt bản dự báo mới nhất</h2>
-<div class="card scroll"><table class="tbl"><thead><tr><th>Chuỗi</th><th class="n">Hiện tại</th><th class="n">Trung vị sau 3 tháng</th><th class="n">Thay đổi</th><th class="n">Vùng 80%</th><th class="n">Xác suất tăng</th></tr></thead><tbody>${sum}</tbody></table></div>
+<div class="card scroll"><table class="tbl"><thead><tr><th>Chuỗi</th><th class="n">Hiện tại</th><th class="n">Đường đỏ sau 4 tháng</th><th class="n">Trung vị</th><th class="n">Thay đổi theo đường đỏ</th><th class="n">Vùng 80%</th><th class="n">Xác suất tăng</th></tr></thead><tbody>${sum}</tbody></table></div>
 
-<h2>Chấm điểm các bản đã đủ 3 tháng</h2>
-<div class="card scroll"><table class="tbl"><thead><tr><th>Chuỗi</th><th class="n">Số bản</th><th class="n">Cuối kỳ trong vùng 80%</th><th class="n">Trong vùng 50%</th><th class="n">Sai số TB: mô hình / giữ nguyên giá</th><th class="n">Đúng hướng</th><th class="n">Hệ số nới dải</th></tr></thead><tbody>${score}</tbody></table>
-<p class="meta">Vùng 80% đúng chuẩn thì khoảng 80% số bản có giá cuối kỳ nằm trong. Sai số TB màu xanh khi trung vị dự báo gần thực tế hơn cách “giữ nguyên giá hôm phát hành”. Hệ số nới dải là mức engine tự nới rộng dải sau khi so với các bản trước đó.</p></div>
+<h2>Chấm điểm các bản đã đủ 4 tháng</h2>
+<div class="card scroll"><table class="tbl"><thead><tr><th>Chuỗi</th><th class="n">Số bản</th><th class="n">Cuối kỳ trong vùng 80%</th><th class="n">Trong vùng 50%</th><th class="n">Sai số cuối kỳ: đường đỏ / trung vị / giữ nguyên giá</th><th class="n">Đúng hướng</th><th class="n">Hệ số nới dải</th></tr></thead><tbody>${score}</tbody></table>
+<p class="meta">Vùng 80% đúng chuẩn thì khoảng 80% số bản có giá cuối kỳ nằm trong. Sai số cuối kỳ là độ lệch bình quân giữa dự báo và giá thực tế sau 4 tháng; số màu xanh là thấp hơn cách “giữ nguyên giá hôm phát hành”. Hệ số nới dải là mức engine tự nới rộng dải sau khi so với các bản trước đó.</p></div>
 
 <h2>Cách engine dự báo</h2>
 <div class="card"><ul>
-<li>Giá (chỉ số, vàng, tỷ giá, cổ phiếu, Bitcoin): đi ngẫu nhiên theo log với xu hướng bằng một nửa mức tăng bình quân 5 năm. Độ rộng dải lấy từ phân phối thay đổi 1 đến 63 phiên trong 5 năm, co giãn theo biến động gần đây.</li>
-<li>Lãi suất: cộng dồn thay đổi, không giả định xu hướng. VIX: quay dần về mức trung bình 5 năm. Bitcoin giao dịch cả cuối tuần nên tính 91 ngày lịch thay cho 63 phiên.</li>
+<li>Giá (chỉ số, vàng, tỷ giá, cổ phiếu, Bitcoin): đi ngẫu nhiên theo log với xu hướng bằng một nửa mức tăng bình quân 5 năm. Độ rộng dải lấy từ phân phối thay đổi 1 đến 84 phiên trong 5 năm, co giãn theo biến động gần đây.</li>
+<li>Lãi suất: cộng dồn thay đổi, không giả định xu hướng. VIX: quay dần về mức trung bình 5 năm. Bitcoin giao dịch cả cuối tuần nên tính 122 ngày lịch thay cho 84 phiên.</li>
+<li>Đường đỏ: mỗi lần phát hành, engine so 4 mô hình đơn giản (giữ nguyên giá, trung vị của dải, động lượng 6 tháng, quay về SMA200) trên tối đa 24 bản gần nhất đã đủ 4 tháng, rồi lấy mô hình có sai số bình quân thấp nhất. Mô hình được chọn có thể đổi theo thời gian và không phải lúc nào cũng thắng.</li>
 <li>Hiệu chỉnh: nếu các bản trước có quá ít lần giá cuối kỳ nằm trong vùng 80%, engine nới dải cho bản sau, chỉ dùng các bản đã xong trước ngày phát hành.</li>
 <li>Bản “phát hành thật” được đóng băng trong <code>data/forecasts/ledger.json</code> và không tính lại. Các bản trước tháng 12/2026 là “dựng lại” theo đúng quy tắc trên bằng dữ liệu tới từng ngày phát hành.</li>
 </ul></div>
-<p class="note">Kết quả cho thấy trung vị dự báo chỉ nhỉnh hơn cách giữ nguyên giá một chút ở hầu hết chuỗi; giá trị chính của engine là dải rủi ro đã kiểm chứng, không phải điểm giá. Chỉ số Việt Nam ở đây là chỉ số đại diện tính từ rổ 30 mã, không phải VN-Index chính thức. Vàng dùng quỹ GLD cho tới khi job GitHub Actions tải được XAUUSD ngày.</p>
+<p class="note">Dự báo điểm sau 4 tháng chỉ nhỉnh hơn cách giữ nguyên giá một chút ở phần lớn chuỗi, kể cả đường đỏ; phần đáng tin nhất của engine là dải rủi ro đã kiểm chứng. Vàng dùng quỹ GLD cho tới khi job GitHub Actions tải được XAUUSD ngày.</p>
 <script type="application/json" id="fc-data">${data}</script>
 <script src="${asset("forecast.js")}" defer></script>`;
-  return layout({ href: "/du-bao-vi-mo", section: "market", title: T, desc: "Dự báo 3 tháng cho chỉ số Việt Nam, vàng, tỷ giá, S&P 500, VIX, Bitcoin và kiểm chứng với thực tế", body });
+  return layout({ href: "/du-bao-vi-mo", section: "market", title: T, desc: "Dự báo 4 tháng cho VN-Index, vàng, tỷ giá, S&P 500, VIX, Bitcoin và kiểm chứng với thực tế", body });
 }
 
 // ---------- Tin tức ----------
@@ -447,6 +456,46 @@ function pageNews() {
 <div class="grid g2">${topics.map(([t, v]) => `<div class="card"><h3>${esc(t)} <span class="dim">(${v.length})</span></h3><ul class="news">${v.slice(0, 8).map((n) => newsItem(n, { topics: false })).join("")}</ul></div>`).join("")}</div>
 <p class="note">Tiêu đề và đường dẫn là của nguồn gốc; điểm quan trọng và nhãn tích cực, tiêu cực là ước lượng tự động theo từ khoá, chỉ để sắp xếp.</p>`;
   return layout({ href: "/tin-tuc", section: "news", title: "Tin tức", desc: "Tin đáng chú ý về vàng, chứng khoán Việt Nam, Fed và vĩ mô", body });
+}
+
+// ---------- Tin tức: chỉ báo nổi trên X ----------
+const INDICATORS_TRACKED = ["RSI", "MACD", "EMA/SMA", "Fibonacci", "Bollinger Bands", "Ichimoku", "VWAP", "Stochastic", "Phân kỳ", "Hỗ trợ, kháng cự", "ADX", "ATR", "Supertrend", "Volume, OBV", "Elliott Wave", "Pivot points"];
+function pageXIndicators() {
+  const T = "Chỉ báo nổi trên X";
+  const head = `<h1>Chỉ báo kỹ thuật nổi bật trên X</h1>
+<p class="lede">Mỗi ngày đọc bài đăng trên X về vàng, chứng khoán Việt Nam và chứng khoán Mỹ, đếm chỉ báo nào được nhắc tới và được tương tác (thích, đăng lại, trả lời, trích dẫn) nhiều nhất.</p>`;
+  if (!xi || !xi.available) {
+    const days = xi && xi.history ? Object.keys(xi.history).length : 0;
+    const body = `${head}
+<div class="note warn">Chưa bật. ${esc(xi ? xi.reason : "Chưa có web/data/x_indicators.json.")}${days ? ` Đang hiện lịch sử ${days} ngày đã lưu.` : ""}</div>
+<h2>Cách bật</h2>
+<div class="card"><ol class="steps">
+<li>Tạo app trên developer.x.com, lấy Bearer Token và nạp tiền dùng API (X tính theo từng bài đọc, khoảng 0,005 USD mỗi bài).</li>
+<li>Trong repo trên GitHub: Settings, Secrets and variables, Actions, thêm secret <code>X_BEARER_TOKEN</code>.</li>
+<li>Tuỳ chọn: thêm biến <code>X_MAX_POSTS</code> để giới hạn số bài mỗi ngày. Mặc định 100 bài, khoảng 0,5 USD mỗi ngày, chừng 15 USD mỗi tháng.</li>
+<li>Workflow “Chỉ báo nổi bật trên X” chạy 8:30 sáng mỗi ngày và cập nhật trang này.</li>
+</ol></div>
+<h2>Đang theo dõi</h2>
+<div class="card"><p>${INDICATORS_TRACKED.map((x) => `<span class="pill">${esc(x)}</span>`).join(" ")}</p><p class="meta">Thị trường: ${esc((xi ? xi.markets : ["Vàng", "Chứng khoán VN", "Chứng khoán Mỹ"]).join(", "))}. Chỉ đọc qua X API chính thức; điều khoản của X không cho cào trang khi không đăng nhập.</p></div>`;
+    return layout({ href: "/chi-bao-x", section: "news", title: T, desc: "Chỉ báo kỹ thuật được nhắc và tương tác nhiều nhất trên X mỗi ngày", body });
+  }
+  const R = xi.ranking || [];
+  const maxE = Math.max(1, ...R.map((r) => r.engagement));
+  const hist = xi.history || {};
+  const dates = Object.keys(hist).sort().slice(-30);
+  const trend = (k) => spark(dates.map((d) => (hist[d][k] ? hist[d][k].engagement : 0)));
+  const rows = R.map((r, i) => `<tr><td class="n">${i + 1}</td><td><b>${esc(r.indicator)}</b></td><td class="n">${nf(r.posts)}</td><td style="width:30%"><div class="bar"><i style="width:${Math.max(2, (r.engagement / maxE) * 100).toFixed(1)}%;background:var(--tang)"></i></div></td><td class="n">${nf(r.engagement)}</td><td>${esc(Object.keys(r.markets).join(", "))}</td><td>${dates.length > 1 ? trend(r.indicator) : ""}</td></tr>`).join("");
+  const post = (p) => `<li><span class="meta">${p.handle ? "@" + esc(p.handle) : "ẩn danh"} · ${esc(p.market)} · ${nf(p.engagement)} tương tác</span><br>${esc(p.text)}${safeUrl(p.url) ? ` <a href="${esc(p.url)}" rel="noopener nofollow" target="_blank">Xem trên X</a>` : ""}</li>`;
+  const tops = R.slice(0, 5).map((r) => `<div class="card"><h3>${esc(r.indicator)}</h3><ul class="news">${r.top_posts.map(post).join("")}</ul></div>`).join("");
+  const body = `${head}
+<p class="meta">Cập nhật ${when(xi.generated_at_utc)} UTC · đọc ${nf(xi.posts_read)} bài · ${dates.length} ngày lịch sử</p>
+<h2>Xếp hạng hôm nay</h2>
+<div class="card scroll"><table class="tbl"><thead><tr><th class="n">#</th><th>Chỉ báo</th><th class="n">Số bài</th><th>Tương tác</th><th class="n"></th><th>Thị trường</th><th>30 ngày</th></tr></thead><tbody>${rows}</tbody></table>
+<p class="meta">Tương tác = thích + 2 × đăng lại + trả lời + trích dẫn. Một bài nhắc nhiều chỉ báo thì được tính cho mỗi chỉ báo.</p></div>
+<h2>Bài được tương tác nhiều nhất</h2>
+<div class="grid g2">${tops}</div>
+<p class="note">Bài đăng là ý kiến của người viết trên X, không phải tín hiệu đã kiểm chứng. Trang chỉ đo mức độ được bàn tới; muốn biết chỉ báo nào có lợi thế thật, xem các trang backtest.</p>`;
+  return layout({ href: "/chi-bao-x", section: "news", title: T, desc: "Chỉ báo kỹ thuật được nhắc và tương tác nhiều nhất trên X mỗi ngày", body });
 }
 
 // ---------- XAUUSD ----------
@@ -523,7 +572,7 @@ function pageXauForecast() {
   const body = `
 <h1>Dự báo vàng ${f.horizon} phiên tới</h1>
 <p class="lede">Hai cách nhìn: xác suất tăng từ một mô hình đơn giản được kiểm tra walk-forward, và vùng giá dựa trên biến động thực tế. Trang ghi rõ mô hình có hơn đoán ngẫu nhiên hay không.</p>
-<p class="note">Dự báo xa hơn, 3 tháng, có đường thực tế chạy dần để kiểm chứng: <a href="${link("/du-bao-vi-mo")}">Dự báo vĩ mô 3 tháng</a>.</p>
+<p class="note">Dự báo xa hơn, 4 tháng, có đường thực tế chạy dần để kiểm chứng: <a href="${link("/du-bao-vi-mo")}">Dự báo vĩ mô 4 tháng</a>.</p>
 ${srcNote()}
 <div class="grid g4">
   ${kpi("Khả năng tăng ước tính", nf(f.prob_up * 100, 0) + "%", `trong ${f.horizon} phiên tới`)}
@@ -804,6 +853,7 @@ const out = {
   "vi-mo.html": pageMacro(),
   "du-bao-vi-mo.html": pageForecast(),
   "tin-tuc.html": pageNews(),
+  "chi-bao-x.html": pageXIndicators(),
   "chung-khoan-vn.html": pageVN(),
   "xauusd.html": pageXau(),
   "xauusd-yeu-to.html": pageXauFactors(),

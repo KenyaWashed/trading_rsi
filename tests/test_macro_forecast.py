@@ -89,3 +89,22 @@ def test_run_freezes_live_vintage(tmp_path):
     assert ser["vintages"][-1]["origin"] == "phát hành thật"
     assert all("raw" not in v and "raw_path" not in v for v in ser["vintages"])
     assert ser["score"]["n"] >= 1
+    best = ser["latest"]["best"]
+    assert best["model"] in F.POINT_MODELS and len(best["path"]) == F.H_TRADING
+    assert "points" not in ser["latest"]
+
+
+def test_best_model_uses_only_finished_past():
+    s = _walk(n=1700)
+    spec = F.SPECS["SPY"]
+    past = []
+    for d in F.month_starts(s, 40):
+        if s.index[0] > d - pd.DateOffset(years=3):
+            continue
+        past.append(F.calibrated_issue(s, spec, d, past))
+    asof = pd.Timestamp(past[-1]["issued"])
+    a = F.calibrated_issue(s, spec, asof, past[:-1])
+    s2 = s.copy()
+    s2[s2.index > asof] *= 0.5
+    b = F.calibrated_issue(s2, spec, asof, past[:-1])
+    assert a["best"]["model"] == b["best"]["model"] and a["best"]["err"] == b["best"]["err"]

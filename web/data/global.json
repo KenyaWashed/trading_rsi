@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-15T06:15:25+00:00",
+ "generated_at_utc": "2026-12-15T06:31:02+00:00",
  "world": {
   "Chỉ số và ETF": [
    {
@@ -21116,8 +21116,7 @@
    "GLD",
    "SLV",
    "BTC",
-   "VIX",
-   "VN*"
+   "VIX"
   ],
   "matrix": [
    [
@@ -21126,8 +21125,7 @@
     0.41,
     0.44,
     0.45,
-    -0.85,
-    0.08
+    -0.85
    ],
    [
     0.82,
@@ -21135,8 +21133,7 @@
     0.48,
     0.51,
     0.34,
-    -0.7,
-    0.08
+    -0.7
    ],
    [
     0.41,
@@ -21144,8 +21141,7 @@
     1.0,
     0.85,
     0.27,
-    -0.31,
-    0.12
+    -0.31
    ],
    [
     0.44,
@@ -21153,8 +21149,7 @@
     0.85,
     1.0,
     0.31,
-    -0.34,
-    0.05
+    -0.34
    ],
    [
     0.45,
@@ -21162,8 +21157,7 @@
     0.27,
     0.31,
     1.0,
-    -0.38,
-    0.02
+    -0.38
    ],
    [
     -0.85,
@@ -21171,20 +21165,10 @@
     -0.31,
     -0.34,
     -0.38,
-    1.0,
-    -0.03
-   ],
-   [
-    0.08,
-    0.08,
-    0.12,
-    0.05,
-    0.02,
-    -0.03,
     1.0
    ]
   ],
-  "note": "Tương quan lợi nhuận ngày trong 1 năm. VN* là chỉ số đại diện của repo. Giờ giao dịch lệch nhau nên tương quan cùng ngày giữa Việt Nam và Mỹ bị thấp đi."
+  "note": "Tương quan lợi nhuận ngày trong 1 năm. Giờ giao dịch lệch nhau nên tương quan cùng ngày giữa Việt Nam và Mỹ bị thấp đi. VN-Index sẽ có mặt sau khi job dữ liệu tải được chỉ số chính thức."
  },
  "macro_available": []
 }
