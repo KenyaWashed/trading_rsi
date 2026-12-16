@@ -1,5 +1,5 @@
 {
-  "fetched_at_utc": "2026-12-16T04:02:39.895909+00:00",
+  "fetched_at_utc": "2026-12-16T04:08:50.067735+00:00",
   "headlines_count": 30,
   "global_msci_spy_sentiment": -0.0527,
   "vietnam_macro_sentiment": -0.056,
@@ -111,9 +111,9 @@
     {
       "source": "Google_MSCI_SPY_News",
       "scope": "GLOBAL",
-      "title": "S&P 500 Today: What Investors Need to Know as the Stock Market Opens - 24/7 Wall St.",
-      "published": "Tue, 15 Dec 2026 14:36:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQczA4RnJtcDY4YklWQjZGcFphS1ZHMTdRWDdnT1ZRRGhSSEhwRDZTaDBQM2F5ZzVwdE5vQjFZYy15LXNXY0g4dnE4b2tCYlotU2xIZTB6MU94cEc5d3A5SGNXa1R3cUphY0hnSndQd1ZuVmtGekcwUkczSXJLS0htTmNVak13WVFMSnI3OGE5QlF1REVZdTM3QXJWQXBkVF9KcHBqOU9UWGhGVXN1N29N?oc=5",
+      "title": "Longest Negative Market Signal Since 2018: How The Fed Will Unlock The Next Big Breakout - Seeking Alpha",
+      "published": "Tue, 15 Dec 2026 20:34:17 GMT",
+      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNSEtXS1lFTzVZaElGQXotMzNOZGwydTRIZmVYWDQ2VWhFVjdIOFFyeHlja1lOWmpSeTdRaTJ1MjJaa21vMnFRZENEa0wtMUhRbGdtYVZ5NGlxZGozNmZhc2h6VjE0d3V5ak43S0ozdS1raGVTNm13NnN6UUhiOG5TM212c2MxcUhZdWJTTkt4UEx6N0RYdk9QWjRPeFlkbjNidndQSGthblVKMjZPeW5ta2JrVXh0aWoxX2w1cQ?oc=5",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
@@ -121,9 +121,9 @@
     {
       "source": "Google_MSCI_SPY_News",
       "scope": "GLOBAL",
-      "title": "Longest Negative Market Signal Since 2018: How The Fed Will Unlock The Next Big Breakout - Seeking Alpha",
-      "published": "Tue, 15 Dec 2026 20:34:17 GMT",
-      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNSEtXS1lFTzVZaElGQXotMzNOZGwydTRIZmVYWDQ2VWhFVjdIOFFyeHlja1lOWmpSeTdRaTJ1MjJaa21vMnFRZENEa0wtMUhRbGdtYVZ5NGlxZGozNmZhc2h6VjE0d3V5ak43S0ozdS1raGVTNm13NnN6UUhiOG5TM212c2MxcUhZdWJTTkt4UEx6N0RYdk9QWjRPeFlkbjNidndQSGthblVKMjZPeW5ta2JrVXh0aWoxX2w1cQ?oc=5",
+      "title": "S&P 500 Today: What Investors Need to Know as the Stock Market Opens - 24/7 Wall St.",
+      "published": "Tue, 15 Dec 2026 14:36:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQczA4RnJtcDY4YklWQjZGcFphS1ZHMTdRWDdnT1ZRRGhSSEhwRDZTaDBQM2F5ZzVwdE5vQjFZYy15LXNXY0g4dnE4b2tCYlotU2xIZTB6MU94cEc5d3A5SGNXa1R3cUphY0hnSndQd1ZuVmtGekcwUkczSXJLS0htTmNVak13WVFMSnI3OGE5QlF1REVZdTM3QXJWQXBkVF9KcHBqOU9UWGhGVXN1N29N?oc=5",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false

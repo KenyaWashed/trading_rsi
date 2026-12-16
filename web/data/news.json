@@ -1,32 +1,41 @@
 {
- "generated_at_utc": "2026-12-16T04:02:55+00:00",
+ "generated_at_utc": "2026-12-16T04:09:06+00:00",
  "count": 120,
  "notable": [
   {
-   "title": "Gold, Silver Rate Today Highlights: Gold holds steady as investors await US inflation data for fresh Fed rate cues - The Times of India",
-   "link": "https://news.google.com/rss/articles/CBMi7AJBVV95cUxNVHRMbkVqSy1QTWoxeTdLanBuTkg0S2tBQ2ZuY1dUQ3kzaV9pRFBmQkp3blVadmlrRmZnVFhZYXFCSnhZUk5GZVRmc01vMUxNT3JsR1lTdTMzc2V0YlBRc1Jib1dSU3lJSXlEZkluRlhDVFBfSFlZMUZuTVJQRmFnWjlUdWxyYm1uQ2JBUV9jMWl4VWI3WkEtdDFSTmhaV2czN0V5MkFEX2xKSmZoUi1TMEdqcTRIS2NwdnVXLURPdzRUVVdfQXR2WlBpQ2hKYWtrQ0tnYkFfUjQ5MkdrMzYxRkVRZl93SDRYMVZpZXo5b0xwRXQwNnVfQ01KM2FQOXFHbFhKSWd2SXNUZDFvVkI5VldaNXFtUlg2dFZnY2ZRSFRQd0cwTXpJNmZlOVd1Umk1eG8yaGdkWlZMSkJYeEM4cndtbjE0YURuRGNBM3A3SG9jcWloNnpyZEJ3c3l6MnV4LVhhaTAwdFhUM2RI0gHyAkFVX3lxTE85U2lFMWtvWUIwOVF6NUZuTzRyTnlNdzA2UkxUMnZINlFiOGdyVE1UdjV6ZklFVWxLMXJZZ1U0YU9IdkRueXktZDVFRzd6SG0wNG5LN1dMa1BfVzBFcW5iazF6U3BaVV9lUW1wNko1T21EQ0RGSE93MXB5dGVpUl92Vk1PZW5ReVpVMHhEQndzQnZfejEtdERNcmpoQUJscHhTVG9Jam91Wll1c0lZLWJiRjI3dVVyeF95UzZBbnRjRG03a1hVeFZzNVBlZXF3ZHBDM3F0UXVtMnlwaC1CdjhnR3Q1ME4zanRQVm5SYnh6SlM0NE9ncDR2MzhoWHZnWWsyZXAtZWZBVHU5akRJS25qTHl1cGZNZnBuanNjc0I1R2Q2S0FZSkFMVGhxb0hLaERGY2pVRmdESXdEaldRNnlNNkJUN0YtVktuVS1TNHFsWEdkT0lSeG5zOHFYRUFEVnBzV2JIOUFHcWpKeHMtRDFFVmc?oc=5",
-   "source": "The Times of India",
-   "feed": "Google News: gold price",
-   "published_utc": "2026-12-15T15:30+00:00",
+   "title": "The Federal Reserve Keeps Hiking Interest Rates: Will It Crash the Stock Market? - The Motley Fool",
+   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNREljX28yQmFUMDB1Nm9ydzZ6QmF5enVTcExKeS1mWjM5ZTRETmlSX3RZUDNkRlBmSEFVN3ZxR2llbHZ1SkZnRExvX2lXQms4Wi1pSkFVSW5xWkpZVnZvV1BLQ29VUW1wUEl5MG1mX2xMcWNVUHctdS05eGxRWVE0R05RNXQ1TDl2LU9PZ3BqZmlWR3ZzVU5zTXBtcGRHZ3pucnl4Z3EwSXRjb3RHLXBrS2NfV0tvaG94ZW9ZWUpn?oc=5",
+   "source": "The Motley Fool",
+   "feed": "Google News: Fed",
+   "published_utc": "2026-12-16T01:00+00:00",
    "topics": [
-    "Vàng",
     "Fed và vĩ mô"
    ],
-   "score": 3.85,
+   "score": 5.619,
+   "tone": -1
+  },
+  {
+   "title": "Fed’s Williams Sees Longer Inflation Fight, More Rate Hikes Ahead - Barron's",
+   "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQRGtFQldMeTA1b28tNHVPTE1nT0U4aVBXYi1lQ2FHS01rU0VBZTlBSWV0c3FOc2s3bEZLNURJNkZRQU5NQlZrYWRldjRNRmxBUEtGZDJnTVN1al9JTGRwZ0xFNnNPeTVycWFpUTgtSnMxZHNLem1YdFg1V1FqWTE0dVBSUnBVZw?oc=5",
+   "source": "Barron's",
+   "feed": "Google News: Fed",
+   "published_utc": "2026-12-15T21:41+00:00",
+   "topics": [
+    "Fed và vĩ mô"
+   ],
+   "score": 3.496,
    "tone": 0
   },
   {
-   "title": "Crypto Prices Today, Dec. 15: Bitcoin Slides Toward $45,000 as Sticky Inflation Fuels Rate Hike Fears and a Stronger Dollar - Nasdaq",
-   "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPLThaaHhDUDZaLVIwX1BlWmdwNDdwMUJmZVJGSmk1Umx5SzBEQVhKNk83OUtDYzZENVBVNG13ckl3SE4wYnJ6ZERNZW9fS2FBNEk3cFlrMHBrU0VqWVZRUTlvV0tHeFh2UUhabDIxZkkzQTdNOFhsZXF2NzRLbXVUOEFpbDlqZW9BTXA0bjhUS29iUllSUkRaNXVqQU0xeXZjeU5pN002WXE0WGhHdlF5TzJZSHl6ZWVJYkN3?oc=5",
-   "source": "Nasdaq",
-   "feed": "Google News: bitcoin",
-   "published_utc": "2026-12-15T22:02+00:00",
+   "title": "Fed’s Williams Says More Tightening Needed to Curb Inflation - Bloomberg",
+   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQOWxZTzJlU2FPcGRmTkN4UExKTjZhR1BZYk5sUkljNWtGMll3b0U3cmVrd3BFUkh2aWJzWFlNd0tqdmU0UjNvUGdGOFVzVlpTSVg1QjJxcUU1a2VKZVVXWjJfM0E5M3VlN0MxdDJEWS0zSlVhSUtWTmY5TmhqVWt2ZDZ2alhiaE5XMGo4cDh3SjY3TVp4TjF4N19tY2w0Rmw1eEJvYlBIWnlXTWYzUzNWdA?oc=5",
+   "source": "Bloomberg",
+   "feed": "Google News: Fed",
+   "published_utc": "2026-12-15T20:00+00:00",
    "topics": [
-    "Fed và vĩ mô",
-    "Tiền số",
-    "Địa chính trị"
+    "Fed và vĩ mô"
    ],
-   "score": 3.529,
+   "score": 3.375,
    "tone": 0
   },
   {
@@ -39,84 +48,44 @@
     "Vàng",
     "Fed và vĩ mô"
    ],
-   "score": 3.242,
+   "score": 3.235,
    "tone": -1
   },
   {
-   "title": "Gold steadies as traders weigh lower oil prices, potential Fed rate hikes - Crypto Briefing",
-   "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPTFhMWjR3dXlESUZQVWdyaFRqXzVWT3dTd3RKWU9mZjUxbUkyWG1FajNjQmJTdjNmUmctb2lRMHdMazkxZE1CLUhGbTc5c29KeG9lVFdBRG9fYVlfWVoySWNra3NHYm1zT3NqNmNrREhmTWt2cjZYUXZlNlltaGlHVHYtRDJZa0hLSU9CMmZEMWFZZVVLd0FGQ0dvc0xpWm00SXc?oc=5",
-   "source": "Crypto Briefing",
-   "feed": "Google News: gold price",
-   "published_utc": "2026-12-16T03:47+00:00",
+   "title": "Hotter-than-expected wholesale inflation keeps Fed rate hike in play for January - Yahoo Finance",
+   "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQTjJyUGR3S3RXQ1VmaDByenVwelpMeERBQ1lEMnA5TWlzZGdqWWYybHgwX2xtUHlWa2I2ZWxnc1p5T2ZvVWJWM2xuUE9DYy1Nb0FqcTk2MjdQZlRGdkdyNUJjYWZPTDRwTmxOSHBKV3dLZ1kyT192N2pRQ25UX0dmdnUyeTAwX0FjZFFRckpXZWVTclBwWllhbFVxejgyOV9BRHBKNF8zbWtFUUhORE9Eb01Mb2RmUWNsM0U4ZzZBUWJvZHJGdTlYTHFJT1kzdWJqODROal8zVXNUWkND?oc=5",
+   "source": "Yahoo Finance",
+   "feed": "Google News: Fed",
+   "published_utc": "2026-12-15T14:34+00:00",
    "topics": [
-    "Vàng",
-    "Fed và vĩ mô",
-    "Tiền số"
+    "Fed và vĩ mô"
    ],
-   "score": 2.983,
+   "score": 3.014,
    "tone": 0
   },
   {
-   "title": "Gold Slips as Fed Rate-Hike Bets, Firm Dollar Weigh on Bullion - BigGo Finance",
-   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1jcjRzSXpsMDBWeGhhbGpQYW5WZ19vSGtEZHlRbDQwdXBTS1I2RlBaeGQ1ZHRiM1BUcUVjNGU2TU1CTHkxZzk1MDdRQmgwZU5hMXFuWEo2OU1tOFBCdVE4M1BWVmVLZnE4U1dkeDRIR3hqeWZJUVE?oc=5",
-   "source": "BigGo Finance",
-   "feed": "Google News: gold price",
-   "published_utc": "2026-12-16T02:25+00:00",
+   "title": "Gold slips on Fed rate-hike bets - CNBC",
+   "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOS2JRZ01NNWFxRXBwSEI2TU5Pc3E1UTJMQk9aSWs5UmJzOHp1U1lqMlN3Uk9walVBeHgybFg1MGdxYl9VczhxUWtaOFVqckc0YnpWbDhlZnZ6dUZTUzktZWNpMXZZRURFT0Y5Q0loMENRM1RMbnE1QkRmRjQ0U2d6SU9B0gGHAUFVX3lxTE9TTmt5dFFxaDd2SS0zWXBfVTJrRi1iMFU5azVkM1pRbnEwcjFuVzdwYVdOYmFVTjVtZmZoeXU5WThjNEJFb3VxY29WSHJsU25Kam1yRVB1YWo1WTlMZS13VFQ0N2hzNUdJNWVMWE1JaGZnMUJJcVBpWlJPQW9mcVpIT0RldGs4OA?oc=5",
+   "source": "CNBC",
+   "feed": "Google News: Fed",
+   "published_utc": "2026-12-16T03:48+00:00",
    "topics": [
     "Vàng",
     "Fed và vĩ mô"
    ],
-   "score": 2.9,
+   "score": 2.978,
    "tone": 0
   },
   {
-   "title": "Gold eases on prospects of further Fed rate hikes - The Economic Times",
-   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNU1p0RENsNXZYWGR0eU5QR1BfUW44WjRPemVXQTZibFJBS2FEQnNzS2hmSEY5ZmluODZkV0F2ekctSGtlOUFWOF9Qd1Z6dUdVYmtXVGJmVkZIRk5Gbi15T2h1RFN4cHBEUDh6dDZmc2sxZEw1RlhzaWpGMGZXc1VTVTlUbzlfa3h4Zy1VbmtKNC04TFZ4em1IVFRmNjZ1STJwRU1yYjZkX2xkQlVqQlJmTdIBtgFBVV95cUxPSDNMU0plZVk2VEt1Ml9LM3lyU19uWnhOdS1icV9fdTI3NGY0WjQyZGh1VXV5R20teG9Ga2loVEVSVFBvcW9rbWtSNkxIOUVoajB3X3NON2xQQ20zaHhKQzVqZUN0UUQ2TDB6YzJhT1BHdlFORXA5Z1FvRk16WmxQQ29lSUtqaHdBQUJaN1hSODJkU2k2NHFDbEhITUsxRkZpZGtQNDJXcDVsakFRLTlzN2NfY19BZw?oc=5",
-   "source": "The Economic Times",
-   "feed": "Google News: gold price",
-   "published_utc": "2026-12-16T02:02+00:00",
-   "topics": [
-    "Vàng",
-    "Fed và vĩ mô"
-   ],
-   "score": 2.877,
-   "tone": 0
-  },
-  {
-   "title": "Gold rebounds above $3,700 despite Fed hike bets - FXStreet",
-   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNWEhzbFFjdmJaZmVjaFJjdldIS1hpcjBTbllfdFhubHFXTHR5WGhhYVlyTTZvMWFoUUlLMnJGX0g2R0NuWmhzcjJTTWZXVElkSklfSHBMYm9FMlY4US13ZV9lT01QWlZEUW1ieUZMb3l5Xzg0VFJMbjd5czlaNmVwMzRDdW1tdU8xVDkxd2FQU3M4NmFl?oc=5",
-   "source": "FXStreet",
-   "feed": "Google News: gold price",
-   "published_utc": "2026-12-15T23:28+00:00",
-   "topics": [
-    "Vàng",
-    "Fed và vĩ mô"
-   ],
-   "score": 2.727,
-   "tone": 1
-  },
-  {
-   "title": "Giá vàng hôm nay 16/12/2026: SJC đi ngang ở mức 131,5 -... - Báo Lâm Đồng",
-   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOTW1peHQwdEFHbFcxVUZpZUs3Yzh0dXJhUnZ4OElGZHl2R2VnNGExSlVZelhVQ0QwYzlMbjVfVE8xcE5VcmUwa1Z5Q2M0RkMzcTd0YUNkaXNsU1AxOEttaFlXRE40Nng3eUhhZVJpaTZLeXpIbEJ0YlgzSUlZZnRndW5QUWp1djZlbEkwLTVNakUwcVJmczBTR0xsRFRjQ3oteDVjX09YVQ?oc=5",
-   "source": "Báo Lâm Đồng",
+   "title": "Giá vàng hôm nay 16/12/2026: SJC đi ngang ở mức 131,5 - 135,5 triệu đồng/lượng - Báo Đà Nẵng",
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOS1BCai05UzV2Z3VOWHBsakFHYkZtdXVrU3lqejVvU2lpLUNGQV9fV3N5SjVwNkt1c05ZTS1YTXBESWxrUkNXdHVlM2hDYmRrYVVnT1BMbHJKTE9OUmw0OUpNRkhXTGNUc3YtX1NNd1FsUHlWd0ZibjgwUENHQ29uczF2QWVnVC1vXzFLbnEzZHhBLWQ1XzZ4anFoRHVKejlUSFFucmZzYw?oc=5",
+   "source": "Báo Đà Nẵng",
    "feed": "Google News: giá vàng",
    "published_utc": "2026-12-16T03:31+00:00",
    "topics": [
     "Vàng"
    ],
-   "score": 1.978,
-   "tone": 0
-  },
-  {
-   "title": "Cập nhật giá vàng sáng nay 16/12/2026: SJC, nhẫn trơn 9999 DOJI BTMC Phú Quý thứ Tư - Báo Lâm Đồng",
-   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxORkpheDdGbC1JRlpLLW9wMXpuTC1PVUtVcGtSX19rUFBLN3YxUmhQRnhvNklVSGF4TU12TEpDUVFIQTFtSF95UV8xNDZCejB2Y1hPX3lnbmNaTXlaOTBvQUUxZ1B6RlpfT0N3WVQ5SzlMeE9PUnJhN2trdEstZVZSZlVJZURJR0l4THNQYVBXY3ZYTjFKRzB5dG5HVXYxVmlJNTdraXhUSUx2Z0ZuRS1fS1ZUYW9mdw?oc=5",
-   "source": "Báo Lâm Đồng",
-   "feed": "Google News: giá vàng",
-   "published_utc": "2026-12-16T03:10+00:00",
-   "topics": [
-    "Vàng"
-   ],
-   "score": 1.964,
+   "score": 1.974,
    "tone": 0
   },
   {
@@ -128,36 +97,71 @@
    "topics": [
     "Vàng"
    ],
-   "score": 1.947,
+   "score": 1.942,
+   "tone": -1
+  },
+  {
+   "title": "Giá vàng hôm nay 16/12: Vàng miếng SJC giữ giá, vàng thế giới phục hồi - Góc nhìn pháp lý",
+   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQcXpQdFNkZjdJQUxvMlgwdGFSTDNnc09VV3c1UHFOSVNHVXBINENqaFdDeW5XYVB4Z204MnZhQXVQYUFWU2tVQkZ0RkI1SmUybTVXMjBpRDRyeWF5OHFBa3F4d3oyZndOWWxDTTVVZVdHdjF1Rm1rQlF1ZVM0VlhBZDViMmNTZmI2OFM3V3JLNWNENGVsUjNPX0ZwRnZXMjNNYi1MWk43aDd5dXJkQXJSNmE3UGxrUQ?oc=5",
+   "source": "Góc nhìn pháp lý",
+   "feed": "Google News: giá vàng",
+   "published_utc": "2026-12-16T02:38+00:00",
+   "topics": [
+    "Vàng"
+   ],
+   "score": 1.938,
+   "tone": 0
+  },
+  {
+   "title": "Bitcoin ETFs Keep $50 Billion in Net Inflows Despite 65% Crash",
+   "link": "https://beincrypto.com/bitcoin-etf-inflows-survive-price-crash/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
+   "source": "Yahoo_Macro_SPY_MSCI",
+   "feed": "pipeline v8.2",
+   "published_utc": "2026-12-16T01:13+00:00",
+   "topics": [
+    "Tiền số"
+   ],
+   "score": 1.881,
    "tone": -1
   }
  ],
  "by_topic": {
   "Vàng": [
    {
-    "title": "Gold steadies as traders weigh lower oil prices, potential Fed rate hikes - Crypto Briefing",
-    "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPTFhMWjR3dXlESUZQVWdyaFRqXzVWT3dTd3RKWU9mZjUxbUkyWG1FajNjQmJTdjNmUmctb2lRMHdMazkxZE1CLUhGbTc5c29KeG9lVFdBRG9fYVlfWVoySWNra3NHYm1zT3NqNmNrREhmTWt2cjZYUXZlNlltaGlHVHYtRDJZa0hLSU9CMmZEMWFZZVVLd0FGQ0dvc0xpWm00SXc?oc=5",
-    "source": "Crypto Briefing",
-    "feed": "Google News: gold price",
-    "published_utc": "2026-12-16T03:47+00:00",
+    "title": "Nhìn lại cú sụt mạnh của giá vàng 6 tháng qua - Laodong.vn",
+    "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQc2p1S3JFSWp0dm1fa3NCaUtJWnc5QS1ubDJFUmVlSG5uYjhTdzlfTEtRdjFsbGtuZk9oUFRmb0t1ejdsSXJibzRVS1A5MTdFelpLWDJQN2tyQ001a0ZDMmstWVZ3MUN4cElhUTRITjFNV3cwTnZGY0FQdVNaQy1YT2VVRzZsbTJheFNQaXZTMkNRbEZsNXc?oc=5",
+    "source": "Laodong.vn",
+    "feed": "Google News: giá vàng",
+    "published_utc": "2026-12-16T03:57+00:00",
     "topics": [
-     "Vàng",
-     "Fed và vĩ mô",
-     "Tiền số"
+     "Vàng"
     ],
-    "score": 2.983,
+    "score": 0.996,
     "tone": 0
    },
    {
-    "title": "Giá vàng hôm nay 16/12/2026: SJC đi ngang ở mức 131,5 -... - Báo Lâm Đồng",
-    "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOTW1peHQwdEFHbFcxVUZpZUs3Yzh0dXJhUnZ4OElGZHl2R2VnNGExSlVZelhVQ0QwYzlMbjVfVE8xcE5VcmUwa1Z5Q2M0RkMzcTd0YUNkaXNsU1AxOEttaFlXRE40Nng3eUhhZVJpaTZLeXpIbEJ0YlgzSUlZZnRndW5QUWp1djZlbEkwLTVNakUwcVJmczBTR0xsRFRjQ3oteDVjX09YVQ?oc=5",
-    "source": "Báo Lâm Đồng",
+    "title": "Gold slips on Fed rate-hike bets - CNBC",
+    "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOS2JRZ01NNWFxRXBwSEI2TU5Pc3E1UTJMQk9aSWs5UmJzOHp1U1lqMlN3Uk9walVBeHgybFg1MGdxYl9VczhxUWtaOFVqckc0YnpWbDhlZnZ6dUZTUzktZWNpMXZZRURFT0Y5Q0loMENRM1RMbnE1QkRmRjQ0U2d6SU9B0gGHAUFVX3lxTE9TTmt5dFFxaDd2SS0zWXBfVTJrRi1iMFU5azVkM1pRbnEwcjFuVzdwYVdOYmFVTjVtZmZoeXU5WThjNEJFb3VxY29WSHJsU25Kam1yRVB1YWo1WTlMZS13VFQ0N2hzNUdJNWVMWE1JaGZnMUJJcVBpWlJPQW9mcVpIT0RldGs4OA?oc=5",
+    "source": "CNBC",
+    "feed": "Google News: Fed",
+    "published_utc": "2026-12-16T03:48+00:00",
+    "topics": [
+     "Vàng",
+     "Fed và vĩ mô"
+    ],
+    "score": 2.978,
+    "tone": 0
+   },
+   {
+    "title": "Giá vàng hôm nay 16/12/2026: SJC đi ngang ở mức 131,5 - 135,5 triệu đồng/lượng - Báo Đà Nẵng",
+    "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOS1BCai05UzV2Z3VOWHBsakFHYkZtdXVrU3lqejVvU2lpLUNGQV9fV3N5SjVwNkt1c05ZTS1YTXBESWxrUkNXdHVlM2hDYmRrYVVnT1BMbHJKTE9OUmw0OUpNRkhXTGNUc3YtX1NNd1FsUHlWd0ZibjgwUENHQ29uczF2QWVnVC1vXzFLbnEzZHhBLWQ1XzZ4anFoRHVKejlUSFFucmZzYw?oc=5",
+    "source": "Báo Đà Nẵng",
     "feed": "Google News: giá vàng",
     "published_utc": "2026-12-16T03:31+00:00",
     "topics": [
      "Vàng"
     ],
-    "score": 1.978,
+    "score": 1.974,
     "tone": 0
    },
    {
@@ -169,20 +173,8 @@
     "topics": [
      "Vàng"
     ],
-    "score": 0.982,
+    "score": 0.98,
     "tone": 1
-   },
-   {
-    "title": "Cập nhật giá vàng sáng nay 16/12/2026: SJC, nhẫn trơn 9999 DOJI BTMC Phú Quý thứ Tư - Báo Lâm Đồng",
-    "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxORkpheDdGbC1JRlpLLW9wMXpuTC1PVUtVcGtSX19rUFBLN3YxUmhQRnhvNklVSGF4TU12TEpDUVFIQTFtSF95UV8xNDZCejB2Y1hPX3lnbmNaTXlaOTBvQUUxZ1B6RlpfT0N3WVQ5SzlMeE9PUnJhN2trdEstZVZSZlVJZURJR0l4THNQYVBXY3ZYTjFKRzB5dG5HVXYxVmlJNTdraXhUSUx2Z0ZuRS1fS1ZUYW9mdw?oc=5",
-    "source": "Báo Lâm Đồng",
-    "feed": "Google News: giá vàng",
-    "published_utc": "2026-12-16T03:10+00:00",
-    "topics": [
-     "Vàng"
-    ],
-    "score": 1.964,
-    "tone": 0
    },
    {
     "title": "Giá vàng hôm nay 16.12: Sụt giảm, người mua lướt sóng có thể lỗ tới 5 triệu đồng/lượng - Laodong.vn",
@@ -193,7 +185,7 @@
     "topics": [
      "Vàng"
     ],
-    "score": 0.981,
+    "score": 0.979,
     "tone": -1
    },
    {
@@ -206,8 +198,20 @@
      "Vàng",
      "Fed và vĩ mô"
     ],
-    "score": 0.979,
+    "score": 0.977,
     "tone": 0
+   },
+   {
+    "title": "Giá vàng trong nước tăng trở lại - Báo Hànộimới",
+    "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1qalI4bEZMb1dHNzFXRHpEaWxTWF9rcVJKUHRXd1UzYl9aNDRUTXhnRE1MTldSNW5kb0otSXhFeTc4N2Z5Vnp5c0NGTlZ0R2VSc3BVSFVOV013bThVRjNBMGVjRmItb2xCWE9EYlF3WkxPek0?oc=5",
+    "source": "Báo Hànộimới",
+    "feed": "Google News: giá vàng",
+    "published_utc": "2026-12-16T02:50+00:00",
+    "topics": [
+     "Vàng"
+    ],
+    "score": 0.973,
+    "tone": 1
    },
    {
     "title": "Giá vàng hôm nay 16/12/2026: SJC tiếp tục giảm, thế giới phục hồi - Tạp chí Doanh nghiệp và Hội nhập",
@@ -218,7 +222,7 @@
     "topics": [
      "Vàng"
     ],
-    "score": 1.947,
+    "score": 1.942,
     "tone": -1
    },
    {
@@ -230,7 +234,7 @@
     "topics": [
      "Vàng"
     ],
-    "score": 1.942,
+    "score": 1.938,
     "tone": 0
    },
    {
@@ -243,20 +247,7 @@
      "Vàng",
      "Fed và vĩ mô"
     ],
-    "score": 0.967,
-    "tone": 0
-   },
-   {
-    "title": "Gold Slips as Fed Rate-Hike Bets, Firm Dollar Weigh on Bullion - BigGo Finance",
-    "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1jcjRzSXpsMDBWeGhhbGpQYW5WZ19vSGtEZHlRbDQwdXBTS1I2RlBaeGQ1ZHRiM1BUcUVjNGU2TU1CTHkxZzk1MDdRQmgwZU5hMXFuWEo2OU1tOFBCdVE4M1BWVmVLZnE4U1dkeDRIR3hqeWZJUVE?oc=5",
-    "source": "BigGo Finance",
-    "feed": "Google News: gold price",
-    "published_utc": "2026-12-16T02:25+00:00",
-    "topics": [
-     "Vàng",
-     "Fed và vĩ mô"
-    ],
-    "score": 2.9,
+    "score": 0.965,
     "tone": 0
    },
    {
@@ -268,33 +259,20 @@
     "topics": [
      "Vàng"
     ],
-    "score": 0.964,
+    "score": 0.962,
     "tone": 0
    },
    {
-    "title": "Gold eases on prospects of further Fed rate hikes - The Economic Times",
-    "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNU1p0RENsNXZYWGR0eU5QR1BfUW44WjRPemVXQTZibFJBS2FEQnNzS2hmSEY5ZmluODZkV0F2ekctSGtlOUFWOF9Qd1Z6dUdVYmtXVGJmVkZIRk5Gbi15T2h1RFN4cHBEUDh6dDZmc2sxZEw1RlhzaWpGMGZXc1VTVTlUbzlfa3h4Zy1VbmtKNC04TFZ4em1IVFRmNjZ1STJwRU1yYjZkX2xkQlVqQlJmTdIBtgFBVV95cUxPSDNMU0plZVk2VEt1Ml9LM3lyU19uWnhOdS1icV9fdTI3NGY0WjQyZGh1VXV5R20teG9Ga2loVEVSVFBvcW9rbWtSNkxIOUVoajB3X3NON2xQQ20zaHhKQzVqZUN0UUQ2TDB6YzJhT1BHdlFORXA5Z1FvRk16WmxQQ29lSUtqaHdBQUJaN1hSODJkU2k2NHFDbEhITUsxRkZpZGtQNDJXcDVsakFRLTlzN2NfY19BZw?oc=5",
-    "source": "The Economic Times",
-    "feed": "Google News: gold price",
-    "published_utc": "2026-12-16T02:02+00:00",
-    "topics": [
-     "Vàng",
-     "Fed và vĩ mô"
-    ],
-    "score": 2.877,
-    "tone": 0
-   },
-   {
-    "title": "Giá vàng hôm nay 16/12: Bất động ở mốc 135,5 triệu, người mua vẫn đối mặt rủi ro lớn - Báo VietNamNet",
-    "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNeW54eVFTQkd0czRkSFctYnpuenYwUDBhaTdUdzB6Zno5Zmo4MHcyY2xSQTlza1k5S0ptOXJvMFZuNzlydFV3SHp3aVE3T0txczdUR2dyYVk1NXF6QVFMdHVBMnlLMjdNV2NhbWpyNnJLUXg3VkJNcVJrSjlwZ1dvZlUzQTk5SFpBZTlZLWRnd29FZEpyOHFJZjQ5N3FvTGcxa1Jfby1yeUZyZGs?oc=5",
-    "source": "Báo VietNamNet",
+    "title": "Giá vàng hôm nay 16.12.2026: Thế giới giảm khi ngân hàng bán mạnh - Thanh Niên",
+    "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxObDJWRnl6RF82UE1tYTVCdm9OWjBTcE9FOFZyTm0zYnJwRTdLNmpvQUw2WVZvc3V1cWJzU1RxblR4enFnV3JaelFKNS1yNndTd1ZjU0hVYWJBQUctZ3g4ZnlodEJfXzViWHJKanJRMElWTFJERExhNjNGeU1WU2w5YkVLMTc4bWFDQ0stRVVrQVhpZ2ljMFFIMGdhRU1nWmVvZ01PRnUtNVpSQQ?oc=5",
+    "source": "Thanh Niên",
     "feed": "Google News: giá vàng",
-    "published_utc": "2026-12-16T01:45+00:00",
+    "published_utc": "2026-12-16T02:03+00:00",
     "topics": [
      "Vàng"
     ],
-    "score": 0.953,
-    "tone": 0
+    "score": 0.957,
+    "tone": -1
    },
    {
     "title": "Giá vàng, bạc đồng loạt giảm, chịu áp lực từ chính sách tiền tệ của Mỹ - Laodong.vn",
@@ -305,7 +283,7 @@
     "topics": [
      "Vàng"
     ],
-    "score": 0.95,
+    "score": 0.948,
     "tone": -1
    },
    {
@@ -317,8 +295,20 @@
     "topics": [
      "Vàng"
     ],
-    "score": 0.947,
+    "score": 0.945,
     "tone": 0
+   },
+   {
+    "title": "Giá vàng hôm nay 16/12: Có thêm lực đỡ nhưng chưa thể tăng giá - Tin tức 24h",
+    "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQMzc0MFBDTFVwVFBySG1yc1hUOGJ3UlN5VVREbGQtZVNWbEl6eVZqS3NmQUxDYnpQY2NobHlobU45OEk3OU05OFRNY0RGY3ZLQVFvUDNMMmVCRHQ0ZXlsaWQzOTZUMDZ4RThEVmVDcTdVNFFJVjRqcXJiSGllQUdOYWE0Z1V6b0NhNDlWdkJYUFVhYTVvNTQxcDd4endqaFJBaFN2VHBHMWZjNkhkVTJBdDNVMA?oc=5",
+    "source": "Tin tức 24h",
+    "feed": "Google News: giá vàng",
+    "published_utc": "2026-12-16T01:04+00:00",
+    "topics": [
+     "Vàng"
+    ],
+    "score": 0.938,
+    "tone": 1
    }
   ],
   "Chứng khoán VN": [
@@ -343,7 +333,7 @@
     "topics": [
      "Chứng khoán VN"
     ],
-    "score": 0.937,
+    "score": 0.935,
     "tone": 0
    },
    {
@@ -355,7 +345,7 @@
     "topics": [
      "Chứng khoán VN"
     ],
-    "score": 0.925,
+    "score": 0.923,
     "tone": 0
    },
    {
@@ -383,18 +373,6 @@
     "tone": 0
    },
    {
-    "title": "Nhận định chứng khoán 16/12: VN-Index hồi phục yếu, chưa xác nhận đảo chiều - VOV.VN",
-    "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQMEFHRUhIdll5SHQ5QUFBWmp2NzRNU09LaHo0V1VkTnl5b0o0aUFhZGJrR0FiNzlBZG1XQ1ZQU1RsWXRsYUNIRHpuU1F5cGsyeTRIMVpadUJxY2pDTVBrNFFkZ1AtUVM1MGVuUWxhQjlzLTlaSEFZWldpcHNFZmkwYm9iZkVnZVpjZTRpYVg1YnBmclJEd1Rfc0hqN3N0SEpBZEF5LXZaQlBweTZtOHBSc1A3UW4?oc=5",
-    "source": "VOV.VN",
-    "feed": "Google News: chứng khoán VN",
-    "published_utc": "2026-12-15T23:15+00:00",
-    "topics": [
-     "Chứng khoán VN"
-    ],
-    "score": 0.905,
-    "tone": 1
-   },
-   {
     "title": "Chứng khoán ngày 16/12: Thận trọng trước vùng cân bằng mong manh - Thuonghieucongluan.com.vn",
     "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOcURjVURVa19rZThNVlNyWGRLY2tCQjNMNVJNRUc3WDFxeG10SWZ1WS1BTllxMHZ1b1l6SFBMUjgwZ3JmQ19HQ1g4Yjl1YjRDMG9EdHpMc0VVZFp6MTRXV3FSczNkWE4xY3ZLWW90Zm1XRzhmSkNFMW04d2NVbGFOTU5hV1pkVE1UVHhuV1J0RkZ0TVpKT2N1akJBMG1vYVE3MWR3U0FJNW81Tm9UOVVN?oc=5",
     "source": "Thuonghieucongluan.com.vn",
@@ -415,7 +393,7 @@
     "topics": [
      "Chứng khoán VN"
     ],
-    "score": 1.346,
+    "score": 1.343,
     "tone": 0
    },
    {
@@ -428,7 +406,7 @@
      "Chứng khoán VN",
      "Địa chính trị"
     ],
-    "score": 1.792,
+    "score": 1.788,
     "tone": 0
    },
    {
@@ -452,7 +430,7 @@
     "topics": [
      "Chứng khoán VN"
     ],
-    "score": 1.194,
+    "score": 1.191,
     "tone": 0
    },
    {
@@ -502,21 +480,44 @@
     ],
     "score": 0.0,
     "tone": 0
+   },
+   {
+    "title": "Dohaco (DHC) chuẩn bị phát hành cổ phiếu thưởng, nâng vốn điều lệ lên 1.169 tỷ đồng",
+    "link": "https://cafef.vn/dohaco-dhc-chuan-bi-phat-hanh-co-phieu-thuong-nang-von-dieu-le-len-1169-ty-dong-188261215203508071.chn",
+    "source": "CafeF Chứng khoán",
+    "feed": "CafeF Chứng khoán",
+    "published_utc": "2026-12-15T13:35+00:00",
+    "topics": [
+     "Chứng khoán VN"
+    ],
+    "score": 0.0,
+    "tone": 0
    }
   ],
   "Fed và vĩ mô": [
    {
-    "title": "Gold steadies as traders weigh lower oil prices, potential Fed rate hikes - Crypto Briefing",
-    "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPTFhMWjR3dXlESUZQVWdyaFRqXzVWT3dTd3RKWU9mZjUxbUkyWG1FajNjQmJTdjNmUmctb2lRMHdMazkxZE1CLUhGbTc5c29KeG9lVFdBRG9fYVlfWVoySWNra3NHYm1zT3NqNmNrREhmTWt2cjZYUXZlNlltaGlHVHYtRDJZa0hLSU9CMmZEMWFZZVVLd0FGQ0dvc0xpWm00SXc?oc=5",
-    "source": "Crypto Briefing",
-    "feed": "Google News: gold price",
-    "published_utc": "2026-12-16T03:47+00:00",
+    "title": "Gold slips on Fed rate-hike bets - CNBC",
+    "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOS2JRZ01NNWFxRXBwSEI2TU5Pc3E1UTJMQk9aSWs5UmJzOHp1U1lqMlN3Uk9walVBeHgybFg1MGdxYl9VczhxUWtaOFVqckc0YnpWbDhlZnZ6dUZTUzktZWNpMXZZRURFT0Y5Q0loMENRM1RMbnE1QkRmRjQ0U2d6SU9B0gGHAUFVX3lxTE9TTmt5dFFxaDd2SS0zWXBfVTJrRi1iMFU5azVkM1pRbnEwcjFuVzdwYVdOYmFVTjVtZmZoeXU5WThjNEJFb3VxY29WSHJsU25Kam1yRVB1YWo1WTlMZS13VFQ0N2hzNUdJNWVMWE1JaGZnMUJJcVBpWlJPQW9mcVpIT0RldGs4OA?oc=5",
+    "source": "CNBC",
+    "feed": "Google News: Fed",
+    "published_utc": "2026-12-16T03:48+00:00",
     "topics": [
      "Vàng",
-     "Fed và vĩ mô",
-     "Tiền số"
+     "Fed và vĩ mô"
     ],
-    "score": 2.983,
+    "score": 2.978,
+    "tone": 0
+   },
+   {
+    "title": "Dollar holds ground as traders brace for more rate rises - CNBC",
+    "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQc3ZEalljYk5obExyUEZEd1BiVDRWakE1MkNHcXQ2eVNsak5jaDY5Y2hUenRZbWVOOXN5UGhtd1hrdU9BZTdMdnhxMERhN0RxeVBEVm0zbjhQSXBka0FOZmNRNjN5RDJwRHV5UkNRUDJ1MkJKeEFocEx1SHBTelJhNUlR0gGHAUFVX3lxTFBCaEhVZzAxU3BXVjJaWVFURVo1Y3JXdUxiWDFYdDdNSTIwVlAtOWxjVlFtRDRZT28zMzZJc2UxZGo1aEt3c1FIZ3NkaXU4TEZmdTRweDhBMnl4VFhMNXd0a1IzRFZ4TnprbFJsUGZFUWxyazNyVFBOR0tJMmp4RmRMdTlnU2JfYw?oc=5",
+    "source": "CNBC",
+    "feed": "Google News: Fed",
+    "published_utc": "2026-12-16T03:32+00:00",
+    "topics": [
+     "Fed và vĩ mô"
+    ],
+    "score": 0.0,
     "tone": 0
    },
    {
@@ -529,7 +530,7 @@
      "Vàng",
      "Fed và vĩ mô"
     ],
-    "score": 0.979,
+    "score": 0.977,
     "tone": 0
    },
    {
@@ -542,34 +543,20 @@
      "Vàng",
      "Fed và vĩ mô"
     ],
-    "score": 0.967,
+    "score": 0.965,
     "tone": 0
    },
    {
-    "title": "Gold Slips as Fed Rate-Hike Bets, Firm Dollar Weigh on Bullion - BigGo Finance",
-    "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1jcjRzSXpsMDBWeGhhbGpQYW5WZ19vSGtEZHlRbDQwdXBTS1I2RlBaeGQ1ZHRiM1BUcUVjNGU2TU1CTHkxZzk1MDdRQmgwZU5hMXFuWEo2OU1tOFBCdVE4M1BWVmVLZnE4U1dkeDRIR3hqeWZJUVE?oc=5",
-    "source": "BigGo Finance",
-    "feed": "Google News: gold price",
-    "published_utc": "2026-12-16T02:25+00:00",
+    "title": "The Federal Reserve Keeps Hiking Interest Rates: Will It Crash the Stock Market? - The Motley Fool",
+    "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNREljX28yQmFUMDB1Nm9ydzZ6QmF5enVTcExKeS1mWjM5ZTRETmlSX3RZUDNkRlBmSEFVN3ZxR2llbHZ1SkZnRExvX2lXQms4Wi1pSkFVSW5xWkpZVnZvV1BLQ29VUW1wUEl5MG1mX2xMcWNVUHctdS05eGxRWVE0R05RNXQ1TDl2LU9PZ3BqZmlWR3ZzVU5zTXBtcGRHZ3pucnl4Z3EwSXRjb3RHLXBrS2NfV0tvaG94ZW9ZWUpn?oc=5",
+    "source": "The Motley Fool",
+    "feed": "Google News: Fed",
+    "published_utc": "2026-12-16T01:00+00:00",
     "topics": [
-     "Vàng",
      "Fed và vĩ mô"
     ],
-    "score": 2.9,
-    "tone": 0
-   },
-   {
-    "title": "Gold eases on prospects of further Fed rate hikes - The Economic Times",
-    "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNU1p0RENsNXZYWGR0eU5QR1BfUW44WjRPemVXQTZibFJBS2FEQnNzS2hmSEY5ZmluODZkV0F2ekctSGtlOUFWOF9Qd1Z6dUdVYmtXVGJmVkZIRk5Gbi15T2h1RFN4cHBEUDh6dDZmc2sxZEw1RlhzaWpGMGZXc1VTVTlUbzlfa3h4Zy1VbmtKNC04TFZ4em1IVFRmNjZ1STJwRU1yYjZkX2xkQlVqQlJmTdIBtgFBVV95cUxPSDNMU0plZVk2VEt1Ml9LM3lyU19uWnhOdS1icV9fdTI3NGY0WjQyZGh1VXV5R20teG9Ga2loVEVSVFBvcW9rbWtSNkxIOUVoajB3X3NON2xQQ20zaHhKQzVqZUN0UUQ2TDB6YzJhT1BHdlFORXA5Z1FvRk16WmxQQ29lSUtqaHdBQUJaN1hSODJkU2k2NHFDbEhITUsxRkZpZGtQNDJXcDVsakFRLTlzN2NfY19BZw?oc=5",
-    "source": "The Economic Times",
-    "feed": "Google News: gold price",
-    "published_utc": "2026-12-16T02:02+00:00",
-    "topics": [
-     "Vàng",
-     "Fed và vĩ mô"
-    ],
-    "score": 2.877,
-    "tone": 0
+    "score": 5.619,
+    "tone": -1
    },
    {
     "title": "Giá vàng hôm nay ngày 16/12: Vàng thế giới tăng gần 40 USD, trong nước trái chiều - Thời báo Tài chính Việt Nam",
@@ -581,20 +568,7 @@
      "Vàng",
      "Fed và vĩ mô"
     ],
-    "score": 0.916,
-    "tone": 1
-   },
-   {
-    "title": "Gold rebounds above $3,700 despite Fed hike bets - FXStreet",
-    "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNWEhzbFFjdmJaZmVjaFJjdldIS1hpcjBTbllfdFhubHFXTHR5WGhhYVlyTTZvMWFoUUlLMnJGX0g2R0NuWmhzcjJTTWZXVElkSklfSHBMYm9FMlY4US13ZV9lT01QWlZEUW1ieUZMb3l5Xzg0VFJMbjd5czlaNmVwMzRDdW1tdU8xVDkxd2FQU3M4NmFl?oc=5",
-    "source": "FXStreet",
-    "feed": "Google News: gold price",
-    "published_utc": "2026-12-15T23:28+00:00",
-    "topics": [
-     "Vàng",
-     "Fed và vĩ mô"
-    ],
-    "score": 2.727,
+    "score": 0.914,
     "tone": 1
    },
    {
@@ -606,21 +580,56 @@
     "topics": [
      "Fed và vĩ mô"
     ],
-    "score": 1.787,
+    "score": 1.783,
     "tone": 1
    },
    {
-    "title": "Crypto Prices Today, Dec. 15: Bitcoin Slides Toward $45,000 as Sticky Inflation Fuels Rate Hike Fears and a Stronger Dollar - Nasdaq",
-    "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPLThaaHhDUDZaLVIwX1BlWmdwNDdwMUJmZVJGSmk1Umx5SzBEQVhKNk83OUtDYzZENVBVNG13ckl3SE4wYnJ6ZERNZW9fS2FBNEk3cFlrMHBrU0VqWVZRUTlvV0tHeFh2UUhabDIxZkkzQTdNOFhsZXF2NzRLbXVUOEFpbDlqZW9BTXA0bjhUS29iUllSUkRaNXVqQU0xeXZjeU5pN002WXE0WGhHdlF5TzJZSHl6ZWVJYkN3?oc=5",
-    "source": "Nasdaq",
-    "feed": "Google News: bitcoin",
-    "published_utc": "2026-12-15T22:02+00:00",
+    "title": "Giá vàng hôm nay 16/12: Trung Quốc gom hơn 2.455 tấn, vàng có thắng nổi 'bão' USD? - Một Thế Giới",
+    "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNMXVvak5wMXZtd2I4dUx5bVVIX0NGRlZOTkxiT0xzdDVURU51eHlieUVkZzY3VEplV2EyVzV2UkEwdGlhWEFFVHBHUm5aWkcwek5zM2VBbTBVS1d6VUVuaEwtLWRIeGU4WkFoN3MySW83WjZYNDdyR1NBODZsZjVwRWJwSEo3aEk1R3hQYnZyQzdMUlowSkZEc2R2RHNSbWFfVmFQbEhWMzV5NEprUFE?oc=5",
+    "source": "Một Thế Giới",
+    "feed": "Google News: giá vàng",
+    "published_utc": "2026-12-15T22:30+00:00",
     "topics": [
-     "Fed và vĩ mô",
-     "Tiền số",
-     "Địa chính trị"
+     "Vàng",
+     "Fed và vĩ mô"
     ],
-    "score": 3.529,
+    "score": 0.889,
+    "tone": 0
+   },
+   {
+    "title": "Fed’s Williams Sees Longer Inflation Fight, More Rate Hikes Ahead - Barron's",
+    "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQRGtFQldMeTA1b28tNHVPTE1nT0U4aVBXYi1lQ2FHS01rU0VBZTlBSWV0c3FOc2s3bEZLNURJNkZRQU5NQlZrYWRldjRNRmxBUEtGZDJnTVN1al9JTGRwZ0xFNnNPeTVycWFpUTgtSnMxZHNLem1YdFg1V1FqWTE0dVBSUnBVZw?oc=5",
+    "source": "Barron's",
+    "feed": "Google News: Fed",
+    "published_utc": "2026-12-15T21:41+00:00",
+    "topics": [
+     "Fed và vĩ mô"
+    ],
+    "score": 3.496,
+    "tone": 0
+   },
+   {
+    "title": "Fed's Williams says 'some further' policy tightening likely in 2027 - Reuters",
+    "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxORlA4MENFb1liVlhCNmgtLXZ3VUxBNDhoVG9tWHl2MnFFQ1JlQ3lfeUlxMjVNTjE1UGRock9Wd1J0ZF9HZEJoQW5RWm80eUZVa3h4amhNX1d3RlhUU0ZCMFlfM181XzFqZjRWRmZZdVBZVWxUbWtjeFlucjJTN3ltdXVkbmlKREpmS2I1dEFuc19yd2FEQThHbXFHdFBiMERyOVE3RXNMcUtva0Z2T2xVcER0UQ?oc=5",
+    "source": "Reuters",
+    "feed": "Google News: Fed",
+    "published_utc": "2026-12-15T21:02+00:00",
+    "topics": [
+     "Fed và vĩ mô"
+    ],
+    "score": 1.724,
+    "tone": 0
+   },
+   {
+    "title": "New York Federal Reserve president forecasts more rate hikes in 2027 - The Hill",
+    "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPUHVNelo1UmRFOC1lSzJ2VG4ybU1hYUxnX3huX21KbDJLUENQMzBKN1VsMmNyb3RmT05jMmR0SDh3V1dKUmtGNlJiNlhJWjlIY0xkbVVoY2drWUNJaUJ3Uk1QZzhqUGotMXFRLUdYek00cUZ2NjZMX2tPdGdKUVVOR21fLW7SAYoBQVVfeXFMTWRqeVlXb3h0T3IwejZvZ1ZjSG9aWXdHZkI0cElETlk2c1BsbUNXRGF2X28wbzBXdmp4WE0xdGtFWXBEVEdaNjdEcWlfNG9nelg1bUtkVF9TYXFMSlJPamthRHIyUGhlU19YeV83a3VfYUdpZ2pnS2NyVE1OSi1IWW5zWGtRUm5oM193?oc=5",
+    "source": "The Hill",
+    "feed": "Google News: Fed",
+    "published_utc": "2026-12-15T21:02+00:00",
+    "topics": [
+     "Fed và vĩ mô"
+    ],
+    "score": 1.724,
     "tone": 0
    },
    {
@@ -632,136 +641,47 @@
     "topics": [
      "Fed và vĩ mô"
     ],
-    "score": 1.711,
+    "score": 1.708,
     "tone": 0
    },
    {
-    "title": "Làn sóng tăng lãi suất trên toàn cầu",
-    "link": "https://vnexpress.net/lan-song-tang-lai-suat-tren-toan-cau-5156350.html",
-    "source": "VnExpress Kinh doanh",
-    "feed": "VnExpress Kinh doanh",
-    "published_utc": "2026-12-15T17:10+00:00",
+    "title": "Fed’s Williams Says More Tightening Needed to Curb Inflation - Bloomberg",
+    "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQOWxZTzJlU2FPcGRmTkN4UExKTjZhR1BZYk5sUkljNWtGMll3b0U3cmVrd3BFUkh2aWJzWFlNd0tqdmU0UjNvUGdGOFVzVlpTSVg1QjJxcUU1a2VKZVVXWjJfM0E5M3VlN0MxdDJEWS0zSlVhSUtWTmY5TmhqVWt2ZDZ2alhiaE5XMGo4cDh3SjY3TVp4TjF4N19tY2w0Rmw1eEJvYlBIWnlXTWYzUzNWdA?oc=5",
+    "source": "Bloomberg",
+    "feed": "Google News: Fed",
+    "published_utc": "2026-12-15T20:00+00:00",
     "topics": [
      "Fed và vĩ mô"
     ],
-    "score": 1.594,
-    "tone": 1
-   },
-   {
-    "title": "Gold, Silver Rate Today Highlights: Gold holds steady as investors await US inflation data for fresh Fed rate cues - The Times of India",
-    "link": "https://news.google.com/rss/articles/CBMi7AJBVV95cUxNVHRMbkVqSy1QTWoxeTdLanBuTkg0S2tBQ2ZuY1dUQ3kzaV9pRFBmQkp3blVadmlrRmZnVFhZYXFCSnhZUk5GZVRmc01vMUxNT3JsR1lTdTMzc2V0YlBRc1Jib1dSU3lJSXlEZkluRlhDVFBfSFlZMUZuTVJQRmFnWjlUdWxyYm1uQ2JBUV9jMWl4VWI3WkEtdDFSTmhaV2czN0V5MkFEX2xKSmZoUi1TMEdqcTRIS2NwdnVXLURPdzRUVVdfQXR2WlBpQ2hKYWtrQ0tnYkFfUjQ5MkdrMzYxRkVRZl93SDRYMVZpZXo5b0xwRXQwNnVfQ01KM2FQOXFHbFhKSWd2SXNUZDFvVkI5VldaNXFtUlg2dFZnY2ZRSFRQd0cwTXpJNmZlOVd1Umk1eG8yaGdkWlZMSkJYeEM4cndtbjE0YURuRGNBM3A3SG9jcWloNnpyZEJ3c3l6MnV4LVhhaTAwdFhUM2RI0gHyAkFVX3lxTE85U2lFMWtvWUIwOVF6NUZuTzRyTnlNdzA2UkxUMnZINlFiOGdyVE1UdjV6ZklFVWxLMXJZZ1U0YU9IdkRueXktZDVFRzd6SG0wNG5LN1dMa1BfVzBFcW5iazF6U3BaVV9lUW1wNko1T21EQ0RGSE93MXB5dGVpUl92Vk1PZW5ReVpVMHhEQndzQnZfejEtdERNcmpoQUJscHhTVG9Jam91Wll1c0lZLWJiRjI3dVVyeF95UzZBbnRjRG03a1hVeFZzNVBlZXF3ZHBDM3F0UXVtMnlwaC1CdjhnR3Q1ME4zanRQVm5SYnh6SlM0NE9ncDR2MzhoWHZnWWsyZXAtZWZBVHU5akRJS25qTHl1cGZNZnBuanNjc0I1R2Q2S0FZSkFMVGhxb0hLaERGY2pVRmdESXdEaldRNnlNNkJUN0YtVktuVS1TNHFsWEdkT0lSeG5zOHFYRUFEVnBzV2JIOUFHcWpKeHMtRDFFVmc?oc=5",
-    "source": "The Times of India",
-    "feed": "Google News: gold price",
-    "published_utc": "2026-12-15T15:30+00:00",
-    "topics": [
-     "Vàng",
-     "Fed và vĩ mô"
-    ],
-    "score": 3.85,
+    "score": 3.375,
     "tone": 0
    },
    {
-    "title": "Gold's Latest Selloff Exposes a Growing Fed Problem",
-    "link": "https://finance.yahoo.com/markets/commodities/articles/golds-latest-selloff-exposes-growing-121930780.html?.tsrc=rss",
-    "source": "Yahoo Finance: vàng",
-    "feed": "Yahoo Finance: vàng",
-    "published_utc": "2026-12-15T12:19+00:00",
+    "title": "New York Fed President Williams points to more rate hikes, cites AI's impact - CNBC",
+    "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE04NXZfLTlEU3FzVzdkbWlVVmNQUm5EMUV0WW0tY2VCeW9pUTMxZ1RfUkQ3cThhLXBteEpzZ3ZwVkpQZUFValZ0ZWdIVmJZWGhleDRiRzRTUElZYWpDRmpwZHZJNlhXWGxSTmlrR2JBUGdzdVE0UHBuOHNMSS3SAYIBQVVfeXFMTU55VnZRaDUwSzFPWXZRMUY0NVdzRmNjRi1iUEEyNlJJNU96NXNQcG1SZDZNRVV5X01ObTlTWElYcTRaQ3dLVGpSSXgtRXNlQTFfTDFCbTdYUThLU3Rhd2tLUXdRamhoM08xaUp1ZVdsbk9tV2cxNU1BV0I5aElLME94UQ?oc=5",
+    "source": "CNBC",
+    "feed": "Google News: Fed",
+    "published_utc": "2026-12-15T18:15+00:00",
     "topics": [
-     "Vàng",
      "Fed và vĩ mô"
     ],
-    "score": 3.242,
-    "tone": -1
-   },
-   {
-    "title": "Mất hơn 1 triệu USD vì lỗi chuyển Bitcoin",
-    "link": "https://vnexpress.net/mat-hon-1-trieu-usd-vi-loi-chuyen-bitcoin-5156486.html",
-    "source": "VnExpress Kinh doanh",
-    "feed": "VnExpress Kinh doanh",
-    "published_utc": "2026-12-15T11:00+00:00",
-    "topics": [
-     "Fed và vĩ mô",
-     "Tiền số"
-    ],
-    "score": 0.0,
+    "score": 1.627,
     "tone": 0
    },
    {
-    "title": "Việt Nam lần đầu chi hơn 1 tỷ USD nhập rau quả Mỹ",
-    "link": "https://vnexpress.net/viet-nam-lan-dau-chi-hon-1-ty-usd-nhap-rau-qua-my-5156414.html",
-    "source": "VnExpress Kinh doanh",
-    "feed": "VnExpress Kinh doanh",
-    "published_utc": "2026-12-15T10:01+00:00",
+    "title": "Wholesale inflation dips in November — but price pressures are broadening - New York Post",
+    "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQbkU2YWtvSENyRTkwSW9PakZCcjExSnFTTjhsQ2F3WEpYb2Zqa3dkSmFKR0V5MnZOWlFHdGYzRUNHaXlCck1PVFNUWVdlYy1IVExVRFB6bUVNeThCRDgyU0lqaURCNUkyZ0JhVm9zenNBTzRKVFVGcFNqOThnZ2F2T1NsU1NDcFZCSG9JZXdMTUJyLWJCa1MzN0gydjAtZUtkOTJjeGx4MkpIaTltYl9Maw?oc=5",
+    "source": "New York Post",
+    "feed": "Google News: Fed",
+    "published_utc": "2026-12-15T18:13+00:00",
     "topics": [
      "Fed và vĩ mô"
     ],
-    "score": 0.0,
+    "score": 1.626,
     "tone": 0
    }
   ],
   "Tiền số": [
-   {
-    "title": "Gold steadies as traders weigh lower oil prices, potential Fed rate hikes - Crypto Briefing",
-    "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPTFhMWjR3dXlESUZQVWdyaFRqXzVWT3dTd3RKWU9mZjUxbUkyWG1FajNjQmJTdjNmUmctb2lRMHdMazkxZE1CLUhGbTc5c29KeG9lVFdBRG9fYVlfWVoySWNra3NHYm1zT3NqNmNrREhmTWt2cjZYUXZlNlltaGlHVHYtRDJZa0hLSU9CMmZEMWFZZVVLd0FGQ0dvc0xpWm00SXc?oc=5",
-    "source": "Crypto Briefing",
-    "feed": "Google News: gold price",
-    "published_utc": "2026-12-16T03:47+00:00",
-    "topics": [
-     "Vàng",
-     "Fed và vĩ mô",
-     "Tiền số"
-    ],
-    "score": 2.983,
-    "tone": 0
-   },
-   {
-    "title": "Strategy's bitcoin 'floor' falls to $16,152 after STRC buybacks - CoinDesk",
-    "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQbXlYanY3NkJRelRILWp1cnpNZXB0OTV3Nm1oSkVZOWtVNTZ0T0x2Ynd0M2dWaW41TU9IUk5sTmRfV2IwWmd6VGVGbllCbVBKTlNUVm12OWp4ZE82dG1weTZLdmV1YlBhZXZ4ajc1a3pubWpHTlJVWHdobldYdzQ4VEIySlBfOC1TaE80YmUzSHJRRFdLSmdXYmZkamlwUkduMGMwcndEZXduUURjeE9RT0Z6UWVwZw?oc=5",
-    "source": "CoinDesk",
-    "feed": "Google News: bitcoin",
-    "published_utc": "2026-12-16T03:20+00:00",
-    "topics": [
-     "Tiền số"
-    ],
-    "score": 0.0,
-    "tone": -1
-   },
-   {
-    "title": "Opinion | Bitcoin’s plunge shows why the ‘digital Fort Knox’ was always absurd - The Washington Post",
-    "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQRlB6Vy02VzFrcmUzcHpTcFhaU2l3MVFCSENCUkVRblZCX0RGeURMOFZZcDFBeHh1T042bEluYXFhV0VDSlQxdjV3TjR5S25XVjFPU3lKMG9nXzdDWGVWYXZzVTktQkJ1al9Xb1hERGJJSTVSX0lDMUY2Wkk2cGlHbzZPQ1hyX1NPcHFMQlNkTTJhZGVXZUN5ZFNTZjFCMG1qdUlhcU9QWU56Z25CRmFOQ0RESlR2TmM5V2c?oc=5",
-    "source": "The Washington Post",
-    "feed": "Google News: bitcoin",
-    "published_utc": "2026-12-16T03:13+00:00",
-    "topics": [
-     "Tiền số"
-    ],
-    "score": 0.0,
-    "tone": -1
-   },
-   {
-    "title": "BTC price range on Dec 15, 2026 at 11pm EST Crypto Prediction Market - Robinhood",
-    "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOaHpZbHhoZUZ1T1VSREdjdEdCMlVaOF93dFpuODhjZW5uMnk3UHJ6UmFQdWRfNGJLSFRvR1F0MWNEY1JsamVubEFTQlBEbmZFUlFEYjU3T09BTGs0NTVYNGVrYWxXU0pRSEdtdWhLS2RmZUhBWUZnaHhHYmVMYmZQSWQxZzA4NmZIcFRwbm1LVWpyeHFWdm9OdUduQi0zUHNNMU83b3ViREZNX2lnR0MtdHdrMlJqTjQ?oc=5",
-    "source": "Robinhood",
-    "feed": "Google News: bitcoin",
-    "published_utc": "2026-12-16T03:12+00:00",
-    "topics": [
-     "Tiền số"
-    ],
-    "score": 0.0,
-    "tone": 0
-   },
-   {
-    "title": "BTC price at 11 PM EST on Dec 15, 2026 - Robinhood",
-    "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPbVJHaXp0LVRpcTBPcXl6Qml1Q1dzU3V3ci1jM2MwM1I0bjNCTUdJWFpLaGQwSmFacl9ONTJGTHVpQVRiR3ZVV3BLRldac2hORm41NzVyNEM5dDUzR2V1aEdKRU5rMWN6SUR2d0wxd2xYWThUQ09TV2Uwb2RjMk9YenhqcG05NWJwU1h1V3RPZE9Td0NtNG9maDFvNEFobE9udDZQYUJZTHprWHNOZ3pJVw?oc=5",
-    "source": "Robinhood",
-    "feed": "Google News: bitcoin",
-    "published_utc": "2026-12-16T03:04+00:00",
-    "topics": [
-     "Tiền số"
-    ],
-    "score": 0.0,
-    "tone": 0
-   },
    {
     "title": "A Whale's $68 Million Bitcoin Long Is Back, Despite $34 Million in Losses",
     "link": "https://beincrypto.com/bitcoin-whale-40x-long-liquidation-risk/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
@@ -775,18 +695,6 @@
     "tone": 0
    },
    {
-    "title": "Bitcoin Price $45,800: BTC Rebounds From $43,655 Low - FinanceFeeds",
-    "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOTEJCVi1nd01Nb1Z6N2hhVkZWU3l4TVpQOHN2ZWhuaVpSaGI1aWk2QXpGa0RKbzFOd1FDZ2NuSDlJUFBPMHFxUEZRYV9xSGxRcENWd2k3VnhBWUw3Z2lxQzhiNURXbkFHd1cydUhXd0pCZUhSRzk3R0tLeHNrd2Z2RGNXUzBpYU05eFRjMDd3VEtFWkNVMDZ3NE44dXNxM2swM3ptQThLYWs2eXB0QWc?oc=5",
-    "source": "FinanceFeeds",
-    "feed": "Google News: bitcoin",
-    "published_utc": "2026-12-16T01:44+00:00",
-    "topics": [
-     "Tiền số"
-    ],
-    "score": 0.0,
-    "tone": 1
-   },
-   {
     "title": "Bitcoin ETFs Keep $50 Billion in Net Inflows Despite 65% Crash",
     "link": "https://beincrypto.com/bitcoin-etf-inflows-survive-price-crash/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
     "source": "Yahoo_Macro_SPY_MSCI",
@@ -795,20 +703,8 @@
     "topics": [
      "Tiền số"
     ],
-    "score": 1.885,
+    "score": 1.881,
     "tone": -1
-   },
-   {
-    "title": "Bitcoin Price Prediction: How High Can BTC Go in 2027? - 24/7 Wall St.",
-    "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPdW5jWnhORXh0TVJfSEVCUzNmX20xR2tLdTFpRnhuR01oN2dEdnJtTng3aUhqUV9HT21SOFVOTURvblhoNGVDazJtbHZTMkt5MnVYNWV1WTVyZlBlUUNJLXFsZk5OWkVrZVRPdDB2UzhfM1NxU2VLTFU5TlBhOEhoR2w1VFhMVUt4Z2tJZFRiaE5yb3EwaW1lendJYkZ1TmlDY1dFT2FReFQza3ZmLUpTeg?oc=5",
-    "source": "24/7 Wall St.",
-    "feed": "Google News: bitcoin",
-    "published_utc": "2026-12-16T00:23+00:00",
-    "topics": [
-     "Tiền số"
-    ],
-    "score": 0.0,
-    "tone": 0
    },
    {
     "title": "Bitcoin Price Prediction: How High Can BTC Go in 2027?",
@@ -823,34 +719,10 @@
     "tone": 0
    },
    {
-    "title": "BTC Price Prediction: Nearly 61% of Supply at a Loss - Bitcoin Foundation",
-    "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQMGJaZG5VM2VYVG5CbmJlZkJQd093MmQwTmk5M2F0Nk55TGFDbXlrWFc4c042V1p0dlp1M1JvaVFxQ1V3WmprZFFCNEd2NUY3bjROWkNiM2RwNEdFRkNSX185QWdqVm8yR2hScGlRS3JPeEUwOVp1LU1PdktzRUw1dk9SZjI1dlFRSlhtbmVRQ1NGR1VHbzV4RDdZeHFCdTRJQzN1eFR3?oc=5",
-    "source": "Bitcoin Foundation",
-    "feed": "Google News: bitcoin",
-    "published_utc": "2026-12-16T00:14+00:00",
-    "topics": [
-     "Tiền số"
-    ],
-    "score": 0.0,
-    "tone": 0
-   },
-   {
-    "title": "Strategy has cut its bitcoin floor, but the bitcoin price has fallen faster - investingLive",
-    "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPNkZJck5ZVUNGcUhjMll1Y1RiUVp5MXlJaFFvSlJRenZDd2tjYkhncDJxRUttVmJzc3RKYXRaRVREWVh3b00welBRTGlxZ3pjNzBfNm9VX0RhYVZlTlJGd0hMTnlLMTFXRXp6bXlCTWUtamhSeDZHWTRsTHV6c0J3ZjRyeXMwVmNSUERsZUJsbW9zay1ZTTJtdVFrSGt2Ym5Eb1NxY0hob2IwbHN6alM0aWE3eUw5UE0?oc=5",
-    "source": "investingLive",
-    "feed": "Google News: bitcoin",
-    "published_utc": "2026-12-15T23:34+00:00",
-    "topics": [
-     "Tiền số"
-    ],
-    "score": 0.0,
-    "tone": -1
-   },
-   {
-    "title": "Is Bitcoin Really Worth Less Than $1,000? Claude Responds to Michael Burry’s BTC Valuation Criticism - Yahoo Finance",
-    "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxONERpNXNueG5EOU96YTk3UXlkelFWb3pJRXRMVWJIQVk2RURCdmpELVlIeXFET2F5QndzZzhacHd0c2FJZVl0SUVJWjdWcmswU0Q2LW0ydUpfcmxhbzhmRjNRNlR0LWRtNDgxWVdnWGNKWVEtRVpoZDRQeXZSbmM5RklJVGJkMGJyNThOdzAwQVROSy1fZlNj?oc=5",
-    "source": "Yahoo Finance",
-    "feed": "Google News: bitcoin",
+    "title": "Is Bitcoin Really Worth Less Than $1,000? Claude Responds to Michael Burry’s BTC Valuation Criticism",
+    "link": "https://247wallst.com/investing/cryptocurrency/2026/12/15/is-bitcoin-really-worth-less-than-1000-claude-responds-to-michael-burrys-btc-valuation-criticism/?.tsrc=rss",
+    "source": "Yahoo_Macro_SPY_MSCI",
+    "feed": "pipeline v8.2",
     "published_utc": "2026-12-15T23:17+00:00",
     "topics": [
      "Tiền số"
@@ -859,25 +731,13 @@
     "tone": 0
    },
    {
-    "title": "Bitcoin Price Drops Below $44K, Nick Szabo Warns Against Panic-Driven BTC Network Upgrades - Crowdfund Insider",
-    "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQOHV4cTRXWU93ZE8yeUozLWRzWTl1RE90QllLblhkdXF6U29PNE9ncTF0bzlGcHpiX2FPdFJKTVdNRk1JRU90S1ByTERVVHZDMEpWM1VKZlRYVi00WE1nT2F6OTdEb2tjREFtMUZfLXJ1MkVWZno5V2NUUFhRMkdrMTMxYWJ1cXl3S3d6U3I1Tm51X3pBYkt3ZEpkaFNkSHhCNXpFN0U1RktJbHBKbUVydGVNaTQ2Rkd6VDY5X2NTakwxZ1NIdUU2WGI5TUF4X1BwRjVr?oc=5",
-    "source": "Crowdfund Insider",
-    "feed": "Google News: bitcoin",
-    "published_utc": "2026-12-15T23:08+00:00",
+    "title": "Mất hơn 1 triệu USD vì lỗi chuyển Bitcoin",
+    "link": "https://vnexpress.net/mat-hon-1-trieu-usd-vi-loi-chuyen-bitcoin-5156486.html",
+    "source": "VnExpress Kinh doanh",
+    "feed": "VnExpress Kinh doanh",
+    "published_utc": "2026-12-15T11:00+00:00",
     "topics": [
-     "Tiền số",
-     "Địa chính trị"
-    ],
-    "score": 1.805,
-    "tone": 0
-   },
-   {
-    "title": "Bitcoin Price Battles to Hold $45K as Bulls Suffer $349 Million Liquidation Blow - Bitcoin News",
-    "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNcVo2Zjh0YnJwY2NBS0pmQUs0R2ZmbWFON0ZsS2xqRXdQRktDR09OSXYyVkNxMnNLd19zVGNtWnhocmVwd1B6OTVkVFlJNFNXanVvNlY1YnpMZ0VpUlVPZTQ5RnFaOE9pS01JbkNOc3FDNEdfbEt1QUludDV1bWpjOFRhYVRFNzgyR2tjZjQzME8tc0ZNV1RZaE14VElROEgtNVNWZEFEMVpQTW9LYjBvMlBuZw?oc=5",
-    "source": "Bitcoin News",
-    "feed": "Google News: bitcoin",
-    "published_utc": "2026-12-15T22:27+00:00",
-    "topics": [
+     "Fed và vĩ mô",
      "Tiền số"
     ],
     "score": 0.0,
@@ -885,19 +745,6 @@
    }
   ],
   "Địa chính trị": [
-   {
-    "title": "Bitcoin Price Drops Below $44K, Nick Szabo Warns Against Panic-Driven BTC Network Upgrades - Crowdfund Insider",
-    "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQOHV4cTRXWU93ZE8yeUozLWRzWTl1RE90QllLblhkdXF6U29PNE9ncTF0bzlGcHpiX2FPdFJKTVdNRk1JRU90S1ByTERVVHZDMEpWM1VKZlRYVi00WE1nT2F6OTdEb2tjREFtMUZfLXJ1MkVWZno5V2NUUFhRMkdrMTMxYWJ1cXl3S3d6U3I1Tm51X3pBYkt3ZEpkaFNkSHhCNXpFN0U1RktJbHBKbUVydGVNaTQ2Rkd6VDY5X2NTakwxZ1NIdUU2WGI5TUF4X1BwRjVr?oc=5",
-    "source": "Crowdfund Insider",
-    "feed": "Google News: bitcoin",
-    "published_utc": "2026-12-15T23:08+00:00",
-    "topics": [
-     "Tiền số",
-     "Địa chính trị"
-    ],
-    "score": 1.805,
-    "tone": 0
-   },
    {
     "title": "Giảm bất định thuế quan, thêm động lực tăng trưởng cho thị trường chứng khoán - Thời báo Tài chính Việt Nam",
     "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPOVN4a3R0aktDYmVMQ0ZkZ0xDeEJOdmg4bTFGVEJ2cXlGQUpxWk95VHdIUEU1SlItdjFkV1hLVVRXNjBoTW1wQU45VngtcGVxZmNGRU9DWEZZMnhpdmtfNTM0N2p4MXBOZUt0R0c5TXdKQTEybXE5TXR5c25LTUJDajE1SnNLYWEzLXlSVEdsNTdYUE1MTkRDQTdEWW5lemRxdVhXUDNHTDhsOE51NUN2MERrYlNsWkhLeHlhX2V5VQ?oc=5",
@@ -908,25 +755,23 @@
      "Chứng khoán VN",
      "Địa chính trị"
     ],
-    "score": 1.792,
-    "tone": 0
-   },
-   {
-    "title": "Crypto Prices Today, Dec. 15: Bitcoin Slides Toward $45,000 as Sticky Inflation Fuels Rate Hike Fears and a Stronger Dollar - Nasdaq",
-    "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPLThaaHhDUDZaLVIwX1BlWmdwNDdwMUJmZVJGSmk1Umx5SzBEQVhKNk83OUtDYzZENVBVNG13ckl3SE4wYnJ6ZERNZW9fS2FBNEk3cFlrMHBrU0VqWVZRUTlvV0tHeFh2UUhabDIxZkkzQTdNOFhsZXF2NzRLbXVUOEFpbDlqZW9BTXA0bjhUS29iUllSUkRaNXVqQU0xeXZjeU5pN002WXE0WGhHdlF5TzJZSHl6ZWVJYkN3?oc=5",
-    "source": "Nasdaq",
-    "feed": "Google News: bitcoin",
-    "published_utc": "2026-12-15T22:02+00:00",
-    "topics": [
-     "Fed và vĩ mô",
-     "Tiền số",
-     "Địa chính trị"
-    ],
-    "score": 3.529,
+    "score": 1.788,
     "tone": 0
    }
   ],
   "Khác": [
+   {
+    "title": "Tỷ phú Phạm Nhật Vượng khai trương Bệnh viện có “lợi thế chữa lành” độc nhất vô nhị tại một trong 29 vịnh biển đẹp nhất hành tinh",
+    "link": "https://cafef.vn/ty-phu-pham-nhat-vuong-khai-truong-benh-vien-co-loi-the-chua-lanh-doc-nhat-vo-nhi-tai-mot-trong-29-vinh-bien-dep-nhat-hanh-tinh-188261216110036832.chn",
+    "source": "CafeF Chứng khoán",
+    "feed": "CafeF Chứng khoán",
+    "published_utc": "2026-12-16T04:00+00:00",
+    "topics": [
+     "Khác"
+    ],
+    "score": 0.0,
+    "tone": 0
+   },
    {
     "title": "Ca sĩ Khánh Phương được tòa triệu tập trong vụ án chiếm đoạt gần 5.000 tỷ đồng",
     "link": "https://cafef.vn/ca-si-khanh-phuong-duoc-toa-trieu-tap-trong-vu-an-chiem-doat-gan-5000-ty-dong-188261216095701579.chn",
@@ -1056,7 +901,7 @@
     "topics": [
      "Khác"
     ],
-    "score": 1.738,
+    "score": 1.735,
     "tone": -1
    },
    {
@@ -1094,18 +939,6 @@
     ],
     "score": 0.0,
     "tone": 0
-   },
-   {
-    "title": "Strategy (MSTR) news: Paying the price for over-issuance of STRC - CoinDesk",
-    "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNWi1qWEpsWUJ1RjV0ZXhsY1ZXVlFxdEh5ZlJPTjBLQkZaT0UwRU5zMjRUYUIwYk5HcW1PdXY5OW0zRVY4RFNiYlVVVmxkYkt2QldJeTF0eEtaMEpLeW90bE1jVU1tMUZrSU9Gc0hYNVVQenNiamFuLWwzemdadkdrNGx3c1dyN2R1bFhsbks0eUloS1dxZm00VWxCNmlzaUFIUHJrMWNnR0t2Zw?oc=5",
-    "source": "CoinDesk",
-    "feed": "Google News: bitcoin",
-    "published_utc": "2026-12-15T15:31+00:00",
-    "topics": [
-     "Khác"
-    ],
-    "score": 0.0,
-    "tone": 0
    }
   ]
  },
@@ -1114,9 +947,9 @@
   "CafeF Chứng khoán": 30,
   "Google News: giá vàng": 30,
   "Google News: chứng khoán VN": 30,
-  "Google News: gold price": 30,
-  "Google News: Fed": "lỗi: HTTPStatusError",
+  "Google News: gold price": "lỗi: HTTPStatusError",
+  "Google News: Fed": 30,
   "Yahoo Finance: vàng": 20,
-  "Google News: bitcoin": 30
+  "Google News: bitcoin": "lỗi: HTTPStatusError"
  }
 }

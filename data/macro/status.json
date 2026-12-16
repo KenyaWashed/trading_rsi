@@ -1,5 +1,5 @@
 {
- "fetched_at_utc": "2026-12-16T04:02:46+00:00",
+ "fetched_at_utc": "2026-12-16T04:08:55+00:00",
  "ok": [
   "DXY",
   "US10Y",
@@ -11,9 +11,8 @@
   "REAL10Y",
   "BREAKEVEN",
   "FEDFUNDS",
-  "XAUUSD_D"
+  "XAUUSD_D",
+  "VNINDEX"
  ],
- "failed": {
-  "VNINDEX": "RuntimeError: vnstock chưa cài; yahoo ^VNINDEX.VN: không giống VN-Index: 1 phiên, trung vị 1663.9; yahoo ^VNINDEX: Client error '404 Not Found' for url 'https://query1.finance.yahoo.com/v8/finance/cha"
- }
+ "failed": {}
 }
