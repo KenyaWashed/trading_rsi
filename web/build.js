@@ -101,6 +101,8 @@ const SUB = {
 
 function layout({ href, section, title, desc, body, before = "" }) {
   const nav = NAV.map(([h, t, s]) => `<a href="${link(h)}"${s === section ? ' class="active" aria-current="page"' : ""}>${esc(t)}</a>`).join("");
+  const secName = (NAV.find((n) => n[2] === section) || [])[1] || "";
+  if (secName && !body.includes('class="eyebrow"')) body = body.replace("<h1>", `<div class="eyebrow">${esc(secName)}</div><h1>`);
   const sub = SUB[section] ? `<nav class="subnav" aria-label="Mục con"><div class="inner">${SUB[section].map(([h, t]) => `<a href="${link(h)}"${h === href ? ' class="active" aria-current="page"' : ""}>${esc(t)}</a>`).join("")}</div></nav>` : "";
   return `<!doctype html>
 <html lang="vi" data-theme="dark">
@@ -115,21 +117,24 @@ function layout({ href, section, title, desc, body, before = "" }) {
 <script>try{var t=localStorage.getItem("tr-theme");if(t)document.documentElement.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: light)").matches)document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 </head>
 <body>
-<div class="stripe" aria-hidden="true"></div>
 <header class="topbar">
-  <a class="brand" href="${link("/")}"><b>KenyaWashed</b><i>trading</i></a>
-  <nav class="topnav">${nav}</nav>
-  <div class="tools"><button class="iconbtn menu-btn" type="button" aria-label="Mở menu">Menu</button><button class="iconbtn theme-btn" type="button">Sáng</button></div>
+  <a class="brand" href="${link("/")}" aria-label="KenyaWashed trading, trang chủ"><svg class="mark" viewBox="88 144 336 224" fill="currentColor" aria-hidden="true"><path d="M93 148H385L377 172H101Z M363 198L419 210L409 272L313 310L323 290L391 260L397 228L357 220Z M179 348H299L313 364H165Z"/><path fill-rule="evenodd" d="M107 180H371L273 340H205Z M183 188H195L233 334H225Z M241 188H253V334H245Z M299 188H311L273 334H265Z"/></svg><span class="bname"><b>Kenya</b><i>Washed</i></span><span class="bsub">trading</span></a>
+  <nav class="topnav" aria-label="Điều hướng chính">${nav}</nav>
+  <div class="top-right">
+    <a class="ico" href="https://kenyawashed.dktr.workers.dev/" rel="noopener" aria-label="Trang kenyawashed" title="kenyawashed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-5.5h-5V20H4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></a>
+    <a class="ico" href="https://github.com/KenyaWashed/trading_rsi" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg></a>
+    <button class="theme-btn" type="button" aria-label="Đổi chế độ sáng tối" title="Đổi chế độ sáng tối"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button>
+    <button class="menu-btn" type="button" aria-label="Mở menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+  </div>
 </header>
 ${sub}
 ${before}
 <main class="wrap">
 ${body}
 </main>
-<footer><div class="inner">
-<p>Trang này để học và nghiên cứu, không phải lời khuyên đầu tư hay lời mời mua bán. Kết quả backtest và dự báo dựa trên dữ liệu quá khứ, có chi phí giả định và không đảm bảo lợi nhuận tương lai. Mã nguồn: repo <code>trading_rsi</code>.</p>
-<p class="legend-vn"><span class="tran">Trần</span><span class="tang">Tăng</span><span class="tc">Tham chiếu</span><span class="giam">Giảm</span><span class="san">Sàn</span></p>
-<p class="meta">${SITE} · dựng lúc ${esc(new Date().toISOString().slice(0, 16).replace("T", " "))} UTC</p>
+<footer class="footer"><div class="wrap">
+<div><div class="big">kenyawashed · trading</div><div>Mã nguồn: <a href="https://github.com/KenyaWashed/trading_rsi" rel="noopener">github.com/KenyaWashed/trading_rsi</a></div><p class="legend-vn"><span class="tran">Trần</span><span class="tang">Tăng</span><span class="tc">Tham chiếu</span><span class="giam">Giảm</span><span class="san">Sàn</span></p></div>
+<div style="max-width:640px"><p>Trang này để học và nghiên cứu, không phải lời khuyên đầu tư hay lời mời mua bán. Kết quả backtest và dự báo dựa trên dữ liệu quá khứ, có chi phí giả định và không đảm bảo lợi nhuận tương lai. Biểu đồ chỉ số lấy từ TradingView.</p><p class="meta">${SITE} · dựng lúc ${esc(new Date().toISOString().slice(0, 16).replace("T", " "))} UTC</p></div>
 </div></footer>
 <script src="${asset("app.js")}" defer></script>${body.includes('class="card tvbox"') ? `\n<script src="${asset("tv.js")}" defer></script>` : ""}
 </body>
@@ -195,8 +200,8 @@ function newsItem(n, opt = {}) {
 function pageMarket() {
   if (!market || !board) return layout({ href: "/", section: "market", title: "Thị trường", desc: "", body: `<h1>Thị trường</h1>${missing("web/data/market.json, board.json", EXPORT)}` });
   const wl = glob ? [...Object.values(glob.world).flat(), ...glob.commodities, ...glob.crypto, ...glob.macro] : [];
-  const tick = wl.map((r) => `<span><b>${esc(r.key)}</b>${nf(r.last, r.last > 1000 ? 0 : 2)} ${r.rate ? `<span class="${dir(r.d1)}">${nf(r.d1, 2)}</span>` : cpct(r.d1)}</span>`).join("");
-  const before = `<div class="ticker" aria-label="Thế giới">${tick}</div>`;
+  const tick = wl.map((r) => `<span class="ti"><b>${esc(r.key)}</b>${nf(r.last, r.last > 1000 ? 0 : 2)} ${r.rate ? `<span class="${dir(r.d1)}">${nf(r.d1, 2)}</span>` : cpct(r.d1)}</span>`).join("");
+  const before = `<div class="ticker" aria-label="Giá thế giới"><div class="ticker-track"><span class="tset">${tick}</span><span class="tset" aria-hidden="true">${tick}</span></div></div>`;
   const vi = market.vn_index, s = vi ? vi.series : [];
   const pick = (k) => wl.find((r) => r.key === k);
   const mini = (k, label) => {
@@ -210,30 +215,31 @@ function pageMarket() {
   const gainers = rows.slice().sort((a, b) => b.d1 - a.d1).slice(0, 5), losers = rows.slice().sort((a, b) => a.d1 - b.d1).slice(0, 5);
   const top = news ? (news.notable || []).slice(0, 5).map((n) => newsItem(n)).join("") : "";
   const body = `
+<div class="phead"><div class="eyebrow">thị trường · phiên ${esc(board.date)}</div>
 <h1>Thị trường hôm nay</h1>
-<p class="lede">Bảng theo dõi nhanh: rổ cổ phiếu Việt Nam theo màu bảng giá, thế giới, vàng, tiền số và tin đáng chú ý. Bố cục học theo trang dữ liệu của nmquan.vn, số liệu là của repo.</p>
-<p class="meta">Phiên Việt Nam ${esc(board.date)} · xuất lúc ${when(market.generated_at_utc)} UTC</p>
+<p class="lede">VN-Index, độ rộng rổ cổ phiếu theo màu bảng giá, thế giới, vàng, tiền số và tin đáng chú ý trong một trang. Biểu đồ chỉ số lấy từ TradingView; bảng số là của repo.</p>
+<p class="meta">Phiên Việt Nam ${esc(board.date)} · xuất lúc ${when(market.generated_at_utc)} UTC</p></div>
 
-<h2>Việt Nam</h2>
 <div class="grid g4">
-  ${vi ? kpi("VN-Index", nf(vi.last, 2), `${cpct(vi.d1)} phiên · ${esc(vi.date)}`) : kpi("VN-Index", "–", "chưa tải được, job dữ liệu sẽ cập nhật")}
+  ${vi ? kpi("VN-Index", nf(vi.last, 2), `${cpct(vi.d1)} phiên · ${esc(vi.date)}`) : kpi("VN-Index", "–", "job dữ liệu đang cập nhật")}
   <div class="card kpi"><div class="label">Độ rộng ${board.count} mã</div>${stateBar(board.states)}</div>
   ${kpi("Giá trị giao dịch", nf(board.value_today_bn, 0) + " tỷ", `TB 20 phiên ${nf(board.value20_bn, 0)} tỷ (${pct((board.value_today_bn / board.value20_bn - 1) * 100, 0)})`)}
   ${kpi("Trên SMA200", `${board.above_sma200}/${board.count}`, `trên SMA50: ${board.above_sma50}/${board.count} mã`)}
 </div>
 <div class="grid g2" style="margin-top:16px">
-  <div class="card"><h3>VN-Index 2 năm</h3>${s.length ? lineChart([{ name: "VN-Index", points: s }], { area: true }) + VNINDEX_TV : `<p class="note warn">Chưa có dữ liệu VN-Index. Job <code>python -m trading_channels.market.macro</code> trong GitHub Actions tải VN-Index chính thức của HOSE (qua vnstock), trang sẽ tự hiện sau lần chạy đầu.</p>${VNINDEX_TV}`}</div>
+  <div class="card"><h3>VN-Index 2 năm</h3>${s.length ? lineChart([{ name: "VN-Index", points: s }], { area: true }) : `<p class="note">Biểu đồ VN-Index hiện sau lần chạy kế tiếp của job dữ liệu.</p>`}${VNINDEX_TV}</div>
+  ${tvCard("Chỉ số và hàng hoá", [["Vàng XAUUSD", "OANDA:XAUUSD"], ["S&P 500", "FOREXCOM:SPXUSD"], ["Chỉ số USD", "TVC:DXY"], ["USD/VND", "FX_IDC:USDVND"], ["HNX-Index", "HNX:HNXINDEX"], ["Bitcoin", "BITSTAMP:BTCUSD"]])}
+</div>
+<div class="grid g2" style="margin-top:16px">
   <div class="card"><h3>Ngành trong phiên</h3><table class="tbl"><tbody>${sec}</tbody></table><p class="meta">Bình quân theo giá trị giao dịch 20 phiên. Chi tiết ở mục <a href="${link("/co-phieu-vn")}">Cổ phiếu VN</a>.</p></div>
+  <div class="card"><h3>Tin đáng chú ý</h3>${top ? `<ul class="news">${top}</ul><p class="meta"><a href="${link("/tin-tuc")}">Xem tất cả tin</a></p>` : missing("web/data/news.json", "Chạy job tin tức.")}</div>
 </div>
 <div class="grid g2" style="margin-top:16px"><div class="card"><h3>Tăng mạnh</h3>${mv(gainers)}</div><div class="card"><h3>Giảm mạnh</h3>${mv(losers)}</div></div>
 
 <h2>Thế giới, vàng, tiền số</h2>
 <div class="grid g4">${mini("SPY", "S&P 500 (SPY)")}${mini("VIX", "VIX")}${mini("GLD", "Vàng (GLD)")}${mini("BTC", "Bitcoin")}</div>
 <div class="grid g4" style="margin-top:16px">${mini("QQQ", "Nasdaq-100 (QQQ)")}${mini("EEM", "Mới nổi (EEM)")}${mini("SLV", "Bạc (SLV)")}${mini("USDVND", "USD/VND")}</div>
-<div style="margin-top:16px">${tvCard("Biểu đồ chỉ số", [["Vàng XAUUSD", "OANDA:XAUUSD"], ["S&P 500", "FOREXCOM:SPXUSD"], ["Chỉ số USD", "TVC:DXY"], ["USD/VND", "FX_IDC:USDVND"], ["HNX-Index", "HNX:HNXINDEX"], ["Bitcoin", "BITSTAMP:BTCUSD"]])}</div>
-
-<h2>Tin đáng chú ý</h2>
-<div class="card">${top ? `<ul class="news">${top}</ul><p class="meta"><a href="${link("/tin-tuc")}">Xem tất cả tin</a></p>` : missing("web/data/news.json", "Chạy job tin tức.")}</div>`;
+`;
   return layout({ href: "/", section: "market", title: "Thị trường", desc: "Tổng quan thị trường Việt Nam, thế giới, vàng và tiền số", body, before });
 }
 
