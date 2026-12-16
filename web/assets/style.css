@@ -202,3 +202,13 @@ svg.chart.fc .best { fill: none; stroke: var(--giam); stroke-width: 2; stroke-li
 .tvtab:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
 .tvchart { height: 460px; border-radius: 8px; overflow: hidden; }
 @media (max-width: 600px) { .tvchart { height: 360px; } }
+
+/* VN-Index: TradingView Lightweight Charts */
+.lwbox .lwchart { height: 430px; border-radius: 8px; overflow: hidden; }
+.lwbox:not(.lw-ready) .lwchart { height: auto; }
+.lwlegend { min-height: 1.6em; margin: 0 0 6px; display: flex; flex-wrap: wrap; gap: 2px 10px; }
+.lwlegend b { color: var(--fg2); font-weight: 500; }
+.lwlegend .ma::before { content: ""; display: inline-block; width: 12px; height: 2px; margin-right: 5px; vertical-align: middle; background: currentColor; }
+.lwlegend .ma20 { color: var(--acc); } .lwlegend .ma50 { color: var(--tc); } .lwlegend .ma200 { color: var(--san); }
+.lwrange { margin-bottom: 8px; }
+@media (max-width: 600px) { .lwbox .lwchart { height: 340px; } }

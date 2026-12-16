@@ -136,7 +136,7 @@ ${body}
 <div><div class="big">kenyawashed · trading</div><div>Mã nguồn: <a href="https://github.com/KenyaWashed/trading_rsi" rel="noopener">github.com/KenyaWashed/trading_rsi</a></div><p class="legend-vn"><span class="tran">Trần</span><span class="tang">Tăng</span><span class="tc">Tham chiếu</span><span class="giam">Giảm</span><span class="san">Sàn</span></p></div>
 <div style="max-width:640px"><p>Trang này để học và nghiên cứu, không phải lời khuyên đầu tư hay lời mời mua bán. Kết quả backtest và dự báo dựa trên dữ liệu quá khứ, có chi phí giả định và không đảm bảo lợi nhuận tương lai. Biểu đồ chỉ số lấy từ TradingView.</p><p class="meta">${SITE} · dựng lúc ${esc(new Date().toISOString().slice(0, 16).replace("T", " "))} UTC</p></div>
 </div></footer>
-<script src="${asset("app.js")}" defer></script>${body.includes('class="card tvbox"') ? `\n<script src="${asset("tv.js")}" defer></script>` : ""}
+<script src="${asset("app.js")}" defer></script>${body.includes('class="card tvbox"') ? `\n<script src="${asset("tv.js")}" defer></script>` : ""}${body.includes('class="card lwbox"') ? `\n<script src="${asset("lightweight-charts.js")}" defer></script>\n<script src="${asset("vnchart.js")}" defer></script>` : ""}
 </body>
 </html>`;
 }
@@ -151,6 +151,23 @@ function tvCard(title, tabs, fallback = "", note = "") {
   return `<div class="card tvbox" data-tabs="${esc(JSON.stringify(data))}"><h3>${esc(title)}</h3>${btns}<div class="tvchart"></div><div class="tvfallback" hidden><p class="note">Biểu đồ TradingView không tải được ở đây.${fallback ? " Dưới đây là dữ liệu của web." : ""}</p>${fallback}</div><p class="meta">Biểu đồ của TradingView · <a class="tvopen" href="${esc(data[0].url)}" rel="noopener" target="_blank">Mở ${esc(data[0].label)} trên TradingView</a>${note ? " · " + note : ""}</p></div>`;
 }
 const VNINDEX_TV = `<p class="meta">TradingView không cho nhúng dữ liệu sàn HOSE (VN-Index, VN30) vào trang khác, nên biểu đồ này dùng dữ liệu chính thức web tự tải. <a href="https://www.tradingview.com/symbols/HOSE-VNINDEX/" rel="noopener" target="_blank">Xem VN-Index trên TradingView</a></p>`;
+// VN-Index vẽ bằng TradingView Lightweight Charts (thư viện mã nguồn mở) từ số liệu web tự tải,
+// vì widget nhúng của TradingView không hiện được mã sàn HOSE. SVG bên trong là bản dự phòng khi thư viện không chạy.
+const VNI_CSV = path.join(REPO, "data/macro/VNINDEX.csv");
+function vnIndexOhlc() {
+  if (!fs.existsSync(VNI_CSV)) return null;
+  const lines = fs.readFileSync(VNI_CSV, "utf8").trim().split(/\r?\n/);
+  const head = lines.shift().split(","), ix = (k) => head.indexOf(k);
+  const rows = lines.map((l) => l.split(",")).map((c) => [c[ix("date")].slice(0, 10), ...["open", "high", "low", "close"].map((k) => +(+c[ix(k)]).toFixed(2))])
+    .filter((r) => /^\d{4}-\d{2}-\d{2}$/.test(r[0]) && r.slice(1).every((v) => isFinite(v) && v > 0));
+  return rows.length >= 30 ? rows : null;
+}
+const VNI_OHLC = vnIndexOhlc();
+function vnIndexCard(fallback) {
+  const ranges = [["3T", 3], ["6T", 6], ["1N", 12], ["2N", 24], ["5N", 60], ["Tất cả", 0]];
+  const btns = VNI_OHLC ? `<div class="lwrange tvtabs" role="group" aria-label="Khoảng thời gian">${ranges.map(([l, m]) => `<button type="button" class="tvtab" data-m="${m}" aria-pressed="false">${l}</button>`).join("")}</div><div class="lwlegend meta"></div>` : "";
+  return `<div class="card${VNI_OHLC ? " lwbox" : ""}"${VNI_OHLC ? ` data-src="${asset("vnindex.json")}"` : ""}><h3>VN-Index</h3>${btns}<div class="lwchart">${fallback}</div><p class="meta">${VNI_OHLC ? "Nến ngày, MA20, MA50, MA200 · vẽ bằng TradingView Lightweight Charts từ số liệu VN-Index web tự tải, vì TradingView không cho nhúng biểu đồ sàn HOSE. Kéo để xem lại, cuộn để phóng to." : "TradingView không cho nhúng dữ liệu sàn HOSE vào trang khác, nên biểu đồ này dùng dữ liệu chính thức web tự tải."} <a href="https://www.tradingview.com/symbols/HOSE-VNINDEX/" rel="noopener" target="_blank">Xem VN-Index trên TradingView</a></p></div>`;
+}
 const when = (d) => esc((d || "").slice(0, 16).replace("T", " "));
 const kpi = (label, value, sub = "") => `<div class="card kpi"><div class="label">${esc(label)}</div><div class="value">${value}</div>${sub ? `<div class="sub">${sub}</div>` : ""}</div>`;
 // VN board colour for a price against reference, ceiling and floor.
@@ -227,7 +244,7 @@ function pageMarket() {
   ${kpi("Trên SMA200", `${board.above_sma200}/${board.count}`, `trên SMA50: ${board.above_sma50}/${board.count} mã`)}
 </div>
 <div class="grid g2" style="margin-top:16px">
-  <div class="card"><h3>VN-Index 2 năm</h3>${s.length ? lineChart([{ name: "VN-Index", points: s }], { area: true, height: 430 }) : `<p class="note">Biểu đồ VN-Index hiện sau lần chạy kế tiếp của job dữ liệu.</p>`}${VNINDEX_TV}</div>
+  ${vnIndexCard(s.length ? lineChart([{ name: "VN-Index", points: s }], { area: true, height: 430 }) : `<p class="note">Biểu đồ VN-Index hiện sau lần chạy kế tiếp của job dữ liệu.</p>`)}
   ${tvCard("Chỉ số và hàng hoá", [["Vàng XAUUSD", "OANDA:XAUUSD"], ["S&P 500", "FOREXCOM:SPXUSD"], ["Chỉ số USD", "TVC:DXY"], ["USD/VND", "FX_IDC:USDVND"], ["HNX-Index", "HNX:HNXINDEX"], ["Bitcoin", "BITSTAMP:BTCUSD"]])}
 </div>
 <div class="grid g2" style="margin-top:16px">
@@ -861,6 +878,7 @@ function page404() {
 fs.rmSync(DIST, { recursive: true, force: true });
 fs.mkdirSync(path.join(DIST, "assets"), { recursive: true });
 for (const f of fs.readdirSync(path.join(ROOT, "assets"))) fs.copyFileSync(path.join(ROOT, "assets", f), path.join(DIST, "assets", f));
+if (VNI_OHLC) fs.writeFileSync(path.join(DIST, "assets", "vnindex.json"), JSON.stringify({ symbol: "VNINDEX", source: "data/macro/VNINDEX.csv", ohlc: VNI_OHLC }));
 const out = {
   "index.html": pageMarket(),
   "co-phieu-vn.html": pageVNBoard(),
