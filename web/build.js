@@ -227,7 +227,7 @@ function pageMarket() {
   ${kpi("Trên SMA200", `${board.above_sma200}/${board.count}`, `trên SMA50: ${board.above_sma50}/${board.count} mã`)}
 </div>
 <div class="grid g2" style="margin-top:16px">
-  <div class="card"><h3>VN-Index 2 năm</h3>${s.length ? lineChart([{ name: "VN-Index", points: s }], { area: true }) : `<p class="note">Biểu đồ VN-Index hiện sau lần chạy kế tiếp của job dữ liệu.</p>`}${VNINDEX_TV}</div>
+  <div class="card"><h3>VN-Index 2 năm</h3>${s.length ? lineChart([{ name: "VN-Index", points: s }], { area: true, height: 430 }) : `<p class="note">Biểu đồ VN-Index hiện sau lần chạy kế tiếp của job dữ liệu.</p>`}${VNINDEX_TV}</div>
   ${tvCard("Chỉ số và hàng hoá", [["Vàng XAUUSD", "OANDA:XAUUSD"], ["S&P 500", "FOREXCOM:SPXUSD"], ["Chỉ số USD", "TVC:DXY"], ["USD/VND", "FX_IDC:USDVND"], ["HNX-Index", "HNX:HNXINDEX"], ["Bitcoin", "BITSTAMP:BTCUSD"]])}
 </div>
 <div class="grid g2" style="margin-top:16px">
