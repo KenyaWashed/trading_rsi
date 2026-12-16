@@ -46,7 +46,7 @@ Khi chưa có `data/macro/` (job vĩ mô chưa chạy), trang vàng dùng quỹ 
 
 ## VN-Index
 
-Web chỉ dùng VN-Index chính thức của HOSE, tải bằng `vnstock` (nguồn VCI, rồi TCBS) hoặc Yahoo Finance trong job `macro`. Chuỗi `VNINDEX` tự dựng trong `site/data/market_candles.json` không còn được hiện trên web. Khi chưa tải được, các trang ghi rõ là chưa có.
+Web chỉ dùng VN-Index chính thức của HOSE. Job `macro` thử lần lượt API biểu đồ công khai của VNDirect, DNSE và TCBS, rồi `vnstock` nếu cài được, rồi Yahoo Finance; dữ liệu phải đủ 500 phiên và nằm trong khoảng 200 tới 5000 điểm mới được dùng. Chuỗi `VNINDEX` tự dựng trong `site/data/market_candles.json` không còn được hiện trên web. Khi chưa tải được, các trang ghi rõ là chưa có.
 
 ## Biểu đồ TradingView
 

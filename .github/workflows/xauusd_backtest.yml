@@ -34,7 +34,7 @@ jobs:
           pip install -e . pytest
           pip install vnstock || echo "vnstock không cài được, VN-Index sẽ thử Yahoo"
       - name: Kiểm tra engine
-        run: pytest tests/test_xauusd_channel.py tests/test_vn_stocks_channel.py tests/test_market_channel.py tests/test_macro_forecast.py tests/test_x_indicators.py -q
+        run: pytest tests/test_xauusd_channel.py tests/test_vn_stocks_channel.py tests/test_market_channel.py tests/test_macro_forecast.py tests/test_x_indicators.py tests/test_vnindex_sources.py -q
       - name: Backtest trên dữ liệu OANDA 5 phút (Hugging Face)
         run: |
           python scripts/xauusd_backtest.py --source hf \

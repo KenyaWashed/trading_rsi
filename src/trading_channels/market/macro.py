@@ -84,6 +84,17 @@ def fetch_xau_daily(client: httpx.Client) -> pd.DataFrame:
 
 
 VNINDEX_YAHOO = ("^VNINDEX.VN", "^VNINDEX", "VNINDEX.VN")
+# API biểu đồ công khai (định dạng UDF của TradingView: t, o, h, l, c) mà các công ty chứng khoán dùng
+# cho trang biểu đồ của họ. Thử lần lượt, nguồn nào trả về dữ liệu hợp lệ thì dùng.
+VNINDEX_UDF = (
+    ("vndirect", "https://dchart-api.vndirect.com.vn/dchart/history",
+     lambda a, b: {"resolution": "D", "symbol": "VNINDEX", "from": a, "to": b}),
+    ("dnse", "https://services.entrade.com.vn/chart-api/v2/ohlcs/index",
+     lambda a, b: {"resolution": "1D", "symbol": "VNINDEX", "from": a, "to": b}),
+)
+VNINDEX_TCBS = "https://apipubaws.tcbs.com.vn/stock-insight/v2/stock/bars-long-term"
+VN_HEADERS = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
+              "Accept": "application/json"}
 
 
 def _check_vnindex(df: pd.DataFrame) -> pd.DataFrame:
@@ -96,10 +107,47 @@ def _check_vnindex(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
+def _short(exc: Exception) -> str:
+    if isinstance(exc, httpx.HTTPStatusError):
+        return f"HTTP {exc.response.status_code}"
+    return f"{type(exc).__name__}: {exc}"[:80]
+
+
+def _udf_frame(js: dict) -> pd.DataFrame:
+    """Đổi phản hồi UDF {t, o, h, l, c} (t là giây UTC) thành bảng theo ngày giờ Việt Nam."""
+    t = js.get("t") or []
+    if not t:
+        raise ValueError(f"không có dữ liệu ({js.get('s', '?')})")
+    idx = pd.to_datetime(pd.Series(t, dtype="int64"), unit="s", utc=True).dt.tz_convert("Asia/Ho_Chi_Minh").dt.tz_localize(None).dt.normalize()
+    df = pd.DataFrame({k: pd.to_numeric(pd.Series(js.get(c) or [None] * len(t)), errors="coerce")
+                       for k, c in (("open", "o"), ("high", "h"), ("low", "l"), ("close", "c"))})
+    df.index = pd.DatetimeIndex(idx, name="date")
+    return df
+
+
 def fetch_vnindex(client: httpx.Client, years: int = 10) -> pd.DataFrame:
     end = datetime.now(timezone.utc).date()
     start = end.replace(year=end.year - years)
     errors = []
+    ts0 = int(datetime(start.year, start.month, start.day, tzinfo=timezone.utc).timestamp())
+    ts1 = int(datetime.now(timezone.utc).timestamp())
+    for name, url, params in VNINDEX_UDF:
+        try:
+            r = client.get(url, params=params(ts0, ts1), headers=VN_HEADERS)
+            r.raise_for_status()
+            return _check_vnindex(_udf_frame(r.json()))
+        except Exception as exc:  # noqa: BLE001
+            errors.append(f"{name}: {_short(exc)}")
+    try:
+        r = client.get(VNINDEX_TCBS, params={"ticker": "VNINDEX", "type": "index", "resolution": "D", "from": ts0, "to": ts1}, headers=VN_HEADERS)
+        r.raise_for_status()
+        rows = r.json().get("data") or []
+        df = pd.DataFrame(rows)
+        df["date"] = pd.to_datetime(df["tradingDate"]).dt.tz_localize(None).dt.normalize()
+        df = df.set_index("date")[["open", "high", "low", "close"]].apply(pd.to_numeric, errors="coerce")
+        return _check_vnindex(df)
+    except Exception as exc:  # noqa: BLE001
+        errors.append(f"tcbs: {_short(exc)}")
     try:
         from vnstock import Vnstock  # type: ignore[import-not-found]
         for src in ("VCI", "TCBS"):
@@ -141,7 +189,7 @@ def main() -> None:
                 df.round(5).to_csv(out / f"{key}.csv")
                 status["ok"].append(key)
             except Exception as exc:  # noqa: BLE001 - một nguồn lỗi không được làm hỏng cả job
-                status["failed"][key] = f"{type(exc).__name__}: {exc}"[:200]
+                status["failed"][key] = f"{type(exc).__name__}: {exc}"[:600]
     (out / "status.json").write_text(json.dumps(status, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(status, ensure_ascii=False))
 
