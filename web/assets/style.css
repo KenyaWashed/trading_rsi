@@ -212,3 +212,12 @@ svg.chart.fc .best { fill: none; stroke: var(--giam); stroke-width: 2; stroke-li
 .lwlegend .ma20 { color: var(--acc); } .lwlegend .ma50 { color: var(--tc); } .lwlegend .ma200 { color: var(--san); }
 .lwrange { margin-bottom: 8px; }
 @media (max-width: 600px) { .lwbox .lwchart { height: 340px; } }
+
+/* lớp trên biểu đồ nến: dự báo, lệnh backtest, lệnh MT5 */
+.lwlayers { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
+.lwlayers .chip { cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.lwlayers input { accent-color: var(--acc); margin: 0; }
+.lwlegend .lwtrade { color: var(--fg); font-weight: 600; }
+.livebox .livestate { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.pill.warn { color: var(--giam); border-color: var(--giam); }
+.mark .mark-candles { fill: var(--acc); }

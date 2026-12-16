@@ -171,6 +171,7 @@ def run_backtest(m15: pd.DataFrame, params: StrategyParams | None = None, config
         clusters.append({
             "side": "BUY" if side == 1 else "SELL", "open_time": cl.opened_at, "close_time": idx[i],
             "orders": cl.n, "lot": cl.lot, "pnl": pnl_total, "reason": reason, "breakeven": cl.breakeven,
+            "entry": cl.entries[0], "avg": cl.avg(), "exit": exit_px,
         })
         open_cl[side] = None
 

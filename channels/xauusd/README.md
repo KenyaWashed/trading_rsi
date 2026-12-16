@@ -22,6 +22,7 @@ Chiến lược **RSI PK · DCA dương** trên vàng khung M15, viết lại t�
 | `src/trading_channels/xauusd/mt5_bridge.py` | Xuất nến và thông số mã từ MT5, tạo file `tester.ini` và chạy Strategy Tester (Windows). Không gửi lệnh thật |
 | `src/trading_channels/xauusd/mt5_report.py` | Đọc báo cáo HTML của Strategy Tester |
 | `mql5/KW_RSI_PK_DCA.mq5` | EA MQL5 mở mã, cùng luật như trên |
+| `mql5/KW_LivePublisher.mq5` | EA chỉ đọc: gửi lệnh, vị thế và % vốn của EA (magic 20261215) lên `https://trading.dktr.workers.dev/api/live/xauusd` mỗi phút. Không đặt, sửa hay huỷ lệnh |
 | `reference/seller_backtest_2026.json` | Số người bán công bố (chưa kiểm chứng) |
 | `reference/bots.json` | So sánh với EA vàng trên MQL5 Market và mô hình trên Hugging Face |
 | `src/trading_channels/xauusd/daily.py` | Vàng theo ngày: yếu tố ảnh hưởng và tương quan, dự báo 5 phiên kiểm tra walk-forward, backtest RSI ngày, báo cáo tuần/tháng, mùa vụ |
@@ -49,3 +50,15 @@ Backtest nến không thay được tick thật: spread giãn lúc ra tin, swap 
 `scripts/export_web_data.py` ghi `web/data/xauusd_daily.json` từ `daily.py`. Giá vàng lấy từ `data/macro/XAUUSD_D.csv` (nến ngày OANDA, do `python -m trading_channels.market.macro` tải), nếu chưa có thì dùng quỹ GLD làm đại diện. Các yếu tố: USD (DXY), lợi suất 10 năm, lợi suất thực, lạm phát kỳ vọng, lãi suất Fed, dầu, VIX, cổ phiếu Mỹ, bạc, bitcoin, USD/VND.
 
 Kết quả hiện tại trên GLD, ghi lại để so về sau: mô hình dự báo 5 phiên đúng khoảng 53% so với 52% nếu luôn đoán tăng (chưa có lợi thế); luật RSI theo ngày từ 2021 lãi khoảng −5% so với giữ vàng +91%, sụt tối đa nhỏ hơn.
+
+## Xem chạy thật trên web (forward test)
+
+Trang `/xauusd-mt5` hiện lệnh thật của EA cạnh backtest. Các bước, đều làm trên máy của bạn:
+
+1. Cần một máy Windows hoặc VPS bật MT5 suốt tuần giao dịch. MT5 không chạy trên Cloudflare.
+2. Dùng tài khoản demo trước. Chuyển sang tiền thật là quyết định của riêng bạn.
+3. Tạo một chuỗi bí mật 24+ ký tự, thêm vào GitHub secret `LIVE_PUSH_TOKEN`, rồi chạy lại workflow "Deploy web trading".
+4. Trong MT5: Tools > Options > Expert Advisors, bật Allow WebRequest và thêm `https://trading.dktr.workers.dev`.
+5. Gắn `KW_RSI_PK_DCA` vào XAUUSD M15 và `KW_LivePublisher` vào một chart bất kỳ, điền `InpToken` bằng chuỗi ở bước 3, `InpMagic` = 20261215.
+
+Web chỉ nhận số liệu, không giữ mật khẩu sàn, không gửi lệnh. Mặc định không gửi số tiền, chỉ gửi % lãi lỗ (`InpShowMoney=false`).

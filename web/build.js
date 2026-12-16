@@ -96,7 +96,7 @@ const NAV = [
 const SUB = {
   news: [["/tin-tuc", "Tin tức"], ["/chi-bao-x", "Chỉ báo nổi trên X"]],
   market: [["/", "Tổng quan"], ["/co-phieu-vn", "Cổ phiếu VN"], ["/the-gioi", "Thế giới"], ["/hang-hoa", "Hàng hoá và tiền số"], ["/vi-mo", "Vĩ mô và tỷ giá"], ["/du-bao-vi-mo", "Dự báo vĩ mô 4 tháng"]],
-  xau: [["/xauusd", "Tổng quan"], ["/xauusd-yeu-to", "Yếu tố ảnh hưởng"], ["/xauusd-du-bao", "Dự báo"], ["/xauusd-backtest", "Backtest"], ["/xauusd-bao-cao", "Báo cáo tuần, tháng"], ["/xauusd-bot", "So sánh bot"]],
+  xau: [["/xauusd", "Tổng quan"], ["/xauusd-yeu-to", "Yếu tố ảnh hưởng"], ["/xauusd-du-bao", "Dự báo"], ["/xauusd-backtest", "Backtest"], ["/xauusd-bao-cao", "Báo cáo tuần, tháng"], ["/xauusd-bot", "So sánh bot"], ["/xauusd-mt5", "MT5 chạy thật"]],
 };
 
 function layout({ href, section, title, desc, body, before = "" }) {
@@ -109,6 +109,9 @@ function layout({ href, section, title, desc, body, before = "" }) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="${asset("favicon.svg")}">
+<link rel="icon" type="image/png" sizes="32x32" href="${asset("favicon-32.png")}">
+<link rel="apple-touch-icon" href="${asset("apple-touch-icon.png")}">
 <title>${esc(title)} · trading</title>
 <meta name="description" content="${esc(desc)}">${REL ? `\n<meta name="claude:search" content="Bản xem trước web trading: theo dõi thị trường Việt Nam (bảng giá màu trần, tăng, tham chiếu, giảm, sàn), thế giới, hàng hoá, tiền số, vĩ mô; tin tức đáng chú ý; chứng khoán Việt Nam với vốn 100.000 đồng; XAUUSD với yếu tố ảnh hưởng, dự báo, backtest ngày và M15, báo cáo tuần tháng, so sánh bot; nghiên cứu kỹ thuật.">` : ""}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -118,7 +121,7 @@ function layout({ href, section, title, desc, body, before = "" }) {
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="${link("/")}" aria-label="KenyaWashed trading, trang chủ"><svg class="mark" viewBox="88 144 336 224" fill="currentColor" aria-hidden="true"><path d="M93 148H385L377 172H101Z M363 198L419 210L409 272L313 310L323 290L391 260L397 228L357 220Z M179 348H299L313 364H165Z"/><path fill-rule="evenodd" d="M107 180H371L273 340H205Z M183 188H195L233 334H225Z M241 188H253V334H245Z M299 188H311L273 334H265Z"/></svg><span class="bname"><b>Kenya</b><i>Washed</i></span><span class="bsub">trading</span></a>
+  <a class="brand" href="${link("/")}" aria-label="KenyaWashed trading, trang chủ"><svg class="mark" viewBox="88 144 336 224" fill="currentColor" aria-hidden="true"><path d="M93 148H385L377 172H101Z M363 198L419 210L409 272L313 310L323 290L391 260L397 228L357 220Z M179 348H299L313 364H165Z M107 180H371L273 340H205Z"/><path class="mark-candles" d="M205 250H209V318H205Z M198 262H216V306H198Z M237 214H241V300H237Z M230 228H248V284H230Z M269 192H273V262H269Z M262 200H280V248H262Z"/></svg><span class="bname"><b>Kenya</b><i>Washed</i></span><span class="bsub">trading</span></a>
   <nav class="topnav" aria-label="Điều hướng chính">${nav}</nav>
   <div class="top-right">
     <a class="ico" href="https://kenyawashed.dktr.workers.dev/" rel="noopener" aria-label="Trang kenyawashed" title="kenyawashed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-5.5h-5V20H4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></a>
@@ -136,7 +139,7 @@ ${body}
 <div><div class="big">kenyawashed · trading</div><div>Mã nguồn: <a href="https://github.com/KenyaWashed/trading_rsi" rel="noopener">github.com/KenyaWashed/trading_rsi</a></div><p class="legend-vn"><span class="tran">Trần</span><span class="tang">Tăng</span><span class="tc">Tham chiếu</span><span class="giam">Giảm</span><span class="san">Sàn</span></p></div>
 <div style="max-width:640px"><p>Trang này để học và nghiên cứu, không phải lời khuyên đầu tư hay lời mời mua bán. Kết quả backtest và dự báo dựa trên dữ liệu quá khứ, có chi phí giả định và không đảm bảo lợi nhuận tương lai. Biểu đồ chỉ số lấy từ TradingView.</p><p class="meta">${SITE} · dựng lúc ${esc(new Date().toISOString().slice(0, 16).replace("T", " "))} UTC</p></div>
 </div></footer>
-<script src="${asset("app.js")}" defer></script>${body.includes('class="card tvbox"') ? `\n<script src="${asset("tv.js")}" defer></script>` : ""}${body.includes('class="card lwbox"') ? `\n<script src="${asset("lightweight-charts.js")}" defer></script>\n<script src="${asset("vnchart.js")}" defer></script>` : ""}
+<script src="${asset("app.js")}" defer></script>${body.includes('class="card tvbox"') ? `\n<script src="${asset("tv.js")}" defer></script>` : ""}${/class="card (lwbox|livebox)/.test(body) ? `\n<script src="${asset("lightweight-charts.js")}" defer></script>\n<script src="${asset("lwchart.js")}" defer></script>` : ""}
 </body>
 </html>`;
 }
@@ -153,20 +156,58 @@ function tvCard(title, tabs, fallback = "", note = "") {
 const VNINDEX_TV = `<p class="meta">TradingView không cho nhúng dữ liệu sàn HOSE (VN-Index, VN30) vào trang khác, nên biểu đồ này dùng dữ liệu chính thức web tự tải. <a href="https://www.tradingview.com/symbols/HOSE-VNINDEX/" rel="noopener" target="_blank">Xem VN-Index trên TradingView</a></p>`;
 // VN-Index vẽ bằng TradingView Lightweight Charts (thư viện mã nguồn mở) từ số liệu web tự tải,
 // vì widget nhúng của TradingView không hiện được mã sàn HOSE. SVG bên trong là bản dự phòng khi thư viện không chạy.
-const VNI_CSV = path.join(REPO, "data/macro/VNINDEX.csv");
-function vnIndexOhlc() {
-  if (!fs.existsSync(VNI_CSV)) return null;
-  const lines = fs.readFileSync(VNI_CSV, "utf8").trim().split(/\r?\n/);
+function readOhlc(file, since = "") {
+  if (!fs.existsSync(file)) return null;
+  const lines = fs.readFileSync(file, "utf8").trim().split(/\r?\n/);
   const head = lines.shift().split(","), ix = (k) => head.indexOf(k);
+  if (["date", "open", "high", "low", "close"].some((k) => ix(k) < 0)) return null;
   const rows = lines.map((l) => l.split(",")).map((c) => [c[ix("date")].slice(0, 10), ...["open", "high", "low", "close"].map((k) => +(+c[ix(k)]).toFixed(2))])
-    .filter((r) => /^\d{4}-\d{2}-\d{2}$/.test(r[0]) && r.slice(1).every((v) => isFinite(v) && v > 0));
+    .filter((r) => /^\d{4}-\d{2}-\d{2}$/.test(r[0]) && r[0] >= since && r.slice(1).every((v) => isFinite(v) && v > 0));
   return rows.length >= 30 ? rows : null;
 }
-const VNI_OHLC = vnIndexOhlc();
+const VNI_OHLC = readOhlc(path.join(REPO, "data/macro/VNINDEX.csv"));
+const XAU_OHLC = readOhlc(path.join(REPO, "data/macro/XAUUSD_D.csv"), "2016-01-01");
+const LW_RANGES = [["3T", 3], ["6T", 6], ["1N", 12], ["2N", 24], ["5N", 60], ["Tất cả", 0]];
+// Một biểu đồ nến Lightweight Charts. layers: [key, nhãn, bật sẵn].
+function lwCard({ title, src, ok, fallback, note, layers = [], live = "", range = 24 }) {
+  if (!ok) return `<div class="card"><h3>${esc(title)}</h3>${fallback}<p class="meta">${note}</p></div>`;
+  const btns = `<div class="lwrange tvtabs" role="group" aria-label="Khoảng thời gian">${LW_RANGES.map(([l, m]) => `<button type="button" class="tvtab" data-m="${m}" aria-pressed="false">${l}</button>`).join("")}</div>`;
+  const lay = layers.length ? `<div class="lwlayers" role="group" aria-label="Lớp trên biểu đồ">${layers.map(([k, l, on]) => `<label class="chip"><input type="checkbox" data-layer="${k}"${on ? " checked" : ""}> ${l}</label>`).join("")}</div>` : "";
+  return `<div class="card lwbox" data-src="${asset(src)}" data-range="${range}"${live ? ` data-live="${live}"` : ""}><h3>${esc(title)}</h3>${btns}${lay}<div class="lwlegend meta"></div><div class="lwchart">${fallback}</div><p class="meta">${note}</p></div>`;
+}
+// Dự báo 4 tháng của trang Dự báo vĩ mô: dải phân vị và đường đỏ của mô hình sai ít nhất.
+function chartForecast(key) {
+  const s = mf && (mf.series || []).find((x) => x.key === key);
+  const l = s && s.latest;
+  if (!l || !Array.isArray(l.path) || !l.path.length) return null;
+  return { issued: l.issued, path: l.path, best: l.best && Array.isArray(l.best.path) ? { name: l.best.name, path: l.best.path } : null };
+}
+const dailyTrades = (list) => (list || []).map((t) => ({ s: t.side === "mua" ? 1 : -1, ti: t.entry_date, pi: t.entry, to: t.exit_date || null, po: t.exit == null ? null : t.exit, pnl: t.pnl_pct }));
+const LEGEND_NOTE = "Mũi tên lên là mua, xuống là bán, chấm tròn là chỗ đóng lệnh kèm lãi lỗ. Nét chấm là dải 80% của dự báo 4 tháng, nét đứt là trung vị, đường đỏ là mô hình sai ít nhất trên các bản trước. Kéo để xem lại, cuộn để phóng to.";
+const vnRsi = readJson(path.join(ROOT, "data/vnindex_rsi.json"));
 function vnIndexCard(fallback) {
-  const ranges = [["3T", 3], ["6T", 6], ["1N", 12], ["2N", 24], ["5N", 60], ["Tất cả", 0]];
-  const btns = VNI_OHLC ? `<div class="lwrange tvtabs" role="group" aria-label="Khoảng thời gian">${ranges.map(([l, m]) => `<button type="button" class="tvtab" data-m="${m}" aria-pressed="false">${l}</button>`).join("")}</div><div class="lwlegend meta"></div>` : "";
-  return `<div class="card${VNI_OHLC ? " lwbox" : ""}"${VNI_OHLC ? ` data-src="${asset("vnindex.json")}"` : ""}><h3>VN-Index</h3>${btns}<div class="lwchart">${fallback}</div><p class="meta">${VNI_OHLC ? "Nến ngày, MA20, MA50, MA200 · vẽ bằng TradingView Lightweight Charts từ số liệu VN-Index web tự tải, vì TradingView không cho nhúng biểu đồ sàn HOSE. Kéo để xem lại, cuộn để phóng to." : "TradingView không cho nhúng dữ liệu sàn HOSE vào trang khác, nên biểu đồ này dùng dữ liệu chính thức web tự tải."} <a href="https://www.tradingview.com/symbols/HOSE-VNINDEX/" rel="noopener" target="_blank">Xem VN-Index trên TradingView</a></p></div>`;
+  const vr = vnRsi;
+  return lwCard({
+    title: "VN-Index", src: "vnindex.json", ok: !!VNI_OHLC, fallback,
+    layers: [...(chartForecast("VNINDEX") ? [["forecast", "Dự báo 4 tháng", true]] : []), ...(vr ? [["bt", "Lệnh luật RSI (chỉ mua)", true]] : [])],
+    note: VNI_OHLC
+      ? `Nến ngày và MA20, MA50, MA200, vẽ bằng TradingView Lightweight Charts từ số liệu VN-Index web tự tải, vì TradingView không cho nhúng biểu đồ sàn HOSE. ${LEGEND_NOTE}${vr ? ` Luật RSI ngày của trading_rsi chạy thử trên chỉ số, chỉ mua vì cổ phiếu VN không bán khống được, phí và thuế tính 0,2% mỗi chiều: từ ${esc(vr.start)} được ${pct(vr.total_pct, 1)} với ${nf(vr.trades)} lệnh, thắng ${nf(vr.win_rate_pct, 0)}%, so với giữ chỉ số ${pct(vr.hold_total_pct, 1)}. Chỉ số không mua trực tiếp được, đây là bài học chứ không phải tín hiệu.` : ""} <a href="https://www.tradingview.com/symbols/HOSE-VNINDEX/" rel="noopener" target="_blank">Xem VN-Index trên TradingView</a>`
+      : `TradingView không cho nhúng dữ liệu sàn HOSE vào trang khác, nên biểu đồ này dùng dữ liệu chính thức web tự tải. <a href="https://www.tradingview.com/symbols/HOSE-VNINDEX/" rel="noopener" target="_blank">Xem VN-Index trên TradingView</a>`,
+  });
+}
+const LIVE_API = "/api/live/xauusd";
+function xauChartCard(fallback) {
+  const hasM15 = !!(xau && xau.results && Object.values(xau.results).some((r) => (r.clusters || []).length));
+  return lwCard({
+    title: "XAUUSD theo ngày: dự báo và lệnh", src: "xauusd.json", ok: !!XAU_OHLC, fallback, live: LIVE_API,
+    layers: [
+      ...(chartForecast("XAUUSD") ? [["forecast", "Dự báo 4 tháng", true]] : []),
+      ...(xd ? [["bt", "Lệnh RSI ngày", true]] : []),
+      ...(hasM15 ? [["m15", "Cụm lệnh EA M15 (backtest)", false]] : []),
+      ["live", "MT5 chạy thật", true],
+    ],
+    note: `Nến ngày OANDA và MA20, MA50, MA200, vẽ bằng TradingView Lightweight Charts. ${LEGEND_NOTE} Nhãn EA là cụm lệnh của EA M15 trong backtest, nhãn MT5 là lệnh EA đánh thật trên MT5 (xem <a href="${link("/xauusd-mt5")}">MT5 chạy thật</a>). <a href="https://www.tradingview.com/symbols/OANDA-XAUUSD/" rel="noopener" target="_blank">Xem XAUUSD trên TradingView</a>`,
+  });
 }
 const when = (d) => esc((d || "").slice(0, 16).replace("T", " "));
 const kpi = (label, value, sub = "") => `<div class="card kpi"><div class="label">${esc(label)}</div><div class="value">${value}</div>${sub ? `<div class="sub">${sub}</div>` : ""}</div>`;
@@ -550,7 +591,7 @@ ${xd.symbol !== "XAUUSD" ? `<p class="note warn">Đang dùng quỹ GLD thay cho 
   ${kpi("Biến động ATR14", nf(s.atr14, 2), `${nf(s.atr14_pct, 2)}% mỗi ngày · cách đỉnh 52 tuần ${pct(s.from_high_pct, 1)}`)}
 </div>
 <div style="margin-top:16px">${tvCard("XAUUSD kèm RSI 14", [["XAUUSD", "OANDA:XAUUSD", ["STD;RSI"]]], "", "RSI 14 trên 70 thường là mua quá mức, dưới 30 là bán quá mức.")}</div>
-<div class="card" style="margin-top:16px"><h3>Giá và EMA200, 3 năm (web tự tính)</h3>${lineChart([{ name: xd.symbol, points: xd.series, cls: "c3" }, { name: "EMA200", points: xd.ema200 }], { fmt: (v) => nf(v, 0) })}</div>
+<div style="margin-top:16px">${xauChartCard(lineChart([{ name: xd.symbol, points: xd.series, cls: "c3" }, { name: "EMA200", points: xd.ema200 }], { fmt: (v) => nf(v, 0), height: 430 }))}</div>
 <div class="grid g3" style="margin-top:16px">
   <div class="card"><h3>Yếu tố đi cùng nhiều nhất</h3><table class="tbl"><thead><tr><th>Yếu tố</th><th class="n">1 tháng</th><th class="n">Tương quan 1 năm</th></tr></thead><tbody>${top}</tbody></table><p class="meta"><a href="${link("/xauusd-yeu-to")}">Tất cả yếu tố</a></p></div>
   <div class="card"><h3>Dự báo 5 phiên</h3><p>Khả năng tăng ước tính <b>${nf(f.prob_up * 100, 0)}%</b>, nhưng mô hình đúng ${nf(f.hit_rate * 100, 0)}% so với ${nf(f.base_rate * 100, 0)}% nếu luôn đoán tăng, tức chưa có lợi thế.</p><p>Vùng giá 5 phiên tới (80% số lần trong 3 năm): <b>${nf(rb.q10, 2)} – ${nf(rb.q90, 2)}</b>.</p><p class="meta"><a href="${link("/xauusd-du-bao")}">Chi tiết dự báo</a></p></div>
@@ -874,11 +915,60 @@ function page404() {
   return layout({ href: "", title: "Không tìm thấy", desc: "", body: `<h1>Không tìm thấy trang</h1><p><a href="${link("/")}">Về trang Thị trường</a></p>` });
 }
 
+const GH = "https://github.com/KenyaWashed/trading_rsi/blob/main/";
+function pageXauMT5() {
+  const m15 = xau && xau.results ? (xau.results.rsi_pk_dca || Object.values(xau.results)[0]) : null;
+  const bt = m15 && m15.metrics ? `<p>Backtest M15 cùng EA (${esc((xau.period || []).join(" → "))}): lãi ròng ${cpct(m15.metrics.net_profit_pct, 1)}, sụt equity ${pct(m15.metrics.max_equity_dd_pct, 2, false)}, ${nf((m15.clusters || []).length)} cụm lệnh. Khi chạy thật đủ vài tuần, so hai con số này để biết backtest có sát không.</p>` : `<p>Backtest M15 của cùng EA hiện ở trang <a href="${link("/xauusd-backtest")}">Backtest</a> sau lần chạy kế tiếp.</p>`;
+  const body = `
+<h1>MT5 chạy thật</h1>
+<p class="lede">EA trading_rsi (KW_RSI_PK_DCA) đánh trên MetaTrader 5 của bạn, một EA thứ hai chỉ đọc lệnh và vốn rồi gửi lên đây mỗi phút. Trang này và biểu đồ XAUUSD hiện lệnh thật cạnh lệnh backtest.</p>
+<div class="card livebox" data-live="${LIVE_API}"><h3>Tài khoản đang chạy</h3><p class="livestate meta">Đang đọc…</p><div class="livebody"></div><p class="meta">Chỉ hiện % so với vốn lúc bắt đầu, không hiện số tài khoản, tên sàn hay mật khẩu. Số tiền chỉ hiện khi bạn bật <code>InpShowMoney</code> trong EA gửi.</p></div>
+<div style="margin-top:16px">${xauChartCard(`<p class="note">Biểu đồ hiện khi có dữ liệu giá ngày.</p>`)}</div>
+<div class="card" style="margin-top:16px"><h3>So với backtest</h3>${bt}</div>
+
+<h2>Cài đặt (làm trên máy của bạn)</h2>
+<div class="grid g2">
+  <div class="card"><h3>Cần gì</h3><ul class="tight">
+    <li>Máy Windows bật suốt giờ thị trường vàng (thứ Hai tới sáng thứ Bảy), hoặc một VPS Windows. MetaTrader 5 không chạy được trên Cloudflare, nên phải có máy này.</li>
+    <li>MetaTrader 5 tải từ sàn bạn dùng, đăng nhập tài khoản <b>demo</b> trước.</li>
+    <li>Hai file EA trong repo: <a href="${GH}channels/xauusd/mql5/KW_RSI_PK_DCA.mq5" rel="noopener" target="_blank">KW_RSI_PK_DCA.mq5</a> (đánh lệnh) và <a href="${GH}channels/xauusd/mql5/KW_LivePublisher.mq5" rel="noopener" target="_blank">KW_LivePublisher.mq5</a> (chỉ đọc và gửi, không đặt lệnh).</li>
+    <li>Một mã bí mật do bạn tự đặt, dài từ 24 ký tự, để web chỉ nhận số từ EA của bạn.</li>
+  </ul></div>
+  <div class="card"><h3>Bật web nhận số (một lần)</h3><ol class="steps">
+    <li>Trên GitHub, mở repo trading_rsi, vào Settings, Secrets and variables, Actions, thêm secret <code>LIVE_PUSH_TOKEN</code> bằng mã bí mật của bạn.</li>
+    <li>Vào tab Actions, chạy lại workflow “Deploy web trading”. Từ đó web nhận số tại <code>https://${SITE}${LIVE_API}</code>.</li>
+  </ol></div>
+</div>
+<div class="card" style="margin-top:16px"><h3>Trong MetaTrader 5</h3><ol class="steps">
+  <li>File, Open Data Folder, chép hai file .mq5 vào <code>MQL5/Experts</code>. Mở MetaEditor, mở từng file, bấm Compile (F7). Hai file chưa được biên dịch thử, báo lỗi thì gửi lại thông báo lỗi.</li>
+  <li>Tools, Options, Expert Advisors: bật “Allow algorithmic trading”, tick “Allow WebRequest for listed URL” và thêm <code>https://${SITE}</code>.</li>
+  <li>Mở biểu đồ XAUUSD khung M15, kéo KW_RSI_PK_DCA vào, kiểm tra lot (mặc định 0,02) rồi bấm OK. Nút Algo Trading trên thanh công cụ phải xanh.</li>
+  <li>Mở thêm một biểu đồ bất kỳ, kéo KW_LivePublisher vào, dán mã bí mật vào <code>InpToken</code>, giữ <code>InpMagic</code> = 20261215 cho khớp EA đánh lệnh.</li>
+  <li>Sau 1–2 phút, khung “Tài khoản đang chạy” ở trên hiện “tài khoản demo, đang chạy”.</li>
+</ol></div>
+<div class="note warn" style="margin-top:16px"><b>Tiền thật là bước của riêng bạn.</b> Web và repo này không mở tài khoản, không đăng nhập sàn, không giữ mật khẩu và không đặt, sửa hay huỷ lệnh nào; chỉ EA trên máy bạn đánh lệnh. Nên chạy demo vài tuần và so với backtest trước. Nếu chuyển sang tài khoản thật, trang này tự ghi “tài khoản thật”. Kiểu nhồi lệnh của EA có thể sụt sâu khi vàng đảo chiều mạnh; chỉ dùng số tiền chấp nhận mất.</div>`;
+  return layout({ href: "/xauusd-mt5", section: "xau", title: "MT5 chạy thật", desc: "Lệnh EA trading_rsi đánh thật trên MetaTrader 5, cạnh lệnh backtest", body });
+}
+
 // ---------- write ----------
 fs.rmSync(DIST, { recursive: true, force: true });
 fs.mkdirSync(path.join(DIST, "assets"), { recursive: true });
 for (const f of fs.readdirSync(path.join(ROOT, "assets"))) fs.copyFileSync(path.join(ROOT, "assets", f), path.join(DIST, "assets", f));
-if (VNI_OHLC) fs.writeFileSync(path.join(DIST, "assets", "vnindex.json"), JSON.stringify({ symbol: "VNINDEX", source: "data/macro/VNINDEX.csv", ohlc: VNI_OHLC }));
+{
+  if (VNI_OHLC) fs.writeFileSync(path.join(DIST, "assets", "vnindex.json"), JSON.stringify({
+    symbol: "VNINDEX", source: "data/macro/VNINDEX.csv", digits: 2, ohlc: VNI_OHLC, forecast: chartForecast("VNINDEX"),
+    sets: vnRsi ? [{ key: "bt", label: "Luật RSI ngày, chỉ mua", unit: "%", trades: dailyTrades(vnRsi.trades_all) }] : [],
+  }));
+  const m15 = xau && xau.results ? (xau.results.rsi_pk_dca || Object.values(xau.results)[0]) : null;
+  if (XAU_OHLC) fs.writeFileSync(path.join(DIST, "assets", "xauusd.json"), JSON.stringify({
+    symbol: "XAUUSD", source: "data/macro/XAUUSD_D.csv", digits: 2, ohlc: XAU_OHLC, forecast: chartForecast("XAUUSD"),
+    sets: [
+      ...(xd ? [{ key: "bt", label: "Luật RSI ngày", unit: "%", trades: dailyTrades(xd.daily_backtest.trades_all || xd.daily_backtest.last_trades) }] : []),
+      ...(m15 && (m15.clusters || []).length ? [{ key: "m15", label: "Cụm lệnh EA M15", tag: "EA", unit: " $", trades: m15.clusters.map((c) => ({ s: c.side === "BUY" ? 1 : -1, ti: c.open_time, pi: c.entry, to: c.close_time, po: c.exit, pnl: c.pnl })) }] : []),
+    ],
+  }));
+}
+
 const out = {
   "index.html": pageMarket(),
   "co-phieu-vn.html": pageVNBoard(),
@@ -895,6 +985,7 @@ const out = {
   "xauusd-backtest.html": pageXauBacktest(),
   "xauusd-bao-cao.html": pageXauReports(),
   "xauusd-bot.html": pageXauBots(),
+  "xauusd-mt5.html": pageXauMT5(),
   "nghien-cuu.html": pageResearch(),
   "404.html": page404(),
 };

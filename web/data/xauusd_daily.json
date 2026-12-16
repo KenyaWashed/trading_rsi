@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-16T04:09:07+00:00",
+ "generated_at_utc": "2026-12-16T04:41:11+00:00",
  "source": "XAUUSD nến ngày OANDA (Hugging Face bunqi/OANDA_XAUUSD_Gold)",
  "symbol": "XAUUSD",
  "snapshot": {
@@ -12125,7 +12125,8 @@
    "atr_period": 14,
    "sl_atr": 1.5,
    "trail_atr": 3.0,
-   "cost_pct": 0.03
+   "cost_pct": 0.03,
+   "long_only": false
   },
   "start": "2021-01-03",
   "end": "2026-12-09",
@@ -17366,6 +17367,304 @@
     "exit_date": "2024-07-21",
     "exit": 2389.55,
     "pnl_pct": 3.36
+   }
+  ],
+  "trades_all": [
+   {
+    "side": "mua",
+    "entry_date": "2021-01-20",
+    "entry": 1871.65,
+    "exit_date": "2021-02-03",
+    "exit": 1819.4,
+    "pnl_pct": -2.85
+   },
+   {
+    "side": "mua",
+    "entry_date": "2021-02-08",
+    "entry": 1830.58,
+    "exit_date": "2021-02-16",
+    "exit": 1788.85,
+    "pnl_pct": -2.34
+   },
+   {
+    "side": "bán",
+    "entry_date": "2021-04-29",
+    "entry": 1772.9,
+    "exit_date": "2021-05-05",
+    "exit": 1805.78,
+    "pnl_pct": -1.91
+   },
+   {
+    "side": "bán",
+    "entry_date": "2021-08-25",
+    "entry": 1791.06,
+    "exit_date": "2021-09-02",
+    "exit": 1830.32,
+    "pnl_pct": -2.25
+   },
+   {
+    "side": "bán",
+    "entry_date": "2021-09-07",
+    "entry": 1794.8,
+    "exit_date": "2021-10-12",
+    "exit": 1789.1,
+    "pnl_pct": 0.26
+   },
+   {
+    "side": "bán",
+    "entry_date": "2021-10-17",
+    "entry": 1767.64,
+    "exit_date": "2021-10-21",
+    "exit": 1802.6,
+    "pnl_pct": -2.04
+   },
+   {
+    "side": "bán",
+    "entry_date": "2021-10-31",
+    "entry": 1782.92,
+    "exit_date": "2021-11-04",
+    "exit": 1815.96,
+    "pnl_pct": -1.91
+   },
+   {
+    "side": "mua",
+    "entry_date": "2021-12-16",
+    "entry": 1799.02,
+    "exit_date": "2022-01-26",
+    "exit": 1802.46,
+    "pnl_pct": 0.13
+   },
+   {
+    "side": "mua",
+    "entry_date": "2022-06-02",
+    "entry": 1869.34,
+    "exit_date": "2022-06-09",
+    "exit": 1835.18,
+    "pnl_pct": -1.89
+   },
+   {
+    "side": "bán",
+    "entry_date": "2022-08-02",
+    "entry": 1761.42,
+    "exit_date": "2022-08-08",
+    "exit": 1796.03,
+    "pnl_pct": -2.03
+   },
+   {
+    "side": "bán",
+    "entry_date": "2022-08-15",
+    "entry": 1779.8,
+    "exit_date": "2022-10-02",
+    "exit": 1697.92,
+    "pnl_pct": 4.54
+   },
+   {
+    "side": "bán",
+    "entry_date": "2022-10-09",
+    "entry": 1695.84,
+    "exit_date": "2022-11-07",
+    "exit": 1691.73,
+    "pnl_pct": 0.18
+   },
+   {
+    "side": "mua",
+    "entry_date": "2023-02-07",
+    "entry": 1873.04,
+    "exit_date": "2023-02-15",
+    "exit": 1830.19,
+    "pnl_pct": -2.35
+   },
+   {
+    "side": "mua",
+    "entry_date": "2023-03-05",
+    "entry": 1854.34,
+    "exit_date": "2023-03-06",
+    "exit": 1825.18,
+    "pnl_pct": -1.63
+   },
+   {
+    "side": "mua",
+    "entry_date": "2023-03-09",
+    "entry": 1831.12,
+    "exit_date": "2023-05-16",
+    "exit": 1982.86,
+    "pnl_pct": 8.23
+   },
+   {
+    "side": "mua",
+    "entry_date": "2023-05-21",
+    "entry": 1977.87,
+    "exit_date": "2023-05-29",
+    "exit": 1934.52,
+    "pnl_pct": -2.25
+   },
+   {
+    "side": "mua",
+    "entry_date": "2023-05-31",
+    "entry": 1963.1,
+    "exit_date": "2023-06-14",
+    "exit": 1928.25,
+    "pnl_pct": -1.84
+   },
+   {
+    "side": "mua",
+    "entry_date": "2023-06-15",
+    "entry": 1957.4,
+    "exit_date": "2023-06-20",
+    "exit": 1920.19,
+    "pnl_pct": -1.96
+   },
+   {
+    "side": "mua",
+    "entry_date": "2023-07-09",
+    "entry": 1925.01,
+    "exit_date": "2023-08-01",
+    "exit": 1935.02,
+    "pnl_pct": 0.46
+   },
+   {
+    "side": "mua",
+    "entry_date": "2023-08-06",
+    "entry": 1942.6,
+    "exit_date": "2023-08-09",
+    "exit": 1912.28,
+    "pnl_pct": -1.62
+   },
+   {
+    "side": "mua",
+    "entry_date": "2023-08-23",
+    "entry": 1916.48,
+    "exit_date": "2023-09-11",
+    "exit": 1909.65,
+    "pnl_pct": -0.42
+   },
+   {
+    "side": "mua",
+    "entry_date": "2023-09-17",
+    "entry": 1923.87,
+    "exit_date": "2023-09-25",
+    "exit": 1907.78,
+    "pnl_pct": -0.9
+   },
+   {
+    "side": "mua",
+    "entry_date": "2023-12-13",
+    "entry": 2024.95,
+    "exit_date": "2024-01-07",
+    "exit": 2023.49,
+    "pnl_pct": -0.13
+   },
+   {
+    "side": "mua",
+    "entry_date": "2024-01-18",
+    "entry": 2024.26,
+    "exit_date": "2024-02-12",
+    "exit": 2003.45,
+    "pnl_pct": -1.09
+   },
+   {
+    "side": "mua",
+    "entry_date": "2024-02-18",
+    "entry": 2012.8,
+    "exit_date": "2024-04-22",
+    "exit": 2305.3,
+    "pnl_pct": 14.47
+   },
+   {
+    "side": "mua",
+    "entry_date": "2024-06-10",
+    "entry": 2310.54,
+    "exit_date": "2024-07-21",
+    "exit": 2389.55,
+    "pnl_pct": 3.36
+   },
+   {
+    "side": "mua",
+    "entry_date": "2024-11-07",
+    "entry": 2704.26,
+    "exit_date": "2024-11-10",
+    "exit": 2646.95,
+    "pnl_pct": -2.18
+   },
+   {
+    "side": "mua",
+    "entry_date": "2024-11-19",
+    "entry": 2632.54,
+    "exit_date": "2024-12-17",
+    "exit": 2623.79,
+    "pnl_pct": -0.39
+   },
+   {
+    "side": "mua",
+    "entry_date": "2024-12-22",
+    "entry": 2622.21,
+    "exit_date": "2025-02-27",
+    "exit": 2835.15,
+    "pnl_pct": 8.06
+   },
+   {
+    "side": "mua",
+    "entry_date": "2025-05-15",
+    "entry": 3241.78,
+    "exit_date": "2025-06-23",
+    "exit": 3300.65,
+    "pnl_pct": 1.76
+   },
+   {
+    "side": "mua",
+    "entry_date": "2025-06-30",
+    "entry": 3303.3,
+    "exit_date": "2025-07-27",
+    "exit": 3310.02,
+    "pnl_pct": 0.14
+   },
+   {
+    "side": "mua",
+    "entry_date": "2025-08-03",
+    "entry": 3364.8,
+    "exit_date": "2025-10-20",
+    "exit": 4109.74,
+    "pnl_pct": 22.08
+   },
+   {
+    "side": "mua",
+    "entry_date": "2026-03-31",
+    "entry": 4674.54,
+    "exit_date": "2026-04-27",
+    "exit": 4599.31,
+    "pnl_pct": -1.67
+   },
+   {
+    "side": "mua",
+    "entry_date": "2026-05-06",
+    "entry": 4690.16,
+    "exit_date": "2026-05-14",
+    "exit": 4528.64,
+    "pnl_pct": -3.5
+   },
+   {
+    "side": "mua",
+    "entry_date": "2026-05-25",
+    "entry": 4571.33,
+    "exit_date": "2026-05-26",
+    "exit": 4423.36,
+    "pnl_pct": -3.3
+   },
+   {
+    "side": "mua",
+    "entry_date": "2026-05-31",
+    "entry": 4520.88,
+    "exit_date": "2026-06-04",
+    "exit": 4366.91,
+    "pnl_pct": -3.47
+   },
+   {
+    "side": "mua",
+    "entry_date": "2026-09-17",
+    "entry": 4343.19,
+    "exit_date": "2026-09-27",
+    "exit": 4185.15,
+    "pnl_pct": -3.7
    }
   ]
  },

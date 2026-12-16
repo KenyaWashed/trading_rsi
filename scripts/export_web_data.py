@@ -175,6 +175,24 @@ def main() -> None:
         dump("news.json", {**news_build(from_repo_headlines(ROOT / "artifacts/v82_state/latest_news.json"), datetime.now(timezone.utc)), "fallback": True})
     print("wrote web/data/board.json, global.json, xauusd_daily.json, macro_forecast.json, news.json")
 
+    # Luật RSI ngày của trading_rsi chạy thử trên VN-Index (chỉ mua, vì cổ phiếu VN không bán khống được),
+    # để vẽ điểm mua/bán lên biểu đồ VN-Index của web. Chỉ số không mua trực tiếp được; đây là bài học, không phải tín hiệu.
+    if "VNINDEX" in macro and {"open", "high", "low", "close"} <= set(macro["VNINDEX"].columns) and len(macro["VNINDEX"]) > 500:
+        from trading_channels.xauusd import daily as D
+
+        g = macro["VNINDEX"]
+        o, h, l, c = (D.to_daily(g[k].astype(float)) for k in ("open", "high", "low", "close"))
+        rule = D.DailyRule(cost_pct=0.2, long_only=True)  # phí 0,15% mỗi chiều + thuế bán 0,1%, làm tròn
+        res = D.daily_backtest(o, h, l, c, rule)
+        summ = D.summarise_daily(res, "2021-01-01")
+        dump("vnindex_rsi.json", {
+            "generated_at_utc": now, "rule": rule.__dict__,
+            **{k: summ[k] for k in ("start", "end", "total_pct", "cagr_pct", "max_dd_pct",
+                                    "trades", "win_rate_pct", "time_in_market_pct", "open_position", "trades_all")},
+            "hold_total_pct": summ["gold_total_pct"], "hold_max_dd_pct": summ["gold_max_dd_pct"],  # giữ VN-Index suốt kỳ
+        })
+        print("wrote web/data/vnindex_rsi.json")
+
 
 def _default(o):
     if isinstance(o, (np.integer,)):

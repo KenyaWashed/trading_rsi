@@ -1,12 +1,19 @@
 {
   // Cloudflare Worker "trading" -> https://trading.dktr.workers.dev
-  // Static site only: `npm run build` writes ./dist, Cloudflare serves it as assets.
+  // `npm run build` writes ./dist (the static site). src/worker.js serves it and adds /api/live/* for the MT5 live view.
+  // Secret LIVE_TOKEN (from the GitHub secret LIVE_PUSH_TOKEN) lets the KW_LivePublisher EA post; without it the API is read-only.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "trading",
+  "main": "src/worker.js",
   "compatibility_date": "2025-06-01",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "not_found_handling": "404-page"
   },
+  "durable_objects": {
+    "bindings": [{ "name": "LIVE", "class_name": "LiveStore" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["LiveStore"] }],
   "observability": { "enabled": true }
 }

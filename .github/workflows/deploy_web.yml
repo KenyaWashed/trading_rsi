@@ -2,6 +2,7 @@ name: Deploy web trading (Cloudflare Worker)
 
 # Dựng web/ và đưa lên Worker "trading" -> https://trading.dktr.workers.dev
 # Cần 2 secret trong repo: CLOUDFLARE_API_TOKEN (quyền Workers Scripts: Edit) và CLOUDFLARE_ACCOUNT_ID.
+# Tuỳ chọn: LIVE_PUSH_TOKEN (24+ ký tự) để EA KW_LivePublisher trên MT5 gửi lệnh lên /api/live/xauusd.
 on:
   push:
     branches: [main]
@@ -25,6 +26,8 @@ permissions:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    env:
+      LIVE_TOKEN: ${{ secrets.LIVE_PUSH_TOKEN }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -44,7 +47,19 @@ jobs:
       - name: Dựng web
         working-directory: web
         run: node build.js
+      - name: Đưa lên Cloudflare (kèm mã MT5)
+        if: env.LIVE_TOKEN != ''
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: web
+          wranglerVersion: "4.20.0"
+          command: deploy
+          secrets: |
+            LIVE_TOKEN
       - name: Đưa lên Cloudflare
+        if: env.LIVE_TOKEN == ''
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}

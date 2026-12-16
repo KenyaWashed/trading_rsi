@@ -216,6 +216,7 @@ class DailyRule:
     sl_atr: float = 1.5
     trail_atr: float = 3.0
     cost_pct: float = 0.03  # mỗi chiều, gồm spread
+    long_only: bool = False  # chứng khoán VN không bán khống được: chỉ lấy tín hiệu mua
 
 
 def daily_backtest(o: pd.Series, h: pd.Series, l: pd.Series, c: pd.Series, rule: DailyRule = DailyRule()) -> dict:
@@ -265,7 +266,7 @@ def daily_backtest(o: pd.Series, h: pd.Series, l: pd.Series, c: pd.Series, rule:
         if side == 0 and np.isfinite(e.iloc[i]) and np.isfinite(atr.iloc[i]):
             if ci > e.iloc[i] and r.iloc[i - 1] < rule.buy_level <= r.iloc[i]:
                 pending = 1
-            elif ci < e.iloc[i] and r.iloc[i - 1] > rule.sell_level >= r.iloc[i]:
+            elif not rule.long_only and ci < e.iloc[i] and r.iloc[i - 1] > rule.sell_level >= r.iloc[i]:
                 pending = -1
     daily = pd.DataFrame({"close": c, "gold_ret": c.pct_change().fillna(0.0), "pos": pos, "ret": ret}, index=c.index)
     daily["equity"] = (1 + daily["ret"]).cumprod()
@@ -318,6 +319,7 @@ def summarise_daily(res: dict, start: str) -> dict:
         "weekly": period_table(d, "W-FRI")[-26:][::-1],
         "monthly": period_table(d, "ME")[::-1],
         "last_trades": tr[-12:][::-1],
+        "trades_all": tr,
     }
 
 

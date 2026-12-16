@@ -73,6 +73,13 @@ def main() -> None:
         results[name] = {
             **res.summary(),
             "equity_daily": [[ts.strftime("%Y-%m-%d"), round(float(v), 2)] for ts, v in eq.items()],
+            # từng cụm lệnh để vẽ điểm vào/ra trên biểu đồ của web
+            "clusters": [
+                {"side": r.side, "open_time": r.open_time.strftime("%Y-%m-%dT%H:%M"), "close_time": r.close_time.strftime("%Y-%m-%dT%H:%M"),
+                 "orders": int(r.orders), "lot": round(float(r.lot), 2), "entry": round(float(r.entry), 2), "avg": round(float(r.avg), 2),
+                 "exit": round(float(r.exit), 2), "pnl": round(float(r.pnl), 2), "reason": r.reason}
+                for r in res.clusters.itertuples()
+            ] if len(res.clusters) else [],
         }
         m = res.metrics
         print(f"{name:14s} net {m['net_profit_pct']:7.2f}%  PF {m.get('profit_factor')}  eqDD {m['max_equity_dd_pct']}%  clusters {m.get('clusters')}")

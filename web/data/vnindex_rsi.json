@@ -1,0 +1,307 @@
+{
+ "generated_at_utc": "2026-12-16T04:41:11+00:00",
+ "rule": {
+  "rsi_period": 14,
+  "buy_level": 45.0,
+  "sell_level": 55.0,
+  "ema_period": 200,
+  "atr_period": 14,
+  "sl_atr": 1.5,
+  "trail_atr": 3.0,
+  "cost_pct": 0.2,
+  "long_only": true
+ },
+ "start": "2021-01-04",
+ "end": "2026-12-15",
+ "total_pct": -4.05,
+ "cagr_pct": -0.69,
+ "max_dd_pct": -25.13,
+ "trades": 35,
+ "win_rate_pct": 45.7,
+ "time_in_market_pct": 34.3,
+ "open_position": "đứng ngoài",
+ "trades_all": [
+  {
+   "side": "mua",
+   "entry_date": "2021-02-17",
+   "entry": 1127.46,
+   "exit_date": "2021-03-24",
+   "exit": 1159.68,
+   "pnl_pct": 2.46
+  },
+  {
+   "side": "mua",
+   "entry_date": "2021-03-30",
+   "entry": 1179.64,
+   "exit_date": "2021-04-22",
+   "exit": 1229.24,
+   "pnl_pct": 3.8
+  },
+  {
+   "side": "mua",
+   "entry_date": "2021-08-02",
+   "entry": 1308.53,
+   "exit_date": "2021-08-20",
+   "exit": 1329.32,
+   "pnl_pct": 1.19
+  },
+  {
+   "side": "mua",
+   "entry_date": "2021-08-31",
+   "entry": 1332.95,
+   "exit_date": "2021-09-21",
+   "exit": 1328.69,
+   "pnl_pct": -0.72
+  },
+  {
+   "side": "mua",
+   "entry_date": "2021-09-29",
+   "entry": 1338.29,
+   "exit_date": "2021-12-03",
+   "exit": 1448.32,
+   "pnl_pct": 7.82
+  },
+  {
+   "side": "mua",
+   "entry_date": "2021-12-08",
+   "entry": 1452.09,
+   "exit_date": "2022-01-12",
+   "exit": 1484.63,
+   "pnl_pct": 1.84
+  },
+  {
+   "side": "mua",
+   "entry_date": "2022-01-21",
+   "entry": 1470.75,
+   "exit_date": "2022-01-25",
+   "exit": 1431.19,
+   "pnl_pct": -3.09
+  },
+  {
+   "side": "mua",
+   "entry_date": "2022-01-26",
+   "entry": 1485.83,
+   "exit_date": "2022-03-09",
+   "exit": 1468.07,
+   "pnl_pct": -1.6
+  },
+  {
+   "side": "mua",
+   "entry_date": "2022-03-11",
+   "entry": 1478.44,
+   "exit_date": "2022-03-14",
+   "exit": 1450.38,
+   "pnl_pct": -2.3
+  },
+  {
+   "side": "mua",
+   "entry_date": "2022-03-21",
+   "entry": 1474.78,
+   "exit_date": "2022-04-08",
+   "exit": 1484.33,
+   "pnl_pct": 0.25
+  },
+  {
+   "side": "mua",
+   "entry_date": "2022-04-14",
+   "entry": 1483.08,
+   "exit_date": "2022-04-18",
+   "exit": 1453.83,
+   "pnl_pct": -2.37
+  },
+  {
+   "side": "mua",
+   "entry_date": "2023-08-25",
+   "entry": 1188.99,
+   "exit_date": "2023-09-18",
+   "exit": 1208.45,
+   "pnl_pct": 1.24
+  },
+  {
+   "side": "mua",
+   "entry_date": "2023-10-16",
+   "entry": 1152.69,
+   "exit_date": "2023-10-17",
+   "exit": 1124.65,
+   "pnl_pct": -2.83
+  },
+  {
+   "side": "mua",
+   "entry_date": "2024-05-03",
+   "entry": 1222.54,
+   "exit_date": "2024-06-24",
+   "exit": 1267.29,
+   "pnl_pct": 3.26
+  },
+  {
+   "side": "mua",
+   "entry_date": "2024-07-03",
+   "entry": 1273.26,
+   "exit_date": "2024-07-17",
+   "exit": 1263.27,
+   "pnl_pct": -1.18
+  },
+  {
+   "side": "mua",
+   "entry_date": "2024-08-01",
+   "entry": 1254.59,
+   "exit_date": "2024-08-01",
+   "exit": 1229.94,
+   "pnl_pct": -2.36
+  },
+  {
+   "side": "mua",
+   "entry_date": "2024-08-14",
+   "entry": 1233.7,
+   "exit_date": "2024-09-10",
+   "exit": 1256.96,
+   "pnl_pct": 1.49
+  },
+  {
+   "side": "mua",
+   "entry_date": "2024-09-18",
+   "entry": 1261.23,
+   "exit_date": "2024-10-07",
+   "exit": 1267.6,
+   "pnl_pct": 0.1
+  },
+  {
+   "side": "mua",
+   "entry_date": "2024-10-24",
+   "entry": 1271.17,
+   "exit_date": "2024-10-25",
+   "exit": 1255.16,
+   "pnl_pct": -1.66
+  },
+  {
+   "side": "mua",
+   "entry_date": "2024-11-01",
+   "entry": 1262.39,
+   "exit_date": "2024-11-04",
+   "exit": 1246.39,
+   "pnl_pct": -1.67
+  },
+  {
+   "side": "mua",
+   "entry_date": "2024-11-07",
+   "entry": 1266.61,
+   "exit_date": "2024-11-11",
+   "exit": 1250.65,
+   "pnl_pct": -1.66
+  },
+  {
+   "side": "mua",
+   "entry_date": "2024-11-27",
+   "entry": 1241.36,
+   "exit_date": "2025-01-03",
+   "exit": 1257.94,
+   "pnl_pct": 0.94
+  },
+  {
+   "side": "mua",
+   "entry_date": "2025-01-20",
+   "entry": 1250.03,
+   "exit_date": "2025-03-31",
+   "exit": 1311.39,
+   "pnl_pct": 4.51
+  },
+  {
+   "side": "mua",
+   "entry_date": "2025-04-02",
+   "entry": 1321.53,
+   "exit_date": "2025-04-03",
+   "exit": 1272.87,
+   "pnl_pct": -4.08
+  },
+  {
+   "side": "mua",
+   "entry_date": "2025-10-22",
+   "entry": 1678.82,
+   "exit_date": "2025-10-28",
+   "exit": 1625.98,
+   "pnl_pct": -3.55
+  },
+  {
+   "side": "mua",
+   "entry_date": "2025-10-29",
+   "entry": 1685.9,
+   "exit_date": "2025-11-03",
+   "exit": 1625.27,
+   "pnl_pct": -4.0
+  },
+  {
+   "side": "mua",
+   "entry_date": "2025-11-05",
+   "entry": 1647.46,
+   "exit_date": "2025-11-10",
+   "exit": 1583.7,
+   "pnl_pct": -4.27
+  },
+  {
+   "side": "mua",
+   "entry_date": "2025-11-13",
+   "entry": 1632.64,
+   "exit_date": "2025-12-11",
+   "exit": 1706.24,
+   "pnl_pct": 4.11
+  },
+  {
+   "side": "mua",
+   "entry_date": "2025-12-17",
+   "entry": 1680.4,
+   "exit_date": "2025-12-26",
+   "exit": 1699.66,
+   "pnl_pct": 0.75
+  },
+  {
+   "side": "mua",
+   "entry_date": "2026-02-12",
+   "entry": 1809.01,
+   "exit_date": "2026-03-03",
+   "exit": 1817.42,
+   "pnl_pct": 0.06
+  },
+  {
+   "side": "mua",
+   "entry_date": "2026-04-02",
+   "entry": 1706.15,
+   "exit_date": "2026-06-01",
+   "exit": 1841.71,
+   "pnl_pct": 7.55
+  },
+  {
+   "side": "mua",
+   "entry_date": "2026-06-19",
+   "entry": 1837.38,
+   "exit_date": "2026-07-06",
+   "exit": 1831.11,
+   "pnl_pct": -0.74
+  },
+  {
+   "side": "mua",
+   "entry_date": "2026-08-04",
+   "entry": 1764.98,
+   "exit_date": "2026-08-14",
+   "exit": 1718.82,
+   "pnl_pct": -3.02
+  },
+  {
+   "side": "mua",
+   "entry_date": "2026-08-24",
+   "entry": 1787.54,
+   "exit_date": "2026-09-14",
+   "exit": 1792.27,
+   "pnl_pct": -0.14
+  },
+  {
+   "side": "mua",
+   "entry_date": "2026-09-28",
+   "entry": 1786.73,
+   "exit_date": "2026-10-01",
+   "exit": 1748.27,
+   "pnl_pct": -2.55
+  }
+ ],
+ "hold_total_pct": 50.31,
+ "hold_max_dd_pct": -40.34
+}
