@@ -1,6 +1,6 @@
 {
   "version": "MAVE-Q Production v8.2 (Momentum-Rotation Autopilot)",
-  "generated_at_utc": "2026-12-16T04:48:33.771661+00:00",
+  "generated_at_utc": "2026-12-16T18:59:25.002864+00:00",
   "preset_selected": "can_bang",
   "presets": {
     "an_toan": {
@@ -49,11 +49,11 @@
   "news": {
     "news_regime_tone": "NEUTRAL_QUALITY_SCALP",
     "headlines_count": 30,
-    "global_msci_spy_sentiment": -0.0527,
-    "safe_haven_demand": 0.0733
+    "global_msci_spy_sentiment": -0.0765,
+    "safe_haven_demand": 0.0417
   },
   "plan": {
-    "as_of": "2026-12-14",
+    "as_of": "2026-12-16",
     "preset": {
       "key": "can_bang",
       "name_vi": "Cân bằng (mặc định)",
@@ -68,198 +68,260 @@
       "rebalance_band": 0.1,
       "description_vi": "2 mã động lượng mạnh nhất + rổ xu hướng, không margin, sàn sụt giảm 25%."
     },
-    "nav_vnd": 96632.0,
+    "nav_vnd": 96527.0,
     "governor": {
-      "date": "2026-12-14",
-      "month_to_date": -0.0235,
+      "date": "2026-12-16",
+      "month_to_date": -0.0246,
       "monthly_stop_active": false,
       "rebalance_day": false,
-      "trend_break_exits": [],
+      "trend_break_exits": [
+        "XLV"
+      ],
       "vol_scale": 1.0,
-      "dd_floor_mult": 0.874,
+      "dd_floor_mult": 0.871,
       "news_throttle": 1.0,
-      "gross_exposure": 0.874,
+      "gross_exposure": 0.871,
       "rolling_peak_nav": 100685.41,
-      "derisk": false
+      "derisk": true
     },
     "target_weights": {
-      "MSCI": 0.2636,
-      "XLV": 0.1768
+      "MSCI": 0.2639
     },
     "current_weights": {
-      "MSCI": 0.2636,
-      "XLV": 0.1768
+      "MSCI": 0.2639,
+      "XLV": 0.1759
     },
-    "tickets": [],
+    "tickets": [
+      {
+        "symbol": "XLV",
+        "display_name": "Health Care Select Sector SPDR",
+        "side": "SELL",
+        "units": 0.003672,
+        "ref_price_vnd": 4622877.69,
+        "limit_price_vnd": 4609009.05,
+        "notional_vnd": 16975.0,
+        "current_weight": 0.1759,
+        "target_weight": 0.0,
+        "reason_vi": "Thoát vị thế: xu hướng đa khung đã gãy (vote ≤ 0)."
+      }
+    ],
     "warnings": [],
     "momentum_ranking": [
       {
         "symbol": "MSCI",
         "display_name": "MSCI Inc.",
         "vote": 0.6,
-        "risk_adj_mom": 0.39,
-        "vol_ann": 0.269,
-        "close_vnd": 16495893.53
+        "risk_adj_mom": 0.21,
+        "vol_ann": 0.251,
+        "close_vnd": 16500764.62
       },
       {
         "symbol": "XLV",
         "display_name": "Health Care Select Sector SPDR",
-        "vote": 0.2,
-        "risk_adj_mom": 0.17,
-        "vol_ann": 0.209,
-        "close_vnd": 4653563.84
+        "vote": -0.2,
+        "risk_adj_mom": 0.12,
+        "vol_ann": 0.208,
+        "close_vnd": 4622877.69
       },
       {
         "symbol": "AAPL",
         "display_name": "Apple Inc.",
         "vote": -0.2,
-        "risk_adj_mom": -0.09,
-        "vol_ann": 0.216,
-        "close_vnd": 8677697.3
+        "risk_adj_mom": -0.37,
+        "vol_ann": 0.206,
+        "close_vnd": 8537033.29
       },
       {
         "symbol": "QQQ",
         "display_name": "Invesco Nasdaq-100 ETF",
         "vote": -1.0,
-        "risk_adj_mom": -0.46,
-        "vol_ann": 0.361,
-        "close_vnd": 16480502.68
+        "risk_adj_mom": -0.47,
+        "vol_ann": 0.349,
+        "close_vnd": 16671079.09
       },
       {
         "symbol": "EEM",
         "display_name": "iShares MSCI Emerging Markets",
         "vote": -1.0,
-        "risk_adj_mom": -0.54,
-        "vol_ann": 0.369,
-        "close_vnd": 1472759.08
+        "risk_adj_mom": -0.6,
+        "vol_ann": 0.356,
+        "close_vnd": 1451392.74
       },
       {
         "symbol": "GLD",
         "display_name": "SPDR Gold Shares (XAU Proxy)",
-        "vote": -0.6,
-        "risk_adj_mom": -0.56,
-        "vol_ann": 0.334,
-        "close_vnd": 8747865.22
+        "vote": -1.0,
+        "risk_adj_mom": -0.64,
+        "vol_ann": 0.317,
+        "close_vnd": 8677733.73
+      },
+      {
+        "symbol": "SPY",
+        "display_name": "SPDR S&P 500 ETF",
+        "vote": -1.0,
+        "risk_adj_mom": -0.68,
+        "vol_ann": 0.245,
+        "close_vnd": 18178766.75
       },
       {
         "symbol": "URTH",
         "display_name": "iShares MSCI World ETF",
         "vote": -1.0,
-        "risk_adj_mom": -0.58,
-        "vol_ann": 0.236,
-        "close_vnd": 4955106.78
-      },
+        "risk_adj_mom": -0.72,
+        "vol_ann": 0.228,
+        "close_vnd": 4909950.6
+      }
+    ],
+    "paper_fills": [
       {
-        "symbol": "ACWI",
-        "display_name": "iShares MSCI ACWI ETF",
-        "vote": -1.0,
-        "risk_adj_mom": -0.59,
-        "vol_ann": 0.245,
-        "close_vnd": 3782064.29
+        "date": "2026-12-16",
+        "symbol": "XLV",
+        "side": "SELL",
+        "units": 0.003672,
+        "price_vnd": 4622877.69,
+        "fee_vnd": 10.19
       }
     ]
   },
   "plans_by_preset": {
     "an_toan": {
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-16",
       "governor": {
-        "date": "2026-12-14",
-        "month_to_date": -0.0149,
+        "date": "2026-12-16",
+        "month_to_date": -0.016,
         "monthly_stop_active": false,
         "rebalance_day": false,
-        "trend_break_exits": [],
+        "trend_break_exits": [
+          "XLV"
+        ],
         "vol_scale": 1.0,
-        "dd_floor_mult": 0.836,
+        "dd_floor_mult": 0.831,
         "news_throttle": 1.0,
-        "gross_exposure": 0.836,
+        "gross_exposure": 0.831,
         "rolling_peak_nav": 101879.54,
-        "derisk": false
+        "derisk": true
       },
       "target_weights": {
-        "MSCI": 0.2316,
-        "XLV": 0.1908
+        "MSCI": 0.2319
       },
-      "tickets": [],
+      "tickets": [
+        {
+          "symbol": "XLV",
+          "display_name": "Health Care Select Sector SPDR",
+          "side": "SELL",
+          "units": 0.004012,
+          "ref_price_vnd": 4622877.69,
+          "limit_price_vnd": 4609009.05,
+          "notional_vnd": 18547.0,
+          "current_weight": 0.1897,
+          "target_weight": 0.0,
+          "reason_vi": "Thoát vị thế: xu hướng đa khung đã gãy (vote ≤ 0)."
+        }
+      ],
       "warnings": []
     },
     "can_bang": {
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-16",
       "governor": {
-        "date": "2026-12-14",
-        "month_to_date": -0.0235,
+        "date": "2026-12-16",
+        "month_to_date": -0.0246,
         "monthly_stop_active": false,
         "rebalance_day": false,
-        "trend_break_exits": [],
+        "trend_break_exits": [
+          "XLV"
+        ],
         "vol_scale": 1.0,
-        "dd_floor_mult": 0.874,
+        "dd_floor_mult": 0.871,
         "news_throttle": 1.0,
-        "gross_exposure": 0.874,
+        "gross_exposure": 0.871,
         "rolling_peak_nav": 100685.41,
-        "derisk": false
+        "derisk": true
       },
       "target_weights": {
-        "MSCI": 0.2636,
-        "XLV": 0.1768
+        "MSCI": 0.2639
       },
-      "tickets": [],
+      "tickets": [
+        {
+          "symbol": "XLV",
+          "display_name": "Health Care Select Sector SPDR",
+          "side": "SELL",
+          "units": 0.003672,
+          "ref_price_vnd": 4622877.69,
+          "limit_price_vnd": 4609009.05,
+          "notional_vnd": 16975.0,
+          "current_weight": 0.1759,
+          "target_weight": 0.0,
+          "reason_vi": "Thoát vị thế: xu hướng đa khung đã gãy (vote ≤ 0)."
+        }
+      ],
       "warnings": []
     },
     "manh_tay": {
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-16",
       "governor": {
-        "date": "2026-12-14",
-        "month_to_date": -0.0323,
+        "date": "2026-12-16",
+        "month_to_date": -0.0328,
         "monthly_stop_active": false,
         "rebalance_day": false,
-        "trend_break_exits": [],
+        "trend_break_exits": [
+          "XLV"
+        ],
         "vol_scale": 1.0,
-        "dd_floor_mult": 0.906,
+        "dd_floor_mult": 0.905,
         "news_throttle": 1.0,
-        "gross_exposure": 0.906,
+        "gross_exposure": 0.905,
         "rolling_peak_nav": 100000.0,
-        "derisk": false
+        "derisk": true
       },
       "target_weights": {
-        "MSCI": 0.3635,
-        "XLV": 0.0915
+        "MSCI": 0.3638
       },
-      "tickets": [],
+      "tickets": [
+        {
+          "symbol": "XLV",
+          "display_name": "Health Care Select Sector SPDR",
+          "side": "SELL",
+          "units": 0.001872,
+          "ref_price_vnd": 4622877.69,
+          "limit_price_vnd": 4609009.05,
+          "notional_vnd": 8654.0,
+          "current_weight": 0.091,
+          "target_weight": 0.0,
+          "reason_vi": "Thoát vị thế: xu hướng đa khung đã gãy (vote ≤ 0)."
+        }
+      ],
       "warnings": []
     }
   },
   "paper_account": {
-    "nav_vnd": 96632.0,
-    "cash_vnd": 54074.0,
+    "nav_vnd": 96517.0,
+    "cash_vnd": 71040.0,
     "units": {
-      "XLV": 0.003672,
       "MSCI": 0.001544
     },
     "started_capital_vnd": 100000.0
   },
   "paper_accounts": {
     "an_toan": {
-      "nav_vnd": 97870.0,
-      "cash_vnd": 56534.0,
+      "nav_vnd": 97742.0,
+      "cash_vnd": 75070.0,
       "units": {
-        "XLV": 0.004012,
         "MSCI": 0.001374
       },
       "started_capital_vnd": 100000.0
     },
     "can_bang": {
-      "nav_vnd": 96632.0,
-      "cash_vnd": 54074.0,
+      "nav_vnd": 96517.0,
+      "cash_vnd": 71040.0,
       "units": {
-        "XLV": 0.003672,
         "MSCI": 0.001544
       },
       "started_capital_vnd": 100000.0
     },
     "manh_tay": {
-      "nav_vnd": 95161.0,
-      "cash_vnd": 51858.0,
+      "nav_vnd": 95108.0,
+      "cash_vnd": 60506.0,
       "units": {
-        "XLV": 0.001872,
         "MSCI": 0.002097
       },
       "started_capital_vnd": 100000.0
