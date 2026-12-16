@@ -1,6 +1,6 @@
 {
   "version": "MAVE-Q Production v8.2 (Momentum-Rotation Autopilot)",
-  "generated_at_utc": "2026-12-15T05:17:52.609972+00:00",
+  "generated_at_utc": "2026-12-16T03:47:34.229357+00:00",
   "preset_selected": "can_bang",
   "presets": {
     "an_toan": {
@@ -47,10 +47,10 @@
     }
   },
   "news": {
-    "news_regime_tone": "RISK_OFF_DEFENSIVE",
+    "news_regime_tone": "NEUTRAL_QUALITY_SCALP",
     "headlines_count": 30,
-    "global_msci_spy_sentiment": -0.1442,
-    "safe_haven_demand": 0.055
+    "global_msci_spy_sentiment": -0.0527,
+    "safe_haven_demand": 0.06
   },
   "plan": {
     "as_of": "2026-12-14",
@@ -77,14 +77,14 @@
       "trend_break_exits": [],
       "vol_scale": 1.0,
       "dd_floor_mult": 0.874,
-      "news_throttle": 0.5,
-      "gross_exposure": 0.437,
+      "news_throttle": 1.0,
+      "gross_exposure": 0.874,
       "rolling_peak_nav": 100685.41,
       "derisk": false
     },
     "target_weights": {
-      "MSCI": 0.2616,
-      "XLV": 0.1755
+      "MSCI": 0.2636,
+      "XLV": 0.1768
     },
     "current_weights": {
       "MSCI": 0.2636,
@@ -170,14 +170,14 @@
         "trend_break_exits": [],
         "vol_scale": 1.0,
         "dd_floor_mult": 0.836,
-        "news_throttle": 0.5,
-        "gross_exposure": 0.418,
+        "news_throttle": 1.0,
+        "gross_exposure": 0.836,
         "rolling_peak_nav": 101879.54,
         "derisk": false
       },
       "target_weights": {
-        "MSCI": 0.2292,
-        "XLV": 0.1888
+        "MSCI": 0.2316,
+        "XLV": 0.1908
       },
       "tickets": [],
       "warnings": []
@@ -192,14 +192,14 @@
         "trend_break_exits": [],
         "vol_scale": 1.0,
         "dd_floor_mult": 0.874,
-        "news_throttle": 0.5,
-        "gross_exposure": 0.437,
+        "news_throttle": 1.0,
+        "gross_exposure": 0.874,
         "rolling_peak_nav": 100685.41,
         "derisk": false
       },
       "target_weights": {
-        "MSCI": 0.2616,
-        "XLV": 0.1755
+        "MSCI": 0.2636,
+        "XLV": 0.1768
       },
       "tickets": [],
       "warnings": []
@@ -214,14 +214,14 @@
         "trend_break_exits": [],
         "vol_scale": 1.0,
         "dd_floor_mult": 0.906,
-        "news_throttle": 0.5,
-        "gross_exposure": 0.453,
+        "news_throttle": 1.0,
+        "gross_exposure": 0.906,
         "rolling_peak_nav": 100000.0,
         "derisk": false
       },
       "target_weights": {
-        "MSCI": 0.3617,
-        "XLV": 0.0911
+        "MSCI": 0.3635,
+        "XLV": 0.0915
       },
       "tickets": [],
       "warnings": []
@@ -862,5 +862,5 @@
     }
   },
   "honesty_note_vi": "Kết quả backtest là mô phỏng quá khứ có phí; giai đoạn 2020-2021 có bong bóng crypto nên số liệu toàn kỳ lạc quan. Ước lượng thận trọng hơn là giai đoạn 2022-2026. Mục tiêu +20%/tháng hay x10/năm KHÔNG khả thi một cách bền vững (xem chứng nhận khả thi v10).",
-  "data_end": "2026-12-15"
+  "data_end": "2026-12-16"
 }

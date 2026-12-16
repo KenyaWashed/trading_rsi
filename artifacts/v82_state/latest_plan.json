@@ -23,14 +23,14 @@
     "trend_break_exits": [],
     "vol_scale": 1.0,
     "dd_floor_mult": 0.874,
-    "news_throttle": 0.5,
-    "gross_exposure": 0.437,
+    "news_throttle": 1.0,
+    "gross_exposure": 0.874,
     "rolling_peak_nav": 100685.41,
     "derisk": false
   },
   "target_weights": {
-    "MSCI": 0.2616,
-    "XLV": 0.1755
+    "MSCI": 0.2636,
+    "XLV": 0.1768
   },
   "current_weights": {
     "MSCI": 0.2636,

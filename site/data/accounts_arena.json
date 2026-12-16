@@ -1,5 +1,5 @@
 {
-  "last_processed_date": "2026-12-15",
+  "last_processed_date": "2026-12-16",
   "active_genome": {
     "genome_id": "v7_hyb_diff_mla_sphere_gdca",
     "layers": [
@@ -24,11 +24,11 @@
   "leaderboard": [
     {
       "bot_name": "MAVE-Q_v7",
-      "nav_vnd": 1703787298,
+      "nav_vnd": 1703377298,
       "cash_vnd": 1009487298,
       "realized_pnl_vnd": 773694720,
-      "total_return_pct": 70.38,
-      "net_sharpe": 0.853,
+      "total_return_pct": 70.34,
+      "net_sharpe": 0.852,
       "max_drawdown_pct": -20.66,
       "win_rate_pct": 82.12,
       "position_win_rate_pct": 58.11,
@@ -96,11 +96,11 @@
     },
     {
       "bot_name": "VSA_SmartMoney_Bot",
-      "nav_vnd": 367909091,
+      "nav_vnd": 368284091,
       "cash_vnd": 4519091,
       "realized_pnl_vnd": -355464892,
-      "total_return_pct": -63.21,
-      "net_sharpe": -0.612,
+      "total_return_pct": -63.17,
+      "net_sharpe": -0.611,
       "max_drawdown_pct": -68.58,
       "win_rate_pct": 58.03,
       "position_win_rate_pct": 46.37,
@@ -132,11 +132,11 @@
     },
     {
       "bot_name": "VN_Ichimoku_Breakout_Bot",
-      "nav_vnd": 366016899,
+      "nav_vnd": 366926899,
       "cash_vnd": 178276899,
       "realized_pnl_vnd": -161077180,
-      "total_return_pct": -63.4,
-      "net_sharpe": -0.442,
+      "total_return_pct": -63.31,
+      "net_sharpe": -0.44,
       "max_drawdown_pct": -82.01,
       "win_rate_pct": 58.53,
       "position_win_rate_pct": 46.98,
@@ -147,7 +147,7 @@
         "BUY_FILLED": 632,
         "CANCELLED_FOMO_GAP": 198,
         "CANCELLED_CEILING_LOCK": 44,
-        "CANCELLED_OUT_OF_ZONE": 23,
+        "CANCELLED_OUT_OF_ZONE": 24,
         "GATE_REJECTED": 0,
         "COOL_DOWN_SKIP": 0,
         "TP1_PARTIAL": 255,
@@ -168,11 +168,11 @@
     },
     {
       "bot_name": "ChoBot_Style_Swing_Bot",
-      "nav_vnd": 311308075,
+      "nav_vnd": 312208075,
       "cash_vnd": 233548075,
       "realized_pnl_vnd": -388883074,
-      "total_return_pct": -68.87,
-      "net_sharpe": -0.743,
+      "total_return_pct": -68.78,
+      "net_sharpe": -0.741,
       "max_drawdown_pct": -73.07,
       "win_rate_pct": 55.57,
       "position_win_rate_pct": 44.28,
@@ -183,7 +183,7 @@
         "BUY_FILLED": 552,
         "CANCELLED_FOMO_GAP": 237,
         "CANCELLED_CEILING_LOCK": 42,
-        "CANCELLED_OUT_OF_ZONE": 17,
+        "CANCELLED_OUT_OF_ZONE": 18,
         "GATE_REJECTED": 0,
         "COOL_DOWN_SKIP": 0,
         "TP1_PARTIAL": 212,
@@ -204,11 +204,11 @@
     },
     {
       "bot_name": "Supertrend_ATR_Bot",
-      "nav_vnd": 276016415,
+      "nav_vnd": 278626415,
       "cash_vnd": 20816415,
       "realized_pnl_vnd": -323864776,
-      "total_return_pct": -72.4,
-      "net_sharpe": -0.636,
+      "total_return_pct": -72.14,
+      "net_sharpe": -0.63,
       "max_drawdown_pct": -81.38,
       "win_rate_pct": 55.48,
       "position_win_rate_pct": 44.77,
@@ -240,11 +240,11 @@
     },
     {
       "bot_name": "SixAgent_PricePred_VN_Bot",
-      "nav_vnd": 242420717,
+      "nav_vnd": 243445717,
       "cash_vnd": 2000717,
       "realized_pnl_vnd": -436749457,
-      "total_return_pct": -75.76,
-      "net_sharpe": -0.772,
+      "total_return_pct": -75.66,
+      "net_sharpe": -0.769,
       "max_drawdown_pct": -79.98,
       "win_rate_pct": 58.07,
       "position_win_rate_pct": 45.98,
@@ -276,11 +276,11 @@
     },
     {
       "bot_name": "Freqtrade_MACD_RSI_Bot",
-      "nav_vnd": 154238334,
+      "nav_vnd": 155258334,
       "cash_vnd": 1038334,
       "realized_pnl_vnd": -532230433,
-      "total_return_pct": -84.58,
-      "net_sharpe": -0.996,
+      "total_return_pct": -84.47,
+      "net_sharpe": -0.992,
       "max_drawdown_pct": -87.63,
       "win_rate_pct": 56.01,
       "position_win_rate_pct": 43.33,
@@ -312,11 +312,11 @@
     },
     {
       "bot_name": "Bollinger_Reversion_Bot",
-      "nav_vnd": 83223315,
+      "nav_vnd": 83823315,
       "cash_vnd": 1153315,
       "realized_pnl_vnd": -726919472,
-      "total_return_pct": -91.68,
-      "net_sharpe": -1.308,
+      "total_return_pct": -91.62,
+      "net_sharpe": -1.303,
       "max_drawdown_pct": -91.92,
       "win_rate_pct": 51.54,
       "position_win_rate_pct": 39.8,
@@ -348,19 +348,19 @@
     },
     {
       "bot_name": "Grid_DCA_Bot",
-      "nav_vnd": 69512871,
-      "cash_vnd": 26822871,
+      "nav_vnd": 69830828,
+      "cash_vnd": 9855828,
       "realized_pnl_vnd": -737512047,
-      "total_return_pct": -93.05,
-      "net_sharpe": -1.204,
+      "total_return_pct": -93.02,
+      "net_sharpe": -1.201,
       "max_drawdown_pct": -93.39,
       "win_rate_pct": 54.41,
       "position_win_rate_pct": 42.05,
       "trades_closed": 930,
       "positions_closed": 673,
-      "open_positions": 3,
+      "open_positions": 4,
       "event_counts": {
-        "BUY_FILLED": 676,
+        "BUY_FILLED": 677,
         "CANCELLED_FOMO_GAP": 219,
         "CANCELLED_CEILING_LOCK": 34,
         "CANCELLED_OUT_OF_ZONE": 27,
@@ -389,8 +389,8 @@
       "shares": 15900,
       "available_shares": 15900,
       "avg_entry": 13250.0,
-      "last_close": 12900.0,
-      "unrealized_pct": -2.64,
+      "last_close": 12950.0,
+      "unrealized_pct": -2.26,
       "tp1_price": 13700.0,
       "tp2_price": 15100.0,
       "tp3_price": 16900.0,
@@ -404,8 +404,8 @@
       "shares": 9600,
       "available_shares": 9600,
       "avg_entry": 20950.0,
-      "last_close": 20900.0,
-      "unrealized_pct": -0.24,
+      "last_close": 20850.0,
+      "unrealized_pct": -0.48,
       "tp1_price": 21650.0,
       "tp2_price": 24100.0,
       "tp3_price": 27150.0,
@@ -419,8 +419,8 @@
       "shares": 14500,
       "available_shares": 14500,
       "avg_entry": 20700.0,
-      "last_close": 19900.0,
-      "unrealized_pct": -3.86,
+      "last_close": 19850.0,
+      "unrealized_pct": -4.11,
       "tp1_price": 21350.0,
       "tp2_price": 23300.0,
       "tp3_price": 25850.0,
@@ -1154,11 +1154,6 @@
   ],
   "equity_curves": {
     "MAVE-Q_v7": [
-      {
-        "date": "2025-08-06",
-        "nav_vnd": 1733309336,
-        "drawdown": 0.0
-      },
       {
         "date": "2025-08-07",
         "nav_vnd": 1740619141,
@@ -2903,14 +2898,14 @@
         "date": "2026-12-15",
         "nav_vnd": 1703787298,
         "drawdown": -0.09476
+      },
+      {
+        "date": "2026-12-16",
+        "nav_vnd": 1703377298,
+        "drawdown": -0.09498
       }
     ],
     "ChoBot_Style_Swing_Bot": [
-      {
-        "date": "2025-08-06",
-        "nav_vnd": 530178168,
-        "drawdown": -0.54133
-      },
       {
         "date": "2025-08-07",
         "nav_vnd": 528516616,
@@ -4655,14 +4650,14 @@
         "date": "2026-12-15",
         "nav_vnd": 311308075,
         "drawdown": -0.73068
+      },
+      {
+        "date": "2026-12-16",
+        "nav_vnd": 312208075,
+        "drawdown": -0.7299
       }
     ],
     "Freqtrade_MACD_RSI_Bot": [
-      {
-        "date": "2025-08-06",
-        "nav_vnd": 395692154,
-        "drawdown": -0.68261
-      },
       {
         "date": "2025-08-07",
         "nav_vnd": 397987763,
@@ -6407,14 +6402,14 @@
         "date": "2026-12-15",
         "nav_vnd": 154238334,
         "drawdown": -0.87629
+      },
+      {
+        "date": "2026-12-16",
+        "nav_vnd": 155258334,
+        "drawdown": -0.87547
       }
     ],
     "VN_Ichimoku_Breakout_Bot": [
-      {
-        "date": "2025-08-06",
-        "nav_vnd": 735331089,
-        "drawdown": -0.63526
-      },
       {
         "date": "2025-08-07",
         "nav_vnd": 743846858,
@@ -8159,14 +8154,14 @@
         "date": "2026-12-15",
         "nav_vnd": 366016899,
         "drawdown": -0.81845
+      },
+      {
+        "date": "2026-12-16",
+        "nav_vnd": 366926899,
+        "drawdown": -0.818
       }
     ],
     "Supertrend_ATR_Bot": [
-      {
-        "date": "2025-08-06",
-        "nav_vnd": 493263419,
-        "drawdown": -0.66721
-      },
       {
         "date": "2025-08-07",
         "nav_vnd": 499669195,
@@ -9911,14 +9906,14 @@
         "date": "2026-12-15",
         "nav_vnd": 276016415,
         "drawdown": -0.81378
+      },
+      {
+        "date": "2026-12-16",
+        "nav_vnd": 278626415,
+        "drawdown": -0.81202
       }
     ],
     "Turtle_Donchian_Bot": [
-      {
-        "date": "2025-08-06",
-        "nav_vnd": 677606541,
-        "drawdown": -0.48766
-      },
       {
         "date": "2025-08-07",
         "nav_vnd": 681386410,
@@ -11663,14 +11658,14 @@
         "date": "2026-12-15",
         "nav_vnd": 432081609,
         "drawdown": -0.67331
+      },
+      {
+        "date": "2026-12-16",
+        "nav_vnd": 432081609,
+        "drawdown": -0.67331
       }
     ],
     "Bollinger_Reversion_Bot": [
-      {
-        "date": "2025-08-06",
-        "nav_vnd": 173434803,
-        "drawdown": -0.8317
-      },
       {
         "date": "2025-08-07",
         "nav_vnd": 175767574,
@@ -13415,14 +13410,14 @@
         "date": "2026-12-15",
         "nav_vnd": 83223315,
         "drawdown": -0.91924
+      },
+      {
+        "date": "2026-12-16",
+        "nav_vnd": 83823315,
+        "drawdown": -0.91866
       }
     ],
     "VSA_SmartMoney_Bot": [
-      {
-        "date": "2025-08-06",
-        "nav_vnd": 409870169,
-        "drawdown": -0.62414
-      },
       {
         "date": "2025-08-07",
         "nav_vnd": 413260118,
@@ -15167,14 +15162,14 @@
         "date": "2026-12-15",
         "nav_vnd": 367909091,
         "drawdown": -0.66262
+      },
+      {
+        "date": "2026-12-16",
+        "nav_vnd": 368284091,
+        "drawdown": -0.66228
       }
     ],
     "Grid_DCA_Bot": [
-      {
-        "date": "2025-08-06",
-        "nav_vnd": 165692893,
-        "drawdown": -0.8417
-      },
       {
         "date": "2025-08-07",
         "nav_vnd": 167914564,
@@ -16919,14 +16914,14 @@
         "date": "2026-12-15",
         "nav_vnd": 69512871,
         "drawdown": -0.93359
+      },
+      {
+        "date": "2026-12-16",
+        "nav_vnd": 69830828,
+        "drawdown": -0.93328
       }
     ],
     "SixAgent_PricePred_VN_Bot": [
-      {
-        "date": "2025-08-06",
-        "nav_vnd": 305525334,
-        "drawdown": -0.74765
-      },
       {
         "date": "2025-08-07",
         "nav_vnd": 311112148,
@@ -18671,6 +18666,11 @@
         "date": "2026-12-15",
         "nav_vnd": 242420717,
         "drawdown": -0.79978
+      },
+      {
+        "date": "2026-12-16",
+        "nav_vnd": 243445717,
+        "drawdown": -0.79893
       }
     ]
   },
