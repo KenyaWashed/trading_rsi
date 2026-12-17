@@ -1,9 +1,9 @@
 {
-  "fetched_at_utc": "2026-12-17T06:50:58.491487+00:00",
+  "fetched_at_utc": "2026-12-17T15:10:23.191131+00:00",
   "headlines_count": 30,
-  "global_msci_spy_sentiment": -0.0247,
+  "global_msci_spy_sentiment": -0.0736,
   "vietnam_macro_sentiment": 0.0,
-  "safe_haven_demand": 0.0567,
+  "safe_haven_demand": 0.065,
   "rumor_traps_discounted": 0,
   "news_regime_tone": "NEUTRAL_QUALITY_SCALP",
   "fetch_warnings": [],
@@ -11,29 +11,19 @@
     {
       "source": "Yahoo_Macro_SPY_MSCI",
       "scope": "GLOBAL",
-      "title": "A 44-Year-Old Put $50,000 Into Gold in January 2000, When It Cost $281.50 an Ounce. Now 71, She Has More Than $600,000 and Beat the S&P 500",
-      "published": "Thu, 17 Dec 2026 04:19:00 +0000",
-      "link": "https://247wallst.com/personal-finance/2026/12/16/a-44-year-old-put-50000-into-gold-in-january-2000-when-it-cost-281-50-an-ounce-now-71-she-has-more-than-600000-and-beat-the-sp-500/?.tsrc=rss",
-      "sentiment_score": 0.5005,
-      "safe_haven_bias": 0.4,
+      "title": "Which emerging markets offer the best risk-reward for 2027?",
+      "published": "Thu, 17 Dec 2026 14:34:22 +0000",
+      "link": "https://finance.yahoo.com/markets/world-indices/articles/emerging-markets-offer-best-risk-143422378.html?.tsrc=rss",
+      "sentiment_score": -0.5598,
+      "safe_haven_bias": 0.25,
       "rumor_discounted": false
     },
     {
       "source": "Yahoo_Macro_SPY_MSCI",
       "scope": "GLOBAL",
-      "title": "Fosun International Retains Highest \"AAA\" MSCI ESG Rating",
-      "published": "Thu, 17 Dec 2026 00:00:00 +0000",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/fosun-international-retains-highest-aaa-000000882.html?.tsrc=rss",
-      "sentiment_score": 0.0,
-      "safe_haven_bias": 0.0,
-      "rumor_discounted": false
-    },
-    {
-      "source": "Yahoo_Macro_SPY_MSCI",
-      "scope": "GLOBAL",
-      "title": "A 65-Year-Old Retiree Has $250,000 in Gold. Her Fund Charges $1,000 a Year, and Over Gold’s Last 20 Years a Cheaper Fund Would Have Left Her $86,000 More",
-      "published": "Thu, 17 Dec 2026 01:41:00 +0000",
-      "link": "https://247wallst.com/personal-finance/2026/12/16/a-65-year-old-retiree-has-250000-in-gold-her-fund-charges-1000-a-year-and-over-golds-last-20-years-a-cheaper-fund-would-have-left-her-86000-more/?.tsrc=rss",
+      "title": "2022 Broke the Rule That Bonds Protect You When Stocks Fall. Here’s What Gold Did That Year.",
+      "published": "Thu, 17 Dec 2026 15:00:58 +0000",
+      "link": "https://247wallst.com/personal-finance/2026/12/17/2022-broke-the-rule-that-bonds-protect-you-when-stocks-fall-heres-what-gold-did-that-year/?.tsrc=rss",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.4,
       "rumor_discounted": false
@@ -41,19 +31,9 @@
     {
       "source": "Yahoo_Macro_SPY_MSCI",
       "scope": "GLOBAL",
-      "title": "S&P 500, Nasdaq Futures Gain Amid Uptick In Chipmaker Stocks — META, ANT, NVDA, AVGO In Focus",
-      "published": "Thu, 17 Dec 2026 00:34:19 +0000",
-      "link": "https://stocktwits.com/news-articles/markets/equity/s-and-p-500-nasdaq-futures-gain-amid-uptick-in-chipmaker-stocks-meta-ant-nvda-avgo-in-focus/cNdTUWSRac5?.tsrc=rss",
-      "sentiment_score": 0.0,
-      "safe_haven_bias": 0.0,
-      "rumor_discounted": false
-    },
-    {
-      "source": "Yahoo_Macro_SPY_MSCI",
-      "scope": "GLOBAL",
-      "title": "On Aug. 15, 1971, Gold’s Official Price Was $35 an Ounce. A 22-Year-Old Ray Dalio Was on the Stock Exchange Floor the Next Morning. Gold Has Since Risen More Than 100 Times",
-      "published": "Thu, 17 Dec 2026 00:08:00 +0000",
-      "link": "https://247wallst.com/personal-finance/2026/12/16/on-aug-15-1971-golds-official-price-was-35-an-ounce-a-22-year-old-ray-dalio-was-on-the-stock-exchange-floor-the-next-morning-gold-has-since-risen-more-than-100-times/?.tsrc=rss",
+      "title": "Gold Prices Today: What Investors Need to Know About Gold’s Latest Move",
+      "published": "Thu, 17 Dec 2026 14:25:09 +0000",
+      "link": "https://247wallst.com/investing/2026/12/17/gold-prices-today-what-investors-need-to-know-about-golds-latest-move-3/?.tsrc=rss",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.4,
       "rumor_discounted": false
@@ -61,9 +41,9 @@
     {
       "source": "Yahoo_Macro_SPY_MSCI",
       "scope": "GLOBAL",
-      "title": "The S&P 500 Is Fighting to Stay Positive for 2026 and Joe Terranova Sees One Source of Selling Pressure Fading",
-      "published": "Thu, 17 Dec 2026 00:07:49 +0000",
-      "link": "https://247wallst.com/investing/2026/12/16/the-sp-500-is-fighting-to-stay-positive-for-2026-and-joe-terranova-sees-one-source-of-selling-pressure-fading/?.tsrc=rss",
+      "title": "Jim Cramer Says There’s One Type of Stock He Won’t Recommend While the Fed Is Raising Rates",
+      "published": "Thu, 17 Dec 2026 14:47:12 +0000",
+      "link": "https://247wallst.com/investing/2026/12/17/jim-cramer-says-theres-one-type-of-stock-he-wont-recommend-while-the-fed-is-raising-rates/?.tsrc=rss",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
@@ -71,19 +51,9 @@
     {
       "source": "Yahoo_Macro_SPY_MSCI",
       "scope": "GLOBAL",
-      "title": "BTC Rebounds Towards $45K: Strategy CEO Says ‘No Proof’ Quantum Computing Threatens Bitcoin – ‘Buy What Fear Has Put on Sale’",
-      "published": "Thu, 17 Dec 2026 05:43:37 +0000",
-      "link": "https://stocktwits.com/news-articles/markets/equity/btc-rebounds-strategy-ceo-no-proof-quantum-computing-threat-bitcoin-cryptography/cNdcdnrRacN?.tsrc=rss",
-      "sentiment_score": -0.0823,
-      "safe_haven_bias": 0.0,
-      "rumor_discounted": false
-    },
-    {
-      "source": "Yahoo_Macro_SPY_MSCI",
-      "scope": "GLOBAL",
-      "title": "Eric Trump Likens His Approach to Elon Musk’s, Shrugs Off American Bitcoin’s Nearly $1 Billion Wipeout",
-      "published": "Thu, 17 Dec 2026 04:38:02 +0000",
-      "link": "https://finance.yahoo.com/markets/crypto/articles/eric-trump-likens-approach-elon-043802771.html?.tsrc=rss",
+      "title": "Russell 2000 Today: What Small-Cap Investors Need to Know Before the Opening Bell",
+      "published": "Thu, 17 Dec 2026 14:26:41 +0000",
+      "link": "https://247wallst.com/investing/2026/12/17/russell-2000-today-what-small-cap-investors-need-to-know-before-the-opening-bell-4/?.tsrc=rss",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
@@ -91,9 +61,9 @@
     {
       "source": "Yahoo_Macro_SPY_MSCI",
       "scope": "GLOBAL",
-      "title": "Bitcoin flat below $45k with c.bank meetings in focus",
-      "published": "Thu, 17 Dec 2026 04:16:26 +0000",
-      "link": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-flat-below-45k-c-041626656.html?.tsrc=rss",
+      "title": "The S&P 500 Is on Track for Its Longest Monthly Losing Streak Since 2011",
+      "published": "Thu, 17 Dec 2026 13:52:41 +0000",
+      "link": "https://247wallst.com/investing/2026/12/17/the-sp-500-is-on-track-for-its-longest-monthly-losing-streak-since-2011/?.tsrc=rss",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
@@ -101,9 +71,49 @@
     {
       "source": "Yahoo_Macro_SPY_MSCI",
       "scope": "GLOBAL",
-      "title": "Coinbase takes on Wall Street with stock perpetuals",
-      "published": "Thu, 17 Dec 2026 04:00:00 +0000",
-      "link": "https://finance.yahoo.com/video/coinbase-takes-wall-street-stock-040000340.html?.tsrc=rss",
+      "title": "Stock Market Today: Dow Rallies As Lutnick Testifies; Micron Jumps With Earnings On Tap (Live Coverage)",
+      "published": "Thu, 17 Dec 2026 14:53:06 +0000",
+      "link": "https://finance.yahoo.com/m/42b5844c-8c09-33c6-9ecc-52d91fe158f8/stock-market-today%3A-dow.html?.tsrc=rss",
+      "sentiment_score": 0.0,
+      "safe_haven_bias": 0.0,
+      "rumor_discounted": false
+    },
+    {
+      "source": "Yahoo_Macro_SPY_MSCI",
+      "scope": "GLOBAL",
+      "title": "Could Bitcoin Fall Below $10,000 in 2027? ChatGPT Responds to Peter Schiff’s Argument",
+      "published": "Thu, 17 Dec 2026 14:42:12 +0000",
+      "link": "https://247wallst.com/investing/cryptocurrency/2026/12/17/could-bitcoin-fall-below-10000-in-2027-chatgpt-responds-to-peter-schiffs-argument/?.tsrc=rss",
+      "sentiment_score": 0.0,
+      "safe_haven_bias": 0.0,
+      "rumor_discounted": false
+    },
+    {
+      "source": "Yahoo_Macro_SPY_MSCI",
+      "scope": "GLOBAL",
+      "title": "Pound Slides, Bitcoin and Gold Whipsaw After Bank of England Breaks From the Fed",
+      "published": "Thu, 17 Dec 2026 14:40:30 +0000",
+      "link": "https://beincrypto.com/pound-bitcoin-gold-bank-england-hold/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
+      "sentiment_score": 0.0,
+      "safe_haven_bias": 0.4,
+      "rumor_discounted": false
+    },
+    {
+      "source": "Yahoo_Macro_SPY_MSCI",
+      "scope": "GLOBAL",
+      "title": "Bitcoin (BTC-USD) Today: What’s Driving the Cryptocurrency’s Price and What Investors Should Watch Next",
+      "published": "Thu, 17 Dec 2026 14:32:42 +0000",
+      "link": "https://247wallst.com/investing/2026/12/17/bitcoin-btc-usd-today-whats-driving-the-cryptocurrencys-price-and-what-investors-should-watch-next-3/?.tsrc=rss",
+      "sentiment_score": 0.0,
+      "safe_haven_bias": 0.0,
+      "rumor_discounted": false
+    },
+    {
+      "source": "Google_MSCI_SPY_News",
+      "scope": "GLOBAL",
+      "title": "E-mini S&P 500 Futures - CME Group",
+      "published": "Tue, 15 Dec 2026 14:05:59 GMT",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE4xWEJSUmxNNlg4ZmpIdzM0eUZFVzNWbDJHOU5RQkU4cnR0VkI4TkFZaWZUMGU4a3hDNXJnZ2pMTUpSWHB2RHJSLTNyR25sVzJnLUJVX1V6cTF3aFQzWmJvX3lXcXljZWNvV3NLdA?oc=5",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
@@ -131,20 +141,20 @@
     {
       "source": "Google_MSCI_SPY_News",
       "scope": "GLOBAL",
-      "title": "The S&P 500 Fell 2.9% The Day After A Fed Hike. Here’s What Followed The Last 22 Drops Like It - Trefis",
-      "published": "Fri, 11 Dec 2026 07:50:28 GMT",
-      "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNaklON0VKOHdIQl9JQzVZRFlzNkJEXzk3MmYyU182Qnh1ZFUyYVI0U2VaUzRqYUNzSXp0NU51dWhWYkR2RHpMOVU1QkJ0MnRaWVVsdDJabjZqV2lrYnJhMzNaOTZHZnNIM1FUNFFUanpWaGZLT1l5aU1jWWpEZzg0WUFSM3JMdHptdzVIS0JLa3ZSNHJfRXdFNXZVZENkLTFZLXJlamNEaHExOGkydmdoTERfVUhZbE90RWljWWtlSUxMUHM1QmljbFprWFh2VWVfNVhQVFNNWTl1MDRrd3NtWnF1QQ?oc=5",
-      "sentiment_score": 0.0,
+      "title": "S&P 500 (SPX) Looks to Snap 3-Month Losing Streak, but a 95% Chance of a Fed Rate Hike Threatens the Rally - 24/7 Wall St.",
+      "published": "Tue, 01 Dec 2026 08:00:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOd3lBbncwY3ozeDJnRlFSWEhONjlYS1lYc1diWVhsajRKdGQ1cGNEWnJRckllRi14MTJTaVpEdDA1QWVZN29zRFhCSXpYMDQ5WkRSZ3NQZEtFd3llMXRKMk9XbGpIVWVsaUd6cTRqODRydVQwY1NQM0JxcC1lX04zZFJ4WUI2ZE5WTjk0WkNDQXEyc1F4MlVPeS1wRFlpOUNoMm1Lam1VdmpfMVdCd2pXOGhReUQ2X1N3ZThtVFU3SkkyZlFHY3VNb0tGd09iQVlTSlMtR19MNHlMeGpBRGc?oc=5",
+      "sentiment_score": 0.5005,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
     },
     {
       "source": "Google_MSCI_SPY_News",
       "scope": "GLOBAL",
-      "title": "S&P 500 (SPX) Looks to Snap 3-Month Losing Streak, but a 95% Chance of a Fed Rate Hike Threatens the Rally - 24/7 Wall St.",
-      "published": "Tue, 01 Dec 2026 08:00:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOd3lBbncwY3ozeDJnRlFSWEhONjlYS1lYc1diWVhsajRKdGQ1cGNEWnJRckllRi14MTJTaVpEdDA1QWVZN29zRFhCSXpYMDQ5WkRSZ3NQZEtFd3llMXRKMk9XbGpIVWVsaUd6cTRqODRydVQwY1NQM0JxcC1lX04zZFJ4WUI2ZE5WTjk0WkNDQXEyc1F4MlVPeS1wRFlpOUNoMm1Lam1VdmpfMVdCd2pXOGhReUQ2X1N3ZThtVFU3SkkyZlFHY3VNb0tGd09iQVlTSlMtR19MNHlMeGpBRGc?oc=5",
-      "sentiment_score": 0.5005,
+      "title": "The S&P 500 Fell 2.9% The Day After A Fed Hike. Here’s What Followed The Last 22 Drops Like It - Trefis",
+      "published": "Fri, 11 Dec 2026 07:50:28 GMT",
+      "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNaklON0VKOHdIQl9JQzVZRFlzNkJEXzk3MmYyU182Qnh1ZFUyYVI0U2VaUzRqYUNzSXp0NU51dWhWYkR2RHpMOVU1QkJ0MnRaWVVsdDJabjZqV2lrYnJhMzNaOTZHZnNIM1FUNFFUanpWaGZLT1l5aU1jWWpEZzg0WUFSM3JMdHptdzVIS0JLa3ZSNHJfRXdFNXZVZENkLTFZLXJlamNEaHExOGkydmdoTERfVUhZbE90RWljWWtlSUxMUHM1QmljbFprWFh2VWVfNVhQVFNNWTl1MDRrd3NtWnF1QQ?oc=5",
+      "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
     },
@@ -161,19 +171,9 @@
     {
       "source": "Google_MSCI_SPY_News",
       "scope": "GLOBAL",
-      "title": "Stock Market: Will S&P 500 Open Up or Down Today? - State Street SPDR S&P 500 ETF Trust (ARCA:SPY) - Benzinga",
-      "published": "Thu, 10 Dec 2026 06:17:45 GMT",
-      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNMHg3SzJ4S1pKY1dkYURKaUxZR1d2MXM0NFVBdjdxN2F3MjB2ZGVfY1JZXzdYckJfRThvVFR5Q3ZEM1RrdXZ6elZwM2NPLUJGb0FEbkZ0R2ZqWXpQTkJ6QXBrU2duT1ZYSW1CdXZvMDFpVVppV2hEZWh3UzU0bmNlTWpTTy1pS1NEMDVIU19KS2VEZ1FsdVhGWjUtTWJLbURhN1FfN0Q2M21Ldw?oc=5",
-      "sentiment_score": 0.0,
-      "safe_haven_bias": 0.0,
-      "rumor_discounted": false
-    },
-    {
-      "source": "Google_MSCI_SPY_News",
-      "scope": "GLOBAL",
-      "title": "Dow Jones Futures: Techs Fall As Tesla-SpaceX Talks Called Off, Nvidia Keeps Sliding - Investor's Business Daily",
-      "published": "Mon, 07 Dec 2026 08:00:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQODBLbnU0UTFldDVQNktuMFBka2M1U1dyYWthWkQwOHBHTXc0Zk5Xd0pNSEs1OWhhME5qZl9OTlhwZ2lrbDNfU04zT25vbklCV3NsZGVuUVZCTzM3RGgyNmgzV0twT0pwaWlFVkRZNmpWUm5QXzc5WlFmdDFuYjhBaHdSSnpmZUZlaGx1ZEpqWjI2bU5aVlZZTV9WZ0tqUFVMWVFqR3gwWEpMd1dBRVlQdmV4U2dNNDZuN210RnhCMHhuc2xySXFhczRrTHJ2SWM?oc=5",
+      "title": "Stock Market: Will S&P 500 Open Up or Down Today? - Benzinga",
+      "published": "Wed, 09 Dec 2026 05:58:20 GMT",
+      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQUnBnd1Q4ZmRiNkJpeXFtVDlibng1V2lLV0NTVE1qYV9fNk10WnpYR0NFT0Zja3R1QmRGczdfZTZhVUdfbjFERjhYei02RmVsdjMzVlJPcE85d1dmUHc1R19TOEczMUVGUTV4T1gwdGJ3VkxRLTVWdDNCOWZNMHdNYXRMZ0F4b1ZNcFBGTy16UXpsdDZTV0hCVlFPLWgyVHk1RndHb1FFc0dmVjU4eHFWNU5ZRnJfVlE?oc=5",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false

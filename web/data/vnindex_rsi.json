@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-17T06:51:18+00:00",
+ "generated_at_utc": "2026-12-17T15:10:40+00:00",
  "rule": {
   "rsi_period": 14,
   "buy_level": 45.0,
@@ -12,7 +12,7 @@
   "long_only": true
  },
  "start": "2021-01-04",
- "end": "2026-12-16",
+ "end": "2026-12-17",
  "total_pct": -4.05,
  "cagr_pct": -0.69,
  "max_dd_pct": -25.13,
@@ -302,6 +302,6 @@
    "pnl_pct": -2.55
   }
  ],
- "hold_total_pct": 50.16,
+ "hold_total_pct": 49.35,
  "hold_max_dd_pct": -40.34
 }
