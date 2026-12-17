@@ -1,5 +1,5 @@
 {
- "fetched_at_utc": "2026-12-17T05:39:51+00:00",
+ "fetched_at_utc": "2026-12-17T06:43:16+00:00",
  "ok": [
   "DXY",
   "US10Y",
@@ -20,8 +20,10 @@
   "BREAKEVEN",
   "FEDFUNDS",
   "XAUUSD_D",
+  "XAUUSD_H1",
   "COT_GOLD",
   "VNINDEX"
  ],
- "failed": {}
+ "failed": {},
+ "XAUUSD_D_extended_from_GC=F": 5
 }
