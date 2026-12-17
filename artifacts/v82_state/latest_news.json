@@ -1,14 +1,12 @@
 {
-  "fetched_at_utc": "2026-12-17T06:42:56.546573+00:00",
-  "headlines_count": 20,
+  "fetched_at_utc": "2026-12-17T06:50:51.353144+00:00",
+  "headlines_count": 30,
   "global_msci_spy_sentiment": -0.0247,
-  "vietnam_macro_sentiment": -0.0247,
-  "safe_haven_demand": 0.085,
+  "vietnam_macro_sentiment": 0.0,
+  "safe_haven_demand": 0.0567,
   "rumor_traps_discounted": 0,
   "news_regime_tone": "NEUTRAL_QUALITY_SCALP",
-  "fetch_warnings": [
-    "VnExpress_KinhDoanh: URLError"
-  ],
+  "fetch_warnings": [],
   "top_headlines": [
     {
       "source": "Yahoo_Macro_SPY_MSCI",
@@ -25,7 +23,7 @@
       "scope": "GLOBAL",
       "title": "Fosun International Retains Highest \"AAA\" MSCI ESG Rating",
       "published": "Thu, 17 Dec 2026 00:00:00 +0000",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/fosun-international-retains-highest-aaa-000000003.html?.tsrc=rss",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/fosun-international-retains-highest-aaa-000000882.html?.tsrc=rss",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
@@ -143,20 +141,20 @@
     {
       "source": "Google_MSCI_SPY_News",
       "scope": "GLOBAL",
-      "title": "Stock Market Today, S&P 500 Falls 1.2% to Close Below 7,000 - Gotrade",
-      "published": "Tue, 15 Dec 2026 07:32:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOX1BJQWRNcDZqb0pvc09TMmI2dTFoNDZiYVVCekxmUldvME5aQ3pDQmJXYXlCaEZhN3dBQTRFeWwteEY0Z1NjbU1vYVBhcV9iRHYzQ0JET1FIOGVqdmJZdkpzQ0lKSFlyQTlsMWNKcF9WT3NyT2dkUTVTRWVQSm00TEdLWkI?oc=5",
-      "sentiment_score": 0.0,
+      "title": "S&P 500 (SPX) Looks to Snap 3-Month Losing Streak, but a 95% Chance of a Fed Rate Hike Threatens the Rally - 24/7 Wall St.",
+      "published": "Tue, 01 Dec 2026 08:00:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOd3lBbncwY3ozeDJnRlFSWEhONjlYS1lYc1diWVhsajRKdGQ1cGNEWnJRckllRi14MTJTaVpEdDA1QWVZN29zRFhCSXpYMDQ5WkRSZ3NQZEtFd3llMXRKMk9XbGpIVWVsaUd6cTRqODRydVQwY1NQM0JxcC1lX04zZFJ4WUI2ZE5WTjk0WkNDQXEyc1F4MlVPeS1wRFlpOUNoMm1Lam1VdmpfMVdCd2pXOGhReUQ2X1N3ZThtVFU3SkkyZlFHY3VNb0tGd09iQVlTSlMtR19MNHlMeGpBRGc?oc=5",
+      "sentiment_score": 0.5005,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
     },
     {
       "source": "Google_MSCI_SPY_News",
       "scope": "GLOBAL",
-      "title": "S&P 500 (SPX) Looks to Snap 3-Month Losing Streak, but a 95% Chance of a Fed Rate Hike Threatens the Rally - 24/7 Wall St.",
-      "published": "Tue, 01 Dec 2026 08:00:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOd3lBbncwY3ozeDJnRlFSWEhONjlYS1lYc1diWVhsajRKdGQ1cGNEWnJRckllRi14MTJTaVpEdDA1QWVZN29zRFhCSXpYMDQ5WkRSZ3NQZEtFd3llMXRKMk9XbGpIVWVsaUd6cTRqODRydVQwY1NQM0JxcC1lX04zZFJ4WUI2ZE5WTjk0WkNDQXEyc1F4MlVPeS1wRFlpOUNoMm1Lam1VdmpfMVdCd2pXOGhReUQ2X1N3ZThtVFU3SkkyZlFHY3VNb0tGd09iQVlTSlMtR19MNHlMeGpBRGc?oc=5",
-      "sentiment_score": 0.5005,
+      "title": "Stock Market Today, S&P 500 Falls 1.2% to Close Below 7,000 - Gotrade",
+      "published": "Tue, 15 Dec 2026 07:32:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOX1BJQWRNcDZqb0pvc09TMmI2dTFoNDZiYVVCekxmUldvME5aQ3pDQmJXYXlCaEZhN3dBQTRFeWwteEY0Z1NjbU1vYVBhcV9iRHYzQ0JET1FIOGVqdmJZdkpzQ0lKSFlyQTlsMWNKcF9WT3NyT2dkUTVTRWVQSm00TEdLWkI?oc=5",
+      "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
     },

@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-17T06:43:28+00:00",
+ "generated_at_utc": "2026-12-17T06:51:17+00:00",
  "count": 120,
  "notable": [
   {
@@ -11,7 +11,7 @@
    "topics": [
     "Fed và vĩ mô"
    ],
-   "score": 4.424,
+   "score": 4.412,
    "tone": 0
   },
   {
@@ -24,7 +24,7 @@
     "Tiền số",
     "Địa chính trị"
    ],
-   "score": 3.433,
+   "score": 3.423,
    "tone": -1
   },
   {
@@ -36,7 +36,7 @@
    "topics": [
     "Fed và vĩ mô"
    ],
-   "score": 3.396,
+   "score": 3.387,
    "tone": 1
   },
   {
@@ -49,7 +49,19 @@
     "Fed và vĩ mô",
     "Địa chính trị"
    ],
-   "score": 3.329,
+   "score": 3.32,
+   "tone": 0
+  },
+  {
+   "title": "Cleveland Federal Reserve Bank's Hammack signals more rate hikes as inflation remains stubborn - News 5 Cleveland WEWS",
+   "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQWUZmTTFWUG1hN2NaMUdLcHhubXFfdjBhQWU2MVpBNHVBTldyMUFCNWF1bFVWN1N3eVB1eUVpX2oydWF5SnJTV3FJdDMzNWU3dWI5b1QtYm1DVXV4NzV0QnB2d1I4M2hBSm01Mnp4MTkwRS0tNmdjLUhVa2J2b2xod3dodDBIQm5vZmMwcVpfblVLSnFKZ2FkTXRjRTNPTWpnU1VrVW5BeVlWUWtzSUpfbXVqVkJYWmszUUpXRG1pUjh5TmtrMXhRV3l3VkdmcVE4WUdaZDBR?oc=5",
+   "source": "News 5 Cleveland WEWS",
+   "feed": "Google News: Fed",
+   "published_utc": "2026-12-16T19:08+00:00",
+   "topics": [
+    "Fed và vĩ mô"
+   ],
+   "score": 3.133,
    "tone": 0
   },
   {
@@ -61,7 +73,7 @@
    "topics": [
     "Fed và vĩ mô"
    ],
-   "score": 2.987,
+   "score": 2.978,
    "tone": 0
   },
   {
@@ -73,8 +85,21 @@
    "topics": [
     "Vàng"
    ],
-   "score": 2.931,
+   "score": 2.923,
    "tone": 0
+  },
+  {
+   "title": "Gold rebounds from two-week low as markets assess Fed rate outlook - CNBC",
+   "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNeFJzN21lZzdiMzk5NExSWVRnMm11OS1vVUM2c2hXZUtjcDV3VER3c3pjWlYtZzE1d2FLWkhGRERlX2s2ejJieDZFcEtQTklsUDlVZGhYcmJORnlDc3lxVU16OHJqRHF0V0ZheVUtVXhYekh2RGozSWJLZ0lJcjFGY3Nn0gGHAUFVX3lxTFBYWUFXbUdJaXlyV3p6WWtvM0xvRkthR3c3a1JEMnVsZXVXN3plbnRqQjlLcmZkbDdIUi0tVzBkeDlqbFJVNTRJTWRFYkhfeE1NZVVYeFA3TVBDV0lCQnhSTVhhTDM5MnN5cGRJb0M5LUdIcDJjRUFZdDdscDIwTFpJUEMtcDVRRQ?oc=5",
+   "source": "CNBC",
+   "feed": "Google News: Fed",
+   "published_utc": "2026-12-17T05:21+00:00",
+   "topics": [
+    "Vàng",
+    "Fed và vĩ mô"
+   ],
+   "score": 2.907,
+   "tone": 1
   },
   {
    "title": "Gold rebounds from two-week low as markets assess Fed rate outlook - Reuters",
@@ -86,7 +111,7 @@
     "Vàng",
     "Fed và vĩ mô"
    ],
-   "score": 2.905,
+   "score": 2.897,
    "tone": 1
   },
   {
@@ -99,34 +124,8 @@
     "Vàng",
     "Fed và vĩ mô"
    ],
-   "score": 2.868,
+   "score": 2.86,
    "tone": 0
-  },
-  {
-   "title": "Gold edges higher, but stronger dollar and Fed hike bets limit upside",
-   "link": "https://finance.yahoo.com/markets/commodities/articles/gold-edges-higher-stronger-dollar-022859606.html?.tsrc=rss",
-   "source": "Yahoo Finance: vàng",
-   "feed": "Yahoo Finance: vàng",
-   "published_utc": "2026-12-17T02:28+00:00",
-   "topics": [
-    "Vàng",
-    "Fed và vĩ mô"
-   ],
-   "score": 2.745,
-   "tone": 0
-  },
-  {
-   "title": "Gold price falls more than 2% on hawkish Fed remarks - Mining.com.au",
-   "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE80VjRIOV8xbGpacW5EMFk5UW5IUHpJdEFwY3NzOTduWTBWZ09xZnlIQkYwMzViZzFrTzZQVW81SU96RldCaW9GY3RXdk44dEd4MUFfam1Cclh4ZVlSLXFKYXVQcU9KTHhmNTJUc3g4UndGVmFhal9JamtRXzBWWkE?oc=5",
-   "source": "Mining.com.au",
-   "feed": "Google News: gold price",
-   "published_utc": "2026-12-16T21:33+00:00",
-   "topics": [
-    "Vàng",
-    "Fed và vĩ mô"
-   ],
-   "score": 2.478,
-   "tone": -1
   }
  ],
  "by_topic": {
@@ -140,8 +139,21 @@
     "topics": [
      "Vàng"
     ],
-    "score": 2.931,
+    "score": 2.923,
     "tone": 0
+   },
+   {
+    "title": "Gold rebounds from two-week low as markets assess Fed rate outlook - CNBC",
+    "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNeFJzN21lZzdiMzk5NExSWVRnMm11OS1vVUM2c2hXZUtjcDV3VER3c3pjWlYtZzE1d2FLWkhGRERlX2s2ejJieDZFcEtQTklsUDlVZGhYcmJORnlDc3lxVU16OHJqRHF0V0ZheVUtVXhYekh2RGozSWJLZ0lJcjFGY3Nn0gGHAUFVX3lxTFBYWUFXbUdJaXlyV3p6WWtvM0xvRkthR3c3a1JEMnVsZXVXN3plbnRqQjlLcmZkbDdIUi0tVzBkeDlqbFJVNTRJTWRFYkhfeE1NZVVYeFA3TVBDV0lCQnhSTVhhTDM5MnN5cGRJb0M5LUdIcDJjRUFZdDdscDIwTFpJUEMtcDVRRQ?oc=5",
+    "source": "CNBC",
+    "feed": "Google News: Fed",
+    "published_utc": "2026-12-17T05:21+00:00",
+    "topics": [
+     "Vàng",
+     "Fed và vĩ mô"
+    ],
+    "score": 2.907,
+    "tone": 1
    },
    {
     "title": "Gold Edges Higher on Dip-Buying After Falling on Dollar Strength - Bloomberg",
@@ -153,7 +165,7 @@
      "Vàng",
      "Fed và vĩ mô"
     ],
-    "score": 0.97,
+    "score": 0.967,
     "tone": -1
    },
    {
@@ -166,7 +178,7 @@
      "Vàng",
      "Fed và vĩ mô"
     ],
-    "score": 2.905,
+    "score": 2.897,
     "tone": 1
    },
    {
@@ -179,7 +191,7 @@
      "Vàng",
      "Fed và vĩ mô"
     ],
-    "score": 0.96,
+    "score": 0.957,
     "tone": 0
    },
    {
@@ -192,7 +204,7 @@
      "Vàng",
      "Fed và vĩ mô"
     ],
-    "score": 2.868,
+    "score": 2.86,
     "tone": 0
    },
    {
@@ -204,7 +216,7 @@
     "topics": [
      "Vàng"
     ],
-    "score": 0.951,
+    "score": 0.948,
     "tone": 0
    },
    {
@@ -216,7 +228,7 @@
     "topics": [
      "Vàng"
     ],
-    "score": 1.88,
+    "score": 1.875,
     "tone": 0
    },
    {
@@ -228,7 +240,7 @@
     "topics": [
      "Vàng"
     ],
-    "score": 0.94,
+    "score": 0.937,
     "tone": 0
    },
    {
@@ -240,7 +252,7 @@
     "topics": [
      "Vàng"
     ],
-    "score": 0.936,
+    "score": 0.933,
     "tone": -1
    },
    {
@@ -253,7 +265,7 @@
      "Vàng",
      "Fed và vĩ mô"
     ],
-    "score": 0.936,
+    "score": 0.933,
     "tone": 0
    },
    {
@@ -265,7 +277,7 @@
     "topics": [
      "Vàng"
     ],
-    "score": 0.935,
+    "score": 0.932,
     "tone": 0
    },
    {
@@ -277,7 +289,7 @@
     "topics": [
      "Vàng"
     ],
-    "score": 0.923,
+    "score": 0.921,
     "tone": -1
    },
    {
@@ -289,7 +301,7 @@
     "topics": [
      "Vàng"
     ],
-    "score": 1.831,
+    "score": 1.827,
     "tone": 0
    },
    {
@@ -302,20 +314,8 @@
      "Vàng",
      "Fed và vĩ mô"
     ],
-    "score": 2.745,
+    "score": 2.738,
     "tone": 0
-   },
-   {
-    "title": "Giá vàng hôm nay 17.12.2026: Thế giới giảm, rẻ hơn trong nước gần 20 triệu đồng - Báo Thanh Niên",
-    "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOelZDaGF6dUlNOTJ5VzVfMTMxNm9ONkVrVUFESmZzUl9qUEhpQldTa1o3QmhtS3ktOUlqMTJUcXltamR3Nnl2VDdDaFVxQS1sR3Jsc0t4ZFBQblZ5QjNHNDB1RllFTFQwbFY5UkRBalBEbkxGZEJycTlfSUhvaHpxZ3RDZmExOWRqb0gxbzJtR2x3ckRYVFc1aGJQZHJmbm01U3ViSVdxVndvVXZwczRYWC03aGtZR255bzdN?oc=5",
-    "source": "Báo Thanh Niên",
-    "feed": "Google News: giá vàng",
-    "published_utc": "2026-12-17T02:01+00:00",
-    "topics": [
-     "Vàng"
-    ],
-    "score": 0.907,
-    "tone": -1
    }
   ],
   "Chứng khoán VN": [
@@ -364,7 +364,7 @@
     "topics": [
      "Chứng khoán VN"
     ],
-    "score": 0.895,
+    "score": 0.892,
     "tone": 0
    },
    {
@@ -376,7 +376,19 @@
     "topics": [
      "Chứng khoán VN"
     ],
-    "score": 0.892,
+    "score": 0.89,
+    "tone": 0
+   },
+   {
+    "title": "Chứng khoán 17-12: Thị trường có thể rung lắc mạnh trong phiên đáo hạn phái sinh - Báo Tuổi Trẻ",
+    "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQbzB1elEweEZyOHZUQ0xUbm1ucnZZTnJjOWwxRTItMktPenRZN1IzMFIwanNwWmloS3hzUy1DajNGdlV0dDNrUFhTNHVTdG12WENXa1JrRmx0bk5KTmRseGtYRmthSnpiZDhLa015OWFCZGlzb2JNTE44R0FuSFg5TWlWNHZGNlQwSUItV2htNGxWcTl5TzZfWnV0d1phX0libGRIVmkwektpRkQ0YnVjX0psTmlVWGxnRlh5NklR?oc=5",
+    "source": "Báo Tuổi Trẻ",
+    "feed": "Google News: chứng khoán VN",
+    "published_utc": "2026-12-17T01:09+00:00",
+    "topics": [
+     "Chứng khoán VN"
+    ],
+    "score": 0.0,
     "tone": 0
    },
    {
@@ -424,7 +436,7 @@
     "topics": [
      "Chứng khoán VN"
     ],
-    "score": 0.848,
+    "score": 0.846,
     "tone": 0
    },
    {
@@ -436,7 +448,7 @@
     "topics": [
      "Chứng khoán VN"
     ],
-    "score": 0.768,
+    "score": 0.766,
     "tone": 0
    },
    {
@@ -448,7 +460,7 @@
     "topics": [
      "Chứng khoán VN"
     ],
-    "score": 1.151,
+    "score": 1.148,
     "tone": 1
    },
    {
@@ -484,23 +496,24 @@
     "topics": [
      "Chứng khoán VN"
     ],
-    "score": 0.743,
-    "tone": -1
-   },
-   {
-    "title": "[Infographic] Chứng khoán ngày 16/12: VN-Index giảm 1,58 điểm, khối ngoại bán ròng 588,7 tỷ đồng - Báo Nhân Dân điện tử",
-    "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQNHhueTlaNVNXT3NvcXlWTmFjbUlxQS1CM19NQ2dPU3d2c3BvMnpDeGZLV3NCclFKdUI3bDlCREtPM0VRX2hKZzQtVnNpNEtVVHpUWE1RYVRuNmtmNlhTU2lYVGUwWW1BbzQzdF83V0ZKT0RVeFVjV1ZUQVVXaHNkM09qWmFSSnJxVHVLQWp2Z0ViU09qTXF0MWVGbjRfVUVKNVQ4bFFSc0VWSlVwS3JzRjF6YUIweTB0dXFvQkFVdjFqVmM?oc=5",
-    "source": "Báo Nhân Dân điện tử",
-    "feed": "Google News: chứng khoán VN",
-    "published_utc": "2026-12-16T12:42+00:00",
-    "topics": [
-     "Chứng khoán VN"
-    ],
-    "score": 1.717,
+    "score": 0.741,
     "tone": -1
    }
   ],
   "Fed và vĩ mô": [
+   {
+    "title": "Gold rebounds from two-week low as markets assess Fed rate outlook - CNBC",
+    "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNeFJzN21lZzdiMzk5NExSWVRnMm11OS1vVUM2c2hXZUtjcDV3VER3c3pjWlYtZzE1d2FLWkhGRERlX2s2ejJieDZFcEtQTklsUDlVZGhYcmJORnlDc3lxVU16OHJqRHF0V0ZheVUtVXhYekh2RGozSWJLZ0lJcjFGY3Nn0gGHAUFVX3lxTFBYWUFXbUdJaXlyV3p6WWtvM0xvRkthR3c3a1JEMnVsZXVXN3plbnRqQjlLcmZkbDdIUi0tVzBkeDlqbFJVNTRJTWRFYkhfeE1NZVVYeFA3TVBDV0lCQnhSTVhhTDM5MnN5cGRJb0M5LUdIcDJjRUFZdDdscDIwTFpJUEMtcDVRRQ?oc=5",
+    "source": "CNBC",
+    "feed": "Google News: Fed",
+    "published_utc": "2026-12-17T05:21+00:00",
+    "topics": [
+     "Vàng",
+     "Fed và vĩ mô"
+    ],
+    "score": 2.907,
+    "tone": 1
+   },
    {
     "title": "Tỷ giá trung tâm lên cao kỷ lục",
     "link": "https://vnexpress.net/ty-gia-trung-tam-len-cao-ky-luc-5157157.html",
@@ -510,7 +523,7 @@
     "topics": [
      "Fed và vĩ mô"
     ],
-    "score": 3.396,
+    "score": 3.387,
     "tone": 1
    },
    {
@@ -523,7 +536,7 @@
      "Vàng",
      "Fed và vĩ mô"
     ],
-    "score": 0.97,
+    "score": 0.967,
     "tone": -1
    },
    {
@@ -536,7 +549,7 @@
      "Vàng",
      "Fed và vĩ mô"
     ],
-    "score": 2.905,
+    "score": 2.897,
     "tone": 1
    },
    {
@@ -549,7 +562,7 @@
      "Vàng",
      "Fed và vĩ mô"
     ],
-    "score": 0.96,
+    "score": 0.957,
     "tone": 0
    },
    {
@@ -562,7 +575,7 @@
      "Vàng",
      "Fed và vĩ mô"
     ],
-    "score": 2.868,
+    "score": 2.86,
     "tone": 0
    },
    {
@@ -575,7 +588,7 @@
      "Vàng",
      "Fed và vĩ mô"
     ],
-    "score": 0.936,
+    "score": 0.933,
     "tone": 0
    },
    {
@@ -588,7 +601,33 @@
      "Vàng",
      "Fed và vĩ mô"
     ],
-    "score": 2.745,
+    "score": 2.738,
+    "tone": 0
+   },
+   {
+    "title": "Giá vàng hôm nay (17-12): Thế giới giảm hơn 46 USD, SJC vẫn neo cao - Báo Gia Lai",
+    "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQb2h3LWt1dmZZSG1USUp6Z0M0aDB0RlhhZFJKRlREa0V1REtFdVp0cmNtX0trTUtLOV9OLU42akdGeWg5bnI5SlZMYm1wOVN5V2xvazE3Tm1tOGR1aTEyUVlMNmg4cFhxS2x5UkhfVmdHZTIzcXlsbVZQOVdIWk1TckxCbGZUME82RlJVU1ItU3ppVklzMVA3MmhhUS1RdEJWSldWS2p2dw?oc=5",
+    "source": "Báo Gia Lai",
+    "feed": "Google News: giá vàng",
+    "published_utc": "2026-12-17T02:26+00:00",
+    "topics": [
+     "Vàng",
+     "Fed và vĩ mô"
+    ],
+    "score": 1.824,
+    "tone": -1
+   },
+   {
+    "title": "Gold holds steady as markets assess Fed rate outlook - The Economic Times",
+    "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQVW96UmNzMjVWRUxZVDRaVUk5bkM1aG04THA4UVFDWHJCb0xSeGRrUUxCeVJwMjJWQU1WWDBDM19Bd2k3N1p1bEhvZTlpYkNvQWR4SnQ4dTZIRlRuS1BJLWozM3F6RGF6dzJjVG16UGZCSjZfMG1WVWZLNk4yZ2Y1Umw3Uld0LWduMWM1QzY0NlpTeGVFYlhXSS14UTJXbjZwVFRIRWlOUm9Ud1NrV3daTXYwc2tXWU8xcXFITzBwN01jMlJwcUV3Zmx0TdIB0AFBVV95cUxPelJ4ZlZHQ0NodkVwSlJUX3p2bndSNkx1ajlsVXByWno2VGp1TTFwa3hJQWJITjBtODJiX2dNUUFoaEptc2I2b2tqb3RRYTBmOEN1TkZZZks3WGd2YmhWdFVwTHVhbUx5N2hkS1pJdEdPa3E5cktMaVhvdmpwQ3VtdHR2c1lYc2hLZWY0TVd4czhacTk1UGlhcmI0ZTN4X2NNbElvQVZyc3REVzVjeGp0SHVjWEtCNXF6SDltcDdjb2lxeS1UTmhwd205X3dzTU85?oc=5",
+    "source": "The Economic Times",
+    "feed": "Google News: gold price",
+    "published_utc": "2026-12-17T02:01+00:00",
+    "topics": [
+     "Vàng",
+     "Fed và vĩ mô"
+    ],
+    "score": 2.712,
     "tone": 0
    },
    {
@@ -601,7 +640,7 @@
      "Vàng",
      "Fed và vĩ mô"
     ],
-    "score": 1.789,
+    "score": 1.785,
     "tone": -1
    },
    {
@@ -614,7 +653,7 @@
      "Vàng",
      "Fed và vĩ mô"
     ],
-    "score": 0.894,
+    "score": 0.891,
     "tone": 1
    },
    {
@@ -627,7 +666,19 @@
      "Vàng",
      "Fed và vĩ mô"
     ],
-    "score": 0.881,
+    "score": 0.878,
+    "tone": 0
+   },
+   {
+    "title": "What December’s rise in interest rates means for Southeast Idaho families and businesses - Local News 8",
+    "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxObnJPNVJBZ2JoMFdKd0dwbnFrQXlueUxiMk9vR3FnRkRJQVE3YmtjdXY4ZzFXUEVka2JkanFzRFNUVHY2bTdJbGVadF9OTnhWUUtUOFllQy1zNjVpdEU1eXNrQ1N3amVqWEFueERyX1Job1ZKZDJ3X0o5bFlxeXdoYUpDbVY0Z0ptam5CczBYeGdPdEVteHFKLVZueEFtdDdIVHdMYUpEMnNUdG85NktSY1lUSjlmSFZjQnNSNVR5Qjc4Z3hZOXc?oc=5",
+    "source": "Local News 8",
+    "feed": "Google News: Fed",
+    "published_utc": "2026-12-17T00:03+00:00",
+    "topics": [
+     "Fed và vĩ mô"
+    ],
+    "score": 1.736,
     "tone": 0
    },
    {
@@ -639,60 +690,8 @@
     "topics": [
      "Fed và vĩ mô"
     ],
-    "score": 1.739,
+    "score": 1.734,
     "tone": 0
-   },
-   {
-    "title": "Giá vàng hôm nay ngày 17/12: Vàng thế giới lùi về 3.658 USD/ounce, vàng trong nước diễn biến trái chiều - Thời báo Tài chính Việt Nam",
-    "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOdnF3UlczNjdaYk1hakM0VV9TdXk4Vlp5ZWVLZFFzRno5dGdpaHgyUjhNMEpvMFh6ZXJjaWhzU01IUy1sajZablVMN3lhazdadmI1TUIzTWlPX1Y0ZEZHbmR6Yks1dlhVUHJNdTlkRjdzYURQbVVLNFA1RFVlUndNdW5uNDE0eS1rSXpjaENUZW9MM1J6bFBMa0lLenlSb1NyZTlINWU3cTB1OXdoYzZYN1pHcUVVRUp5RXp4dVRTNVFIZWNkSVhqN0ZCeXhFSVBDdFIzY2p4Vmx4S1ZJR2Y3bQ?oc=5",
-    "source": "Thời báo Tài chính Việt Nam",
-    "feed": "Google News: giá vàng",
-    "published_utc": "2026-12-16T23:31+00:00",
-    "topics": [
-     "Vàng",
-     "Fed và vĩ mô"
-    ],
-    "score": 0.861,
-    "tone": 0
-   },
-   {
-    "title": "Giá vàng hôm nay 17/12/2026: SJC đứng giá, vàng thế giới chịu sức ép từ USD - Báo Lào Cai điện tử",
-    "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPZVJBTmJyUzhDbl9SNHdYYUFWYTVsZURtem9rR2hJcFdKMXpjaFhWWFNWQzBCT1RTb3U3aTlpcm1EU1F5M19xc3Z6MEdsbEpBR05FcTJOS3FrVlpEYkw4aFk1WDdyc2lvRHV6dk94S2dMaUNZWlhjZ1NNZUJBUFNuWGxnbEI0eXpIUm5BS2gzRkNrZmZxV2NaaWZjZ3IyWkZNY1NTbXZ0dzZrU1Fl?oc=5",
-    "source": "Báo Lào Cai điện tử",
-    "feed": "Google News: giá vàng",
-    "published_utc": "2026-12-16T23:30+00:00",
-    "topics": [
-     "Vàng",
-     "Fed và vĩ mô"
-    ],
-    "score": 1.721,
-    "tone": 0
-   },
-   {
-    "title": "Bessent Says Fed Looking Backwards, Signals It’s Hitting Stocks - Bloomberg.com",
-    "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQV1hLWWVfVk5lV3dwczBHdmIwd2t5aGtWTUxWLWNJX1lkVUFwNG1wNmtkRzcxQk05OU9UN056eFprTzVJbkZLTXNXTzdFd3p2dXVTZ0tIN2dDMmZYSXlPdDdZUk1lY2J3LV9FTjRDbUh3OGRaWEJlWWdqX0JhcE5FNmJnemdwcXVzUGNfXy0tc2lYQXh4T1R3R2w2d2Y4eV9YSHhrcTljN1JZUTZGMV9SVVJRYw?oc=5",
-    "source": "Bloomberg.com",
-    "feed": "Google News: Fed",
-    "published_utc": "2026-12-16T21:55+00:00",
-    "topics": [
-     "Fed và vĩ mô",
-     "Địa chính trị"
-    ],
-    "score": 3.329,
-    "tone": 0
-   },
-   {
-    "title": "Gold price falls more than 2% on hawkish Fed remarks - Mining.com.au",
-    "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE80VjRIOV8xbGpacW5EMFk5UW5IUHpJdEFwY3NzOTduWTBWZ09xZnlIQkYwMzViZzFrTzZQVW81SU96RldCaW9GY3RXdk44dEd4MUFfam1Cclh4ZVlSLXFKYXVQcU9KTHhmNTJUc3g4UndGVmFhal9JamtRXzBWWkE?oc=5",
-    "source": "Mining.com.au",
-    "feed": "Google News: gold price",
-    "published_utc": "2026-12-16T21:33+00:00",
-    "topics": [
-     "Vàng",
-     "Fed và vĩ mô"
-    ],
-    "score": 2.478,
-    "tone": -1
    }
   ],
   "Tiền số": [
@@ -730,7 +729,7 @@
      "Tiền số",
      "Địa chính trị"
     ],
-    "score": 1.958,
+    "score": 1.953,
     "tone": 1
    },
    {
@@ -794,9 +793,9 @@
     "tone": -1
    },
    {
-    "title": "A Bitcoin Wallet From 2011 Just Moved 1,000 BTC. How Much Has Its Value Changed? - Yahoo Finance",
-    "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOdXRxOHRLcm1aandrbnFNZmFFMHRiSEZhUXczWHliUTVfYXJ5aG91bW1oZEtEUGRhcC0wTFA0WW0xb3BoMmprODE1dnByUVZHMzkwOWFyQ3ZMbE1iRmhPWDlHYThMckFXbHdTOUhfRGtldThtVVQ0SkQxangzT0tiTTRpaWlENVVncUI0MnpvZWtZaVZtS1dfMlZlOA?oc=5",
-    "source": "Yahoo Finance",
+    "title": "A Bitcoin Wallet From 2011 Just Moved 1,000 BTC. How Much Has Its Value Changed? - 24/7 Wall St.",
+    "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQVjhPSkMwc0xtNmVuNGJ4d0ZlODZXS1lNdzNLM1lQd1hPM2hKN2Z2WkozMDdhTTVFZWoteVZva3RRWk14eFFSWVZIT0ctbUtyaU53R21hcXFzQTFpM3dTQXgyUUlhUC1lX3NQR3hsWk1fa1hBclFCY1IxbEZ1VzFJaDdUaEJnNW9wQTB0YXpMazFNLTljTHJPTm1VLUdscmhBY1ZvWjVIWXp1dHFaMXVleW50clVUYWt5dXlZU3Z6SnpzNGJ6Mm5wekZDWndIMFZielE?oc=5",
+    "source": "24/7 Wall St.",
     "feed": "Google News: bitcoin",
     "published_utc": "2026-12-17T01:29+00:00",
     "topics": [
@@ -806,9 +805,9 @@
     "tone": 0
    },
    {
-    "title": "A Bitcoin Wallet From 2011 Just Moved 1,000 BTC. How Much Has Its Value Changed? - 24/7 Wall St.",
-    "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQVjhPSkMwc0xtNmVuNGJ4d0ZlODZXS1lNdzNLM1lQd1hPM2hKN2Z2WkozMDdhTTVFZWoteVZva3RRWk14eFFSWVZIT0ctbUtyaU53R21hcXFzQTFpM3dTQXgyUUlhUC1lX3NQR3hsWk1fa1hBclFCY1IxbEZ1VzFJaDdUaEJnNW9wQTB0YXpMazFNLTljTHJPTm1VLUdscmhBY1ZvWjVIWXp1dHFaMXVleW50clVUYWt5dXlZU3Z6SnpzNGJ6Mm5wekZDWndIMFZielE?oc=5",
-    "source": "24/7 Wall St.",
+    "title": "A Bitcoin Wallet From 2011 Just Moved 1,000 BTC. How Much Has Its Value Changed? - Yahoo Finance",
+    "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOdXRxOHRLcm1aandrbnFNZmFFMHRiSEZhUXczWHliUTVfYXJ5aG91bW1oZEtEUGRhcC0wTFA0WW0xb3BoMmprODE1dnByUVZHMzkwOWFyQ3ZMbE1iRmhPWDlHYThMckFXbHdTOUhfRGtldThtVVQ0SkQxangzT0tiTTRpaWlENVVncUI0MnpvZWtZaVZtS1dfMlZlOA?oc=5",
+    "source": "Yahoo Finance",
     "feed": "Google News: bitcoin",
     "published_utc": "2026-12-17T01:29+00:00",
     "topics": [
@@ -827,7 +826,7 @@
      "Tiền số",
      "Địa chính trị"
     ],
-    "score": 3.433,
+    "score": 3.423,
     "tone": -1
    },
    {
@@ -852,7 +851,7 @@
      "Tiền số",
      "Địa chính trị"
     ],
-    "score": 1.666,
+    "score": 1.662,
     "tone": 0
    },
    {
@@ -891,7 +890,7 @@
      "Tiền số",
      "Địa chính trị"
     ],
-    "score": 1.958,
+    "score": 1.953,
     "tone": 1
    },
    {
@@ -904,7 +903,7 @@
      "Tiền số",
      "Địa chính trị"
     ],
-    "score": 3.433,
+    "score": 3.423,
     "tone": -1
    },
    {
@@ -917,7 +916,7 @@
      "Tiền số",
      "Địa chính trị"
     ],
-    "score": 1.666,
+    "score": 1.662,
     "tone": 0
    },
    {
@@ -930,7 +929,7 @@
      "Fed và vĩ mô",
      "Địa chính trị"
     ],
-    "score": 3.329,
+    "score": 3.32,
     "tone": 0
    },
    {
@@ -943,7 +942,7 @@
      "Tiền số",
      "Địa chính trị"
     ],
-    "score": 1.573,
+    "score": 1.568,
     "tone": 0
    }
   ],
@@ -1017,7 +1016,7 @@
     "topics": [
      "Khác"
     ],
-    "score": 1.388,
+    "score": 1.384,
     "tone": 1
    },
    {
@@ -1089,7 +1088,7 @@
     "topics": [
      "Khác"
     ],
-    "score": 1.332,
+    "score": 1.329,
     "tone": 1
    },
    {
@@ -1118,7 +1117,7 @@
    },
    {
     "title": "Fosun International Retains Highest \"AAA\" MSCI ESG Rating",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/fosun-international-retains-highest-aaa-000000003.html?.tsrc=rss",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/fosun-international-retains-highest-aaa-000000882.html?.tsrc=rss",
     "source": "Yahoo_Macro_SPY_MSCI",
     "feed": "pipeline v8.2",
     "published_utc": "2026-12-17T00:00+00:00",

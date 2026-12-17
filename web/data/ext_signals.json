@@ -1,12 +1,12 @@
 {
- "generated_at_utc": "2026-12-17T06:43:29+00:00",
+ "generated_at_utc": "2026-12-17T06:51:18+00:00",
  "regime": {
   "date": "2026-12-17",
   "verdict": "Trung tính",
   "votes": [
    {
     "name": "BTC 7 ngày",
-    "value": -3.82,
+    "value": -3.66,
     "vote": 0
    },
    {
@@ -21,7 +21,7 @@
    },
    {
     "name": "Tài sản trú ẩn (vàng, đô la)",
-    "value": 2.38,
+    "value": 2.37,
     "vote": 0
    }
   ],
@@ -1278,14 +1278,14 @@
    "name": "Vàng XAUUSD",
    "date": "2026-12-17",
    "date_note": "Nến ngày OANDA.",
-   "close": 3688.5,
+   "close": 3689.1,
    "trend": {
     "score": 0.0,
     "label": "Theo dõi",
-    "ma20": 3673.12,
-    "ma60": 3926.34,
-    "r5": 0.14,
-    "r20": 1.76,
+    "ma20": 3673.15,
+    "ma60": 3926.35,
+    "r5": 0.16,
+    "r20": 1.78,
     "support": 3538.3,
     "resistance": 3833.47
    },
@@ -1632,7 +1632,7 @@
      ],
      [
       "2026-12",
-      1.9429
+      1.9432
      ]
     ],
     "AI-Trader: đứng ngoài khi vĩ mô Phòng thủ": [
@@ -1922,7 +1922,7 @@
      ],
      [
       "2026-12",
-      1.3273
+      1.3275
      ]
     ],
     "hikyuu: SG_Flex + dừng vùng an toàn": [
@@ -2312,12 +2312,12 @@
     "score": 0.63
    },
    {
-    "symbol": "CTG",
-    "score": 0.53
+    "symbol": "NLG",
+    "score": 0.54
    },
    {
-    "symbol": "NLG",
-    "score": 0.53
+    "symbol": "CTG",
+    "score": 0.52
    },
    {
     "symbol": "VCB",
@@ -2339,7 +2339,7 @@
    },
    {
     "symbol": "PNJ",
-    "score": -2.49
+    "score": -2.46
    }
   ],
   "weights": [
@@ -2377,20 +2377,20 @@
   "tests": [
    {
     "name": "ICIR, 3 mã điểm cao nhất",
-    "total_pct": 52.7,
+    "total_pct": 52.9,
     "cagr_pct": 8.1,
     "max_dd_pct": -55.9
    },
    {
     "name": "ICIR, 5 mã điểm cao nhất",
-    "total_pct": 23.4,
+    "total_pct": 23.3,
     "cagr_pct": 3.9,
     "max_dd_pct": -45.8
    },
    {
     "name": "Chỉ động lượng 60 phiên, 3 mã",
-    "total_pct": 33.8,
-    "cagr_pct": 5.5,
+    "total_pct": 33.5,
+    "cagr_pct": 5.4,
     "max_dd_pct": -56.8
    },
    {
@@ -2664,7 +2664,7 @@
     ],
     [
      "2026-12",
-     1.5269
+     1.5292
     ]
    ],
    "ICIR, 5 mã điểm cao nhất": [
@@ -2930,7 +2930,7 @@
     ],
     [
      "2026-12",
-     1.2339
+     1.2334
     ]
    ],
    "Chỉ động lượng 60 phiên, 3 mã": [
@@ -3196,7 +3196,7 @@
     ],
     [
      "2026-12",
-     1.338
+     1.3355
     ]
    ],
    "Chia đều cả rổ": [
@@ -3462,7 +3462,7 @@
     ],
     [
      "2026-12",
-     1.2827
+     1.2828
     ]
    ]
   }
