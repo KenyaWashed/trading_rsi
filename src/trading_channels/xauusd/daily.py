@@ -168,6 +168,107 @@ class ForecastResult:
     features: list
 
 
+EVENT_NAMES = {"fomc": "Fed họp và ra quyết định lãi suất", "nfp": "Báo cáo việc làm Mỹ (thứ Sáu)", "cpi": "Lạm phát CPI Mỹ"}
+
+
+def _next_nfp(after: pd.Timestamp, n: int = 3) -> list[pd.Timestamp]:
+    """Ngày báo cáo việc làm dự kiến theo quy tắc của BLS: thứ Sáu thứ ba sau tuần chứa ngày 12 của tháng trước.
+    Chỉ dùng cho ngày tương lai chưa có trong lịch; lịch thật có thể lệch khi có ngày lễ."""
+    out, m = [], pd.Timestamp(after.year, after.month, 1) - pd.DateOffset(months=1)
+    while len(out) < n:
+        d12 = m + pd.Timedelta(days=11)
+        sat = d12 + pd.Timedelta(days=(5 - d12.dayofweek) % 7)
+        rel = sat + pd.Timedelta(days=20)
+        if (rel.month, rel.day) == (1, 1):  # năm mới nghỉ: BLS dời sang thứ Sáu tuần sau
+            rel += pd.Timedelta(days=7)
+        elif (rel.month, rel.day) in ((7, 3), (7, 4)):  # lễ Độc lập: BLS công bố sớm một ngày
+            rel -= pd.Timedelta(days=1)
+        if rel > after:
+            out.append(rel)
+        m = m + pd.DateOffset(months=1)
+    return out
+
+
+def event_days(close: pd.Series) -> dict[str, pd.DatetimeIndex]:
+    """Ngày công bố đã biết, cộng ngày báo cáo việc làm dự kiến cho 3 tháng tới."""
+    from ..market.factor_model import load_events
+
+    ev = load_events()
+    if ev:
+        nfp = ev.get("nfp", pd.DatetimeIndex([]))
+        last = max(nfp[-1] if len(nfp) else close.index[-1], close.index[-1])
+        ev["nfp"] = nfp.union(pd.DatetimeIndex(_next_nfp(last)))
+    return ev
+
+
+def _bar_of(idx: pd.DatetimeIndex, d) -> np.ndarray:
+    """Nến chứa giờ công bố: nến ngày XAUUSD (OANDA) mở lúc 17:00 New York hôm trước, nên công bố 8:30 hay 14:00
+    ngày d nằm trong nến mang nhãn ngày giao dịch liền trước d."""
+    pos = idx.searchsorted(d) - 1
+    return pos[(pos >= 0)]
+
+
+def vol_event_band(close: pd.Series, horizon: int = 5, years: int = 3, lam: float = 0.94) -> dict:
+    """Dải giá `horizon` phiên co giãn theo biến động gần đây và số ngày công bố lớn của Mỹ sắp tới.
+
+    Phân vị lấy từ lợi nhuận `horizon` phiên của 3 năm gần nhất sau khi chia cho biến động EWMA lúc đó (và hệ số sự kiện
+    của khung đó), rồi nhân lại với biến động hôm nay và hệ số sự kiện của 5 phiên tới. Kiểm chứng 2020–2026: dải 80% cũ
+    chỉ chứa 71% số lần, dải co giãn chứa 77%."""
+    lc = np.log(close)
+    r = lc.diff()
+    sig = np.sqrt((r ** 2).ewm(alpha=1 - lam).mean())
+    idx = close.index
+    ev = event_days(close)
+    flag = np.zeros(len(idx), bool)
+    for d in ev.values():
+        flag[_bar_of(idx, d)] = True
+    z = (r / sig.shift(1)).to_numpy()
+    lo = max(0, len(idx) - 252 * years)
+    zz, ff = z[lo:], flag[lo:]
+    ok = np.isfinite(zz)
+    ratio = float(np.mean(zz[ok & ff] ** 2) / np.mean(zz[ok & ~ff] ** 2)) if (ok & ff).sum() > 20 else 1.0
+    ratio = float(np.clip(ratio, 0.5, 3.0))
+    # số ngày công bố trong `horizon` nến tới của mỗi ngày quá khứ, và của hôm nay (theo lịch, ước 7 ngày lịch cho 5 nến)
+    cnt = pd.Series(flag.astype(float), index=idx).rolling(horizon).sum().shift(-horizon).to_numpy()
+    fwd = (lc.shift(-horizon) - lc).to_numpy()
+    mult = np.sqrt((horizon - cnt + cnt * ratio) / horizon)
+    zf = fwd / (sig.to_numpy() * np.sqrt(horizon) * mult)
+    zf = zf[lo:][np.isfinite(zf[lo:])]
+    t = idx[-1]
+    window = t + pd.Timedelta(days=round(horizon * 7 / 5))
+    k_now = sum(1 for ds in ev.values() for d in ds if t < d <= window)
+    # danh sách "sắp tới" tính từ hôm nay (dữ liệu giá có thể trễ vài ngày)
+    ref = max(t, pd.Timestamp.now().normalize())
+    upcoming = sorted((d, k) for k, ds in ev.items() for d in ds if ref <= d <= ref + pd.Timedelta(days=35))
+    m_now = float(np.sqrt((horizon - k_now + k_now * ratio) / horizon))
+    s_now = float(sig.iloc[-1]) * np.sqrt(horizon) * m_now
+    last = float(close.iloc[-1])
+    band = {q: round(last * float(np.exp(np.quantile(zf, q) * s_now)), 2) for q in (0.1, 0.25, 0.5, 0.75, 0.9)}
+    # độ mạnh dao động trong ngày công bố so với ngày thường, theo từng loại (toàn bộ lịch sử có lịch)
+    rr = r.abs().to_numpy()
+    study = {}
+    for k, ds in ev.items():
+        f = np.zeros(len(idx), bool)
+        f[_bar_of(idx, ds[(ds >= idx[0]) & (ds <= t)])] = True
+        base = rr[~f & np.isfinite(rr) & (idx >= pd.Timestamp("2016-01-01"))]
+        on = rr[f & np.isfinite(rr)]
+        if len(on) > 20:
+            study[k] = {"name": EVENT_NAMES.get(k, k), "n": int(len(on)), "avg_move_pct": round(float(on.mean()) * 100, 2),
+                        "normal_move_pct": round(float(base.mean()) * 100, 2), "ratio": round(float(on.mean() / base.mean()), 2)}
+    return {"band": band, "vol_now_pct": round(float(sig.iloc[-1]) * 100, 2),
+            "vol_3y_pct": round(float(np.nanstd(r.to_numpy()[lo:])) * 100, 2), "event_var_ratio": round(ratio, 2),
+            "event_mult": round(m_now, 3), "events_in_window": k_now,
+            "upcoming": [{"date": d.strftime("%Y-%m-%d"), "event": k, "name": EVENT_NAMES.get(k, k),
+                          "estimated": bool(k == "nfp" and d not in set(load_events_raw_nfp()))} for d, k in upcoming],
+            "event_study": study}
+
+
+def load_events_raw_nfp() -> pd.DatetimeIndex:
+    from ..market.factor_model import load_events
+
+    return load_events().get("nfp", pd.DatetimeIndex([]))
+
+
 def forecast(close: pd.Series, factors: dict[str, pd.Series], horizon: int = 5, min_train: int = 500, refit_every: int = 21) -> ForecastResult:
     """Xác suất vàng tăng sau `horizon` phiên. Walk-forward: chỉ học từ nhãn đã biết trước ngày dự báo."""
     X = _features(close, factors).replace([np.inf, -np.inf], np.nan)
@@ -192,16 +293,15 @@ def forecast(close: pd.Series, factors: dict[str, pd.Series], horizon: int = 5, 
     ev1 = ev[ev.index >= ev.index[-1] - pd.Timedelta(days=365)] if len(ev) else ev
     hit1 = float(((ev1["p"] > 0.5) == (ev1["up"] > 0.5)).mean()) if len(ev1) else None
     base = float(max(ev1["up"].mean(), 1 - ev1["up"].mean())) if len(ev1) else None
-    # dải giá dự kiến từ phân vị lợi nhuận `horizon` phiên trong 3 năm gần nhất
-    r = (close.shift(-horizon) / close - 1).dropna()
-    r = r[r.index >= r.index[-1] - pd.Timedelta(days=1095)]
     last = float(close.iloc[-1])
-    band = {q: round(last * (1 + float(r.quantile(q))), 2) for q in (0.1, 0.25, 0.5, 0.75, 0.9)}
+    vb = vol_event_band(close, horizon)
+    band = vb["band"]
     hist = [[d.strftime("%Y-%m-%d"), round(float(p), 3)] for d, p in preds.dropna().iloc[-260:].items()]
     return ForecastResult(horizon, round(float(preds.iloc[-1]), 3) if np.isfinite(preds.iloc[-1]) else None,
                           round(hit, 3) if hit is not None else None, round(hit1, 3) if hit1 is not None else None,
                           round(base, 3) if base is not None else None, int(len(ev)), hist,
-                          {"last": round(last, 2), "q10": band[0.1], "q25": band[0.25], "q50": band[0.5], "q75": band[0.75], "q90": band[0.9]},
+                          {"last": round(last, 2), "q10": band[0.1], "q25": band[0.25], "q50": band[0.5], "q75": band[0.75], "q90": band[0.9],
+                           **{k: v for k, v in vb.items() if k != "band"}},
                           list(X.columns))
 
 

@@ -21,6 +21,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 
@@ -38,6 +40,8 @@ TOPICS = {
     "rui_ro": "Rủi ro và chứng khoán thế giới",
     "tien_so": "Tiền số",
     "vang_rieng": "Yếu tố riêng của vàng",
+    "tam_ly": "Biến động kỳ vọng và tâm lý",
+    "su_kien": "Lịch sự kiện Mỹ",
 }
 
 # Chuỗi ngoài -> (chủ đề, kiểu): "ret" là lợi nhuận log, "diff" là thay đổi điểm %, "lvl" là mức log.
@@ -49,7 +53,23 @@ EXOG = {
     "VIX": ("rui_ro", "vix"), "SPX": ("rui_ro", "ret"), "EEM": ("rui_ro", "ret"),
     "BTC": ("tien_so", "ret"),
     "SILVER": ("vang_rieng", "ret"), "GDX": ("vang_rieng", "ret"),
+    "GVZ": ("tam_ly", "vix"), "MOVE": ("tam_ly", "vix"), "COT_GOLD": ("tam_ly", "pos"),
 }
+GOLD_ONLY = ("SILVER", "GDX", "COT_GOLD")
+# Kiểm chứng 17/12/2026 (68 bản): thêm biến động kỳ vọng và vị thế quỹ (chủ đề tam_ly) làm sai số tăng ở cả VN-Index
+# và vàng, nên tạm để ngoài mô hình; web vẫn hiển thị số liệu. Đổi thành True để thử lại khi có thêm dữ liệu.
+USE_SENTIMENT = False
+USE_EVENTS = True
+EVENTS_CSV = Path(__file__).resolve().parents[3] / "data" / "events" / "us_events.csv"
+
+
+def load_events(path: Path = EVENTS_CSV) -> dict[str, pd.DatetimeIndex]:
+    """Ngày công bố CPI, báo cáo việc làm (NFP) và quyết định của Fed (FOMC). Thiếu file thì rỗng."""
+    try:
+        d = pd.read_csv(path, comment="#", parse_dates=["date"])
+    except (OSError, ValueError):
+        return {}
+    return {e: pd.DatetimeIndex(sorted(g["date"])) for e, g in d.groupby("event")}
 GOLD_KEYS = ("XAUUSD", "GLD", "GOLD")
 
 
@@ -96,7 +116,9 @@ def features(target: pd.Series, exog: dict[str, pd.Series], target_key: str = ""
         if key not in EXOG or key == target_key or s is None or len(s) < 300:
             continue
         t, kind = EXOG[key]
-        if t == "vang_rieng" and not is_gold:
+        if key in GOLD_ONLY and not is_gold:
+            continue
+        if t == "tam_ly" and not USE_SENTIMENT:
             continue
         s = _clean(s)
         # giá trị đã biết trước ngày mục tiêu: chốt của ngày hôm trước trở về trước
@@ -108,8 +130,11 @@ def features(target: pd.Series, exog: dict[str, pd.Series], target_key: str = ""
             add(f"{key} đổi 3 tháng", s - s.shift(63), t)
         elif kind == "vix":
             ls = np.log(s)
-            add("VIX mức", ls - ls.rolling(252).mean(), t)
-            add("VIX đổi 1 tháng", ls - ls.shift(21), t)
+            add(f"{key} mức", ls - ls.rolling(252).mean(), t)
+            add(f"{key} đổi 1 tháng", ls - ls.shift(21), t)
+        elif kind == "pos":
+            add("Quỹ đầu cơ mua ròng vàng so với TB 1 năm", s - s.rolling(252).mean(), t)
+            add("Quỹ đầu cơ mua ròng vàng đổi 1 tháng", s - s.shift(21), t)
         else:
             ls = np.log(s)
             add(f"{key} 1 tháng", ls - ls.shift(21), t)
@@ -128,6 +153,24 @@ def features(target: pd.Series, exog: dict[str, pd.Series], target_key: str = ""
         if "GDX" in lagged:
             md = np.log(lagged["GDX"]) - g1
             add("Thợ mỏ GDX so với vàng 3 tháng", md - md.shift(63), "vang_rieng")
+    ev = load_events() if USE_EVENTS else {}
+    if ev:
+        # lịch công bố đã biết trước nên dùng được cả ngày tương lai; lợi nhuận chỉ tính tới hôm nay
+        nxt = ev.get("fomc")
+        if nxt is not None and len(nxt):
+            pos = nxt.searchsorted(idx, side="right")
+            ok = pos < len(nxt)
+            days = np.where(ok, (nxt[np.minimum(pos, len(nxt) - 1)] - idx).days, np.nan)
+            add("Số ngày tới cuộc họp Fed kế tiếp", pd.Series(np.minimum(days, 60), index=idx), "su_kien")
+        for e, lab in (("fomc", "họp Fed"), ("nfp", "báo cáo việc làm"), ("cpi", "công bố CPI")):
+            d = ev.get(e)
+            if d is None or not len(d):
+                continue
+            last = d[np.maximum(d.searchsorted(idx, side="left") - 1, 0)]  # sự kiện gần nhất trước hôm nay
+            ref = lc.reindex(lc.index.union(last.unique())).ffill().reindex(last).to_numpy()
+            since = pd.Series(lc.to_numpy() - ref, index=idx)
+            since[idx <= d[0]] = np.nan
+            add(f"Lợi nhuận từ sau {lab} gần nhất", since, "su_kien")
     df = pd.DataFrame(X, index=idx)
     return df, topic
 
@@ -429,3 +472,163 @@ class TopicProvider:
         return {"h": h, "method": "hai_tang", "base_pct": round(W["base"] * 100, 2), "total_pct": round(total * 100, 2),
                 "beta": round(W["beta"], 3), "topics": topics,
                 "factors": sorted(factors, key=lambda r_: -abs(r_["pct"]))[:12], "n_train": n}
+
+
+# ---------- Mô hình AI: cây quyết định tăng cường (gradient boosting) tự tìm quan hệ phi tuyến ----------
+GB_PARAMS = dict(max_iter=150, learning_rate=0.05, max_depth=3, min_samples_leaf=60, l2_regularization=1.0)
+
+
+@dataclass
+class GBFit:
+    cols: list[str]
+    mu: np.ndarray
+    models: dict
+    ystd: dict[int, float]
+    n: dict[int, int]
+
+
+def gb_fit(X: pd.DataFrame, Y: pd.DataFrame, asof: pd.Timestamp) -> GBFit | None:
+    """Như `fit` (cùng mẫu, cùng trọng số theo tuổi, không nhìn trước) nhưng mỗi kỳ hạn là một mô hình cây."""
+    from sklearn.ensemble import HistGradientBoostingRegressor
+
+    pos = int(X.index.searchsorted(asof, side="right")) - 1
+    if pos < 0:
+        return None
+    head = X.iloc[: pos + 1]
+    cols = [k for k in X.columns if head[k].notna().sum() >= MIN_COL and head[k].iloc[-60:].notna().mean() > 0.9]
+    if not cols:
+        return None
+    Xa = head[cols].to_numpy(dtype=float)
+    mu = np.nanmean(Xa, axis=0)
+    age = (X.index[pos] - head.index).days.to_numpy()
+    w_all = 0.5 ** (age / HALF_LIFE_DAYS)
+    out = GBFit(cols, mu, {}, {}, {})
+    for h in HS:
+        last = pos - h
+        if last < MIN_TRAIN:
+            return None
+        y = Y[h].iloc[: last + 1].to_numpy()
+        m = np.isfinite(y) & (np.isfinite(Xa[: last + 1]).mean(axis=1) > 0.8)
+        if m.sum() < MIN_TRAIN:
+            return None
+        mdl = HistGradientBoostingRegressor(random_state=0, **GB_PARAMS)
+        mdl.fit(Xa[: last + 1][m], y[m], sample_weight=w_all[: last + 1][m])
+        out.models[h] = mdl
+        out.ystd[h] = float(np.std(y[m]))
+        out.n[h] = int(m.sum())
+    return out
+
+
+def _gb_row(f: GBFit, X: pd.DataFrame, asof: pd.Timestamp) -> np.ndarray | None:
+    row = X[f.cols][X.index <= asof]
+    if row.empty:
+        return None
+    x = row.iloc[-1].to_numpy(dtype=float)
+    return np.where(np.isfinite(x), x, f.mu)
+
+
+def gb_predict_h(f: GBFit, x: np.ndarray, h: int) -> np.ndarray:
+    x = np.atleast_2d(x)
+    lim = 2.0 * f.ystd[h]
+    return np.clip(f.models[h].predict(x), -lim, lim)
+
+
+def _interp(pts: list[tuple[int, float]], H: int) -> list[float]:
+    hs, ys = zip(*([(0, 0.0)] + pts))
+    return [float(v) for v in np.interp(np.arange(1, H + 1), hs, ys)]
+
+
+class GBProvider:
+    """Cùng giao diện với Provider, nhưng dùng gradient boosting thay cho hồi quy tuyến tính."""
+
+    method = "ai"
+
+    def __init__(self, target: pd.Series, exog: dict[str, pd.Series], target_key: str = "", base: Provider | None = None):
+        b = base or Provider(target, exog, target_key)
+        self.target, self.X, self.topic, self.Y = b.target, b.X, b.topic, b.Y
+        self._cache: dict[str, GBFit | None] = {}
+
+    def fit_at(self, asof: pd.Timestamp) -> GBFit | None:
+        k = pd.Timestamp(asof).strftime("%Y-%m-%d")
+        if k not in self._cache:
+            self._cache[k] = gb_fit(self.X, self.Y, pd.Timestamp(asof))
+        return self._cache[k]
+
+    def logpath(self, asof: pd.Timestamp, H: int) -> list[float] | None:
+        f = self.fit_at(asof)
+        x = None if f is None else _gb_row(f, self.X, pd.Timestamp(asof))
+        if x is None:
+            return None
+        return _interp([(h, float(gb_predict_h(f, x, h)[0])) for h in HS], H)
+
+    def __call__(self, asof: pd.Timestamp, last: float, H: int) -> list[float] | None:
+        p = self.logpath(asof, H)
+        return None if p is None else [round(last * float(np.exp(v)), 4) for v in p]
+
+    def explain(self, asof: pd.Timestamp, h: int = 84) -> dict | None:
+        """Đóng góp theo cách "tắt dần": đưa một yếu tố (hoặc cả chủ đề) về mức trung bình rồi xem dự báo đổi bao nhiêu.
+        Độ quan trọng = mức đổi bình quân của dự báo trên 250 phiên gần nhất khi tắt yếu tố đó."""
+        asof = pd.Timestamp(asof)
+        f = self.fit_at(asof)
+        x = None if f is None else _gb_row(f, self.X, asof)
+        if x is None:
+            return None
+        total = float(gb_predict_h(f, x, h)[0])
+        base = float(gb_predict_h(f, f.mu, h)[0])
+        recent = self.X[f.cols][self.X.index <= asof].iloc[-250:].to_numpy(dtype=float)
+        recent = np.where(np.isfinite(recent), recent, f.mu)
+        p_recent = gb_predict_h(f, recent, h)
+        rows = []
+        for i, c in enumerate(f.cols):
+            xo = x.copy(); xo[i] = f.mu[i]
+            ro = recent.copy(); ro[:, i] = f.mu[i]
+            rows.append({"name": c, "topic": self.topic[c], "pct": round((total - float(gb_predict_h(f, xo, h)[0])) * 100, 2),
+                         "imp": round(float(np.mean(np.abs(p_recent - gb_predict_h(f, ro, h)))) * 100, 3)})
+        topics = []
+        for k in dict.fromkeys(self.topic[c] for c in f.cols):
+            idx = [i for i, c in enumerate(f.cols) if self.topic[c] == k]
+            xo = x.copy(); xo[idx] = f.mu[idx]
+            topics.append({"key": k, "name": TOPICS[k], "pct": round((total - float(gb_predict_h(f, xo, h)[0])) * 100, 2),
+                           "top": [r["name"] for r in sorted((r for r in rows if r["topic"] == k), key=lambda r: -abs(r["pct"]))[:3]]})
+        topics.sort(key=lambda t: -abs(t["pct"]))
+        return {"h": h, "base_pct": round(base * 100, 2), "total_pct": round(total * 100, 2), "topics": topics,
+                "factors": sorted(rows, key=lambda r: -r["imp"]), "n_train": f.n[h],
+                "half_life_days": HALF_LIFE_DAYS, "method": "ai", "params": GB_PARAMS}
+
+
+class BlendProvider:
+    """Trung bình đều của hồi quy ridge (công thức tuyến tính) và gradient boosting (AI)."""
+
+    method = "ket_hop_ai"
+
+    def __init__(self, target: pd.Series, exog: dict[str, pd.Series], target_key: str = "",
+                 lin: Provider | None = None, gb: GBProvider | None = None):
+        self.lin = lin or Provider(target, exog, target_key)
+        self.gb = gb or GBProvider(target, exog, target_key, base=self.lin)
+
+    def __call__(self, asof: pd.Timestamp, last: float, H: int) -> list[float] | None:
+        f = self.lin.fit_at(asof)
+        a = None if f is None else predict(f, self.lin.X, pd.Timestamp(asof), H)
+        b = self.gb.logpath(asof, H)
+        if a is None or b is None:
+            return None
+        return [round(last * float(np.exp(0.5 * (u + v))), 4) for u, v in zip(a, b)]
+
+    def explain(self, asof: pd.Timestamp) -> dict | None:
+        a, b = self.lin.explain(asof), self.gb.explain(asof)
+        if a is None or b is None:
+            return None
+        tb = {t["key"]: t for t in b["topics"]}
+        topics = []
+        for t in a["topics"]:
+            o = tb.get(t["key"], {"pct": 0.0})
+            topics.append({**t, "pct": round(0.5 * (t["pct"] + o["pct"]), 2), "lin_pct": t["pct"], "ai_pct": o["pct"]})
+        topics.sort(key=lambda t: -abs(t["pct"]))
+        imp = {r["name"]: r["imp"] for r in b["factors"]}
+        factors = [{**r, "imp": imp.get(r["name"])} for r in a["factors"]]
+        return {**a, "topics": topics, "factors": factors, "method": "ket_hop_ai",
+                "base_pct": round(0.5 * (a["base_pct"] + b["base_pct"]), 2),
+                "total_pct": round(0.5 * (a["total_pct"] + b["total_pct"]), 2),
+                "lin_total_pct": a["total_pct"], "ai_total_pct": b["total_pct"],
+                "ai_top": [{"name": r["name"], "imp": r["imp"], "topic": r["topic"]} for r in b["factors"][:12]],
+                "params": GB_PARAMS}

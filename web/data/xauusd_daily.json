@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-17T03:18:23+00:00",
+ "generated_at_utc": "2026-12-17T03:36:05+00:00",
  "source": "XAUUSD nến ngày OANDA (Hugging Face bunqi/OANDA_XAUUSD_Gold)",
  "symbol": "XAUUSD",
  "snapshot": {
@@ -12094,11 +12094,47 @@
   ],
   "range_band": {
    "last": 3683.26,
-   "q10": 3570.94,
-   "q25": 3640.89,
-   "q50": 3703.4,
-   "q75": 3760.65,
-   "q90": 3823.53
+   "q10": 3512.6,
+   "q25": 3617.95,
+   "q50": 3718.21,
+   "q75": 3821.74,
+   "q90": 3939.22,
+   "vol_now_pct": 1.9,
+   "vol_3y_pct": 1.38,
+   "event_var_ratio": 1.38,
+   "event_mult": 1.038,
+   "events_in_window": 1,
+   "upcoming": [
+    {
+     "date": "2027-01-08",
+     "event": "nfp",
+     "name": "Báo cáo việc làm Mỹ (thứ Sáu)",
+     "estimated": true
+    }
+   ],
+   "event_study": {
+    "cpi": {
+     "name": "Lạm phát CPI Mỹ",
+     "n": 142,
+     "avg_move_pct": 0.77,
+     "normal_move_pct": 0.72,
+     "ratio": 1.07
+    },
+    "fomc": {
+     "name": "Fed họp và ra quyết định lãi suất",
+     "n": 89,
+     "avg_move_pct": 0.98,
+     "normal_move_pct": 0.71,
+     "ratio": 1.38
+    },
+    "nfp": {
+     "name": "Báo cáo việc làm Mỹ (thứ Sáu)",
+     "n": 143,
+     "avg_move_pct": 0.86,
+     "normal_move_pct": 0.71,
+     "ratio": 1.2
+    }
+   }
   },
   "features": [
    "ret5",

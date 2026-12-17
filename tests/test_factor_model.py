@@ -81,3 +81,36 @@ def test_factor_weights_published():
     e = FM.Provider(t, ex, "T").explain(t.index[-1])
     assert all({"w", "z", "pct"} <= set(r) for r in e["factors"])
     assert abs(sum(r["pct"] for r in e["factors"]) + e["base_pct"] - e["total_pct"]) < 0.5
+
+
+def test_ai_and_blend_no_lookahead_and_explain():
+    t, ex = _data()
+    asof = t.index[1800]
+    last = float(t.loc[asof])
+    a = FM.BlendProvider(t, ex, "T")
+    pa = a(asof, last, 84)
+    t2 = t.copy()
+    t2.iloc[1801:] *= 1.7
+    ex2 = {k: v.copy() for k, v in ex.items()}
+    for v in ex2.values():
+        v.iloc[1801:] += 5
+    pb = FM.BlendProvider(t2, ex2, "T")(asof, last, 84)
+    assert pa is not None and np.allclose(pa, pb)
+    e = a.explain(asof)
+    assert e["method"] == "ket_hop_ai"
+    assert abs(e["total_pct"] - 0.5 * (e["lin_total_pct"] + e["ai_total_pct"])) < 0.02
+    assert all("imp" in r for r in e["factors"])
+
+
+def test_vol_event_band_widens_with_volatility():
+    from trading_channels.xauusd.daily import vol_event_band
+
+    c = _walk(1500, 3)
+    calm = vol_event_band(c)
+    c2 = c.copy()
+    r = np.log(c2).diff().fillna(0)
+    r.iloc[-30:] *= 4  # biến động 30 phiên cuối tăng mạnh
+    c2 = float(c.iloc[0]) * np.exp(r.cumsum())
+    wild = vol_event_band(c2)
+    w = lambda b: (b["band"][0.9] - b["band"][0.1]) / b["band"][0.5]
+    assert w(wild) > 1.5 * w(calm)

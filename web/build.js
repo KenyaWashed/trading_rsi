@@ -183,6 +183,17 @@ function chartForecast(key) {
   const fac = l.factor && Array.isArray(l.factor.path) && l.factor.path.length === l.path.length ? l.factor.path.map(sig) : null;
   return { issued: l.issued, path: l.path, best: l.best && Array.isArray(l.best.path) ? { name: l.best.name, path: l.best.path } : null, factor: fac };
 }
+// Lịch công bố của Mỹ: vàng dao động mạnh thế nào trong các ngày đó, và các ngày sắp tới.
+function eventCard(rb) {
+  const st = rb && rb.event_study;
+  if (!st || !Object.keys(st).length) return "";
+  const rows = Object.values(st).sort((a, b) => b.ratio - a.ratio).map((e) => `<tr><td>${esc(e.name)}</td><td class="n">${nf(e.n)}</td><td class="n">${nf(e.avg_move_pct, 2)}%</td><td class="n">${nf(e.normal_move_pct, 2)}%</td><td class="n"><b>×${nf(e.ratio, 2)}</b></td></tr>`).join("");
+  const up = (rb.upcoming || []).map((u) => `<li><b>${esc(u.date)}</b>: ${esc(u.name)}${u.estimated ? " (ngày dự kiến theo quy tắc của BLS)" : ""}</li>`).join("");
+  return `<h2>Ngày công bố lớn của Mỹ</h2>
+<div class="grid g2"><div class="card"><h3>Vàng dao động thế nào trong ngày công bố (từ 2016)</h3><div class="scroll"><table class="tbl"><thead><tr><th>Sự kiện</th><th class="n">Số lần</th><th class="n">Dao động ngày đó</th><th class="n">Ngày thường</th><th class="n">Gấp</th></tr></thead><tbody>${rows}</tbody></table></div>
+<p class="meta">Dao động là độ lớn thay đổi giá trong nến ngày chứa giờ công bố, không kể tăng hay giảm. Ngày công bố làm giá dao động mạnh hơn nhưng không cho biết hướng, nên web dùng nó để nới dải giá chứ không để dự đoán lên xuống.</p></div>
+<div class="card"><h3>Sắp tới (5 tuần)</h3>${up ? `<ul class="tight">${up}</ul>` : `<p class="meta">Không có ngày công bố lớn trong 5 tuần tới theo lịch đã biết.</p>`}<p class="meta">Lịch: ngày quyết định của Fed từ federalreserve.gov, ngày công bố CPI và việc làm từ ALFRED của Fed St. Louis. Ngày CPI của năm sau chưa có trong lịch nên chưa hiện.</p></div></div>`;
+}
 // Mô hình yếu tố: chủ đề nào đang kéo đường dự báo, và kết quả kiểm chứng walk-forward so với đường đỏ cũ và giữ nguyên.
 const FC_MODEL_NAME = { yeu_to: "Đường yếu tố", ket_hop: "Kết hợp 5 mô hình", duong_do_moi: "Đường đỏ mới (chọn trong 6 mô hình)", duong_do_cu: "Đường đỏ cũ (chọn trong 4 mô hình)", giu_nguyen: "Giữ nguyên giá" };
 function factorCard(key, { evalTable = true } = {}) {
@@ -215,24 +226,41 @@ ${formulaHtml(f, { open: evalTable })}
 ${evHtml || `<p class="meta"><a href="${link("/du-bao-vi-mo")}">Kiểm chứng đường yếu tố so với đường đỏ và mua giữ</a></p>`}</div>`;
 }
 // Công thức gán trọng số và bảng trọng số đầy đủ của mọi yếu tố hôm nay.
+// Kiểm chứng ngày 17/12/2026 trên 67 bản (VN-Index) và 68 bản (vàng): sai số giá sau 4 tháng, % (đúng chiều).
+const FORMULA_TEST = [
+  ["Công thức tuyến tính (ridge), bản trước", "7,92 (64%)", "8,76 (65%)"],
+  ["AI gradient boosting một mình", "8,81 (66%)", "8,79 (62%)"],
+  ["Trộn 50/50, không có lịch sự kiện", "7,75 (66%)", "8,63 (62%)"],
+  ["Trộn 50/50 có lịch sự kiện (đang dùng)", "7,80 (71%)", "8,52 (63%)"],
+  ["Trộn 50/50 có lịch sự kiện, GVZ, MOVE, vị thế quỹ", "7,86 (69%)", "8,59 (62%)"],
+  ["Đường động lượng 6 tháng", "–", "8,43 (57%)"],
+  ["Giữ nguyên giá", "8,69", "9,19"],
+];
 function formulaHtml(f, { open = false } = {}) {
   if (!Array.isArray(f.factors) || !f.factors.length) return "";
   const tname = Object.fromEntries((f.topics || []).map((t) => [t.key, t.name]));
-  const sp = (v, d = 2) => `<span class="${v > 0 ? "tang" : v < 0 ? "giam" : "tc"}">${v > 0 ? "+" : ""}${nf(v, d)}</span>`;
-  const rows = [...f.factors].sort((a, b) => Math.abs(b.pct) - Math.abs(a.pct)).map((r) => `<tr><td>${esc(r.name)}</td><td class="meta">${esc(tname[r.topic] || r.topic)}</td><td class="n">${sp(r.w)}</td><td class="n">${nf(r.z, 2)}</td><td class="n">${sp(r.pct)}%</td></tr>`).join("");
+  const sp = (v, d = 2) => v == null ? "–" : `<span class="${v > 0 ? "tang" : v < 0 ? "giam" : "tc"}">${v > 0 ? "+" : ""}${nf(v, d)}</span>`;
+  const blend = f.method === "ket_hop_ai";
+  const rows = [...f.factors].sort((a, b) => Math.abs(b.pct) + (b.imp || 0) - Math.abs(a.pct) - (a.imp || 0)).map((r) => `<tr><td>${esc(r.name)}</td><td class="meta">${esc(tname[r.topic] || r.topic)}</td><td class="n">${sp(r.w)}</td><td class="n">${r.z == null ? "–" : nf(r.z, 2)}</td><td class="n">${sp(r.pct)}%</td>${blend ? `<td class="n">${r.imp == null ? "–" : nf(r.imp, 2) + "%"}</td>` : ""}</tr>`).join("");
   const hl = f.half_life_days || 730;
+  const test = FORMULA_TEST.map((r) => `<tr><td>${esc(r[0])}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td></tr>`).join("");
   return `<details class="formula"${open ? " open" : ""}><summary>Công thức gán trọng số và bảng trọng số của ${f.factors.length} yếu tố</summary>
-<div class="fbox"><p><b>Dự báo lợi nhuận sau h phiên = Nền + Σ (trọng số b × độ lệch z)</b></p>
+<div class="fbox"><p><b>${blend ? "Dự báo lợi nhuận sau h phiên = ½ × (Nền + Σ b × z) + ½ × AI(các yếu tố)" : "Dự báo lợi nhuận sau h phiên = Nền + Σ (trọng số b × độ lệch z)"}</b></p>
+${blend ? `<p>Hôm nay phần công thức tuyến tính báo ${sp(f.lin_total_pct, 1)}%, phần AI báo ${sp(f.ai_total_pct, 1)}%, trung bình ${sp(f.total_pct, 1)}% sau ${f.h} phiên.</p>` : ""}
 <ul class="tight">
 <li><b>Độ lệch z</b> của một yếu tố = (giá trị hôm nay − trung bình) ÷ độ lệch chuẩn, tính trên dữ liệu học, chặn trong khoảng −4 đến +4. z = +2 nghĩa là yếu tố đang cao bất thường so với lịch sử.</li>
 <li><b>Trọng số b</b> do máy tự học bằng hồi quy ridge: chọn các b sao cho tổng bình phương sai số trên ${nf(f.n_train)} phiên quá khứ nhỏ nhất, cộng thêm một khoản phạt λ × Σ b² để trọng số không phình to vì nhiễu. λ = ${nf(f.alpha, 0)} được chọn bằng cách thử trên 25% dữ liệu gần nhất mà mô hình chưa thấy.</li>
-<li><b>Phiên mới nặng hơn phiên cũ</b>: mỗi phiên quá khứ được nhân hệ số 0,5^(tuổi ÷ ${hl} ngày), tức phiên cách đây ${nf(hl / 365, 0)} năm chỉ nặng bằng một nửa phiên hôm nay.</li>
+${blend ? `<li><b>Phần AI</b> là gradient boosting: ${f.params ? f.params.max_iter : 150} cây quyết định nhỏ (mỗi cây hỏi tối đa ${f.params ? f.params.max_depth : 3} câu kiểu "RSI dưới 35 không?", "Fed họp trong 10 ngày tới không?"), cây sau sửa phần sai của các cây trước. Nó bắt được quan hệ cong và quan hệ kết hợp mà công thức tuyến tính bỏ sót, ví dụ "đô la mạnh chỉ kéo vàng xuống khi lãi suất thực cũng tăng". Không có một trọng số cố định cho từng yếu tố, nên cột "AI dựa vào" đo độ quan trọng: dự báo của AI đổi bình quân bao nhiêu trên 250 phiên gần nhất nếu xoá yếu tố đó về mức trung bình.</li>` : ""}
+<li><b>Phiên mới nặng hơn phiên cũ</b>: mỗi phiên quá khứ được nhân hệ số 0,5^(tuổi ÷ ${hl} ngày), tức phiên cách đây ${nf(hl / 365, 0)} năm chỉ nặng bằng một nửa phiên hôm nay. Cả hai phần dùng cùng trọng số này.</li>
 <li><b>Học lại mỗi ngày</b> cho 6 tầm 5, 10, 21, 42, 63, 84 phiên rồi nối thành đường 4 tháng. Yếu tố của thị trường khác lấy số phiên trước; kết quả chỉ dùng khi đã biết trước ngày dự báo, nên không nhìn trước tương lai.</li>
-<li><b>Đóng góp</b> của một yếu tố = b × z hôm nay; đóng góp của một chủ đề = tổng đóng góp các yếu tố trong chủ đề đó. Nền ${f.base_pct > 0 ? "+" : ""}${nf(f.base_pct, 2)}% là mức tăng bình quân khi mọi yếu tố ở mức trung bình.</li>
+<li><b>Lịch sự kiện Mỹ</b> (chủ đề riêng): số ngày tới cuộc họp Fed kế tiếp, và giá đã đi bao nhiêu từ sau lần họp Fed, báo cáo việc làm, công bố CPI gần nhất. Ngày công bố làm giá dao động mạnh hơn nhưng không cho biết hướng, nên tác dụng chính của lịch là nới dải giá ngắn hạn.</li>
+<li><b>Đóng góp</b> của một yếu tố trong công thức tuyến tính = b × z hôm nay; của một chủ đề = ${blend ? "trung bình của phần tuyến tính (tổng b × z) và phần AI (dự báo đổi bao nhiêu khi đưa cả chủ đề về mức trung bình)" : "tổng b × z của các yếu tố trong chủ đề"}.</li>
 </ul>
-<p class="meta">Đọc bảng: trọng số b là phần trăm giá thay đổi sau ${f.h} phiên khi yếu tố lệch 1 độ lệch chuẩn. Dấu cộng là yếu tố càng cao thì mô hình càng nghiêng tăng. Đóng góp hôm nay = b × z.</p>
-<div class="scroll"><table class="tbl"><thead><tr><th>Yếu tố</th><th>Chủ đề</th><th class="n">Trọng số b (%/1 độ lệch)</th><th class="n">z hôm nay</th><th class="n">Đóng góp</th></tr></thead><tbody>${rows}</tbody></table></div>
-<p class="meta">Đã thử thêm một bộ lọc hai tầng: mỗi chủ đề một mô hình riêng, rồi trọng số chủ đề = độ tương quan ngoài mẫu trừ mức nhiễu, chủ đề nào chưa vượt nhiễu thì bằng 0. Kiểm chứng 68 bản cho thấy cách này sai nhiều hơn với VN-Index (9,7% so với 7,9%) và ngang với vàng (8,8% so với 8,8%), nên web giữ một tầng như trên.</p></div></details>`;
+<p class="meta">Đọc bảng: trọng số b là phần trăm giá thay đổi sau ${f.h} phiên khi yếu tố lệch 1 độ lệch chuẩn, dấu cộng là yếu tố càng cao thì công thức càng nghiêng tăng. Đóng góp tuyến tính hôm nay = b × z.</p>
+<div class="scroll"><table class="tbl"><thead><tr><th>Yếu tố</th><th>Chủ đề</th><th class="n">Trọng số b (%/1 độ lệch)</th><th class="n">z hôm nay</th><th class="n">Đóng góp tuyến tính</th>${blend ? `<th class="n">AI dựa vào</th>` : ""}</tr></thead><tbody>${rows}</tbody></table></div>
+<h3 style="margin-top:14px">Đã thử những công thức nào</h3>
+<div class="scroll"><table class="tbl"><thead><tr><th>Cách tính (kiểm chứng 17/12/2026)</th><th class="n">VN-Index</th><th class="n">Vàng</th></tr></thead><tbody>${test}</tbody></table></div>
+<p class="meta">Số là sai số giá bình quân sau 4 tháng, trong ngoặc là tỉ lệ đúng chiều, trên các bản phát hành hằng tháng từ 2021, mỗi bản chỉ dùng dữ liệu tới ngày phát hành. Chênh lệch giữa các cách chỉ khoảng 0,1 đến 0,3 điểm, gần mức may rủi, nên web học lại và so lại mỗi ngày. Biến động kỳ vọng (GVZ, MOVE) và vị thế quỹ đầu cơ (CFTC) làm sai số tăng nên chưa đưa vào công thức; khi có thêm dữ liệu sẽ thử lại. Bộ lọc hai tầng (mỗi chủ đề một mô hình) cũng đã thử và kém hơn.</p></div></details>`;
 }
 const dailyTrades = (list) => (list || []).map((t) => ({ s: t.side === "mua" ? 1 : -1, ti: t.entry_date, pi: t.entry, to: t.exit_date || null, po: t.exit == null ? null : t.exit, pnl: t.pnl_pct }));
 const LEGEND_NOTE = "Mũi tên lên là mua, xuống là bán, chấm tròn là chỗ đóng lệnh kèm lãi lỗ. Nét chấm là dải 80% của dự báo 4 tháng, nét đứt là trung vị, đường đỏ là mô hình sai ít nhất trên các bản trước, nét đứt cam là đường yếu tố học lại mỗi ngày. Kéo để xem lại, cuộn để phóng to.";
@@ -563,7 +591,7 @@ ${["VNINDEX", "XAUUSD"].map((k) => factorCard(k)).join("")}
 <li>Giá (chỉ số, vàng, tỷ giá, cổ phiếu, Bitcoin): đi ngẫu nhiên theo log với xu hướng bằng một nửa mức tăng bình quân 5 năm. Độ rộng dải lấy từ phân phối thay đổi 1 đến 84 phiên trong 5 năm, co giãn theo biến động gần đây.</li>
 <li>Lãi suất: cộng dồn thay đổi, không giả định xu hướng. VIX: quay dần về mức trung bình 5 năm. Bitcoin giao dịch cả cuối tuần nên tính 122 ngày lịch thay cho 84 phiên.</li>
 <li>Đường đỏ: mỗi lần phát hành, engine so 6 mô hình (giữ nguyên giá, trung vị của dải, động lượng 6 tháng, quay về SMA200, mô hình yếu tố, và trung bình đều của 5 mô hình đó) trên tối đa 24 bản gần nhất đã đủ 4 tháng, rồi lấy mô hình có sai số bình quân thấp nhất. Mô hình được chọn có thể đổi theo thời gian và không phải lúc nào cũng thắng.</li>
-<li>Mô hình yếu tố (VN-Index và vàng): hồi quy ridge dự báo lợi nhuận sau 5 đến 84 phiên từ RSI và kỹ thuật, lãi suất Mỹ, đô la và tỷ giá, dầu đồng vàng, rủi ro thế giới (VIX, S&amp;P 500, cổ phiếu mới nổi) và Bitcoin. Riêng vàng có thêm chủ đề yếu tố riêng: bạc, quỹ thợ mỏ GDX, tỷ lệ vàng/bạc và vàng/đồng so với trung bình 1 năm, lãi suất thực so với trung bình 1 năm, và RSI 14 tuần. Yếu tố của thị trường khác lấy số của phiên trước để không nhìn trước. Mô hình học lại mỗi ngày giao dịch trong job dữ liệu, phiên càng mới trọng số càng cao (nửa đời 2 năm). Đóng góp của từng chủ đề là hệ số nhân giá trị chuẩn hoá hôm nay.</li>
+<li>Mô hình yếu tố (VN-Index và vàng): trung bình đều của một công thức tuyến tính và một mô hình AI gradient boosting, cả hai dự báo lợi nhuận sau 5 đến 84 phiên từ RSI và kỹ thuật, lãi suất Mỹ, đô la và tỷ giá, dầu đồng vàng, rủi ro thế giới (VIX, S&amp;P 500, cổ phiếu mới nổi) và Bitcoin. Riêng vàng có thêm chủ đề yếu tố riêng: bạc, quỹ thợ mỏ GDX, tỷ lệ vàng/bạc và vàng/đồng so với trung bình 1 năm, lãi suất thực so với trung bình 1 năm, và RSI 14 tuần. Yếu tố của thị trường khác lấy số của phiên trước để không nhìn trước. Mô hình học lại mỗi ngày giao dịch trong job dữ liệu, phiên càng mới trọng số càng cao (nửa đời 2 năm). Đóng góp của từng chủ đề là hệ số nhân giá trị chuẩn hoá hôm nay.</li>
 <li>Tin tức chưa có lịch sử miễn phí đủ dài để học, nên từ 17/12/2026 web ghi điểm tin theo từng chủ đề mỗi ngày. Khi đủ khoảng một năm, tin tức sẽ được thử như một chủ đề nữa và chỉ giữ lại nếu kiểm chứng tốt hơn.</li>
 <li>Hiệu chỉnh: nếu các bản trước có quá ít lần giá cuối kỳ nằm trong vùng 80%, engine nới dải cho bản sau, chỉ dùng các bản đã xong trước ngày phát hành.</li>
 <li>Bản “phát hành thật” được đóng băng trong <code>data/forecasts/ledger.json</code> và không tính lại. Các bản trước tháng 12/2026 là “dựng lại” theo đúng quy tắc trên bằng dữ liệu tới từng ngày phát hành.</li>
@@ -720,8 +748,10 @@ ${srcNote()}
 <div class="card">
   <div class="band"><i class="q" style="left:0;width:100%"></i><i class="q2" style="left:${at(rb.q25)}%;width:${(at(rb.q75) - at(rb.q25)).toFixed(1)}%"></i><b style="left:${at(rb.last)}%"></b></div>
   <div class="bandlbl"><span>${nf(rb.q10, 2)}<br><i>10%</i></span><span>${nf(rb.q25, 2)}<br><i>25%</i></span><span>${nf(rb.q50, 2)}<br><i>giữa</i></span><span>${nf(rb.q75, 2)}<br><i>75%</i></span><span>${nf(rb.q90, 2)}<br><i>90%</i></span></div>
-  <p class="meta">Giá hiện tại ${nf(rb.last, 2)} (vạch trắng). Vùng đậm chứa 50% số lần, cả thanh chứa 80% số lần, theo phân bố lợi nhuận ${f.horizon} phiên trong 3 năm. Dùng để đặt dừng lỗ, chốt lời hợp lý hơn là để đoán hướng.</p>
+  <p class="meta">Giá hiện tại ${nf(rb.last, 2)} (vạch trắng). Vùng đậm chứa 50% số lần, cả thanh chứa 80% số lần. Dùng để đặt dừng lỗ, chốt lời hợp lý hơn là để đoán hướng.</p>
+  ${rb.vol_now_pct != null ? `<p class="meta">Dải co giãn theo biến động: biến động mỗi phiên hiện là ${nf(rb.vol_now_pct, 2)}% so với ${nf(rb.vol_3y_pct, 2)}% bình quân 3 năm${rb.events_in_window ? `, và có ${rb.events_in_window} ngày công bố lớn của Mỹ trong ${f.horizon} phiên tới nên dải rộng thêm ${nf((rb.event_mult - 1) * 100, 1)}%` : ""}. Kiểm chứng 2020–2026: dải 80% kiểu cũ (phân bố 3 năm cố định) chỉ chứa 71% số lần, dải co giãn chứa 77%.</p>` : ""}
 </div>
+${eventCard(rb)}
 
 <h2>Xác suất tăng theo thời gian</h2>
 <div class="card">${lineChart([{ name: "Khả năng tăng", points: f.history.map((p) => [p[0], p[1] * 100]), cls: "c2" }], { fmt: (v) => nf(v, 0) + "%" })}</div>
