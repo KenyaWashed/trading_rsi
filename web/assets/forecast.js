@@ -24,6 +24,7 @@
       var f = function (q) { return s.kind === "rate" ? fc.last + q / 100 : fc.last * (1 + q / 10000); };
       fc.path = fc.path.map(function (r) { return [null].concat(r.map(f)); });
       if (fc.best) fc.best.path = fc.best.path.map(f);
+      if (fc.factor) fc.factor = fc.factor.map(f);
     }
     dec(s.latest);
     s.vint.forEach(function (v) {
@@ -69,6 +70,7 @@
     var vals = hist.map(function (p) { return p[1]; });
     fc.path.forEach(function (r) { vals.push(r[1], r[5]); });
     if (fc.best) fc.best.path.forEach(function (v) { vals.push(v); });
+    if (fc.factor) fc.factor.forEach(function (v) { vals.push(v); });
     (actual || []).forEach(function (a) { vals.push(a[1]); });
     var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
     if (hi === lo) { hi += 1; lo -= 1; }
@@ -99,6 +101,10 @@
     if (fc.best) {
       var red = [x(n0 - 1).toFixed(1) + "," + y(fc.last).toFixed(1)].concat(fc.best.path.map(function (v, i) { return x(n0 + i).toFixed(1) + "," + y(v).toFixed(1); }));
       svg.appendChild(node("polyline", { "class": "best", points: red.join(" ") }));
+    }
+    if (fc.factor) {
+      var fac = [x(n0 - 1).toFixed(1) + "," + y(fc.last).toFixed(1)].concat(fc.factor.map(function (v, i) { return x(n0 + i).toFixed(1) + "," + y(v).toFixed(1); }));
+      svg.appendChild(node("polyline", { "class": "factor", points: fac.join(" ") }));
     }
     if (hist.length) svg.appendChild(node("polyline", { "class": "hist", points: hist.map(function (p, i) { return x(i).toFixed(1) + "," + y(p[1]).toFixed(1); }).join(" ") }));
     var xi = x(n0 - 1).toFixed(1);
@@ -138,6 +144,7 @@
     nowInfo.innerHTML = "<b>" + s.name + "</b>: hiện " + nf(fc.last, d) + " " + s.unit + " (" + dmy(fc.issued) + "). Sau " + fc.path.length + " " + word(fc) + " (tới " + dmy(fc.end) + "), " +
       "<b class=\"giam\">đường đỏ " + nf(red, d) + " (" + ch(red) + ")</b>" +
       (fc.best ? ", theo mô hình " + fc.best.name.toLowerCase() + (fc.best.n ? ", sai số bình quân " + nf(fc.best.err, 1) + unit + " trên " + fc.best.n + " bản trước" : ", chưa đủ bản cũ để chọn nên dùng trung vị") : "") +
+      (fc.factor ? '. <b class="fcfac">Đường yếu tố ' + nf(fc.factor[fc.factor.length - 1], d) + " (" + ch(fc.factor[fc.factor.length - 1]) + ")</b>" : "") +
       ". Trung vị " + nf(end[3], d) + " (" + ch(end[3]) + "), 80% khả năng trong " + nf(end[1], d) + " đến " + nf(end[5], d) + "." +
       (fc.prob_up == null ? "" : " Xác suất cao hơn hiện tại: " + Math.round(fc.prob_up * 100) + "%.") + " Cách tính dải: " + fc.note + ".";
   }

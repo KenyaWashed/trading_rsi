@@ -111,6 +111,39 @@ def build(items: list[dict], now: datetime, keep: int = 120) -> dict:
     return {"generated_at_utc": now.isoformat(timespec="seconds"), "count": len(uniq), "notable": notable, "by_topic": by_topic}
 
 
+def topic_daily(news: dict, day: str) -> dict:
+    """Điểm tin của một ngày theo chủ đề: số tin trong 24 giờ và giọng tin bình quân (-1 xấu, +1 tốt).
+
+    Chỉ là sổ ghi để sau này đưa tin tức vào mô hình dự báo khi đủ lịch sử; chưa dùng để dự báo.
+    """
+    end = datetime.fromisoformat(f"{day}T23:59:59+00:00")
+    row: dict = {"date": day}
+    for t in TOPICS:
+        items = [i for i in news.get("by_topic", {}).get(t, [])
+                 if i.get("published_utc") and 0 <= (end - datetime.fromisoformat(i["published_utc"])).total_seconds() <= 86400 * 1.5]
+        row[f"{t}|n"] = len(items)
+        row[f"{t}|tone"] = round(sum(i.get("tone", 0) for i in items) / len(items), 3) if items else 0.0
+    return row
+
+
+def append_topic_daily(path: Path, row: dict) -> None:
+    """Ghi (hoặc thay) dòng của ngày `row['date']` vào sổ CSV."""
+    import csv
+
+    rows = []
+    if path.exists():
+        with path.open(encoding="utf-8") as f:
+            rows = [r for r in csv.DictReader(f) if r.get("date") != row["date"]]
+    rows.append({k: str(v) for k, v in row.items()})
+    rows.sort(key=lambda r: r["date"])
+    cols = list(row.keys())
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(rows)
+
+
 def fetch_all(timeout: float = 15.0) -> tuple[list[dict], dict]:
     items, status = [], {}
     import httpx  # chỉ cần khi tải RSS thật

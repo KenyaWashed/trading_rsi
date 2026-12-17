@@ -1,0 +1,249 @@
+"""Mô hình yếu tố cho đường dự báo 4 tháng: học lại mỗi ngày từ RSI, lãi suất, đô la, hàng hoá, rủi ro.
+
+Ý tưởng: dự báo lợi nhuận log của chuỗi mục tiêu (VN-Index, vàng) sau 5, 10, 21, 42, 63 và 84 phiên
+bằng hồi quy ridge trên các yếu tố đã chuẩn hoá. Mỗi yếu tố thuộc một chủ đề (RSI và kỹ thuật, lãi suất
+Mỹ, đô la và tỷ giá, hàng hoá, rủi ro thế giới, tiền số). Đường dự báo là trung bình cộng của các dự báo
+theo từng kỳ hạn, nối tuyến tính giữa các mốc.
+
+Không nhìn trước:
+- mọi yếu tố của chuỗi khác lấy giá trị của ngày hôm trước (dữ liệu Mỹ chốt sau giờ đóng cửa Việt Nam);
+- khi học tại ngày `asof`, chỉ dùng các mẫu mà kết quả kỳ hạn h đã biết trước `asof`;
+- chuẩn hoá và chọn độ phạt chỉ bằng dữ liệu học.
+
+"Học liên tục": mỗi lần chạy (mỗi ngày giao dịch) mô hình học lại từ đầu với trọng số giảm dần theo tuổi
+mẫu (nửa đời 2 năm), nên quan hệ gần đây (ví dụ RSI vàng đang phản ứng thế nào) nặng hơn quá khứ xa.
+
+"Bộ lọc đánh trọng số": đóng góp của từng yếu tố vào dự báo 84 phiên = hệ số × giá trị chuẩn hoá hôm nay;
+cộng theo chủ đề rồi xếp theo độ lớn.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+import numpy as np
+import pandas as pd
+
+HS = (5, 10, 21, 42, 63, 84)
+ALPHAS = (3.0, 30.0, 300.0, 3000.0)
+HALF_LIFE_DAYS = 730
+MIN_TRAIN = 400
+MIN_COL = 1000
+
+TOPICS = {
+    "ky_thuat": "RSI và kỹ thuật",
+    "lai_suat": "Lãi suất Mỹ và Fed",
+    "do_la": "Đô la và tỷ giá",
+    "hang_hoa": "Dầu, đồng, vàng",
+    "rui_ro": "Rủi ro và chứng khoán thế giới",
+    "tien_so": "Tiền số",
+}
+
+# Chuỗi ngoài -> (chủ đề, kiểu): "ret" là lợi nhuận log, "diff" là thay đổi điểm %, "lvl" là mức log.
+EXOG = {
+    "US10Y": ("lai_suat", "diff"), "REAL10Y": ("lai_suat", "diff"), "BREAKEVEN": ("lai_suat", "diff"),
+    "FEDFUNDS": ("lai_suat", "diff"),
+    "DXY": ("do_la", "ret"), "EURUSD": ("do_la", "ret"), "USDVND": ("do_la", "ret"),
+    "OIL": ("hang_hoa", "ret"), "COPPER": ("hang_hoa", "ret"), "GOLD": ("hang_hoa", "ret"),
+    "VIX": ("rui_ro", "vix"), "SPX": ("rui_ro", "ret"), "EEM": ("rui_ro", "ret"),
+    "BTC": ("tien_so", "ret"),
+}
+
+
+def _rsi(c: pd.Series, n: int = 14) -> pd.Series:
+    d = c.diff()
+    up = d.clip(lower=0).ewm(alpha=1 / n, adjust=False, min_periods=n).mean()
+    dn = (-d.clip(upper=0)).ewm(alpha=1 / n, adjust=False, min_periods=n).mean()
+    return 100 - 100 / (1 + up / dn.replace(0, np.nan))
+
+
+def _clean(s: pd.Series) -> pd.Series:
+    s = s.dropna().astype(float)
+    s.index = pd.to_datetime(s.index).tz_localize(None).normalize()
+    return s[~s.index.duplicated(keep="last")].sort_index()
+
+
+def features(target: pd.Series, exog: dict[str, pd.Series], target_key: str = "") -> tuple[pd.DataFrame, dict[str, str]]:
+    """Bảng yếu tố trên lịch phiên của chuỗi mục tiêu, và chủ đề của từng cột."""
+    c = _clean(target)
+    lc = np.log(c)
+    X: dict[str, pd.Series] = {}
+    topic: dict[str, str] = {}
+
+    def add(name, s, t):
+        X[name] = s
+        topic[name] = t
+
+    r14 = _rsi(c, 14)
+    add("RSI14", r14, "ky_thuat")
+    add("RSI14 đổi 5 phiên", r14 - r14.shift(5), "ky_thuat")
+    add("RSI2", _rsi(c, 2), "ky_thuat")
+    for n, lab in ((21, "1 tháng"), (63, "3 tháng"), (126, "6 tháng")):
+        add(f"Động lượng {lab}", lc - lc.shift(n), "ky_thuat")
+    add("Cách SMA200", lc - np.log(c.rolling(200).mean()), "ky_thuat")
+    add("Cách đỉnh 1 năm", lc - np.log(c.rolling(252).max()), "ky_thuat")
+    r = lc.diff()
+    add("Biến động 1 tháng so với 1 năm", np.log(r.rolling(21).std() / r.rolling(252).std()), "ky_thuat")
+
+    idx = c.index
+    for key, s in exog.items():
+        if key not in EXOG or key == target_key or s is None or len(s) < 300:
+            continue
+        t, kind = EXOG[key]
+        s = _clean(s)
+        # giá trị đã biết trước ngày mục tiêu: chốt của ngày hôm trước trở về trước
+        s = s.reindex(s.index.union(idx)).ffill()
+        s = s.shift(1).reindex(idx)
+        if kind == "diff":
+            add(f"{key} đổi 1 tháng", s - s.shift(21), t)
+            add(f"{key} đổi 3 tháng", s - s.shift(63), t)
+        elif kind == "vix":
+            ls = np.log(s)
+            add("VIX mức", ls - ls.rolling(252).mean(), t)
+            add("VIX đổi 1 tháng", ls - ls.shift(21), t)
+        else:
+            ls = np.log(s)
+            add(f"{key} 1 tháng", ls - ls.shift(21), t)
+            add(f"{key} 3 tháng", ls - ls.shift(63), t)
+    df = pd.DataFrame(X, index=idx)
+    return df, topic
+
+
+def labels(target: pd.Series) -> pd.DataFrame:
+    lc = np.log(_clean(target))
+    return pd.DataFrame({h: lc.shift(-h) - lc for h in HS}, index=lc.index)
+
+
+def _wridge(X: np.ndarray, y: np.ndarray, w: np.ndarray, alpha: float) -> tuple[np.ndarray, float]:
+    sw = w / w.sum()
+    xm = sw @ X
+    ym = float(sw @ y)
+    Xc, yc = X - xm, y - ym
+    A = (Xc * sw[:, None]).T @ Xc * len(y) + alpha * np.eye(X.shape[1])
+    b = np.linalg.solve(A, (Xc * sw[:, None]).T @ yc * len(y))
+    return b, ym - float(xm @ b)
+
+
+@dataclass
+class Fit:
+    cols: list[str]
+    mu: np.ndarray
+    sd: np.ndarray
+    coef: dict[int, np.ndarray]
+    icpt: dict[int, float]
+    alpha: dict[int, float]
+    ystd: dict[int, float]
+    n: dict[int, int]
+
+
+def fit(X: pd.DataFrame, Y: pd.DataFrame, asof: pd.Timestamp) -> Fit | None:
+    """Học tại ngày `asof`: chỉ các mẫu mà kết quả h phiên đã biết trước hoặc đúng `asof`."""
+    pos = int(X.index.searchsorted(asof, side="right")) - 1
+    if pos < 0:
+        return None
+    # yếu tố cần đủ dài (khoảng 4 năm) và còn được cập nhật gần đây; mẫu thiếu bất kỳ yếu tố nào bị bỏ
+    head = X.iloc[: pos + 1]
+    cols = [k for k in X.columns if head[k].notna().sum() >= MIN_COL and head[k].iloc[-60:].notna().mean() > 0.9]
+    if not cols:
+        return None
+    Xa = X[cols].iloc[: pos + 1]
+    ok_x = Xa.notna().all(axis=1).to_numpy()
+    mu = Xa[ok_x].mean().to_numpy()
+    sd = Xa[ok_x].std().replace(0, 1).to_numpy()
+    Z = np.clip((Xa.to_numpy() - mu) / sd, -4, 4)
+    age = (X.index[pos] - Xa.index).days.to_numpy()
+    w_all = 0.5 ** (age / HALF_LIFE_DAYS)
+    out = Fit(cols, mu, sd, {}, {}, {}, {}, {})
+    for h in HS:
+        last = pos - h  # mẫu cuối cùng có kết quả đã biết
+        if last < MIN_TRAIN:
+            return None
+        y = Y[h].iloc[: last + 1].to_numpy()
+        m = ok_x[: last + 1] & np.isfinite(y)
+        if m.sum() < MIN_TRAIN:
+            return None
+        Zt, yt, wt = Z[: last + 1][m], y[m], w_all[: last + 1][m]
+        # chọn độ phạt trên 25% mẫu cuối, bỏ khoảng h giữa phần học và phần kiểm để không rò rỉ
+        k = int(len(yt) * 0.75)
+        best, ba = np.inf, ALPHAS[-1]
+        if k - h > MIN_TRAIN // 2:
+            for a in ALPHAS:
+                b, c0 = _wridge(Zt[: k - h], yt[: k - h], wt[: k - h], a)
+                err = float(np.average((Zt[k:] @ b + c0 - yt[k:]) ** 2, weights=wt[k:]))
+                if err < best:
+                    best, ba = err, a
+        b, c0 = _wridge(Zt, yt, wt, ba)
+        out.coef[h], out.icpt[h], out.alpha[h] = b, c0, ba
+        out.ystd[h] = float(np.std(yt))
+        out.n[h] = int(len(yt))
+    return out
+
+
+def _z(f: Fit, X: pd.DataFrame, asof: pd.Timestamp) -> np.ndarray | None:
+    row = X[f.cols][X.index <= asof]
+    if row.empty:
+        return None
+    x = row.iloc[-1].to_numpy(dtype=float)
+    x = np.where(np.isfinite(x), x, f.mu)  # thiếu thì coi như mức trung bình (đóng góp 0)
+    return np.clip((x - f.mu) / f.sd, -4, 4)
+
+
+def predict(f: Fit, X: pd.DataFrame, asof: pd.Timestamp, H: int) -> list[float] | None:
+    """Lợi nhuận log tích luỹ dự báo cho các bước 1..H."""
+    z = _z(f, X, asof)
+    if z is None:
+        return None
+    pts = [(0, 0.0)]
+    for h in HS:
+        yh = float(z @ f.coef[h] + f.icpt[h])
+        lim = 2.0 * f.ystd[h]
+        pts.append((h, float(np.clip(yh, -lim, lim))))
+    hs, ys = zip(*pts)
+    return [float(v) for v in np.interp(np.arange(1, H + 1), hs, ys)]
+
+
+def contributions(f: Fit, X: pd.DataFrame, asof: pd.Timestamp, topic: dict[str, str], h: int = 84) -> dict:
+    """Đóng góp của từng yếu tố và từng chủ đề vào dự báo h phiên (đơn vị: % lợi nhuận)."""
+    z = _z(f, X, asof)
+    b = f.coef[h]
+    rows = [{"name": c, "topic": topic[c], "z": round(float(z[i]), 2), "pct": round(float(b[i] * z[i]) * 100, 2)}
+            for i, c in enumerate(f.cols)]
+    by: dict[str, float] = {}
+    for r in rows:
+        by[r["topic"]] = by.get(r["topic"], 0.0) + r["pct"]
+    topics = [{"key": k, "name": TOPICS[k], "pct": round(v, 2),
+               "top": [r["name"] for r in sorted((r for r in rows if r["topic"] == k), key=lambda r: -abs(r["pct"]))[:3]]}
+              for k, v in by.items()]
+    topics.sort(key=lambda t: -abs(t["pct"]))
+    return {
+        "h": h, "base_pct": round(f.icpt[h] * 100, 2), "total_pct": round(float(z @ b + f.icpt[h]) * 100, 2),
+        "topics": topics, "factors": sorted(rows, key=lambda r: -abs(r["pct"]))[:12],
+        "alpha": f.alpha[h], "n_train": f.n[h],
+    }
+
+
+class Provider:
+    """Cầu nối với engine dự báo: trả đường giá của mô hình yếu tố tại một ngày phát hành."""
+
+    def __init__(self, target: pd.Series, exog: dict[str, pd.Series], target_key: str = ""):
+        self.target = _clean(target)
+        self.X, self.topic = features(self.target, exog, target_key)
+        self.Y = labels(self.target)
+        self._cache: dict[str, Fit | None] = {}
+
+    def fit_at(self, asof: pd.Timestamp) -> Fit | None:
+        k = pd.Timestamp(asof).strftime("%Y-%m-%d")
+        if k not in self._cache:
+            self._cache[k] = fit(self.X, self.Y, pd.Timestamp(asof))
+        return self._cache[k]
+
+    def __call__(self, asof: pd.Timestamp, last: float, H: int) -> list[float] | None:
+        f = self.fit_at(asof)
+        if f is None:
+            return None
+        p = predict(f, self.X, pd.Timestamp(asof), H)
+        return None if p is None else [round(last * float(np.exp(v)), 4) for v in p]
+
+    def explain(self, asof: pd.Timestamp) -> dict | None:
+        f = self.fit_at(asof)
+        return None if f is None else contributions(f, self.X, pd.Timestamp(asof), self.topic)

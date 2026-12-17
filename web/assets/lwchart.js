@@ -103,6 +103,12 @@
           bs.setData([anchor].concat(fpts.map(function (p, i) { return { time: p[0], value: fc.best.path[i + off] }; })));
           fcSeries.push([bs, "--giam"]);
         }
+        if (fc.factor && fc.factor.length === fc.path.length) {
+          var offf = fc.path.length - fpts.length;
+          var fs = chart.addSeries(LW.LineSeries, { lineWidth: 2, lineStyle: 2, priceLineVisible: false, lastValueVisible: true, crosshairMarkerVisible: false, title: "yếu tố" });
+          fs.setData([anchor].concat(fpts.map(function (p, i) { return { time: p[0], value: fc.factor[i + offf] }; })));
+          fcSeries.push([fs, "--warn", "factor"]);
+        }
       }
 
       // ---- trade markers ----
@@ -151,7 +157,7 @@
         });
         candles.applyOptions({ upColor: up, downColor: down, wickUpColor: up, wickDownColor: down });
         lines.forEach(function (s, i) { s.applyOptions({ color: css(MAS[i][1]) }); });
-        fcSeries.forEach(function (x) { x[0].applyOptions({ color: css(x[1]), visible: on.forecast !== false }); });
+        fcSeries.forEach(function (x) { x[0].applyOptions({ color: css(x[1]), visible: on[x[2] || "forecast"] !== false }); });
         setMarkers();
       }
 
@@ -162,7 +168,8 @@
           var k = Math.min(i - rows.length, fpts2.length - 1), p = fpts2[k], off2 = fc.path.length - fpts2.length;
           var b = fc.best && fc.best.path ? fc.best.path[k + off2] : null;
           legend.innerHTML = "<b>" + p[0] + "</b> dự báo phát hành " + esc(fc.issued) + ": trung vị " + nfp.format(p[3]) +
-            (b != null ? ' · <span class="giam">đường đỏ ' + nfp.format(b) + "</span>" : "") + " · dải 80% " + nfp.format(p[1]) + " – " + nfp.format(p[5]);
+            (b != null ? ' · <span class="giam">đường đỏ ' + nfp.format(b) + "</span>" : "") +
+            (fc.factor ? ' · <span class="fcfac">yếu tố ' + nfp.format(fc.factor[k + off2]) + "</span>" : "") + " · dải 80% " + nfp.format(p[1]) + " – " + nfp.format(p[5]);
           return;
         }
         var r = rows[i], prev = i > 0 ? rows[i - 1].close : r.open, chg = (r.close / prev - 1) * 100;

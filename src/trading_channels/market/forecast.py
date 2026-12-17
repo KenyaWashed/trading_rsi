@@ -138,10 +138,12 @@ POINT_MODELS = {
     "trung_vi": "Trung vị của dải",
     "dong_luong": "Động lượng 6 tháng",
     "ve_sma200": "Quay về SMA200",
+    "yeu_to": "Mô hình yếu tố (RSI, lãi suất, đô la, hàng hoá, rủi ro)",
+    "ket_hop": "Kết hợp đều 5 mô hình",
 }
 
 
-def point_paths(series: pd.Series, spec: SeriesSpec, fc: dict) -> dict[str, list[float]]:
+def point_paths(series: pd.Series, spec: SeriesSpec, fc: dict, extra=None) -> dict[str, list[float]]:
     """Dự báo điểm của từng mô hình đơn giản, chỉ dùng dữ liệu tới ngày phát hành của `fc`."""
     s = _clean(series)
     s = s[s.index <= pd.Timestamp(fc["issued"])]
@@ -163,7 +165,16 @@ def point_paths(series: pd.Series, spec: SeriesSpec, fc: dict) -> dict[str, list
         "dong_luong": mom,
         "ve_sma200": rev,
     }
-    return {k: [round(float(v), 4) for v in arr] for k, arr in out.items()}
+    res = {k: [round(float(v), 4) for v in arr] for k, arr in out.items()}
+    if extra is not None:
+        p = extra(pd.Timestamp(fc["issued"]), last, H)
+        if p is not None and len(p) == H:
+            res["yeu_to"] = p
+            # kết hợp đều 5 mô hình (trung bình nhân với giá, cộng với lãi suất): không chọn trước mô hình nào
+            arr = np.array([res[k] for k in ("giu_nguyen", "trung_vi", "dong_luong", "ve_sma200", "yeu_to")], dtype=float)
+            comb = arr.mean(axis=0) if additive else np.exp(np.log(arr).mean(axis=0))
+            res["ket_hop"] = [round(float(v), 4) for v in comb]
+    return res
 
 
 def _path_err(points: list[float], actual: list[dict], kind: str) -> float:
@@ -174,16 +185,19 @@ def _path_err(points: list[float], actual: list[dict], kind: str) -> float:
 def pick_best(fc: dict, past: list[dict], known: pd.Series, min_n: int = 6, recent: int = 24) -> dict:
     """Chọn mô hình có sai số thấp nhất trên các bản cũ đã kết thúc trước ngày phát hành của `fc`."""
     asof = pd.Timestamp(fc["issued"])
-    errs: dict[str, list[float]] = {k: [] for k in POINT_MODELS}
+    models = [k for k in POINT_MODELS if k in fc["points"]]
+    errs: dict[str, list[float]] = {k: [] for k in models}
     done = []
     for v in past:
         if pd.Timestamp(v["issued"]) >= asof or "points" not in v:
             continue
+        if any(k not in v["points"] for k in models):
+            continue  # so các mô hình trên cùng một tập bản cũ
         ck = compare(v, known)
         if ck.get("done"):
             done.append((v, ck))
     for v, ck in done[-recent:]:
-        for k in POINT_MODELS:
+        for k in models:
             errs[k].append(_path_err(v["points"][k], ck["actual"], v["kind"]))
     n = len(done[-recent:])
     mean = {k: round(float(np.mean(e)), 3) for k, e in errs.items() if e}
@@ -286,7 +300,7 @@ def _z_end(fc: dict, check: dict) -> float | None:
     return float(np.log(x / q50) / (np.log(q90 / q50) if x >= q50 else np.log(q50 / q10) or 1e-9))
 
 
-def calibrated_issue(s: pd.Series, spec: SeriesSpec, asof: pd.Timestamp, past: list[dict], min_n: int = 12) -> dict:
+def calibrated_issue(s: pd.Series, spec: SeriesSpec, asof: pd.Timestamp, past: list[dict], min_n: int = 12, extra=None) -> dict:
     """Phát hành bản dự báo rồi hiệu chỉnh độ rộng dải theo các bản cũ ĐÃ KẾT THÚC trước ngày phát hành.
 
     Hiệu chỉnh kiểu conformal: chọn hệ số k để 80% bản cũ có kết quả cuối kỳ nằm trong dải 80%.
@@ -305,7 +319,7 @@ def calibrated_issue(s: pd.Series, spec: SeriesSpec, asof: pd.Timestamp, past: l
     fc = _widen(raw, k)
     fc["calib_n"] = len(z)
     fc["raw"] = raw
-    fc["points"] = point_paths(s, spec, fc)
+    fc["points"] = point_paths(s, spec, fc, extra)
     fc["best"] = pick_best(fc, past, known)
     return fc
 
@@ -315,13 +329,15 @@ def past_live_all(frozen: list[dict]) -> list[dict]:
     return [dict(v, raw=dict(v, path=v["raw_path"]) if "raw_path" in v else v) for v in frozen]
 
 
-def run(series_map: dict[str, pd.Series], ledger_path: Path, months_back: int = 24, calib_months: int = 48) -> dict:
+def run(series_map: dict[str, pd.Series], ledger_path: Path, months_back: int = 24, calib_months: int = 48,
+        providers: dict | None = None) -> dict:
     """Dựng lại các bản dự báo cũ, phát hành bản tháng này nếu chưa có, so tất cả với thực tế."""
     ledger = json.loads(ledger_path.read_text(encoding="utf-8")) if ledger_path.exists() else {"vintages": {}}
     out = []
     changed = False
     for key, raw in series_map.items():
         spec = SPECS.get(key, SeriesSpec(key, key))
+        extra = (providers or {}).get(key)
         s = _clean(raw)
         if len(s) < 400:
             continue
@@ -331,12 +347,12 @@ def run(series_map: dict[str, pd.Series], ledger_path: Path, months_back: int = 
         for d in month_starts(s, months_back + calib_months):
             if s.index[0] > d - pd.DateOffset(years=3):
                 continue  # cần ít nhất 3 năm dữ liệu trước ngày phát hành
-            fc = calibrated_issue(s, spec, d, built)
+            fc = calibrated_issue(s, spec, d, built, extra=extra)
             fc["origin"] = "dựng lại"
             built.append(fc)
         cur = s.index[-1].strftime("%Y-%m")
         if not any(v["issued"][:7] == cur for v in frozen):
-            fc = calibrated_issue(s, spec, s.index[-1], built + past_live_all(frozen))
+            fc = calibrated_issue(s, spec, s.index[-1], built + past_live_all(frozen), extra=extra)
             fc["origin"] = "phát hành thật"
             frozen.append({k: v for k, v in fc.items() if k != "raw"} | {"raw_path": fc["raw"]["path"]})
             changed = True
@@ -348,10 +364,15 @@ def run(series_map: dict[str, pd.Series], ledger_path: Path, months_back: int = 
             v.pop("raw_path", None)
             v.pop("points", None)
             v["check"] = compare(v, s)
-        latest = calibrated_issue(s, spec, s.index[-1], built + past_live_all(frozen))
+        latest = calibrated_issue(s, spec, s.index[-1], built + past_live_all(frozen), extra=extra)
         latest.pop("raw", None)
-        latest.pop("points", None)
-        out.append({
+        factor_path = latest.pop("points", {}).get("yeu_to")
+        extra_out = {}
+        if extra is not None:
+            extra_out["model_eval"] = evaluate(built, s)
+            if factor_path:
+                latest["factor"] = {"path": factor_path, **(extra.explain(s.index[-1]) or {})}
+        out.append({**extra_out,
             "key": key, "name": spec.name, "kind": spec.kind, "unit": spec.unit,
             "history": [[d.strftime("%Y-%m-%d"), round(float(v), 4)] for d, v in s.iloc[-400:].items()],
             "latest": latest, "vintages": shown, "score": score(shown),
@@ -360,3 +381,74 @@ def run(series_map: dict[str, pd.Series], ledger_path: Path, months_back: int = 
         ledger_path.parent.mkdir(parents=True, exist_ok=True)
         ledger_path.write_text(json.dumps(ledger, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     return {"horizon_trading_days": H_TRADING, "series": out}
+
+
+def evaluate(built: list[dict], s: pd.Series) -> dict:
+    """Kiểm chứng walk-forward các mô hình điểm trên mọi bản dựng lại đã đủ kỳ hạn.
+
+    So mô hình yếu tố với đường đỏ cũ (mô hình đơn giản tốt nhất, chọn chỉ bằng quá khứ), với "giữ nguyên"
+    và với việc giữ tài sản. Phép thử giao dịch: mỗi tháng, nắm giữ nếu đường dự báo 1 tháng đi lên, đứng
+    ngoài nếu đi xuống; so với giữ suốt kỳ.
+    """
+    vs = [v for v in built if "points" in v and "yeu_to" in v["points"]]
+    if not vs:
+        return {"n": 0}
+    old = [k for k in POINT_MODELS if k not in ("yeu_to", "ket_hop")]
+    rows = []
+    for i, v in enumerate(vs):
+        ck = compare(v, s)
+        if not ck.get("progress"):
+            continue
+        # đường đỏ cũ tại thời điểm phát hành: mô hình cũ sai ít nhất trên 24 bản đã xong trước đó
+        asof = pd.Timestamp(v["issued"])
+        known = s[s.index <= asof]
+        e: dict[str, list[float]] = {k: [] for k in old}
+        done_prev = [w for w in vs[:i] if compare(w, known).get("done")][-24:]
+        for w in done_prev:
+            a = compare(w, known)["actual"]
+            for k in old:
+                e[k].append(_path_err(w["points"][k], a, w["kind"]))
+        old_best = min(old, key=lambda k: np.mean(e[k])) if len(done_prev) >= 6 else "trung_vi"
+        rows.append({"v": v, "ck": ck, "old_best": old_best})
+    done = [r for r in rows if r["ck"]["done"]]
+
+    def stats(model_of):
+        if not done:
+            return {}
+        end = [abs(_dev(r["ck"]["actual"][-1]["actual"], r["v"]["points"][model_of(r)][-1], r["v"]["kind"])) for r in done]
+        path = [_path_err(r["v"]["points"][model_of(r)], r["ck"]["actual"], r["v"]["kind"]) for r in done]
+        last = [r["v"]["last"] for r in done]
+        hit = [np.sign(r["ck"]["actual"][-1]["actual"] - l) == np.sign(r["v"]["points"][model_of(r)][-1] - l)
+               for r, l in zip(done, last) if abs(r["v"]["points"][model_of(r)][-1] / l - 1) > 1e-4]
+        return {"mae_end": round(float(np.mean(end)), 2), "mae_path": round(float(np.mean(path)), 2),
+                "dir_hit": round(float(np.mean(hit)), 3) if hit else None, "dir_n": len(hit)}
+
+    models = {"yeu_to": stats(lambda r: "yeu_to"), "ket_hop": stats(lambda r: "ket_hop"),
+              "duong_do_moi": stats(lambda r: r["v"]["best"]["model"]),
+              "duong_do_cu": stats(lambda r: r["old_best"]),
+              "giu_nguyen": stats(lambda r: "giu_nguyen")}
+
+    # phép thử giao dịch theo tháng
+    def trade(sig):
+        eq, peak, dd, hold, hpeak, hdd, months = 1.0, 1.0, 0.0, 1.0, 1.0, 0.0, 0
+        for a, b in zip(rows[:-1], rows[1:]):
+            r = b["v"]["last"] / a["v"]["last"] - 1
+            on = sig(a)
+            eq *= 1 + (r if on else 0.0)
+            hold *= 1 + r
+            peak, hpeak = max(peak, eq), max(hpeak, hold)
+            dd, hdd = min(dd, eq / peak - 1), min(hdd, hold / hpeak - 1)
+            months += 1
+        yrs = max(months / 12, 1e-9)
+        return {"total_pct": round((eq - 1) * 100, 1), "cagr_pct": round((eq ** (1 / yrs) - 1) * 100, 1),
+                "max_dd_pct": round(dd * 100, 1), "hold_total_pct": round((hold - 1) * 100, 1),
+                "hold_cagr_pct": round((hold ** (1 / yrs) - 1) * 100, 1), "hold_max_dd_pct": round(hdd * 100, 1),
+                "months": months}
+
+    up = lambda r, k: r["v"]["points"][k][20] > r["v"]["last"]  # noqa: E731
+    return {
+        "n": len(done), "from": vs[0]["issued"], "to": vs[-1]["issued"], "models": models,
+        "trade_factor": trade(lambda r: up(r, "yeu_to")), "trade_comb": trade(lambda r: up(r, "ket_hop")),
+        "trade_new_red": trade(lambda r: up(r, r["v"]["best"]["model"])),
+        "trade_old_red": trade(lambda r: up(r, r["old_best"])),
+    }

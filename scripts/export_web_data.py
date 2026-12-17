@@ -175,6 +175,18 @@ def main() -> None:
         dump("news.json", {**news_build(from_repo_headlines(ROOT / "artifacts/v82_state/latest_news.json"), datetime.now(timezone.utc)), "fallback": True})
     print("wrote web/data/board.json, global.json, xauusd_daily.json, macro_forecast.json, news.json")
 
+    # Sổ điểm tin theo chủ đề mỗi ngày (data/news/topic_daily.csv): chưa dùng để dự báo, chỉ ghi để khi đủ
+    # khoảng một năm thì đưa tin tức vào mô hình yếu tố và kiểm chứng như các yếu tố khác.
+    try:
+        from trading_channels.market.news import append_topic_daily, topic_daily
+
+        nj = json.loads(news_path.read_text(encoding="utf-8"))
+        if not nj.get("fallback"):
+            append_topic_daily(ROOT / "data/news/topic_daily.csv", topic_daily(nj, datetime.now(timezone.utc).strftime("%Y-%m-%d")))
+            print("wrote data/news/topic_daily.csv")
+    except Exception as e:  # sổ tin không được làm hỏng phần còn lại
+        print("topic_daily skipped:", e)
+
     # Luật RSI ngày của trading_rsi chạy thử trên VN-Index (chỉ mua, vì cổ phiếu VN không bán khống được),
     # để vẽ điểm mua/bán lên biểu đồ VN-Index của web. Chỉ số không mua trực tiếp được; đây là bài học, không phải tín hiệu.
     if "VNINDEX" in macro and {"open", "high", "low", "close"} <= set(macro["VNINDEX"].columns) and len(macro["VNINDEX"]) > 500:

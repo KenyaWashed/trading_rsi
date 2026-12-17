@@ -50,5 +50,6 @@ jobs:
           git add web/data/*.json
           git add -f data/macro 2>/dev/null || true
           git add -f data/forecasts 2>/dev/null || true
+          git add -f data/news 2>/dev/null || true
           git diff --cached --quiet || git commit -m "chore(web): cập nhật backtest XAUUSD và dữ liệu thị trường"
           git push

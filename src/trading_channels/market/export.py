@@ -227,6 +227,29 @@ def xau_daily(candles: dict, macro: dict[str, pd.DataFrame]) -> dict:
 
 
 # ---------- dự báo vĩ mô 4 tháng ----------
+def factor_providers(sm: dict[str, pd.Series], candles: dict, macro: dict[str, pd.DataFrame]) -> dict:
+    """Mô hình yếu tố cho VN-Index và vàng, dùng các chuỗi vĩ mô có sẵn (thiếu chuỗi nào thì bỏ yếu tố đó)."""
+    from .factor_model import Provider
+
+    exog: dict[str, pd.Series] = {}
+    for k in ("US10Y", "REAL10Y", "BREAKEVEN", "FEDFUNDS", "DXY", "EURUSD", "USDVND", "OIL", "COPPER"):
+        if k in macro:
+            exog[k] = macro[k]["close"]
+    if "GOLD_FUT" in macro:
+        exog["GOLD"] = macro["GOLD_FUT"]["close"]
+    for k, alt in (("VIX", "VIX"), ("SPX", "SPY"), ("EEM", "EEM"), ("BTC", "BTC")):
+        if k in macro:
+            exog[k] = macro[k]["close"]
+        elif alt in candles:
+            exog[k] = _df(candles[alt])["close"].astype(float)
+    out = {}
+    for key, gold in (("VNINDEX", False), ("XAUUSD", True)):
+        if key in sm:
+            ex = {k: v for k, v in exog.items() if not (gold and k == "GOLD")}
+            out[key] = Provider(sm[key], ex, key)
+    return out
+
+
 def macro_forecast(candles: dict, macro: dict[str, pd.DataFrame], ledger: Path, keep_vintages: int = 12) -> dict:
     from .forecast import run
 
@@ -244,7 +267,7 @@ def macro_forecast(candles: dict, macro: dict[str, pd.DataFrame], ledger: Path, 
     for k in ("SPY", "EEM", "VIX", "BTC"):
         if k in candles:
             sm[k] = _df(candles[k])["close"].astype(float)
-    res = run(sm, ledger)
+    res = run(sm, ledger, providers=factor_providers(sm, candles, macro))
     for s in res["series"]:
         s["vintages"] = s["vintages"][-keep_vintages:]
     res["vnindex_available"] = "VNINDEX" in macro

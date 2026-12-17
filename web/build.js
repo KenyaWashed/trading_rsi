@@ -180,16 +180,47 @@ function chartForecast(key) {
   const s = mf && (mf.series || []).find((x) => x.key === key);
   const l = s && s.latest;
   if (!l || !Array.isArray(l.path) || !l.path.length) return null;
-  return { issued: l.issued, path: l.path, best: l.best && Array.isArray(l.best.path) ? { name: l.best.name, path: l.best.path } : null };
+  const fac = l.factor && Array.isArray(l.factor.path) && l.factor.path.length === l.path.length ? l.factor.path.map(sig) : null;
+  return { issued: l.issued, path: l.path, best: l.best && Array.isArray(l.best.path) ? { name: l.best.name, path: l.best.path } : null, factor: fac };
+}
+// Mô hình yếu tố: chủ đề nào đang kéo đường dự báo, và kết quả kiểm chứng walk-forward so với đường đỏ cũ và giữ nguyên.
+const FC_MODEL_NAME = { yeu_to: "Đường yếu tố", ket_hop: "Kết hợp 5 mô hình", duong_do_moi: "Đường đỏ mới (chọn trong 6 mô hình)", duong_do_cu: "Đường đỏ cũ (chọn trong 4 mô hình)", giu_nguyen: "Giữ nguyên giá" };
+function factorCard(key, { evalTable = true } = {}) {
+  const s = mf && (mf.series || []).find((x) => x.key === key);
+  const f = s && s.latest && s.latest.factor;
+  if (!f || !Array.isArray(f.topics)) return "";
+  const signedPct = (v, d = 1) => `<span class="${v > 0 ? "tang" : v < 0 ? "giam" : "tc"}">${v > 0 ? "+" : ""}${nf(v, d)}%</span>`;
+  const maxAbs = Math.max(1, ...f.topics.map((t) => Math.abs(t.pct)));
+  const topics = f.topics.map((t) => `<tr><td><b>${esc(t.name)}</b><div class="meta">${(t.top || []).map(esc).join(" · ")}</div></td><td class="n">${signedPct(t.pct)}</td><td style="width:38%"><div class="bar"><i class="bg-${t.pct >= 0 ? "tang" : "giam"}" style="width:${Math.round((Math.abs(t.pct) / maxAbs) * 100)}%"></i></div></td></tr>`).join("");
+  const ev = s.model_eval;
+  let evHtml = "";
+  if (evalTable && ev && ev.models) {
+    const mrow = Object.entries(FC_MODEL_NAME).filter(([k]) => ev.models[k]).map(([k, n]) => {
+      const m = ev.models[k];
+      return `<tr><td>${esc(n)}</td><td class="n">${nf(m.mae_end, 2)}%</td><td class="n">${m.dir_hit == null ? "–" : nf(m.dir_hit * 100, 0) + "%"}</td></tr>`;
+    }).join("");
+    const tr = [["trade_factor", "Theo đường yếu tố"], ["trade_comb", "Theo kết hợp 5 mô hình"], ["trade_new_red", "Theo đường đỏ mới"], ["trade_old_red", "Theo đường đỏ cũ"]].filter(([k]) => ev[k]);
+    const h = tr.length ? ev[tr[0][0]] : null;
+    const trow = tr.map(([k, n]) => `<tr><td>${n}</td><td class="n">${signedPct(ev[k].total_pct)}</td><td class="n">${nf(ev[k].cagr_pct, 1)}%</td><td class="n giam">${nf(ev[k].max_dd_pct, 1)}%</td></tr>`).join("") +
+      (h ? `<tr><td>Mua và giữ</td><td class="n">${signedPct(h.hold_total_pct)}</td><td class="n">${nf(h.hold_cagr_pct, 1)}%</td><td class="n giam">${nf(h.hold_max_dd_pct, 1)}%</td></tr>` : "");
+    evHtml = `<h3 style="margin-top:16px">Kiểm chứng trên ${ev.n} bản phát hành hằng tháng, ${esc(ev.from)} đến ${esc(ev.to)}</h3>
+<div class="grid g2"><div class="scroll"><table class="tbl"><thead><tr><th>Mô hình</th><th class="n">Sai số giá sau 4 tháng</th><th class="n">Đúng chiều</th></tr></thead><tbody>${mrow}</tbody></table></div>
+<div class="scroll"><table class="tbl"><thead><tr><th>Thử giao dịch hằng tháng</th><th class="n">Tổng</th><th class="n">Mỗi năm</th><th class="n">Sụt sâu nhất</th></tr></thead><tbody>${trow}</tbody></table></div></div>
+<p class="meta">Mỗi bản chỉ dùng dữ liệu tới ngày phát hành. Sai số thấp hơn là tốt hơn. Thử giao dịch: đầu mỗi tháng, nếu mô hình dự báo giá sau 1 tháng cao hơn hôm nay thì giữ, ngược lại đứng ngoài, chưa trừ phí. Đây là kiểm chứng mô hình, không phải tín hiệu mua bán.</p>`;
+  }
+  return `<div class="card"><h3>Yếu tố đang kéo đường dự báo 4 tháng: ${esc(s.name)}</h3>
+<p>Đường yếu tố (nét đứt cam trên biểu đồ) báo ${signedPct(f.total_pct)} sau ${f.h} phiên. Phần nền do xu hướng chung là ${signedPct(f.base_pct)}, phần còn lại do các chủ đề dưới đây, xếp theo độ mạnh. Mô hình học lại mỗi ngày giao dịch từ ${nf(f.n_train)} phiên, phiên gần đây nặng hơn phiên cũ.</p>
+<div class="scroll"><table class="tbl"><thead><tr><th>Chủ đề và yếu tố nặng nhất</th><th class="n">Đóng góp</th><th></th></tr></thead><tbody>${topics}</tbody></table></div>
+${evHtml || `<p class="meta"><a href="${link("/du-bao-vi-mo")}">Kiểm chứng đường yếu tố so với đường đỏ và mua giữ</a></p>`}</div>`;
 }
 const dailyTrades = (list) => (list || []).map((t) => ({ s: t.side === "mua" ? 1 : -1, ti: t.entry_date, pi: t.entry, to: t.exit_date || null, po: t.exit == null ? null : t.exit, pnl: t.pnl_pct }));
-const LEGEND_NOTE = "Mũi tên lên là mua, xuống là bán, chấm tròn là chỗ đóng lệnh kèm lãi lỗ. Nét chấm là dải 80% của dự báo 4 tháng, nét đứt là trung vị, đường đỏ là mô hình sai ít nhất trên các bản trước. Kéo để xem lại, cuộn để phóng to.";
+const LEGEND_NOTE = "Mũi tên lên là mua, xuống là bán, chấm tròn là chỗ đóng lệnh kèm lãi lỗ. Nét chấm là dải 80% của dự báo 4 tháng, nét đứt là trung vị, đường đỏ là mô hình sai ít nhất trên các bản trước, nét đứt cam là đường yếu tố học lại mỗi ngày. Kéo để xem lại, cuộn để phóng to.";
 const vnRsi = readJson(path.join(ROOT, "data/vnindex_rsi.json"));
 function vnIndexCard(fallback) {
   const vr = vnRsi;
   return lwCard({
     title: "VN-Index", src: "vnindex.json", ok: !!VNI_OHLC, fallback,
-    layers: [...(chartForecast("VNINDEX") ? [["forecast", "Dự báo 4 tháng", true]] : []), ...(vr ? [["bt", "Lệnh luật RSI (chỉ mua)", true]] : [])],
+    layers: [...(chartForecast("VNINDEX") ? [["forecast", "Dự báo 4 tháng", true]] : []), ...(chartForecast("VNINDEX") && chartForecast("VNINDEX").factor ? [["factor", "Đường yếu tố", true]] : []), ...(vr ? [["bt", "Lệnh luật RSI (chỉ mua)", true]] : [])],
     note: VNI_OHLC
       ? `Nến ngày và MA20, MA50, MA200, vẽ bằng TradingView Lightweight Charts từ số liệu VN-Index web tự tải, vì TradingView không cho nhúng biểu đồ sàn HOSE. ${LEGEND_NOTE}${vr ? ` Luật RSI ngày của trading_rsi chạy thử trên chỉ số, chỉ mua vì cổ phiếu VN không bán khống được, phí và thuế tính 0,2% mỗi chiều: từ ${esc(vr.start)} được ${pct(vr.total_pct, 1)} với ${nf(vr.trades)} lệnh, thắng ${nf(vr.win_rate_pct, 0)}%, so với giữ chỉ số ${pct(vr.hold_total_pct, 1)}. Chỉ số không mua trực tiếp được, đây là bài học chứ không phải tín hiệu.` : ""} <a href="https://www.tradingview.com/symbols/HOSE-VNINDEX/" rel="noopener" target="_blank">Xem VN-Index trên TradingView</a>`
       : `TradingView không cho nhúng dữ liệu sàn HOSE vào trang khác, nên biểu đồ này dùng dữ liệu chính thức web tự tải. <a href="https://www.tradingview.com/symbols/HOSE-VNINDEX/" rel="noopener" target="_blank">Xem VN-Index trên TradingView</a>`,
@@ -202,6 +233,7 @@ function xauChartCard(fallback) {
     title: "XAUUSD theo ngày: dự báo và lệnh", src: "xauusd.json", ok: !!XAU_OHLC, fallback, live: LIVE_API,
     layers: [
       ...(chartForecast("XAUUSD") ? [["forecast", "Dự báo 4 tháng", true]] : []),
+      ...(chartForecast("XAUUSD") && chartForecast("XAUUSD").factor ? [["factor", "Đường yếu tố", true]] : []),
       ...(xd ? [["bt", "Lệnh RSI ngày", true]] : []),
       ...(hasM15 ? [["m15", "Cụm lệnh EA M15 (backtest)", false]] : []),
       ["live", "MT5 chạy thật", true],
@@ -288,6 +320,7 @@ function pageMarket() {
   ${vnIndexCard(s.length ? lineChart([{ name: "VN-Index", points: s }], { area: true, height: 430 }) : `<p class="note">Biểu đồ VN-Index hiện sau lần chạy kế tiếp của job dữ liệu.</p>`)}
   ${tvCard("Chỉ số và hàng hoá", [["Vàng XAUUSD", "OANDA:XAUUSD"], ["S&P 500", "FOREXCOM:SPXUSD"], ["Chỉ số USD", "TVC:DXY"], ["USD/VND", "FX_IDC:USDVND"], ["HNX-Index", "HNX:HNXINDEX"], ["Bitcoin", "BITSTAMP:BTCUSD"]])}
 </div>
+<div style="margin-top:16px">${factorCard("VNINDEX", { evalTable: false })}</div>
 <div class="grid g2" style="margin-top:16px">
   <div class="card"><h3>Ngành trong phiên</h3><table class="tbl"><tbody>${sec}</tbody></table><p class="meta">Bình quân theo giá trị giao dịch 20 phiên. Chi tiết ở mục <a href="${link("/co-phieu-vn")}">Cổ phiếu VN</a>.</p></div>
   <div class="card"><h3>Tin đáng chú ý</h3>${top ? `<ul class="news">${top}</ul><p class="meta"><a href="${link("/tin-tuc")}">Xem tất cả tin</a></p>` : missing("web/data/news.json", "Chạy job tin tức.")}</div>
@@ -447,7 +480,7 @@ function slimForecast(m) {
     series: m.series.map((s) => ({
       key: s.key, name: s.name, kind: s.kind, unit: s.unit,
       hist: s.history.map((p) => [p[0], sig(p[1])]),
-      latest: Object.assign(pack(s.kind, s.latest), { prob_up: s.latest.prob_up, note: s.latest.note }),
+      latest: Object.assign(pack(s.kind, s.latest), { prob_up: s.latest.prob_up, note: s.latest.note, factor: s.latest.factor && Array.isArray(s.latest.factor.path) ? s.latest.factor.path.map(enc(s.kind, s.latest.last)) : null }),
       vint: s.vintages.map((v) => Object.assign(pack(s.kind, v), { origin: v.origin, done: !!v.check.done, act: (v.check.actual || []).map((a) => [a.date, sig(a.actual)]) })),
     })),
   };
@@ -482,7 +515,7 @@ ${mf.vnindex_available ? "" : `<p class="note warn">VN-Index chưa có trong d�
 
 <h2>Dự báo 4 tháng tới</h2>
 <div class="card"><svg class="chart fc" id="fc-now" viewBox="0 0 760 300" role="img" aria-label="Dải dự báo 4 tháng tới"></svg>
-<div class="legend"><span><i></i>Giá đã qua</span><span><i class="c5"></i>Đường đỏ: dự báo tốt nhất</span><span><i class="d"></i>Trung vị dự báo</span><span><i class="fan50"></i>Vùng 50%</span><span><i class="fan80"></i>Vùng 80%</span></div>
+<div class="legend"><span><i></i>Giá đã qua</span><span><i class="c5"></i>Đường đỏ: dự báo tốt nhất</span><span><i class="fac"></i>Đường yếu tố</span><span><i class="d"></i>Trung vị dự báo</span><span><i class="fan50"></i>Vùng 50%</span><span><i class="fan80"></i>Vùng 80%</span></div>
 <p id="fc-now-info" class="fcinfo"></p></div>
 
 <h2>Thực tế chạy dần trên bản dự báo cũ</h2>
@@ -493,6 +526,9 @@ ${mf.vnindex_available ? "" : `<p class="note warn">VN-Index chưa có trong d�
 <p id="fc-readout" class="fcinfo" aria-live="polite"></p>
 <p class="meta">Chấm ở đầu đường thực tế: <span class="tang">xanh</span> là trong vùng 50%, <span class="tc">vàng</span> là trong vùng 80%, <span class="giam">đỏ</span> là ngoài vùng 80%.</p>
 </div>
+
+<h2>Yếu tố đang kéo đường dự báo</h2>
+${["VNINDEX", "XAUUSD"].map((k) => factorCard(k)).join("")}
 
 <h2>Tóm tắt bản dự báo mới nhất</h2>
 <div class="card scroll"><table class="tbl"><thead><tr><th>Chuỗi</th><th class="n">Hiện tại</th><th class="n">Đường đỏ sau 4 tháng</th><th class="n">Trung vị</th><th class="n">Thay đổi theo đường đỏ</th><th class="n">Vùng 80%</th><th class="n">Xác suất tăng</th></tr></thead><tbody>${sum}</tbody></table></div>
@@ -505,7 +541,9 @@ ${mf.vnindex_available ? "" : `<p class="note warn">VN-Index chưa có trong d�
 <div class="card"><ul>
 <li>Giá (chỉ số, vàng, tỷ giá, cổ phiếu, Bitcoin): đi ngẫu nhiên theo log với xu hướng bằng một nửa mức tăng bình quân 5 năm. Độ rộng dải lấy từ phân phối thay đổi 1 đến 84 phiên trong 5 năm, co giãn theo biến động gần đây.</li>
 <li>Lãi suất: cộng dồn thay đổi, không giả định xu hướng. VIX: quay dần về mức trung bình 5 năm. Bitcoin giao dịch cả cuối tuần nên tính 122 ngày lịch thay cho 84 phiên.</li>
-<li>Đường đỏ: mỗi lần phát hành, engine so 4 mô hình đơn giản (giữ nguyên giá, trung vị của dải, động lượng 6 tháng, quay về SMA200) trên tối đa 24 bản gần nhất đã đủ 4 tháng, rồi lấy mô hình có sai số bình quân thấp nhất. Mô hình được chọn có thể đổi theo thời gian và không phải lúc nào cũng thắng.</li>
+<li>Đường đỏ: mỗi lần phát hành, engine so 6 mô hình (giữ nguyên giá, trung vị của dải, động lượng 6 tháng, quay về SMA200, mô hình yếu tố, và trung bình đều của 5 mô hình đó) trên tối đa 24 bản gần nhất đã đủ 4 tháng, rồi lấy mô hình có sai số bình quân thấp nhất. Mô hình được chọn có thể đổi theo thời gian và không phải lúc nào cũng thắng.</li>
+<li>Mô hình yếu tố (VN-Index và vàng): hồi quy ridge dự báo lợi nhuận sau 5 đến 84 phiên từ RSI và kỹ thuật, lãi suất Mỹ, đô la và tỷ giá, dầu đồng vàng, rủi ro thế giới (VIX, S&amp;P 500, cổ phiếu mới nổi) và Bitcoin. Yếu tố của thị trường khác lấy số của phiên trước để không nhìn trước. Mô hình học lại mỗi ngày giao dịch trong job dữ liệu, phiên càng mới trọng số càng cao (nửa đời 2 năm). Đóng góp của từng chủ đề là hệ số nhân giá trị chuẩn hoá hôm nay.</li>
+<li>Tin tức chưa có lịch sử miễn phí đủ dài để học, nên từ 17/12/2026 web ghi điểm tin theo từng chủ đề mỗi ngày. Khi đủ khoảng một năm, tin tức sẽ được thử như một chủ đề nữa và chỉ giữ lại nếu kiểm chứng tốt hơn.</li>
 <li>Hiệu chỉnh: nếu các bản trước có quá ít lần giá cuối kỳ nằm trong vùng 80%, engine nới dải cho bản sau, chỉ dùng các bản đã xong trước ngày phát hành.</li>
 <li>Bản “phát hành thật” được đóng băng trong <code>data/forecasts/ledger.json</code> và không tính lại. Các bản trước tháng 12/2026 là “dựng lại” theo đúng quy tắc trên bằng dữ liệu tới từng ngày phát hành.</li>
 </ul></div>
@@ -592,6 +630,7 @@ ${xd.symbol !== "XAUUSD" ? `<p class="note warn">Đang dùng quỹ GLD thay cho 
 </div>
 <div style="margin-top:16px">${tvCard("XAUUSD kèm RSI 14", [["XAUUSD", "OANDA:XAUUSD", ["STD;RSI"]]], "", "RSI 14 trên 70 thường là mua quá mức, dưới 30 là bán quá mức.")}</div>
 <div style="margin-top:16px">${xauChartCard(lineChart([{ name: xd.symbol, points: xd.series, cls: "c3" }, { name: "EMA200", points: xd.ema200 }], { fmt: (v) => nf(v, 0), height: 430 }))}</div>
+<div style="margin-top:16px">${factorCard("XAUUSD", { evalTable: false })}</div>
 <div class="grid g3" style="margin-top:16px">
   <div class="card"><h3>Yếu tố đi cùng nhiều nhất</h3><table class="tbl"><thead><tr><th>Yếu tố</th><th class="n">1 tháng</th><th class="n">Tương quan 1 năm</th></tr></thead><tbody>${top}</tbody></table><p class="meta"><a href="${link("/xauusd-yeu-to")}">Tất cả yếu tố</a></p></div>
   <div class="card"><h3>Dự báo 5 phiên</h3><p>Khả năng tăng ước tính <b>${nf(f.prob_up * 100, 0)}%</b>, nhưng mô hình đúng ${nf(f.hit_rate * 100, 0)}% so với ${nf(f.base_rate * 100, 0)}% nếu luôn đoán tăng, tức chưa có lợi thế.</p><p>Vùng giá 5 phiên tới (80% số lần trong 3 năm): <b>${nf(rb.q10, 2)} – ${nf(rb.q90, 2)}</b>.</p><p class="meta"><a href="${link("/xauusd-du-bao")}">Chi tiết dự báo</a></p></div>

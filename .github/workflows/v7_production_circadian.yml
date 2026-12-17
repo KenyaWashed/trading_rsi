@@ -97,7 +97,7 @@ jobs:
           git config user.name "maveq-v81-circadian-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           shopt -s nullglob
-          for p in artifacts/v7_state/*.json artifacts/v81_state/*.json artifacts/v82_state/*.json logs/v7_live_signals_ledger.jsonl logs/v81_multimarket_signals_ledger.jsonl logs/v82_production_ledger.jsonl site/data web/data data/macro data/forecasts; do
+          for p in artifacts/v7_state/*.json artifacts/v81_state/*.json artifacts/v82_state/*.json logs/v7_live_signals_ledger.jsonl logs/v81_multimarket_signals_ledger.jsonl logs/v82_production_ledger.jsonl site/data web/data data/macro data/forecasts data/news; do
             if [ -e "$p" ]; then
               git add -f "$p"
             fi
