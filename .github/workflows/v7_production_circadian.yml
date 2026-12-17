@@ -104,7 +104,12 @@ jobs:
           done
           if ! git diff --cached --quiet; then
             git commit -m "chore(v8.2-circadian): automated v8.2 rotation, v8.1 multi-market & web state sync [skip ci]"
-            git push origin "HEAD:${GITHUB_REF_NAME}"
+            # another workflow (research, backtest) may have pushed meanwhile: rebase and retry
+            for i in 1 2 3; do
+              git push origin "HEAD:${GITHUB_REF_NAME}" && break
+              sleep 5
+              git pull --rebase -X theirs -q origin "${GITHUB_REF_NAME}"
+            done
           else
             echo "No v8.1 state changes to commit."
           fi

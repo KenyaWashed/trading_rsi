@@ -73,6 +73,7 @@
         timeScale: { rightOffset: 4, minBarSpacing: 0.5 },
         crosshair: { mode: LW.CrosshairMode.Normal },
       });
+      box._lw = chart;
       var candles = chart.addSeries(LW.CandlestickSeries, { borderVisible: false, priceLineVisible: true });
       candles.setData(rows);
       var lines = MAS.map(function (m) {
@@ -212,7 +213,8 @@
       show(rows.length - 1);
       var def = box.querySelector('.lwrange button[data-m="' + (box.getAttribute("data-range") || "24") + '"]');
       range(def ? +def.getAttribute("data-m") : 24, def);
-      new MutationObserver(theme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+      box._mo = new MutationObserver(theme);
+      box._mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
       // ---- live MT5 trades on the chart ----
       var liveUrl = box.getAttribute("data-live");
@@ -287,6 +289,28 @@
     setInterval(pull, 60000);
   }
 
+  // ---- one card, several symbols: each tab swaps in a fresh chart from its own JSON ----
+  function tabsBox(wrap) {
+    var tabs = [];
+    try { tabs = JSON.parse(wrap.getAttribute("data-tabs") || "[]"); } catch (e) { return; }
+    var tmpl = wrap.querySelector(".lwbox").cloneNode(true), open = wrap.querySelector(".tvopen");
+    wrap.querySelectorAll(".fctabs .tvtab").forEach(function (b, i) {
+      b.addEventListener("click", function () {
+        var t = tabs[i], old = wrap.querySelector(".lwbox");
+        if (!t || !old) return;
+        wrap.querySelectorAll(".fctabs .tvtab").forEach(function (x, j) { x.classList.toggle("active", j === i); x.setAttribute("aria-pressed", j === i ? "true" : "false"); });
+        if (old._mo) old._mo.disconnect();
+        if (old._lw) old._lw.remove();
+        var box = tmpl.cloneNode(true);
+        box.setAttribute("data-src", t.src);
+        box.querySelector(".lwchart").innerHTML = '<p class="meta">Đang tải ' + esc(t.label) + "…</p>";
+        old.parentNode.replaceChild(box, old);
+        chartBox(box);
+        if (open) { open.href = t.tv; open.textContent = "Mở " + t.label + " trên TradingView"; }
+      });
+    });
+  }
+  document.querySelectorAll(".lwtabs").forEach(tabsBox);
   document.querySelectorAll(".lwbox").forEach(chartBox);
   document.querySelectorAll(".livebox").forEach(liveBox);
 })();

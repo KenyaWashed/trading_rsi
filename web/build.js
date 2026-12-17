@@ -97,7 +97,7 @@ const SUB = {
   news: [["/tin-tuc", "Tin tức"], ["/chi-bao-x", "Chỉ báo nổi trên X"]],
   market: [["/", "Tổng quan"], ["/co-phieu-vn", "Cổ phiếu VN"], ["/the-gioi", "Thế giới"], ["/hang-hoa", "Hàng hoá và tiền số"], ["/vi-mo", "Vĩ mô và tỷ giá"], ["/du-bao-vi-mo", "Dự báo vĩ mô 4 tháng"]],
   research: [["/nghien-cuu", "Ý tưởng kỹ thuật"], ["/tin-hieu-mo-hinh", "Tín hiệu hikyuu, AI-Trader"]],
-  xau: [["/xauusd", "Tổng quan"], ["/xauusd-yeu-to", "Yếu tố ảnh hưởng"], ["/xauusd-du-bao", "Dự báo"], ["/xauusd-backtest", "Backtest"], ["/xauusd-bao-cao", "Báo cáo tuần, tháng"], ["/xauusd-bot", "So sánh bot"], ["/xauusd-mt5", "MT5 chạy thật"]],
+  xau: [["/xauusd", "Tổng quan"], ["/xauusd-yeu-to", "Yếu tố ảnh hưởng"], ["/xauusd-du-bao", "Dự báo"], ["/xauusd-theo-gio", "Theo giờ"], ["/xauusd-backtest", "Backtest"], ["/xauusd-bao-cao", "Báo cáo tuần, tháng"], ["/xauusd-bot", "So sánh bot"], ["/xauusd-mt5", "MT5 chạy thật"]],
 };
 
 function layout({ href, section, title, desc, body, before = "" }) {
@@ -140,7 +140,7 @@ ${body}
 <div><div class="big">kenyawashed · trading</div><div>Mã nguồn: <a href="https://github.com/KenyaWashed/trading_rsi" rel="noopener">github.com/KenyaWashed/trading_rsi</a></div><p class="legend-vn"><span class="tran">Trần</span><span class="tang">Tăng</span><span class="tc">Tham chiếu</span><span class="giam">Giảm</span><span class="san">Sàn</span></p></div>
 <div style="max-width:640px"><p>Trang này để học và nghiên cứu, không phải lời khuyên đầu tư hay lời mời mua bán. Kết quả backtest và dự báo dựa trên dữ liệu quá khứ, có chi phí giả định và không đảm bảo lợi nhuận tương lai. Biểu đồ chỉ số lấy từ TradingView.</p><p class="meta">${SITE} · dựng lúc ${esc(new Date().toISOString().slice(0, 16).replace("T", " "))} UTC</p></div>
 </div></footer>
-<script src="${asset("app.js")}" defer></script>${body.includes('class="card tvbox"') ? `\n<script src="${asset("tv.js")}" defer></script>` : ""}${/class="card (lwbox|livebox)/.test(body) ? `\n<script src="${asset("lightweight-charts.js")}" defer></script>\n<script src="${asset("lwchart.js")}" defer></script>` : ""}
+<script src="${asset("app.js")}" defer></script>${body.includes('class="card tvbox"') ? `\n<script src="${asset("tv.js")}" defer></script>` : ""}${/class="card (lwbox|livebox|lwtabs|xauh1)/.test(body) ? `\n<script src="${asset("lightweight-charts.js")}" defer></script>\n<script src="${asset(body.includes('class="card xauh1') ? "xauh1.js" : "lwchart.js")}" defer></script>` : ""}
 </body>
 </html>`;
 }
@@ -175,6 +175,47 @@ function lwCard({ title, src, ok, fallback, note, layers = [], live = "", range 
   const btns = `<div class="lwrange tvtabs" role="group" aria-label="Khoảng thời gian">${LW_RANGES.map(([l, m]) => `<button type="button" class="tvtab" data-m="${m}" aria-pressed="false">${l}</button>`).join("")}</div>`;
   const lay = layers.length ? `<div class="lwlayers" role="group" aria-label="Lớp trên biểu đồ">${layers.map(([k, l, on]) => `<label class="chip"><input type="checkbox" data-layer="${k}"${on ? " checked" : ""}> ${l}</label>`).join("")}</div>` : "";
   return `<div class="card lwbox" data-src="${asset(src)}" data-range="${range}"${live ? ` data-live="${live}"` : ""}><h3>${esc(title)}</h3>${btns}${lay}<div class="lwlegend meta"></div><div class="lwchart">${fallback}</div><p class="meta">${note}</p></div>`;
+}
+// Ô "Chỉ số và hàng hoá": nến của web + dải dự báo 4 tháng và đường đỏ cho từng mã, chuyển bằng tab.
+// [nhãn, khoá dự báo, file nến, mã TradingView, số lẻ]. S&P 500 dự báo theo quỹ SPY nên đổi sang điểm chỉ số.
+const FC_TABS = [
+  ["Vàng XAUUSD", "XAUUSD", "XAUUSD_D", "OANDA:XAUUSD", 2],
+  ["S&P 500", "SPY", "SPX", "FOREXCOM:SPXUSD", 2],
+  ["Chỉ số USD", "DXY", "DXY", "TVC:DXY", 2],
+  ["USD/VND", "USDVND", "USDVND", "FX_IDC:USDVND", 0],
+  ["Dầu WTI", "OIL", "OIL", "TVC:USOIL", 2],
+  ["Bitcoin", "BTC", "BTC", "BITSTAMP:BTCUSD", 0],
+];
+function fcTabData() {
+  const out = [];
+  for (const [label, key, csv, tv, digits] of FC_TABS) {
+    const ohlc = readOhlc(path.join(REPO, "data/macro", csv + ".csv"), "2019-01-01");
+    let fc = chartForecast(key);
+    if (!ohlc) continue;
+    if (fc) {
+      const s = mf.series.find((x) => x.key === key), l = s.latest;
+      const at = ohlc.filter((r) => r[0] <= l.issued).pop();
+      const k = at && l.last ? at[4] / l.last : 1; // SPY -> điểm S&P 500; các mã khác k ≈ 1
+      const sc = (v) => (v == null ? v : +(v * k).toFixed(digits + 2));
+      fc = { ...fc, path: fc.path.map((p) => [p[0], ...p.slice(1).map(sc)]), best: fc.best ? { ...fc.best, path: fc.best.path.map(sc) } : null, factor: fc.factor ? fc.factor.map(sc) : null, scaled: Math.abs(k - 1) > 0.01 };
+    }
+    out.push({ label, key, tv, digits, file: "fc_" + key + ".json", data: { symbol: key, source: "data/macro/" + csv + ".csv", digits, ohlc, forecast: fc, sets: [] } });
+  }
+  return out;
+}
+let FC_TABS_CACHE = null;
+const fcTabsAll = () => (FC_TABS_CACHE = FC_TABS_CACHE || fcTabData());
+function fcTabsCard(title) {
+  const FC_TAB_DATA = fcTabsAll();
+  if (!FC_TAB_DATA.length) return tvCard(title, FC_TABS.map((t) => [t[0], t[3]]));
+  const tabs = FC_TAB_DATA.map((t) => ({ label: t.label, src: asset(t.file), tv: tvUrl(t.tv) }));
+  const btns = `<div class="tvtabs fctabs" role="group" aria-label="Chọn mã">${tabs.map((t, i) => `<button type="button" class="tvtab${i ? "" : " active"}" aria-pressed="${i ? "false" : "true"}">${esc(t.label)}</button>`).join("")}</div>`;
+  const rng = `<div class="lwrange tvtabs" role="group" aria-label="Khoảng thời gian">${LW_RANGES.map(([l, m]) => `<button type="button" class="tvtab" data-m="${m}" aria-pressed="false">${l}</button>`).join("")}</div>`;
+  const lay = `<div class="lwlayers" role="group" aria-label="Lớp trên biểu đồ"><label class="chip"><input type="checkbox" data-layer="forecast" checked> Dự báo 4 tháng</label><label class="chip"><input type="checkbox" data-layer="factor" checked> Đường yếu tố (vàng)</label></div>`;
+  const first = FC_TAB_DATA[0];
+  const fb = lineChart([{ name: first.label, points: first.data.ohlc.slice(-500).map((r) => [r[0], r[4]]) }], { area: true, height: 430 });
+  return `<div class="card lwtabs" data-tabs="${esc(JSON.stringify(tabs))}"><h3>${esc(title)}</h3>${btns}<div class="lwbox" data-src="${tabs[0].src}" data-range="12">${rng}${lay}<div class="lwlegend meta"></div><div class="lwchart">${fb}</div></div>
+<p class="meta">Nến từ số liệu web tự tải. Đường đỏ là mô hình sai ít nhất của từng mã trong kiểm chứng ở trang <a href="${link("/du-bao-vi-mo")}">Dự báo vĩ mô</a>, dải chấm là khoảng 80%, nét đứt xanh là trung vị. S&amp;P 500 được dự báo theo quỹ SPY rồi đổi sang điểm chỉ số. HNX-Index chưa có dự báo. · <a class="tvopen" href="${esc(tabs[0].tv)}" rel="noopener" target="_blank">Mở ${esc(tabs[0].label)} trên TradingView</a></p></div>`;
 }
 // Dự báo 4 tháng của trang Dự báo vĩ mô: dải phân vị và đường đỏ của mô hình sai ít nhất.
 function chartForecast(key) {
@@ -324,6 +365,8 @@ const mf = readJson(path.join(ROOT, "data/macro_forecast.json"));
 const xi = readJson(path.join(ROOT, "data/x_indicators.json"));
 const news = readJson(path.join(ROOT, "data/news.json"));
 const ext = readJson(path.join(ROOT, "data/ext_signals.json"));
+const xh1 = readJson(path.join(ROOT, "data/xau_h1.json"));
+const dres = readJson(path.join(ROOT, "data/direction_research.json"));
 const xau = readJson(path.join(ROOT, "data/xauusd_backtest.json"));
 const bots = readJson(path.join(REPO, "channels/xauusd/reference/bots.json"));
 const seller = (xau && xau.seller_reference) || readJson(path.join(REPO, "channels/xauusd/reference/seller_backtest_2026.json"));
@@ -369,7 +412,7 @@ function pageMarket() {
 </div>
 <div class="grid g2" style="margin-top:16px">
   ${vnIndexCard(s.length ? lineChart([{ name: "VN-Index", points: s }], { area: true, height: 430 }) : `<p class="note">Biểu đồ VN-Index hiện sau lần chạy kế tiếp của job dữ liệu.</p>`)}
-  ${tvCard("Chỉ số và hàng hoá", [["Vàng XAUUSD", "OANDA:XAUUSD"], ["S&P 500", "FOREXCOM:SPXUSD"], ["Chỉ số USD", "TVC:DXY"], ["USD/VND", "FX_IDC:USDVND"], ["HNX-Index", "HNX:HNXINDEX"], ["Bitcoin", "BITSTAMP:BTCUSD"]])}
+  ${fcTabsCard("Chỉ số và hàng hoá")}
 </div>
 <div style="margin-top:16px">${factorCard("VNINDEX", { evalTable: false })}</div>
 <div class="grid g2" style="margin-top:16px">
@@ -1093,12 +1136,42 @@ ${extNavChart(ic.nav)}
   return layout({ href: "/tin-hieu-mo-hinh", section: "research", title: "Tín hiệu hikyuu, AI-Trader", desc: "Tín hiệu học từ hikyuu và AI-Trader, kiểm chứng từ 2021", body });
 }
 
+// ---------- Vàng theo giờ + kiểm chứng độ đúng hướng ----------
+const DR_NAME = { luon_tang: "Luôn đoán tăng", dong_luong: "Theo hướng cũ (động lượng)", logistic: "Hồi quy logistic", gbm: "Gradient boosting", chronos: "Chronos-Bolt (Amazon, mở sẵn)" };
+function researchCard() {
+  if (!dres || !Array.isArray(dres.tasks)) return "";
+  const cov = (m, c) => (m.by_coverage || []).find((x) => x.coverage === c);
+  const rows = dres.tasks.map((t) => {
+    const all = Object.entries(t.models).filter(([k]) => DR_NAME[k] && k !== "luon_tang").map(([k, m]) => ({ k, a: cov(m, 1) }));
+    const top = all.sort((a, b) => (b.a ? b.a.acc : 0) - (a.a ? a.a.acc : 0))[0];
+    const filt = Object.entries(t.models).filter(([k]) => DR_NAME[k] && k !== "luon_tang").flatMap(([k, m]) => (m.by_coverage || []).filter((c) => c.coverage < 1 && c.acc != null && c.n_eff >= 100).map((c) => ({ k, c })))
+      .sort((a, b) => b.c.acc - a.c.acc)[0];
+    const base = cov(t.models.luon_tang, 1);
+    return `<tr><td>${esc(t.label)}</td><td class="n">${pct(base.acc * 100, 1, false)}</td><td>${top ? `${esc(DR_NAME[top.k])}: <b>${pct(top.a.acc * 100, 1, false)}</b>` : "–"}</td><td>${filt ? `${esc(DR_NAME[filt.k])}, ${Math.round(filt.c.coverage * 100)}% lần tự tin nhất: <b>${pct(filt.c.acc * 100, 1, false)}</b> (khoảng tin cậy ${pct(filt.c.ci95[0] * 100, 0, false)}–${pct(filt.c.ci95[1] * 100, 0, false)})` : "–"}</td></tr>`;
+  }).join("");
+  return `<h2>Độ đúng hướng: có lên được 70% không?</h2>
+<div class="card"><div class="scroll"><table class="tbl"><thead><tr><th>Chân trời</th><th class="n">Luôn đoán tăng</th><th>Mô hình tốt nhất, mọi lần</th><th>Chỉ đoán khi tự tin (mẫu đủ lớn)</th></tr></thead><tbody>${rows}</tbody></table></div>
+<p class="meta">Kiểm chứng walk-forward ${dres.test_years[0]}–${dres.test_years[dres.test_years.length - 1]}: mỗi năm chỉ học từ dữ liệu trước năm đó, ngưỡng "tự tin" lấy từ các năm trước. Vàng ngày từ ${esc(dres.daily_range[0])}, vàng giờ OANDA từ ${esc(String(dres.hourly_range ? dres.hourly_range[0] : "").slice(0, 10))}. Khoảng tin cậy 95% tính trên số mẫu không chồng nhau. Chạy lại bằng workflow "Kiểm chứng độ đúng hướng" trong GitHub Actions (miễn phí vì repo công khai, tương đương huấn luyện trên Kaggle).</p>
+<div class="note warn" style="margin-top:12px"><b>Chưa mô hình nào đạt 70% một cách đáng tin.</b> Theo giờ, gradient boosting đúng khoảng 55% ở 10% số giờ nó tự tin nhất (hơn hẳn 51% của đoán bừa, mẫu rất lớn), nhưng xa 70%. Theo ngày, logistic có lúc 63% ở 10% ngày tự tin nhất, nhưng mẫu nhỏ nên khoảng tin cậy rộng từ khoảng 53% tới 72%. Mô hình mở sẵn Chronos-Bolt của Amazon, chưa huấn luyện thêm, đúng khoảng 50–53%. Các con số 70–90% hay thấy trên mạng thường do nhìn trước dữ liệu tương lai khi kiểm tra. Vì vậy web dùng dải xác suất thay vì chỉ một mũi tên lên hay xuống.</div></div>`;
+}
+function pageXauH1() {
+  const ok = xh1 && Array.isArray(xh1.bars) && xh1.bars.length > 48;
+  const rng = `<div class="h1range tvtabs" role="group" aria-label="Khoảng thời gian">${[["1 ngày", 24], ["3 ngày", 72], ["7 ngày", 168], ["1 tháng", 720]].map(([l, h]) => `<button type="button" class="tvtab" data-h="${h}" aria-pressed="false">${l}</button>`).join("")}</div>`;
+  const chk = ok && xh1.check && xh1.check.inside_pct != null ? `Kiểm chứng ${xh1.check.days} ngày gần nhất: ${pct(xh1.check.inside_pct, 1, false)} số giờ giá nằm trong dải 80%.` : "";
+  const body = `<p class="lead">Nến vàng 60 phút chạy thật cạnh dải dự báo 24 giờ. Mỗi ngày dải mới phát hành lúc 0 giờ giờ Việt Nam từ giá lúc đó; đường đỏ là dải tính từ giờ mới nhất cho 24 giờ tới. So nến với dải để xem dự báo đúng hay lệch.</p>
+${ok ? `<div class="card xauh1 lwbox" data-src="${asset("xau_h1.json")}" data-live="/api/xau/h1"><h3>Vàng theo giờ, giờ Việt Nam</h3>${rng}<div class="lwlegend meta"></div><div class="lwchart"><p class="meta">Đang tải biểu đồ… ${chk}</p></div><div class="grid g3 h1stat" style="margin-top:12px;gap:10px"></div>
+<p class="meta">Dải chấm là khoảng 80% khả năng, nét đứt xanh là giữa dải của từng ngày, nét đứt đỏ là 24 giờ tới. Dải học từ độ dao động của từng giờ trong ngày (giờ Mỹ mở cửa dao động mạnh hơn hẳn), cập nhật mỗi ngày; nó cho biết giá thường đi xa tới đâu chứ không đoán hướng. Nến mới tải lại 5 phút một lần. <span class="h1src">${esc(xh1.source || "")}</span></p></div>` : `<div class="card"><p class="note">Biểu đồ theo giờ hiện sau lần chạy kế tiếp của job dữ liệu.</p></div>`}
+${researchCard()}`;
+  return layout({ href: "/xauusd-theo-gio", section: "xau", title: "Vàng theo giờ", desc: "Nến vàng 60 phút chạy thật so với dải dự báo 24 giờ, và kiểm chứng độ đúng hướng", body });
+}
 function page404() {
   return layout({ href: "", title: "Không tìm thấy", desc: "", body: `<h1>Không tìm thấy trang</h1><p><a href="${link("/")}">Về trang Thị trường</a></p>` });
 }
 
 const GH = "https://github.com/KenyaWashed/trading_rsi/blob/main/";
 function pageXauMT5() {
+  if (xh1) fs.writeFileSync(path.join(DIST, "assets", "xau_h1.json"), JSON.stringify(xh1));
+  for (const t of fcTabsAll()) fs.writeFileSync(path.join(DIST, "assets", t.file), JSON.stringify(t.data));
   const m15 = xau && xau.results ? (xau.results.rsi_pk_dca || Object.values(xau.results)[0]) : null;
   const bt = m15 && m15.metrics ? `<p>Backtest M15 cùng EA (${esc((xau.period || []).join(" → "))}): lãi ròng ${cpct(m15.metrics.net_profit_pct, 1)}, sụt equity ${pct(m15.metrics.max_equity_dd_pct, 2, false)}, ${nf((m15.clusters || []).length)} cụm lệnh. Khi chạy thật đủ vài tuần, so hai con số này để biết backtest có sát không.</p>` : `<p>Backtest M15 của cùng EA hiện ở trang <a href="${link("/xauusd-backtest")}">Backtest</a> sau lần chạy kế tiếp.</p>`;
   const body = `
@@ -1168,6 +1241,7 @@ const out = {
   "xauusd-bao-cao.html": pageXauReports(),
   "xauusd-bot.html": pageXauBots(),
   "xauusd-mt5.html": pageXauMT5(),
+  "xauusd-theo-gio.html": pageXauH1(),
   "nghien-cuu.html": pageResearch(),
   "tin-hieu-mo-hinh.html": pageExt(),
   "404.html": page404(),

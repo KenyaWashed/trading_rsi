@@ -1,6 +1,7 @@
 // Worker "trading": serves the static site from ./dist and one small API for the live MT5 view.
 //   GET  /api/live/xauusd  -> latest snapshot sent by the KW_LivePublisher EA, plus an equity curve.
 //   POST /api/live/xauusd  -> from the EA only, with header X-Live-Token equal to the LIVE_TOKEN secret.
+//   GET  /api/xau/h1       -> hourly gold bars for the "Vàng theo giờ" page (Yahoo GC=F, else Binance PAXG/USDT), cached 5 minutes.
 // The EA only reads the MT5 account; nothing here can place or change a trade.
 import { DurableObject } from "cloudflare:workers";
 
@@ -74,9 +75,50 @@ export class LiveStore extends DurableObject {
   }
 }
 
+// ---- hourly gold bars: read-only market data, no secrets ----
+const H1_TTL = 300;
+async function yahooH1() {
+  const r = await fetch("https://query1.finance.yahoo.com/v8/finance/chart/GC=F?range=1mo&interval=60m", {
+    headers: { "user-agent": "Mozilla/5.0 (compatible; trading.dktr.workers.dev)", accept: "application/json" },
+    cf: { cacheTtl: 120 },
+  });
+  if (!r.ok) throw new Error("yahoo " + r.status);
+  const res = (await r.json()).chart.result[0], q = res.indicators.quote[0];
+  const bars = [];
+  res.timestamp.forEach((t, i) => {
+    const o = q.open[i], h = q.high[i], l = q.low[i], c = q.close[i];
+    if ([o, h, l, c].every((v) => typeof v === "number" && v > 0)) bars.push([Math.floor(t / 3600) * 3600, o, h, l, c]);
+  });
+  if (bars.length < 48) throw new Error("yahoo ít dữ liệu");
+  return { source_key: "yahoo", source: "Yahoo Finance, vàng tương lai GC=F (COMEX), nến 60 phút", bars };
+}
+async function binanceH1() {
+  const r = await fetch("https://data-api.binance.vision/api/v3/klines?symbol=PAXGUSDT&interval=1h&limit=720");
+  if (!r.ok) throw new Error("binance " + r.status);
+  const rows = await r.json();
+  const bars = rows.map((k) => [Math.floor(k[0] / 1000), +k[1], +k[2], +k[3], +k[4]]).filter((b) => b.slice(1).every((v) => v > 0));
+  if (bars.length < 48) throw new Error("binance ít dữ liệu");
+  return { source_key: "binance", source: "Binance, PAXG/USDT (token vàng bám giá giao ngay), nến 1 giờ", bars };
+}
+async function xauH1(ctx) {
+  const cache = caches.default, key = new Request("https://trading.dktr.workers.dev/__cache/xau-h1-v1");
+  const hit = await cache.match(key);
+  if (hit) return hit;
+  const errors = [];
+  let out = null;
+  for (const fn of [yahooH1, binanceH1]) {
+    try { out = await fn(); break; } catch (e) { errors.push(String(e && e.message || e).slice(0, 80)); }
+  }
+  const body = out ? { status: "ok", fetched_at: Math.floor(Date.now() / 1000), ...out } : { status: "error", errors };
+  const resp = new Response(JSON.stringify(body), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": `public, max-age=${out ? H1_TTL : 30}` } });
+  if (out) ctx.waitUntil(cache.put(key, resp.clone()));
+  return resp;
+}
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname === "/api/xau/h1" && (request.method === "GET" || request.method === "HEAD")) return xauH1(ctx);
     const m = url.pathname.match(/^\/api\/live\/([a-z0-9]+)\/?$/);
     if (!m) return env.ASSETS.fetch(request);
     if (!CHANNELS.has(m[1])) return new Response(JSON.stringify({ error: "không có kênh này" }), { status: 404, headers: JSON_HEADERS });

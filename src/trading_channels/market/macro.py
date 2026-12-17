@@ -67,6 +67,19 @@ def fetch_yahoo(ticker: str, client: httpx.Client, rng: str = "10y") -> pd.DataF
     return df[~df.index.duplicated(keep="last")]
 
 
+def fetch_yahoo_h1(ticker: str, client: httpx.Client, rng: str = "730d") -> pd.DataFrame:
+    """Nến 60 phút của Yahoo (tối đa ~2 năm), giờ UTC."""
+    r = client.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}", params={"range": rng, "interval": "60m"})
+    r.raise_for_status()
+    res = r.json()["chart"]["result"][0]
+    q = res["indicators"]["quote"][0]
+    df = pd.DataFrame({"open": q["open"], "high": q["high"], "low": q["low"], "close": q["close"]},
+                      index=pd.to_datetime(res["timestamp"], unit="s", utc=True).floor("h"))
+    df.index.name = "date"
+    df = df.dropna()
+    return df[~df.index.duplicated(keep="last")]
+
+
 def fetch_fred(series: str, client: httpx.Client) -> pd.DataFrame:
     r = client.get("https://fred.stlouisfed.org/graph/fredgraph.csv", params={"id": series})
     r.raise_for_status()
@@ -115,6 +128,23 @@ def fetch_xau_daily(client: httpx.Client) -> pd.DataFrame:
     df = pd.concat(parts).sort_index()
     df.index.name = "date"
     return df[~df.index.duplicated(keep="last")]
+
+
+def extend_with_proxy(base: pd.DataFrame, proxy: pd.DataFrame, n: int = 20) -> tuple[pd.DataFrame, int]:
+    """Nối các phiên mới của `proxy` (vàng tương lai GC=F, Yahoo) vào sau `base` (nến ngày OANDA)
+    khi nguồn Hugging Face chậm cập nhật. Nến OANDA ghi theo ngày MỞ phiên (17:00 New York), còn Yahoo
+    ghi theo ngày ĐÓNG, nên phiên OANDA ngày d khớp với phiên Yahoo kế tiếp. Tỉ lệ khử chênh lệch giao
+    ngay/tương lai là trung vị của n cặp khớp gần nhất; các phiên nối thêm giữ ngày đóng của Yahoo."""
+    if base.empty or proxy.empty:
+        return base, 0
+    nxt = pd.Series(proxy["close"].to_numpy()[1:], index=proxy.index[:-1])  # phiên Yahoo kế tiếp
+    common = base.index.intersection(nxt.index)[-n:]
+    newer = proxy[proxy.index > base.index[-1] + pd.Timedelta(days=1)]
+    if len(common) < 5 or newer.empty:
+        return base, 0
+    ratio = float((base.loc[common, "close"] / nxt.loc[common]).median())
+    add = newer[["open", "high", "low", "close"]] * ratio
+    return pd.concat([base, add]).sort_index(), len(add)
 
 
 VNINDEX_YAHOO = ("^VNINDEX.VN", "^VNINDEX", "VNINDEX.VN")
@@ -214,6 +244,7 @@ def main() -> None:
         jobs = [(k, lambda t=t: fetch_yahoo(t, client)) for k, t in YAHOO.items()]
         jobs += [(k, lambda s=s: fetch_fred(s, client)) for k, s in FRED.items()]
         jobs += [("XAUUSD_D", lambda: fetch_xau_daily(client))]
+        jobs += [("XAUUSD_H1", lambda: fetch_yahoo_h1("GC=F", client))]
         jobs += [("COT_GOLD", lambda: fetch_cot_gold(client))]
         jobs += [("VNINDEX", lambda: fetch_vnindex(client))]
         for key, fn in jobs:
@@ -225,6 +256,18 @@ def main() -> None:
                 status["ok"].append(key)
             except Exception as exc:  # noqa: BLE001 - một nguồn lỗi không được làm hỏng cả job
                 status["failed"][key] = f"{type(exc).__name__}: {exc}"[:600]
+    # Vàng ngày từ Hugging Face có thể chậm vài ngày: nối thêm phần mới bằng GC=F đã chỉnh chênh lệch.
+    try:
+        xf, gf = out / "XAUUSD_D.csv", out / "GOLD_FUT.csv"
+        if xf.exists() and gf.exists():
+            base = pd.read_csv(xf, parse_dates=["date"], index_col="date")
+            fut = pd.read_csv(gf, parse_dates=["date"], index_col="date")
+            merged, n_add = extend_with_proxy(base, fut)
+            if n_add:
+                merged.round(5).to_csv(xf)
+                status["XAUUSD_D_extended_from_GC=F"] = n_add
+    except Exception as exc:  # noqa: BLE001
+        status["failed"]["XAUUSD_D_extend"] = f"{type(exc).__name__}: {exc}"[:300]
     (out / "status.json").write_text(json.dumps(status, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(status, ensure_ascii=False))
 

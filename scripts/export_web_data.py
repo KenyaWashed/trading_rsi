@@ -27,6 +27,7 @@ from trading_channels.xauusd.indicators import rsi  # noqa: E402
 from trading_channels.market.export import global_data, load_macro, macro_forecast, vn_board, xau_daily  # noqa: E402
 from trading_channels.market.news import build as news_build, from_repo_headlines  # noqa: E402
 from trading_channels.market import ext_signals  # noqa: E402
+from trading_channels.market import intraday  # noqa: E402
 
 WORLD = ["SPY", "QQQ", "URTH", "ACWI", "EEM", "VIX", "GLD", "SLV", "BTC", "ETH", "SOL", "NVDA", "MSFT", "AAPL", "GOOGL"]
 
@@ -168,6 +169,16 @@ def main() -> None:
         (out_dir / "ext_signals.json").write_text(json.dumps(ext, ensure_ascii=False, indent=1), encoding="utf-8")
     except Exception as e:  # không để một trang phụ làm hỏng cả lần xuất dữ liệu
         print("ext_signals failed:", repr(e))
+    # ---- vàng theo giờ: dải 24 giờ và kiểm chứng ----
+    try:
+        rpath = out_dir / "direction_research.json"
+        research = json.loads(rpath.read_text(encoding="utf-8")) if rpath.exists() else None
+        h1 = intraday.build(intraday.read_h1(ROOT / "data/macro/XAUUSD_H1.csv"), research,
+                            source="Yahoo Finance, vàng tương lai GC=F (COMEX), nến 60 phút")
+        if h1:
+            (out_dir / "xau_h1.json").write_text(json.dumps({"generated_at_utc": now, **h1}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    except Exception as e:  # noqa: BLE001
+        print("intraday failed:", repr(e))
     print("wrote web/data/vn_stocks.json, web/data/market.json")
 
     # Dữ liệu chi tiết cho các tab thị trường, XAUUSD theo ngày và tin tức.
