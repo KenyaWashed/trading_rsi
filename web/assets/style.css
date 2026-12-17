@@ -223,3 +223,6 @@ svg.chart.fc .factor { fill: none; stroke: var(--warn); stroke-width: 2; stroke-
 .livebox .livestate { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
 .pill.warn { color: var(--giam); border-color: var(--giam); }
 .mark .mark-candles { fill: var(--acc); }
+.formula{margin-top:14px;border:1px solid var(--line,#2a2f3a);border-radius:10px;padding:8px 12px}
+.formula summary{cursor:pointer;font-weight:600}
+.formula .fbox{margin-top:10px}

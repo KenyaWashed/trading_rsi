@@ -167,14 +167,45 @@ def point_paths(series: pd.Series, spec: SeriesSpec, fc: dict, extra=None) -> di
     }
     res = {k: [round(float(v), 4) for v in arr] for k, arr in out.items()}
     if extra is not None:
-        p = extra(pd.Timestamp(fc["issued"]), last, H)
-        if p is not None and len(p) == H:
-            res["yeu_to"] = p
-            # kết hợp đều 5 mô hình (trung bình nhân với giá, cộng với lãi suất): không chọn trước mô hình nào
-            arr = np.array([res[k] for k in ("giu_nguyen", "trung_vi", "dong_luong", "ve_sma200", "yeu_to")], dtype=float)
-            comb = arr.mean(axis=0) if additive else np.exp(np.log(arr).mean(axis=0))
-            res["ket_hop"] = [round(float(v), 4) for v in comb]
+        # extra là một mô hình yếu tố, hoặc một dict {biến thể: mô hình} để engine tự chọn theo sai số quá khứ
+        provs = extra if isinstance(extra, dict) else {"yeu_to": extra}
+        for name, prov in provs.items():
+            p = prov(pd.Timestamp(fc["issued"]), last, H)
+            if p is not None and len(p) == H:
+                res[name if name == "yeu_to" else f"yt_{name}"] = p
     return res
+
+
+def add_factor(fc: dict, past: list[dict], known: pd.Series, additive: bool, recent: int = 24, min_n: int = 6) -> None:
+    """Đặt đường yếu tố (yeu_to) và đường kết hợp (ket_hop) vào fc["points"].
+
+    Có nhiều biến thể yt_*: chọn biến thể sai ít nhất trên tối đa 24 bản cũ đã xong trước ngày phát hành
+    (cùng cách chọn đường đỏ, không nhìn trước). Chưa đủ 6 bản thì dùng biến thể đầu tiên.
+    """
+    pts = fc["points"]
+    var = [k for k in pts if k.startswith("yt_")]
+    if var and "yeu_to" not in pts:
+        asof = pd.Timestamp(fc["issued"])
+        errs: dict[str, list[float]] = {k: [] for k in var}
+        done = []
+        for v in past:
+            if pd.Timestamp(v["issued"]) >= asof or any(k not in v.get("points", {}) for k in var):
+                continue
+            ck = compare(v, known)
+            if ck.get("done"):
+                done.append((v, ck))
+        for v, ck in done[-recent:]:
+            for k in var:
+                errs[k].append(_path_err(v["points"][k], ck["actual"], v["kind"]))
+        mean = {k: round(float(np.mean(e)), 3) for k, e in errs.items() if e}
+        pick = min(mean, key=mean.get) if len(done[-recent:]) >= min_n else var[0]
+        pts["yeu_to"] = pts[pick]
+        fc["factor_pick"] = {"variant": pick[3:], "n": len(done[-recent:]), "err": {k[3:]: v for k, v in mean.items()}}
+    if "yeu_to" in pts:
+        # kết hợp đều 5 mô hình (trung bình nhân với giá, cộng với lãi suất): không chọn trước mô hình nào
+        arr = np.array([pts[k] for k in ("giu_nguyen", "trung_vi", "dong_luong", "ve_sma200", "yeu_to")], dtype=float)
+        comb = arr.mean(axis=0) if additive else np.exp(np.log(arr).mean(axis=0))
+        pts["ket_hop"] = [round(float(v), 4) for v in comb]
 
 
 def _path_err(points: list[float], actual: list[dict], kind: str) -> float:
@@ -320,6 +351,7 @@ def calibrated_issue(s: pd.Series, spec: SeriesSpec, asof: pd.Timestamp, past: l
     fc["calib_n"] = len(z)
     fc["raw"] = raw
     fc["points"] = point_paths(s, spec, fc, extra)
+    add_factor(fc, past, known, spec.kind == "rate")
     fc["best"] = pick_best(fc, past, known)
     return fc
 
@@ -371,7 +403,15 @@ def run(series_map: dict[str, pd.Series], ledger_path: Path, months_back: int = 
         if extra is not None:
             extra_out["model_eval"] = evaluate(built, s)
             if factor_path:
-                latest["factor"] = {"path": factor_path, **(extra.explain(s.index[-1]) or {})}
+                provs = extra if isinstance(extra, dict) else {"yeu_to": extra}
+                pick = (latest.get("factor_pick") or {}).get("variant") or next(iter(provs))
+                chosen = provs.get(pick) or next(iter(provs.values()))
+                latest["factor"] = {"path": factor_path, "variant": pick, "pick": latest.pop("factor_pick", None),
+                                    **(chosen.explain(s.index[-1]) or {})}
+                # bảng trọng số của bộ lọc hai tầng luôn được công khai, kể cả khi đường cam đang dùng biến thể khác
+                for name, prov in provs.items():
+                    if name != pick and hasattr(prov, "weights"):
+                        latest["factor"]["filter"] = prov.explain(s.index[-1])
         out.append({**extra_out,
             "key": key, "name": spec.name, "kind": spec.kind, "unit": spec.unit,
             "history": [[d.strftime("%Y-%m-%d"), round(float(v), 4)] for d, v in s.iloc[-400:].items()],
@@ -412,7 +452,7 @@ def evaluate(built: list[dict], s: pd.Series) -> dict:
         rows.append({"v": v, "ck": ck, "old_best": old_best})
     done = [r for r in rows if r["ck"]["done"]]
 
-    def stats(model_of):
+    def stats(model_of, done=done):
         if not done:
             return {}
         end = [abs(_dev(r["ck"]["actual"][-1]["actual"], r["v"]["points"][model_of(r)][-1], r["v"]["kind"])) for r in done]
@@ -421,9 +461,13 @@ def evaluate(built: list[dict], s: pd.Series) -> dict:
         hit = [np.sign(r["ck"]["actual"][-1]["actual"] - l) == np.sign(r["v"]["points"][model_of(r)][-1] - l)
                for r, l in zip(done, last) if abs(r["v"]["points"][model_of(r)][-1] / l - 1) > 1e-4]
         return {"mae_end": round(float(np.mean(end)), 2), "mae_path": round(float(np.mean(path)), 2),
-                "dir_hit": round(float(np.mean(hit)), 3) if hit else None, "dir_n": len(hit)}
+                "dir_hit": round(float(np.mean(hit)), 3) if hit else None, "dir_n": len(hit), "n": len(done)}
 
-    models = {"yeu_to": stats(lambda r: "yeu_to"), "ket_hop": stats(lambda r: "ket_hop"),
+    variants = sorted({k for r in done for k in r["v"]["points"] if k.startswith("yt_")})
+    # mỗi biến thể chấm trên các bản mà nó có dự báo (bộ lọc hai tầng cần khoảng 1 năm dự báo ngoài mẫu mới chạy)
+    models = {"yeu_to": stats(lambda r: "yeu_to"),
+              **{k: stats(lambda r, k=k: k, [r for r in done if k in r["v"]["points"]]) for k in variants},
+              "ket_hop": stats(lambda r: "ket_hop"),
               "duong_do_moi": stats(lambda r: r["v"]["best"]["model"]),
               "duong_do_cu": stats(lambda r: r["old_best"]),
               "giu_nguyen": stats(lambda r: "giu_nguyen")}
@@ -449,6 +493,7 @@ def evaluate(built: list[dict], s: pd.Series) -> dict:
     return {
         "n": len(done), "from": vs[0]["issued"], "to": vs[-1]["issued"], "models": models,
         "trade_factor": trade(lambda r: up(r, "yeu_to")), "trade_comb": trade(lambda r: up(r, "ket_hop")),
+        **{f"trade_{k}": trade(lambda r, k=k: up(r, k) if k in r["v"]["points"] else up(r, "yeu_to")) for k in variants},
         "trade_new_red": trade(lambda r: up(r, r["v"]["best"]["model"])),
         "trade_old_red": trade(lambda r: up(r, r["old_best"])),
     }

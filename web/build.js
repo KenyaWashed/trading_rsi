@@ -211,7 +211,28 @@ function factorCard(key, { evalTable = true } = {}) {
   return `<div class="card"><h3>Yếu tố đang kéo đường dự báo 4 tháng: ${esc(s.name)}</h3>
 <p>Đường yếu tố (nét đứt cam trên biểu đồ) báo ${signedPct(f.total_pct)} sau ${f.h} phiên. Phần nền do xu hướng chung là ${signedPct(f.base_pct)}, phần còn lại do các chủ đề dưới đây, xếp theo độ mạnh. Mô hình học lại mỗi ngày giao dịch từ ${nf(f.n_train)} phiên, phiên gần đây nặng hơn phiên cũ.</p>
 <div class="scroll"><table class="tbl"><thead><tr><th>Chủ đề và yếu tố nặng nhất</th><th class="n">Đóng góp</th><th></th></tr></thead><tbody>${topics}</tbody></table></div>
+${formulaHtml(f, { open: evalTable })}
 ${evHtml || `<p class="meta"><a href="${link("/du-bao-vi-mo")}">Kiểm chứng đường yếu tố so với đường đỏ và mua giữ</a></p>`}</div>`;
+}
+// Công thức gán trọng số và bảng trọng số đầy đủ của mọi yếu tố hôm nay.
+function formulaHtml(f, { open = false } = {}) {
+  if (!Array.isArray(f.factors) || !f.factors.length) return "";
+  const tname = Object.fromEntries((f.topics || []).map((t) => [t.key, t.name]));
+  const sp = (v, d = 2) => `<span class="${v > 0 ? "tang" : v < 0 ? "giam" : "tc"}">${v > 0 ? "+" : ""}${nf(v, d)}</span>`;
+  const rows = [...f.factors].sort((a, b) => Math.abs(b.pct) - Math.abs(a.pct)).map((r) => `<tr><td>${esc(r.name)}</td><td class="meta">${esc(tname[r.topic] || r.topic)}</td><td class="n">${sp(r.w)}</td><td class="n">${nf(r.z, 2)}</td><td class="n">${sp(r.pct)}%</td></tr>`).join("");
+  const hl = f.half_life_days || 730;
+  return `<details class="formula"${open ? " open" : ""}><summary>Công thức gán trọng số và bảng trọng số của ${f.factors.length} yếu tố</summary>
+<div class="fbox"><p><b>Dự báo lợi nhuận sau h phiên = Nền + Σ (trọng số b × độ lệch z)</b></p>
+<ul class="tight">
+<li><b>Độ lệch z</b> của một yếu tố = (giá trị hôm nay − trung bình) ÷ độ lệch chuẩn, tính trên dữ liệu học, chặn trong khoảng −4 đến +4. z = +2 nghĩa là yếu tố đang cao bất thường so với lịch sử.</li>
+<li><b>Trọng số b</b> do máy tự học bằng hồi quy ridge: chọn các b sao cho tổng bình phương sai số trên ${nf(f.n_train)} phiên quá khứ nhỏ nhất, cộng thêm một khoản phạt λ × Σ b² để trọng số không phình to vì nhiễu. λ = ${nf(f.alpha, 0)} được chọn bằng cách thử trên 25% dữ liệu gần nhất mà mô hình chưa thấy.</li>
+<li><b>Phiên mới nặng hơn phiên cũ</b>: mỗi phiên quá khứ được nhân hệ số 0,5^(tuổi ÷ ${hl} ngày), tức phiên cách đây ${nf(hl / 365, 0)} năm chỉ nặng bằng một nửa phiên hôm nay.</li>
+<li><b>Học lại mỗi ngày</b> cho 6 tầm 5, 10, 21, 42, 63, 84 phiên rồi nối thành đường 4 tháng. Yếu tố của thị trường khác lấy số phiên trước; kết quả chỉ dùng khi đã biết trước ngày dự báo, nên không nhìn trước tương lai.</li>
+<li><b>Đóng góp</b> của một yếu tố = b × z hôm nay; đóng góp của một chủ đề = tổng đóng góp các yếu tố trong chủ đề đó. Nền ${f.base_pct > 0 ? "+" : ""}${nf(f.base_pct, 2)}% là mức tăng bình quân khi mọi yếu tố ở mức trung bình.</li>
+</ul>
+<p class="meta">Đọc bảng: trọng số b là phần trăm giá thay đổi sau ${f.h} phiên khi yếu tố lệch 1 độ lệch chuẩn. Dấu cộng là yếu tố càng cao thì mô hình càng nghiêng tăng. Đóng góp hôm nay = b × z.</p>
+<div class="scroll"><table class="tbl"><thead><tr><th>Yếu tố</th><th>Chủ đề</th><th class="n">Trọng số b (%/1 độ lệch)</th><th class="n">z hôm nay</th><th class="n">Đóng góp</th></tr></thead><tbody>${rows}</tbody></table></div>
+<p class="meta">Đã thử thêm một bộ lọc hai tầng: mỗi chủ đề một mô hình riêng, rồi trọng số chủ đề = độ tương quan ngoài mẫu trừ mức nhiễu, chủ đề nào chưa vượt nhiễu thì bằng 0. Kiểm chứng 68 bản cho thấy cách này sai nhiều hơn với VN-Index (9,7% so với 7,9%) và ngang với vàng (8,8% so với 8,8%), nên web giữ một tầng như trên.</p></div></details>`;
 }
 const dailyTrades = (list) => (list || []).map((t) => ({ s: t.side === "mua" ? 1 : -1, ti: t.entry_date, pi: t.entry, to: t.exit_date || null, po: t.exit == null ? null : t.exit, pnl: t.pnl_pct }));
 const LEGEND_NOTE = "Mũi tên lên là mua, xuống là bán, chấm tròn là chỗ đóng lệnh kèm lãi lỗ. Nét chấm là dải 80% của dự báo 4 tháng, nét đứt là trung vị, đường đỏ là mô hình sai ít nhất trên các bản trước, nét đứt cam là đường yếu tố học lại mỗi ngày. Kéo để xem lại, cuộn để phóng to.";
@@ -542,7 +563,7 @@ ${["VNINDEX", "XAUUSD"].map((k) => factorCard(k)).join("")}
 <li>Giá (chỉ số, vàng, tỷ giá, cổ phiếu, Bitcoin): đi ngẫu nhiên theo log với xu hướng bằng một nửa mức tăng bình quân 5 năm. Độ rộng dải lấy từ phân phối thay đổi 1 đến 84 phiên trong 5 năm, co giãn theo biến động gần đây.</li>
 <li>Lãi suất: cộng dồn thay đổi, không giả định xu hướng. VIX: quay dần về mức trung bình 5 năm. Bitcoin giao dịch cả cuối tuần nên tính 122 ngày lịch thay cho 84 phiên.</li>
 <li>Đường đỏ: mỗi lần phát hành, engine so 6 mô hình (giữ nguyên giá, trung vị của dải, động lượng 6 tháng, quay về SMA200, mô hình yếu tố, và trung bình đều của 5 mô hình đó) trên tối đa 24 bản gần nhất đã đủ 4 tháng, rồi lấy mô hình có sai số bình quân thấp nhất. Mô hình được chọn có thể đổi theo thời gian và không phải lúc nào cũng thắng.</li>
-<li>Mô hình yếu tố (VN-Index và vàng): hồi quy ridge dự báo lợi nhuận sau 5 đến 84 phiên từ RSI và kỹ thuật, lãi suất Mỹ, đô la và tỷ giá, dầu đồng vàng, rủi ro thế giới (VIX, S&amp;P 500, cổ phiếu mới nổi) và Bitcoin. Yếu tố của thị trường khác lấy số của phiên trước để không nhìn trước. Mô hình học lại mỗi ngày giao dịch trong job dữ liệu, phiên càng mới trọng số càng cao (nửa đời 2 năm). Đóng góp của từng chủ đề là hệ số nhân giá trị chuẩn hoá hôm nay.</li>
+<li>Mô hình yếu tố (VN-Index và vàng): hồi quy ridge dự báo lợi nhuận sau 5 đến 84 phiên từ RSI và kỹ thuật, lãi suất Mỹ, đô la và tỷ giá, dầu đồng vàng, rủi ro thế giới (VIX, S&amp;P 500, cổ phiếu mới nổi) và Bitcoin. Riêng vàng có thêm chủ đề yếu tố riêng: bạc, quỹ thợ mỏ GDX, tỷ lệ vàng/bạc và vàng/đồng so với trung bình 1 năm, lãi suất thực so với trung bình 1 năm, và RSI 14 tuần. Yếu tố của thị trường khác lấy số của phiên trước để không nhìn trước. Mô hình học lại mỗi ngày giao dịch trong job dữ liệu, phiên càng mới trọng số càng cao (nửa đời 2 năm). Đóng góp của từng chủ đề là hệ số nhân giá trị chuẩn hoá hôm nay.</li>
 <li>Tin tức chưa có lịch sử miễn phí đủ dài để học, nên từ 17/12/2026 web ghi điểm tin theo từng chủ đề mỗi ngày. Khi đủ khoảng một năm, tin tức sẽ được thử như một chủ đề nữa và chỉ giữ lại nếu kiểm chứng tốt hơn.</li>
 <li>Hiệu chỉnh: nếu các bản trước có quá ít lần giá cuối kỳ nằm trong vùng 80%, engine nới dải cho bản sau, chỉ dùng các bản đã xong trước ngày phát hành.</li>
 <li>Bản “phát hành thật” được đóng băng trong <code>data/forecasts/ledger.json</code> và không tính lại. Các bản trước tháng 12/2026 là “dựng lại” theo đúng quy tắc trên bằng dữ liệu tới từng ngày phát hành.</li>

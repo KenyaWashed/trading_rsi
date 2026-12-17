@@ -227,9 +227,19 @@ def xau_daily(candles: dict, macro: dict[str, pd.DataFrame]) -> dict:
 
 
 # ---------- dự báo vĩ mô 4 tháng ----------
-def factor_providers(sm: dict[str, pd.Series], candles: dict, macro: dict[str, pd.DataFrame]) -> dict:
+# "mot_tang": một hồi quy chung cho mọi yếu tố; "hai_tang": mỗi chủ đề một mô hình rồi gán trọng số theo độ đúng
+# ngoài mẫu; "ca_hai": dựng cả hai, engine dự báo tự chọn biến thể sai ít hơn trên 24 bản cũ đã xong.
+FACTOR_MODE = "mot_tang"  # kiểm chứng 17/12/2026: một tầng sai ít nhất cho cả VN-Index và vàng
+
+
+def factor_providers(sm: dict[str, pd.Series], candles: dict, macro: dict[str, pd.DataFrame], mode: str = FACTOR_MODE) -> dict:
     """Mô hình yếu tố cho VN-Index và vàng, dùng các chuỗi vĩ mô có sẵn (thiếu chuỗi nào thì bỏ yếu tố đó)."""
-    from .factor_model import Provider
+    from .factor_model import Provider, TopicProvider
+
+    def Prov(target, ex, key):
+        if mode == "ca_hai":
+            return {"mot_tang": Provider(target, ex, key), "hai_tang": TopicProvider(target, ex, key)}
+        return TopicProvider(target, ex, key) if mode == "hai_tang" else Provider(target, ex, key)
 
     exog: dict[str, pd.Series] = {}
     for k in ("US10Y", "REAL10Y", "BREAKEVEN", "FEDFUNDS", "DXY", "EURUSD", "USDVND", "OIL", "COPPER"):
@@ -237,7 +247,7 @@ def factor_providers(sm: dict[str, pd.Series], candles: dict, macro: dict[str, p
             exog[k] = macro[k]["close"]
     if "GOLD_FUT" in macro:
         exog["GOLD"] = macro["GOLD_FUT"]["close"]
-    for k, alt in (("VIX", "VIX"), ("SPX", "SPY"), ("EEM", "EEM"), ("BTC", "BTC")):
+    for k, alt in (("VIX", "VIX"), ("SPX", "SPY"), ("EEM", "EEM"), ("BTC", "BTC"), ("SILVER", "SLV"), ("GDX", "GDX")):
         if k in macro:
             exog[k] = macro[k]["close"]
         elif alt in candles:
@@ -246,7 +256,7 @@ def factor_providers(sm: dict[str, pd.Series], candles: dict, macro: dict[str, p
     for key, gold in (("VNINDEX", False), ("XAUUSD", True)):
         if key in sm:
             ex = {k: v for k, v in exog.items() if not (gold and k == "GOLD")}
-            out[key] = Provider(sm[key], ex, key)
+            out[key] = Prov(sm[key], ex, key)
     return out
 
 

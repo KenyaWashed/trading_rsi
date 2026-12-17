@@ -37,6 +37,7 @@ TOPICS = {
     "hang_hoa": "Dầu, đồng, vàng",
     "rui_ro": "Rủi ro và chứng khoán thế giới",
     "tien_so": "Tiền số",
+    "vang_rieng": "Yếu tố riêng của vàng",
 }
 
 # Chuỗi ngoài -> (chủ đề, kiểu): "ret" là lợi nhuận log, "diff" là thay đổi điểm %, "lvl" là mức log.
@@ -47,7 +48,9 @@ EXOG = {
     "OIL": ("hang_hoa", "ret"), "COPPER": ("hang_hoa", "ret"), "GOLD": ("hang_hoa", "ret"),
     "VIX": ("rui_ro", "vix"), "SPX": ("rui_ro", "ret"), "EEM": ("rui_ro", "ret"),
     "BTC": ("tien_so", "ret"),
+    "SILVER": ("vang_rieng", "ret"), "GDX": ("vang_rieng", "ret"),
 }
+GOLD_KEYS = ("XAUUSD", "GLD", "GOLD")
 
 
 def _rsi(c: pd.Series, n: int = 14) -> pd.Series:
@@ -78,6 +81,7 @@ def features(target: pd.Series, exog: dict[str, pd.Series], target_key: str = ""
     add("RSI14", r14, "ky_thuat")
     add("RSI14 đổi 5 phiên", r14 - r14.shift(5), "ky_thuat")
     add("RSI2", _rsi(c, 2), "ky_thuat")
+    add("RSI 14 tuần", _rsi(c, 70), "ky_thuat")  # 70 phiên xấp xỉ 14 tuần, không cần chờ hết tuần
     for n, lab in ((21, "1 tháng"), (63, "3 tháng"), (126, "6 tháng")):
         add(f"Động lượng {lab}", lc - lc.shift(n), "ky_thuat")
     add("Cách SMA200", lc - np.log(c.rolling(200).mean()), "ky_thuat")
@@ -86,14 +90,19 @@ def features(target: pd.Series, exog: dict[str, pd.Series], target_key: str = ""
     add("Biến động 1 tháng so với 1 năm", np.log(r.rolling(21).std() / r.rolling(252).std()), "ky_thuat")
 
     idx = c.index
+    is_gold = target_key in GOLD_KEYS
+    lagged: dict[str, pd.Series] = {}
     for key, s in exog.items():
         if key not in EXOG or key == target_key or s is None or len(s) < 300:
             continue
         t, kind = EXOG[key]
+        if t == "vang_rieng" and not is_gold:
+            continue
         s = _clean(s)
         # giá trị đã biết trước ngày mục tiêu: chốt của ngày hôm trước trở về trước
         s = s.reindex(s.index.union(idx)).ffill()
         s = s.shift(1).reindex(idx)
+        lagged[key] = s
         if kind == "diff":
             add(f"{key} đổi 1 tháng", s - s.shift(21), t)
             add(f"{key} đổi 3 tháng", s - s.shift(63), t)
@@ -105,6 +114,20 @@ def features(target: pd.Series, exog: dict[str, pd.Series], target_key: str = ""
             ls = np.log(s)
             add(f"{key} 1 tháng", ls - ls.shift(21), t)
             add(f"{key} 3 tháng", ls - ls.shift(63), t)
+    if is_gold:
+        # yếu tố riêng của vàng: so với chính giá vàng của phiên trước để cùng mốc thời gian
+        g1 = lc.shift(1)
+        if "REAL10Y" in lagged:
+            ry = lagged["REAL10Y"]
+            add("Lãi suất thực so với TB 1 năm", ry - ry.rolling(252).mean(), "lai_suat")
+        for key, lab in (("SILVER", "Tỷ lệ vàng/bạc"), ("COPPER", "Tỷ lệ vàng/đồng")):
+            if key in lagged:
+                rt = g1 - np.log(lagged[key])
+                add(f"{lab} so với TB 1 năm", rt - rt.rolling(252).mean(), "vang_rieng")
+                add(f"{lab} đổi 3 tháng", rt - rt.shift(63), "vang_rieng")
+        if "GDX" in lagged:
+            md = np.log(lagged["GDX"]) - g1
+            add("Thợ mỏ GDX so với vàng 3 tháng", md - md.shift(63), "vang_rieng")
     df = pd.DataFrame(X, index=idx)
     return df, topic
 
@@ -206,8 +229,8 @@ def contributions(f: Fit, X: pd.DataFrame, asof: pd.Timestamp, topic: dict[str, 
     """Đóng góp của từng yếu tố và từng chủ đề vào dự báo h phiên (đơn vị: % lợi nhuận)."""
     z = _z(f, X, asof)
     b = f.coef[h]
-    rows = [{"name": c, "topic": topic[c], "z": round(float(z[i]), 2), "pct": round(float(b[i] * z[i]) * 100, 2)}
-            for i, c in enumerate(f.cols)]
+    rows = [{"name": c, "topic": topic[c], "z": round(float(z[i]), 2), "w": round(float(b[i]) * 100, 3),
+             "pct": round(float(b[i] * z[i]) * 100, 2)} for i, c in enumerate(f.cols)]
     by: dict[str, float] = {}
     for r in rows:
         by[r["topic"]] = by.get(r["topic"], 0.0) + r["pct"]
@@ -217,8 +240,8 @@ def contributions(f: Fit, X: pd.DataFrame, asof: pd.Timestamp, topic: dict[str, 
     topics.sort(key=lambda t: -abs(t["pct"]))
     return {
         "h": h, "base_pct": round(f.icpt[h] * 100, 2), "total_pct": round(float(z @ b + f.icpt[h]) * 100, 2),
-        "topics": topics, "factors": sorted(rows, key=lambda r: -abs(r["pct"]))[:12],
-        "alpha": f.alpha[h], "n_train": f.n[h],
+        "topics": topics, "factors": sorted(rows, key=lambda r: -abs(r["pct"])),
+        "alpha": f.alpha[h], "n_train": f.n[h], "half_life_days": HALF_LIFE_DAYS, "method": "mot_tang",
     }
 
 
@@ -247,3 +270,162 @@ class Provider:
     def explain(self, asof: pd.Timestamp) -> dict | None:
         f = self.fit_at(asof)
         return None if f is None else contributions(f, self.X, pd.Timestamp(asof), self.topic)
+
+
+# ---------- Bộ lọc hai tầng: mỗi chủ đề một mô hình, rồi gán trọng số theo độ đúng ngoài mẫu ----------
+REFIT_EVERY = 21   # học lại mô hình từng chủ đề mỗi khoảng 1 tháng khi dựng lịch sử dự báo ngoài mẫu
+MIN_OOS = 250      # cần ít nhất chừng này phiên dự báo ngoài mẫu đã biết kết quả mới tính trọng số
+BETA_MAX = 1.0     # hệ số co giãn chung, không phóng đại quá mức tín hiệu đã kiểm chứng
+RHO_NOISE = 1.0    # bội số của mức nhiễu 1/sqrt(n/h) trừ khỏi tương quan trước khi gán trọng số
+
+
+def _signal(f: Fit, X: pd.DataFrame, rows) -> dict[int, np.ndarray]:
+    x = X[f.cols].iloc[rows].to_numpy(dtype=float)
+    x = np.where(np.isfinite(x), x, f.mu)
+    z = np.clip((x - f.mu) / f.sd, -4, 4)
+    return {h: z @ f.coef[h] for h in HS}
+
+
+def _wcorr(a: np.ndarray, b: np.ndarray, w: np.ndarray) -> float:
+    w = w / w.sum()
+    am, bm = w @ a, w @ b
+    va, vb = w @ (a - am) ** 2, w @ (b - bm) ** 2
+    if va <= 0 or vb <= 0:
+        return 0.0
+    return float(w @ ((a - am) * (b - bm)) / np.sqrt(va * vb))
+
+
+class TopicProvider:
+    """Đường yếu tố hai tầng.
+
+    Tầng 1: với mỗi chủ đề t và kỳ hạn h, hồi quy ridge trên các yếu tố của riêng chủ đề đó cho tín hiệu
+        s_t(h) = sum_i b_i * z_i, với z_i là yếu tố đã chuẩn hoá và mẫu cũ nhẹ dần (nửa đời 2 năm).
+    Tầng 2: trọng số chủ đề lấy từ độ đúng ngoài mẫu: rho_t(h) là tương quan (mẫu gần nặng hơn) giữa tín hiệu
+        mà chủ đề đưa ra trước đó và lợi nhuận thực tế h phiên sau. Chủ đề đoán ngược bị loại:
+        w_t(h) = beta(h) * max(0, rho_t) / sum_k max(0, rho_k),
+        với beta(h) là độ dốc hồi quy lợi nhuận thực tế theo tín hiệu gộp, giới hạn trong [0, 2].
+    Dự báo: y(h) = nền(h) + sum_t w_t(h) * s_t(h); nền là lợi nhuận bình quân (mẫu gần nặng hơn).
+    """
+
+    def __init__(self, target: pd.Series, exog: dict[str, pd.Series], target_key: str = ""):
+        self.target = _clean(target)
+        self.X, self.topic = features(self.target, exog, target_key)
+        self.Y = labels(self.target)
+        self.tcols = {t: [c for c in self.X.columns if self.topic[c] == t] for t in TOPICS}
+        self.tcols = {t: c for t, c in self.tcols.items() if c}
+        self._S: dict[str, np.ndarray] | None = None
+        self._fits: dict[str, dict[str, Fit | None]] = {}
+
+    def _oos(self) -> dict[str, np.ndarray]:
+        if self._S is None:
+            n = len(self.X)
+            S = {t: np.full((n, len(HS)), np.nan) for t in self.tcols}
+            for p in range(MIN_TRAIN + max(HS), n, REFIT_EVERY):
+                d = self.X.index[p]
+                rows = np.arange(p, min(p + REFIT_EVERY, n))
+                for t, cols in self.tcols.items():
+                    f = fit(self.X[cols], self.Y, d)
+                    if f is None:
+                        continue
+                    sg = _signal(f, self.X, rows)
+                    for j, h in enumerate(HS):
+                        S[t][rows, j] = sg[h]
+            self._S = S
+        return self._S
+
+    def fits_at(self, asof: pd.Timestamp) -> dict[str, Fit | None]:
+        k = pd.Timestamp(asof).strftime("%Y-%m-%d")
+        if k not in self._fits:
+            self._fits[k] = {t: fit(self.X[c], self.Y, pd.Timestamp(asof)) for t, c in self.tcols.items()}
+        return self._fits[k]
+
+    def weights(self, asof: pd.Timestamp, h: int) -> dict:
+        S = self._oos()
+        j = HS.index(h)
+        pos = int(self.X.index.searchsorted(asof, side="right")) - 1
+        last = pos - h
+        y = self.Y[h].to_numpy()[: last + 1]
+        age = (self.X.index[pos] - self.X.index[: last + 1]).days.to_numpy()
+        w = 0.5 ** (age / HALF_LIFE_DAYS)
+        rho, a, noise = {}, {}, {}
+        for t in self.tcols:
+            sg = S[t][: last + 1, j]
+            m = np.isfinite(sg) & np.isfinite(y)
+            if m.sum() < MIN_OOS:
+                continue
+            rho[t] = _wcorr(sg[m], y[m], w[m])
+            # các mẫu chồng lên nhau h phiên nên số lần đoán thật sự độc lập chỉ khoảng n/h;
+            # tương quan dưới mức nhiễu 1/sqrt(n/h) coi như may rủi và không được trọng số
+            noise[t] = RHO_NOISE / np.sqrt(max(1.0, m.sum() / h))
+            a[t] = max(0.0, rho[t] - noise[t])
+        tot = sum(a.values())
+        beta = 0.0
+        if tot > 0:
+            comb = sum(np.nan_to_num(S[t][: last + 1, j]) * a[t] for t in a) / tot
+            m = np.isfinite(y) & np.any([np.isfinite(S[t][: last + 1, j]) for t in a], axis=0)
+            if m.sum() >= MIN_OOS:
+                ww = w[m] / w[m].sum()
+                cc, yy = comb[m] - ww @ comb[m], y[m] - ww @ y[m]
+                den = float(ww @ cc ** 2)
+                beta = float(np.clip(ww @ (cc * yy) / den, 0.0, BETA_MAX)) if den > 0 else 0.0
+        m = np.isfinite(y)
+        base = float(np.average(y[m], weights=w[m])) if m.any() else 0.0
+        ystd = float(np.std(y[m])) if m.any() else 0.0
+        wt = {t: (beta * a[t] / tot if tot > 0 else 0.0) for t in rho}
+        return {"rho": rho, "noise": noise, "w": wt, "beta": beta, "base": base, "ystd": ystd}
+
+    def _path(self, asof: pd.Timestamp) -> tuple[list[float], dict] | None:
+        fits = self.fits_at(asof)
+        pos = int(self.X.index.searchsorted(asof, side="right")) - 1
+        if pos < 0:
+            return None
+        pts, info = [(0, 0.0)], {}
+        for h in HS:
+            W = self.weights(asof, h)
+            sig = {t: float(_signal(f, self.X, [pos])[h][0]) for t, f in fits.items() if f is not None}
+            yh = W["base"] + sum(W["w"].get(t, 0.0) * v for t, v in sig.items())
+            lim = 2.0 * W["ystd"] if W["ystd"] > 0 else 1.0
+            pts.append((h, float(np.clip(yh, -lim, lim))))
+            info[h] = (W, sig)
+        hs, ys = zip(*pts)
+        return [float(v) for v in np.interp(np.arange(1, max(HS) + 1), hs, ys)], info
+
+    def __call__(self, asof: pd.Timestamp, last: float, H: int) -> list[float] | None:
+        r = self._path(pd.Timestamp(asof))
+        if r is None:
+            return None
+        p = list(np.interp(np.arange(1, H + 1), np.arange(1, len(r[0]) + 1), r[0]))
+        return [round(last * float(np.exp(v)), 4) for v in p]
+
+    def explain(self, asof: pd.Timestamp, h: int = 84) -> dict | None:
+        asof = pd.Timestamp(asof)
+        r = self._path(asof)
+        if r is None:
+            return None
+        W, sig = r[1][h]
+        fits = self.fits_at(asof)
+        pos = int(self.X.index.searchsorted(asof, side="right")) - 1
+        topics, factors = [], []
+        for t in self.tcols:
+            f = fits.get(t)
+            if f is None or t not in sig:
+                continue
+            x = self.X[f.cols].iloc[pos].to_numpy(dtype=float)
+            x = np.where(np.isfinite(x), x, f.mu)
+            z = np.clip((x - f.mu) / f.sd, -4, 4)
+            wt = W["w"].get(t, 0.0)
+            rows = [{"name": c, "topic": t, "z": round(float(z[i]), 2), "pct": round(float(wt * f.coef[h][i] * z[i]) * 100, 2),
+                     "raw_pct": round(float(f.coef[h][i] * z[i]) * 100, 2)} for i, c in enumerate(f.cols)]
+            factors += rows
+            topics.append({
+                "key": t, "name": TOPICS[t], "pct": round(wt * sig[t] * 100, 2), "signal_pct": round(sig[t] * 100, 2),
+                "rho": None if t not in W["rho"] else round(W["rho"][t], 3),
+                "noise": None if t not in W["noise"] else round(W["noise"][t], 3), "weight": round(wt, 3),
+                "top": [r_["name"] for r_ in sorted(rows, key=lambda r_: -abs(r_["raw_pct"]))[:3]],
+            })
+        topics.sort(key=lambda t: (-t["weight"], -abs(t["signal_pct"])))
+        total = W["base"] + sum(W["w"].get(t, 0.0) * v for t, v in sig.items())
+        n = max((f.n[h] for f in fits.values() if f is not None), default=0)
+        return {"h": h, "method": "hai_tang", "base_pct": round(W["base"] * 100, 2), "total_pct": round(total * 100, 2),
+                "beta": round(W["beta"], 3), "topics": topics,
+                "factors": sorted(factors, key=lambda r_: -abs(r_["pct"]))[:12], "n_train": n}

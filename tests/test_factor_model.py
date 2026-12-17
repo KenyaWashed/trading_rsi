@@ -61,3 +61,23 @@ def test_topic_daily_log(tmp_path):
     N.append_topic_daily(path, row)
     N.append_topic_daily(path, row)
     assert len(path.read_text().strip().splitlines()) == 2
+
+
+def test_topic_provider_no_lookahead_and_weights():
+    t, ex = _data(1900)
+    asof = t.index[1700]
+    a = FM.TopicProvider(t, ex, "T")
+    pa = a(asof, float(t.loc[asof]), 84)
+    t2 = t.copy()
+    t2.iloc[1701:] *= 1.5
+    b = FM.TopicProvider(t2, ex, "T")
+    assert pa is not None and np.allclose(pa, b(asof, float(t.loc[asof]), 84))
+    w = a.weights(asof, 84)
+    assert all(v >= 0 for v in w["w"].values()) and sum(w["w"].values()) <= FM.BETA_MAX + 1e-9
+
+
+def test_factor_weights_published():
+    t, ex = _data()
+    e = FM.Provider(t, ex, "T").explain(t.index[-1])
+    assert all({"w", "z", "pct"} <= set(r) for r in e["factors"])
+    assert abs(sum(r["pct"] for r in e["factors"]) + e["base_pct"] - e["total_pct"]) < 0.5
