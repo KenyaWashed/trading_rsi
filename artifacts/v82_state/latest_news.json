@@ -1,5 +1,5 @@
 {
-  "fetched_at_utc": "2026-12-17T02:46:51.782333+00:00",
+  "fetched_at_utc": "2026-12-17T02:54:06.709398+00:00",
   "headlines_count": 30,
   "global_msci_spy_sentiment": -0.0736,
   "vietnam_macro_sentiment": 0.0,
@@ -171,21 +171,21 @@
     {
       "source": "Google_MSCI_SPY_News",
       "scope": "GLOBAL",
-      "title": "The S&P 500 Outlook 2027: Recessionary Bear Market With The AI Bubble Burst (SPY) - Seeking Alpha",
-      "published": "Mon, 14 Dec 2026 13:30:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNWVhVdkFseHk5UDV5RkVfREpXd3V1WDkydnBOU3RkYXkwbmJnSlpVTnBzMC1SWnplYXhlb2Ita3B3ZGFvZWktVlhfQXdYSzRtYXVUVGloZGRFVHZYVmE3b0FtRUloSVE4cnYtTWhRVC12VFZkY1VBRGFsT2NpV0ZCLWR6UzBQS2FkMklOaVp1MmpDRms5UVpJWFJGX3lMdWtuQ0tNY2M4WGc?oc=5",
-      "sentiment_score": -0.8524,
-      "safe_haven_bias": 0.25,
+      "title": "E-mini S&P 500 Futures - CME Group",
+      "published": "Sat, 12 Dec 2026 18:35:53 GMT",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE4xWEJSUmxNNlg4ZmpIdzM0eUZFVzNWbDJHOU5RQkU4cnR0VkI4TkFZaWZUMGU4a3hDNXJnZ2pMTUpSWHB2RHJSLTNyR25sVzJnLUJVX1V6cTF3aFQzWmJvX3lXcXljZWNvV3NLdA?oc=5",
+      "sentiment_score": 0.0,
+      "safe_haven_bias": 0.0,
       "rumor_discounted": false
     },
     {
       "source": "Google_MSCI_SPY_News",
       "scope": "GLOBAL",
-      "title": "Stock Market: Will S&P 500 Open Up or Down Today? - State Street SPDR S&P 500 ETF Trust (ARCA:SPY) - Benzinga",
-      "published": "Thu, 10 Dec 2026 06:17:45 GMT",
-      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNMHg3SzJ4S1pKY1dkYURKaUxZR1d2MXM0NFVBdjdxN2F3MjB2ZGVfY1JZXzdYckJfRThvVFR5Q3ZEM1RrdXZ6elZwM2NPLUJGb0FEbkZ0R2ZqWXpQTkJ6QXBrU2duT1ZYSW1CdXZvMDFpVVppV2hEZWh3UzU0bmNlTWpTTy1pS1NEMDVIU19KS2VEZ1FsdVhGWjUtTWJLbURhN1FfN0Q2M21Ldw?oc=5",
-      "sentiment_score": 0.0,
-      "safe_haven_bias": 0.0,
+      "title": "The S&P 500 Outlook 2027: Recessionary Bear Market With The AI Bubble Burst (SPY) - Seeking Alpha",
+      "published": "Mon, 14 Dec 2026 13:30:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNWVhVdkFseHk5UDV5RkVfREpXd3V1WDkydnBOU3RkYXkwbmJnSlpVTnBzMC1SWnplYXhlb2Ita3B3ZGFvZWktVlhfQXdYSzRtYXVUVGloZGRFVHZYVmE3b0FtRUloSVE4cnYtTWhRVC12VFZkY1VBRGFsT2NpV0ZCLWR6UzBQS2FkMklOaVp1MmpDRms5UVpJWFJGX3lMdWtuQ0tNY2M4WGc?oc=5",
+      "sentiment_score": -0.8524,
+      "safe_haven_bias": 0.25,
       "rumor_discounted": false
     }
   ]
