@@ -1,0 +1,43 @@
+name: Kiểm chứng độ đúng hướng (vàng)
+
+on:
+  workflow_dispatch:
+    inputs:
+      chronos:
+        description: "Mô hình Chronos trên Hugging Face (để trống thì bỏ qua)"
+        default: "amazon/chronos-bolt-small"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: "research-direction"
+  cancel-in-progress: true
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - name: Cài thư viện (torch bản CPU)
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install chronos-forecasting
+      - name: Walk-forward ngày và giờ
+        run: |
+          python scripts/research_direction.py --chronos "${{ github.event.inputs.chronos }}" | tee research.log
+          tail -n 8 research.log >> "$GITHUB_STEP_SUMMARY"
+      - name: Lưu kết quả
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web/data/direction_research.json
+          git diff --cached --quiet || git commit -m "chore(research): kết quả kiểm chứng độ đúng hướng [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push && break; sleep 5; done
