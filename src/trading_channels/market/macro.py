@@ -1,9 +1,10 @@
 """Tải dữ liệu vĩ mô và giá vàng ngày cho web (chạy trong GitHub Actions, không cần khoá API).
 
 Nguồn:
-- Yahoo Finance chart API: DXY, lợi suất 10 năm, dầu WTI, vàng tương lai, đồng, USD/VND, EUR/USD, VIX, S&P 500, EEM, Bitcoin, bạc tương lai, quỹ thợ mỏ vàng GDX.
+- Yahoo Finance chart API: DXY, lợi suất 10 năm, dầu WTI, vàng tương lai, đồng, USD/VND, EUR/USD, VIX, S&P 500, EEM, Bitcoin, bạc tương lai, quỹ thợ mỏ vàng GDX, biến động kỳ vọng của vàng (GVZ) và trái phiếu (MOVE).
 - FRED (Fed St. Louis) file CSV công khai: lợi suất thực 10 năm, lạm phát kỳ vọng 10 năm, lãi suất Fed.
 - Hugging Face bunqi/OANDA_XAUUSD_Gold: nến ngày XAUUSD của OANDA.
+- CFTC Commitments of Traders: vị thế ròng của quỹ đầu cơ trên vàng COMEX, mỗi tuần.
 - VN-Index chính thức (HOSE): thư viện vnstock (nguồn VCI, rồi TCBS), dự phòng Yahoo Finance.
   Không có nguồn nào thì bỏ trống, web ghi rõ là chưa có; không thay bằng chỉ số tự dựng.
 
@@ -37,6 +38,8 @@ YAHOO = {
     "BTC": "BTC-USD",
     "SILVER": "SI=F",
     "GDX": "GDX",
+    "GVZ": "^GVZ",     # chỉ số biến động kỳ vọng của vàng (CBOE), như VIX cho vàng
+    "MOVE": "^MOVE",   # biến động kỳ vọng của trái phiếu Mỹ
 }
 FRED = {
     "REAL10Y": "DFII10",
@@ -72,6 +75,31 @@ def fetch_fred(series: str, client: httpx.Client) -> pd.DataFrame:
     df["date"] = pd.to_datetime(df["date"])
     df["close"] = pd.to_numeric(df["close"], errors="coerce")
     return df.dropna().set_index("date")
+
+
+COT_URL = "https://publicreporting.cftc.gov/resource/72hh-3qpy.json"
+COT_GOLD = "088691"  # mã hợp đồng vàng COMEX trong báo cáo Commitments of Traders
+
+
+def fetch_cot_gold(client: httpx.Client) -> pd.DataFrame:
+    """Vị thế ròng của quỹ đầu cơ (managed money) trên vàng COMEX, % tổng hợp đồng mở.
+
+    Số liệu chốt thứ Ba, CFTC công bố chiều thứ Sáu, nên ngày ghi là thứ Sáu đó (không nhìn trước)."""
+    r = client.get(COT_URL, params={
+        "$where": f"cftc_contract_market_code='{COT_GOLD}'", "$order": "report_date_as_yyyy_mm_dd",
+        "$limit": 5000,
+        "$select": "report_date_as_yyyy_mm_dd,open_interest_all,m_money_positions_long_all,m_money_positions_short_all"})
+    r.raise_for_status()
+    d = pd.DataFrame(r.json())
+    if d.empty:
+        raise ValueError("CFTC không trả dữ liệu")
+    for c in ("open_interest_all", "m_money_positions_long_all", "m_money_positions_short_all"):
+        d[c] = pd.to_numeric(d[c], errors="coerce")
+    net = (d["m_money_positions_long_all"] - d["m_money_positions_short_all"]) / d["open_interest_all"] * 100
+    idx = pd.to_datetime(d["report_date_as_yyyy_mm_dd"]).dt.normalize() + pd.Timedelta(days=3)
+    df = pd.DataFrame({"open": net.values, "high": net.values, "low": net.values, "close": net.values},
+                      index=pd.DatetimeIndex(idx, name="date")).dropna()
+    return df[~df.index.duplicated(keep="last")].sort_index()
 
 
 def fetch_xau_daily(client: httpx.Client) -> pd.DataFrame:
@@ -186,6 +214,7 @@ def main() -> None:
         jobs = [(k, lambda t=t: fetch_yahoo(t, client)) for k, t in YAHOO.items()]
         jobs += [(k, lambda s=s: fetch_fred(s, client)) for k, s in FRED.items()]
         jobs += [("XAUUSD_D", lambda: fetch_xau_daily(client))]
+        jobs += [("COT_GOLD", lambda: fetch_cot_gold(client))]
         jobs += [("VNINDEX", lambda: fetch_vnindex(client))]
         for key, fn in jobs:
             try:
