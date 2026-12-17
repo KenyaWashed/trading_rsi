@@ -26,6 +26,7 @@ from trading_channels.vn_stocks.strategies import RULES, add_indicators, panel, 
 from trading_channels.xauusd.indicators import rsi  # noqa: E402
 from trading_channels.market.export import global_data, load_macro, macro_forecast, vn_board, xau_daily  # noqa: E402
 from trading_channels.market.news import build as news_build, from_repo_headlines  # noqa: E402
+from trading_channels.market import ext_signals  # noqa: E402
 
 WORLD = ["SPY", "QQQ", "URTH", "ACWI", "EEM", "VIX", "GLD", "SLV", "BTC", "ETH", "SOL", "NVDA", "MSFT", "AAPL", "GOOGL"]
 
@@ -160,6 +161,13 @@ def main() -> None:
                             "sentiment": h.get("sentiment_score")} for h in news.get("top_headlines", [])[:12]]},
     }
     (out_dir / "market.json").write_text(json.dumps(market, ensure_ascii=False, indent=1), encoding="utf-8")
+
+    # ---- tín hiệu học từ hikyuu và AI-Trader ----
+    try:
+        ext = {"generated_at_utc": now, **ext_signals.build(candles, macro, data)}
+        (out_dir / "ext_signals.json").write_text(json.dumps(ext, ensure_ascii=False, indent=1), encoding="utf-8")
+    except Exception as e:  # không để một trang phụ làm hỏng cả lần xuất dữ liệu
+        print("ext_signals failed:", repr(e))
     print("wrote web/data/vn_stocks.json, web/data/market.json")
 
     # Dữ liệu chi tiết cho các tab thị trường, XAUUSD theo ngày và tin tức.

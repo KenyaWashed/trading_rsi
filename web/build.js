@@ -96,6 +96,7 @@ const NAV = [
 const SUB = {
   news: [["/tin-tuc", "Tin tức"], ["/chi-bao-x", "Chỉ báo nổi trên X"]],
   market: [["/", "Tổng quan"], ["/co-phieu-vn", "Cổ phiếu VN"], ["/the-gioi", "Thế giới"], ["/hang-hoa", "Hàng hoá và tiền số"], ["/vi-mo", "Vĩ mô và tỷ giá"], ["/du-bao-vi-mo", "Dự báo vĩ mô 4 tháng"]],
+  research: [["/nghien-cuu", "Ý tưởng kỹ thuật"], ["/tin-hieu-mo-hinh", "Tín hiệu hikyuu, AI-Trader"]],
   xau: [["/xauusd", "Tổng quan"], ["/xauusd-yeu-to", "Yếu tố ảnh hưởng"], ["/xauusd-du-bao", "Dự báo"], ["/xauusd-backtest", "Backtest"], ["/xauusd-bao-cao", "Báo cáo tuần, tháng"], ["/xauusd-bot", "So sánh bot"], ["/xauusd-mt5", "MT5 chạy thật"]],
 };
 
@@ -322,6 +323,7 @@ const xd = readJson(path.join(ROOT, "data/xauusd_daily.json"));
 const mf = readJson(path.join(ROOT, "data/macro_forecast.json"));
 const xi = readJson(path.join(ROOT, "data/x_indicators.json"));
 const news = readJson(path.join(ROOT, "data/news.json"));
+const ext = readJson(path.join(ROOT, "data/ext_signals.json"));
 const xau = readJson(path.join(ROOT, "data/xauusd_backtest.json"));
 const bots = readJson(path.join(REPO, "channels/xauusd/reference/bots.json"));
 const seller = (xau && xau.seller_reference) || readJson(path.join(REPO, "channels/xauusd/reference/seller_backtest_2026.json"));
@@ -752,6 +754,7 @@ ${srcNote()}
   ${rb.vol_now_pct != null ? `<p class="meta">Dải co giãn theo biến động: biến động mỗi phiên hiện là ${nf(rb.vol_now_pct, 2)}% so với ${nf(rb.vol_3y_pct, 2)}% bình quân 3 năm${rb.events_in_window ? `, và có ${rb.events_in_window} ngày công bố lớn của Mỹ trong ${f.horizon} phiên tới nên dải rộng thêm ${nf((rb.event_mult - 1) * 100, 1)}%` : ""}. Kiểm chứng 2020–2026: dải 80% kiểu cũ (phân bố 3 năm cố định) chỉ chứa 71% số lần, dải co giãn chứa 77%.</p>` : ""}
 </div>
 ${eventCard(rb)}
+${extSummary("xau")}
 
 <h2>Xác suất tăng theo thời gian</h2>
 <div class="card">${lineChart([{ name: "Khả năng tăng", points: f.history.map((p) => [p[0], p[1] * 100]), cls: "c2" }], { fmt: (v) => nf(v, 0) + "%" })}</div>
@@ -949,6 +952,7 @@ ${lineChart([{ name: "RSI14 quá bán", points: navPts("rsi14_oversold") }, { na
   <h3>Bộ lọc xu hướng</h3><p>Cả hai luật chỉ mua khi giá trên SMA200, vì dữ liệu cho thấy RSI thấp khi giá dưới SMA200 gần như không có lợi thế (xem bảng luật ở mục Thị trường, Cổ phiếu VN).</p></div>
 </div>
 
+${extSummary("vn")}
 <h2>Cổ phiếu nên theo dõi</h2>
 <p>Đây là danh sách lọc theo tiêu chí, xếp theo số tiêu chí đạt, không phải lệnh mua. Tiêu chí: mua được ít nhất 2 cổ với 100.000 đồng, giá trên SMA200, RSI2 dưới 10, thanh khoản 20 phiên trên 50 tỷ. Dữ liệu ngày ${esc(scrDate)}.</p>
 <div class="card scroll"><table class="tbl"><thead><tr><th>Mã</th><th class="n">Giá</th><th class="n">Phiên</th><th class="n">Mua được</th><th class="n">RSI14</th><th class="n">RSI2</th><th>Tiêu chí</th><th>Vùng</th></tr></thead><tbody>${screen}</tbody></table></div>
@@ -999,6 +1003,94 @@ function pageResearch() {
   <li>Thử Kronos làm bộ lọc hướng với cùng bộ quản lý lệnh.</li>
 </ol>`;
   return layout({ href: "/nghien-cuu", section: "research", title: "Nghiên cứu", desc: "Ý tưởng kỹ thuật và cách kiểm chứng", body });
+}
+
+
+// ---------- tín hiệu học từ hikyuu và AI-Trader ----------
+const HIKYUU = "https://github.com/fasiondog/hikyuu";
+const AITRADER = "https://github.com/HKUDS/AI-Trader";
+const voteTxt = (v) => (v > 0 ? '<span class="up">ưa rủi ro</span>' : v < 0 ? '<span class="down">phòng thủ</span>' : '<span class="flat">trung tính</span>');
+function extTests(rows, withTrades = true) {
+  return `<div class="tbl"><table><thead><tr><th>Cách giao dịch</th><th class="n">Tổng</th><th class="n">Mỗi năm</th><th class="n">Sụt sâu nhất</th>${withTrades ? '<th class="n">Số lần vào</th><th class="n">Thời gian có hàng</th>' : ""}</tr></thead><tbody>${rows.map((r) => `<tr><td>${esc(r.name)}</td><td class="n">${cpct(r.total_pct, 1)}</td><td class="n">${pct(r.cagr_pct, 1)}</td><td class="n">${pct(r.max_dd_pct, 1, false)}</td>${withTrades ? `<td class="n">${nf(r.trades)}</td><td class="n">${nf(r.time_in_pct)}%</td>` : ""}</tr>`).join("")}</tbody></table></div>`;
+}
+function extFwd(rows, title) {
+  return `<h3>${esc(title)}</h3><div class="tbl"><table><thead><tr><th>Nhãn</th><th class="n">Số ngày</th><th class="n">Giá 20 phiên sau, TB</th><th class="n">Tỉ lệ tăng</th></tr></thead><tbody>${rows.map((r) => `<tr><td>${esc(r.label)}</td><td class="n">${nf(r.n)}</td><td class="n">${cpct(r.avg, 2)}</td><td class="n">${nf(r.win, 1)}%</td></tr>`).join("")}</tbody></table></div>`;
+}
+function extNavChart(nav) {
+  const cls = ["c1", "c2", "c3", "c4"];
+  return lineChart(Object.entries(nav).map(([k, pts], i) => ({ name: k, points: pts.map((p) => [p[0], p[1] * 100]), cls: cls[i] })), { fmt: (v) => nf(v, 0) });
+}
+function extTodaySeries(s) {
+  return `<div class="card"><h3>${esc(s.name)} · ${esc(s.date)}</h3>
+<p>Điểm xu hướng kiểu AI-Trader: <b>${nf(s.trend.score, 1)}</b>, nhãn <b>${esc(s.trend.label)}</b>. Giá ${nf(s.close, 2)}, MA20 ${nf(s.trend.ma20, 2)}, MA60 ${nf(s.trend.ma60, 2)}, 5 phiên ${pct(s.trend.r5, 1)}, 20 phiên ${pct(s.trend.r20, 1)}, đáy 20 phiên ${nf(s.trend.support, 2)}, đỉnh 20 phiên ${nf(s.trend.resistance, 2)}.</p>
+<p>Đường EMA5 kiểu hikyuu đang ${s.flex.ema_up ? "<b>trên</b>" : "<b>dưới</b>"} đường EMA10 của nó; lệnh mẫu SG_Flex có dừng ${s.flex.in_market ? "<b>đang giữ</b>" : "<b>đang đứng ngoài</b>"}. Mức dừng vùng an toàn hôm nay ${nf(s.flex.stop, 2)}.</p>
+<p class="meta">${esc(s.date_note)}</p></div>`;
+}
+function extIcirToday(ic) {
+  return `<div class="card"><h3>Xếp hạng cổ phiếu kiểu ICIR của hikyuu · ${esc(ic.date)}</h3>
+<p>Điểm cao nhất: ${ic.top.map((t) => `<b>${esc(t.symbol)}</b> ${nf(t.score, 2)}`).join(" · ")}. Thấp nhất: ${ic.bottom.map((t) => `${esc(t.symbol)} ${nf(t.score, 2)}`).join(" · ")}.</p>
+<p class="meta">Rổ ${ic.universe.length} mã của trang Chứng khoán VN. Đây là thứ hạng để học cách chấm điểm, không phải khuyến nghị mua.</p></div>`;
+}
+function extSummary(kind) {
+  if (!ext) return "";
+  const s = (ext.series || []).find((x) => (kind === "xau" ? x.name.startsWith("Vàng") : x.name === "VN-Index"));
+  const reg = ext.regime;
+  const parts = [];
+  if (reg) parts.push(`Chế độ vĩ mô kiểu AI-Trader (${esc(reg.date)}): <b>${esc(reg.verdict)}</b>.`);
+  if (s) parts.push(`${esc(s.name)}: điểm xu hướng ${nf(s.trend.score, 1)} (${esc(s.trend.label)}), EMA5 ${s.flex.ema_up ? "trên" : "dưới"} EMA10 của nó, dừng vùng an toàn ${nf(s.flex.stop, 2)}.`);
+  if (kind === "vn" && ext.icir) parts.push(`Xếp hạng ICIR cao nhất: ${ext.icir.top.slice(0, 3).map((t) => esc(t.symbol)).join(", ")}.`);
+  return `<div class="card"><h3>Tín hiệu học từ hikyuu và AI-Trader</h3><p>${parts.join(" ")}</p><p class="meta">Kiểm chứng từ 2021, cách tính và kết quả: <a href="${link("/tin-hieu-mo-hinh")}">Tín hiệu hikyuu, AI-Trader</a>.</p></div>`;
+}
+function pageExt() {
+  if (!ext) return layout({ href: "/tin-hieu-mo-hinh", section: "research", title: "Tín hiệu hikyuu, AI-Trader", desc: "", body: `<h1>Tín hiệu học từ hikyuu và AI-Trader</h1><p class="note">Chưa có web/data/ext_signals.json. ${EXPORT}</p>` });
+  const reg = ext.regime, ic = ext.icir;
+  const body = `
+<h1>Tín hiệu học từ hikyuu và AI-Trader</h1>
+<p class="lede">Hai dự án mã nguồn mở về giao dịch định lượng. Web lấy ý tưởng tín hiệu của từng dự án, viết lại trên dữ liệu của mình, rồi kiểm chứng từ 2021 chỉ bằng dữ liệu có trước mỗi ngày. Tín hiệu nào không hơn cách đơn giản thì ghi rõ là không hơn.</p>
+<p class="meta">Cập nhật ${esc((ext.generated_at_utc || "").slice(0, 16).replace("T", " "))} UTC</p>
+
+<h2>Hôm nay</h2>
+<div class="grid g2">
+<div class="card"><h3>Chế độ vĩ mô kiểu AI-Trader · ${esc(reg.date)}: ${esc(reg.verdict)}</h3>
+<div class="tbl"><table><thead><tr><th>Phiếu</th><th class="n">Giá trị</th><th>Bỏ phiếu</th></tr></thead><tbody>${reg.votes.map((v) => `<tr><td>${esc(v.name)}</td><td class="n">${pct(v.value, 2)}</td><td>${voteTxt(v.vote)}</td></tr>`).join("")}</tbody></table></div>
+<p class="meta">Mỗi phiếu là ưa rủi ro, trung tính hoặc phòng thủ theo ngưỡng của AI-Trader: BTC 7 ngày ±4%, QQQ 20 phiên ±3%, QQQ hơn nhóm phòng thủ ±2 điểm, vàng hoặc đô la tăng từ 3% là phòng thủ. Bên nào hơn bên kia từ 2 phiếu thì thắng, còn lại là trung tính. Thiếu dữ liệu XLP và UUP nên web dùng XLV (y tế) và chỉ số DXY.</p></div>
+${ic ? extIcirToday(ic) : ""}
+</div>
+<div class="grid g2">${ext.series.map(extTodaySeries).join("")}</div>
+
+<h2>Kiểm chứng từ 2021</h2>
+<p>Mỗi tín hiệu tính ở giá đóng cửa và chỉ dùng từ phiên sau, có trừ phí. Ngưỡng lấy nguyên từ hai dự án, không chỉnh cho đẹp trên dữ liệu này, nên kết quả là kết quả ngoài mẫu.</p>
+${ext.series.map((s) => `<h3>${esc(s.name)}</h3>
+<div class="card">${extTests(s.tests)}<p class="meta">Phí giả định: mua ${nf(s.costs.buy_pct, 2)}%, bán ${nf(s.costs.sell_pct, 2)}% mỗi lần.</p>
+${extNavChart(s.nav)}
+<div class="grid g2"><div>${extFwd(s.by_regime, "Sau mỗi phiếu vĩ mô")}</div><div>${extFwd(s.by_trend_label, "Sau mỗi nhãn điểm xu hướng")}</div></div></div>`).join("")}
+${ic ? `<h3>Xếp hạng cổ phiếu VN theo ICIR</h3>
+<div class="card"><p>Cách hikyuu (MF_ICIRWeight): mỗi ngày đo tương quan hạng (IC) giữa từng yếu tố và lợi nhuận ${ic.horizon} phiên sau trên cả rổ. IC chỉ biết sau ${ic.horizon} phiên nên web dùng IC đã biết. Trọng số yếu tố = IC trung bình ${ic.ir_window} phiên ÷ độ lệch chuẩn của IC. Điểm mã = tổng độ lệch z của các yếu tố nhân trọng số. Đầu mỗi tháng mua đều các mã điểm cao nhất, phí mua 0,15%, bán 0,25%.</p>
+${extTests(ic.tests, false)}
+${extNavChart(ic.nav)}
+<div class="tbl"><table><thead><tr><th>Yếu tố</th><th class="n">Trọng số ICIR hôm nay</th><th class="n">IC trung bình từ 2020</th></tr></thead><tbody>${ic.weights.map((w) => `<tr><td>${esc(w.factor)}</td><td class="n">${w.icir == null ? "–" : nf(w.icir, 2)}</td><td class="n">${nf(w.mean_ic, 3)}</td></tr>`).join("")}</tbody></table></div></div>` : ""}
+
+<h2>Đọc kết quả (kiểm chứng 17/12/2026)</h2>
+<ul class="tight">
+  <li><b>Phiếu vĩ mô của AI-Trader có ích cho VN-Index như bộ lọc rủi ro:</b> đứng ngoài khi phiếu là Phòng thủ cho lợi nhuận gần bằng mua và giữ nhưng mức sụt sâu nhất chỉ còn khoảng một nửa, chủ yếu nhờ né năm 2022. Sau ngày Phòng thủ, VN-Index 20 phiên sau giảm trung bình, còn mọi ngày thì tăng.</li>
+  <li><b>Với vàng thì ngược lại:</b> ngày Ưa rủi ro mới là lúc vàng yếu, nên luật đứng ngoài khi Phòng thủ làm vàng kém hơn hẳn mua và giữ. Web không dùng phiếu này để giao dịch vàng.</li>
+  <li><b>Điểm xu hướng của AI-Trader không hợp VN-Index:</b> nhãn Bán thường được theo sau bởi nhịp hồi, vì VN-Index hay đảo chiều sau nhịp giảm. Với vàng, điểm này giảm mức sụt nhưng cũng giảm lời so với giữ.</li>
+  <li><b>SG_Flex của hikyuu giảm mạnh mức sụt</b> ở cả hai chuỗi nhưng lời ít hơn mua và giữ. Thêm dừng vùng an toàn thì sụt còn nhỏ hơn nữa, đổi lại thời gian có hàng chỉ khoảng một phần tư.</li>
+  <li><b>Xếp hạng ICIR:</b> giữ 3 mã điểm cao nhất lời hơn chia đều cả rổ và hơn chỉ dùng động lượng, nhưng có lúc sụt hơn một nửa, và giữ 5 mã thì không còn hơn. Chưa đủ chắc để dùng thay luật RSI của trang Chứng khoán VN.</li>
+  <li>Chưa đưa các tín hiệu này vào đường dự báo 4 tháng. Phiếu vĩ mô là ứng viên đầu tiên để thử làm một yếu tố.</li>
+</ul>
+
+<h2>Hai dự án làm gì</h2>
+<div class="grid g2">
+<div class="card"><h3><a href="${HIKYUU}" rel="noopener">fasiondog/hikyuu</a></h3>
+<p>Khung nghiên cứu định lượng viết bằng C++ có giao diện Python, giấy phép Apache-2.0, làm cho chứng khoán Trung Quốc. Một hệ thống giao dịch được tách thành các phần thay được độc lập: môi trường thị trường (EV), điều kiện (CN), tín hiệu (SG), quản lý vốn (MM), dừng lỗ (ST), chốt lời (PG), trượt giá (SP). Danh mục cũng là một chiến lược: chọn mã (SE), chia vốn (AF), chấm điểm nhiều yếu tố (MF). Điểm mạnh là tính đúng phí, khớp lệnh, chia tách cổ tức theo luật thật, và chạy rất nhanh.</p>
+<p>Web lấy: tín hiệu SG_Flex, dừng ST_Saftyloss, chấm điểm MF_ICIRWeight. Không cài cả khung vào web vì gói nặng khoảng 80 MB và dữ liệu, luật mặc định là của sàn Trung Quốc; luật sàn Việt Nam (T+2, biên độ 7%, lô lẻ, thuế bán) đã có trong engine của repo này.</p></div>
+<div class="card"><h3><a href="${AITRADER}" rel="noopener">HKUDS/AI-Trader</a></h3>
+<p>Nền tảng để các tác tử AI đăng tín hiệu, bàn luận, sao chép lệnh của nhau, chủ yếu giao dịch giấy (tiền ảo 100.000 USD) trên cổ phiếu Mỹ, tiền số và Polymarket. Máy chủ FastAPI có thêm bảng tin thị trường: phiếu chế độ vĩ mô và điểm xu hướng từng mã, tính bằng luật đơn giản trên dữ liệu Alpha Vantage, phần tóm tắt chữ thì gọi mô hình ngôn ngữ qua OpenRouter.</p>
+<p>Web lấy: luật phiếu vĩ mô và điểm xu hướng, viết lại trên dữ liệu miễn phí của web. Không lấy luồng tín hiệu của cộng đồng: đó là lệnh giấy do tác tử của người lạ đăng, chưa có lịch sử để kiểm chứng, và muốn nhận phải đăng ký tài khoản trên nền tảng. Repo ghi giấy phép MIT ở huy hiệu nhưng chưa có tệp giấy phép, nên web chỉ học ý tưởng, không chép mã.</p></div>
+</div>
+<p class="meta">Mã của web: <code>src/trading_channels/market/ext_signals.py</code>. Đây là kiểm chứng để học, không phải tín hiệu mua bán.</p>`;
+  return layout({ href: "/tin-hieu-mo-hinh", section: "research", title: "Tín hiệu hikyuu, AI-Trader", desc: "Tín hiệu học từ hikyuu và AI-Trader, kiểm chứng từ 2021", body });
 }
 
 function page404() {
@@ -1077,6 +1169,7 @@ const out = {
   "xauusd-bot.html": pageXauBots(),
   "xauusd-mt5.html": pageXauMT5(),
   "nghien-cuu.html": pageResearch(),
+  "tin-hieu-mo-hinh.html": pageExt(),
   "404.html": page404(),
 };
 for (const [f, html] of Object.entries(out)) fs.writeFileSync(path.join(DIST, f), html);
