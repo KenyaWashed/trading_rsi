@@ -1,7 +1,7 @@
 """Tải dữ liệu vĩ mô và giá vàng ngày cho web (chạy trong GitHub Actions, không cần khoá API).
 
 Nguồn:
-- Yahoo Finance chart API: DXY, lợi suất 10 năm, dầu WTI, vàng tương lai, đồng, USD/VND, EUR/USD, VIX, S&P 500, EEM, Bitcoin.
+- Yahoo Finance chart API: DXY, lợi suất 10 năm, dầu WTI, vàng tương lai, đồng, USD/VND, EUR/USD, VIX, S&P 500, EEM, Bitcoin, bạc tương lai, quỹ thợ mỏ vàng GDX.
 - FRED (Fed St. Louis) file CSV công khai: lợi suất thực 10 năm, lạm phát kỳ vọng 10 năm, lãi suất Fed.
 - Hugging Face bunqi/OANDA_XAUUSD_Gold: nến ngày XAUUSD của OANDA.
 - VN-Index chính thức (HOSE): thư viện vnstock (nguồn VCI, rồi TCBS), dự phòng Yahoo Finance.
@@ -35,6 +35,8 @@ YAHOO = {
     "SPX": "^GSPC",
     "EEM": "EEM",
     "BTC": "BTC-USD",
+    "SILVER": "SI=F",
+    "GDX": "GDX",
 }
 FRED = {
     "REAL10Y": "DFII10",
