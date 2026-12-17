@@ -75,9 +75,10 @@
     for (var d = PAST_DAYS; d >= 0; d--) {
       var t0 = day - d * 86400, cb = closeBefore(bars, t0);
       if (!cb || t0 - cb.at > 3 * 3600) continue; // thị trường đóng cửa lúc đó
-      issued.push({ t: t0, last: cb.c, path: band(cb.c, t0, 24, S.profile, S.widen), kind: "day" });
+      var ks = (S.day_scales || {})[String(t0)] || S.scale || 1;
+      issued.push({ t: t0, last: cb.c, path: band(cb.c, t0, 24, S.profile, S.widen * ks), kind: "day" });
     }
-    issued.push({ t: lastClose, last: last[4], path: band(last[4], lastClose, 24, S.profile, S.widen), kind: "now" });
+    issued.push({ t: lastClose, last: last[4], path: band(last[4], lastClose, 24, S.profile, S.widen * (S.scale || 1)), kind: "now" });
     issued.forEach(function (f) {
       var now = f.kind === "now";
       var mk = function (i) { return [{ time: f.t + VN, value: f.last }].concat(f.path.map(function (p) { return { time: p[0] + VN, value: +p[i].toFixed(2) }; })); };

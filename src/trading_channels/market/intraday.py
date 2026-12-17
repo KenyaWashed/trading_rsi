@@ -4,7 +4,8 @@ Dải dự báo không đoán hướng (kiểm chứng walk-forward cho thấy h
 xem scripts/research_direction.py). Nó cho biết giá thường đi xa tới đâu trong từng giờ:
 - mu[h], sd[h]: trung bình và độ lệch chuẩn của lợi suất log của nến giờ h (giờ UTC), có trọng số
   giảm dần theo thời gian (nửa đời `half_life_days`). mu được co về 0 khi không khác 0 rõ ràng.
-- Dải 80% của t giờ tới: giá cuối * exp(Σmu ± 1,2816·sqrt(Σsd²)), nhân thêm hệ số hiệu chỉnh độ rộng
+- Dải 80% của t giờ tới: giá cuối * exp(Σmu ± 1,2816·k·sqrt(Σsd²)); k là hệ số dao động 10 ngày gần nhất
+  so với hồ sơ (vol_scale), nhân thêm hệ số hiệu chỉnh độ rộng
   học từ các ngày trước (để tỉ lệ giá nằm trong dải gần 80%).
 Mỗi ngày dải phát hành lúc 0 giờ giờ Việt Nam (17:00 UTC) từ dữ liệu trước thời điểm đó.
 """
@@ -57,6 +58,24 @@ def hour_profile(h1: pd.DataFrame, until: pd.Timestamp | None = None, half_life_
     return {"mu": mu, "sd": sd, "n": n}
 
 
+def vol_scale(h1: pd.DataFrame, prof: dict, until: pd.Timestamp | None = None, hours: int = 240) -> float:
+    """Hệ số theo dao động gần đây: căn của (lợi suất bình phương 10 ngày gần nhất) / (mức hồ sơ dự kiến
+    cho đúng các giờ đó). Lớn hơn 1 khi thị trường đang dao động mạnh hơn thường lệ."""
+    r = np.log(h1["close"]).diff()
+    if until is not None:
+        r = r[r.index < until]
+    r = r.dropna().iloc[-hours:]
+    r = r[r.abs() < 0.08]
+    if len(r) < 48:
+        return 1.0
+    exp = float(np.mean([prof["sd"][x] ** 2 for x in r.index.hour]))
+    return round(float(min(max(math.sqrt(float(np.mean(r ** 2)) / exp), 0.5), 3.0)), 4) if exp > 0 else 1.0
+
+
+def scaled(prof: dict, k: float) -> dict:
+    return {"mu": prof["mu"], "sd": [x * k for x in prof["sd"]], "n": prof.get("n")}
+
+
 def band_path(last: float, start: pd.Timestamp, steps: int, prof: dict, widen: float = 1.0) -> list[list]:
     """Dải cho các giờ start+1h ... start+steps h: [unix, q10, q50, q90]."""
     out, cm, cv = [], 0.0, 0.0
@@ -85,6 +104,8 @@ def walk_forward(h1: pd.DataFrame, days: int = 90, widen: float = 1.0) -> list[d
         if len(before) < 24 * 60 or len(after) < 6:
             continue
         prof = hour_profile(h1, until=t)
+        k = vol_scale(h1, prof, until=t)
+        prof = scaled(prof, k)
         last = float(before["close"].iloc[-1])
         band = {row[0]: row for row in band_path(last, t, 24, prof, widen)}
         inside, cnt = 0, 0
@@ -96,7 +117,7 @@ def walk_forward(h1: pd.DataFrame, days: int = 90, widen: float = 1.0) -> list[d
             cnt += 1
             inside += int(b[1] <= c <= b[3])
         close = float(after["close"].iloc[-1])
-        out.append({"issued": int(t.timestamp()), "last": round(last, 3), "close": round(close, 3),
+        out.append({"issued": int(t.timestamp()), "scale": k, "last": round(last, 3), "close": round(close, 3),
                     "hours": cnt, "inside": inside, "move_pct": round((close / last - 1) * 100, 3)})
     return out
 
@@ -104,8 +125,8 @@ def walk_forward(h1: pd.DataFrame, days: int = 90, widen: float = 1.0) -> list[d
 def build(h1: pd.DataFrame | None, research: dict | None = None, bars_days: int = 35, source: str = "") -> dict | None:
     if h1 is None or len(h1) < 24 * 90:
         return None
-    # hệ số độ rộng: chọn sao cho 60 ngày trước 30 ngày gần nhất có ~80% giờ nằm trong dải
-    calib = walk_forward(h1.iloc[: -24 * 30] if len(h1) > 24 * 200 else h1, days=60)
+    # hệ số độ rộng: chọn sao cho 120 ngày TRƯỚC 30 ngày kiểm chứng có ~80% giờ nằm trong dải
+    calib = walk_forward(h1.iloc[: -24 * 30] if len(h1) > 24 * 250 else h1, days=120)
     widen = 1.0
     if calib:
         share = sum(x["inside"] for x in calib) / max(1, sum(x["hours"] for x in calib))
@@ -120,6 +141,7 @@ def build(h1: pd.DataFrame | None, research: dict | None = None, bars_days: int 
     hrs = sum(x["hours"] for x in test)
     ins = sum(x["inside"] for x in test)
     prof = hour_profile(h1)
+    scale_now = vol_scale(h1, prof)
     cut = h1.index[-1] - pd.Timedelta(days=bars_days)
     bars = [[int(ts.timestamp()), round(r.open, 3), round(r.high, 3), round(r.low, 3), round(r.close, 3)]
             for ts, r in h1[h1.index >= cut].iterrows()]
@@ -135,6 +157,8 @@ def build(h1: pd.DataFrame | None, research: dict | None = None, bars_days: int 
         "issue_hour_utc": ISSUE_HOUR_UTC,
         "profile": {"mu": [round(x, 7) for x in prof["mu"]], "sd": [round(x, 6) for x in prof["sd"]], "n": prof["n"]},
         "widen": widen,
+        "scale": scale_now,
+        "day_scales": {str(x["issued"]): x["scale"] for x in test[-10:]},
         "check": {"days": len(test), "hours": hrs, "inside_pct": round(ins / hrs * 100, 1) if hrs else None, "days_list": test},
         "bars": bars,
         "research_hourly": hourly_research,
