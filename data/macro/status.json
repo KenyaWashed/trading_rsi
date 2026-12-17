@@ -1,5 +1,5 @@
 {
- "fetched_at_utc": "2026-12-16T18:59:37+00:00",
+ "fetched_at_utc": "2026-12-17T02:47:05+00:00",
  "ok": [
   "DXY",
   "US10Y",
@@ -8,6 +8,10 @@
   "COPPER",
   "USDVND",
   "EURUSD",
+  "VIX",
+  "SPX",
+  "EEM",
+  "BTC",
   "REAL10Y",
   "BREAKEVEN",
   "FEDFUNDS",

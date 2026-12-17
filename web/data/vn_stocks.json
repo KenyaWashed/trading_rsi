@@ -1,6 +1,6 @@
 {
- "generated_at_utc": "2026-12-16T18:59:50+00:00",
- "data_end": "2026-12-15",
+ "generated_at_utc": "2026-12-17T02:47:17+00:00",
+ "data_end": "2026-12-17",
  "universe": [
   "BID",
   "CTG",
@@ -39,16 +39,16 @@
     "rsi14_oversold": {
      "name": "rsi14_oversold",
      "start": "2021-01-01",
-     "end": "2026-12-15",
+     "end": "2026-12-17",
      "capital_vnd": 100000.0,
-     "final_vnd": 237716,
-     "profit_vnd": 137716,
-     "total_return_pct": 137.72,
-     "cagr_pct": 15.66,
+     "final_vnd": 237705,
+     "profit_vnd": 137705,
+     "total_return_pct": 137.71,
+     "cagr_pct": 15.64,
      "max_drawdown_pct": -18.71,
      "trades": 23,
      "win_rate_pct": 56.52,
-     "fees_and_slippage_vnd": 31964,
+     "fees_and_slippage_vnd": 31927,
      "nav_monthly": [
       [
        "2021-01",
@@ -100,243 +100,243 @@
       ],
       [
        "2022-01",
-       127011
+       127073
       ],
       [
        "2022-02",
-       134810
+       134770
       ],
       [
        "2022-03",
-       136747
+       136660
       ],
       [
        "2022-04",
-       134279
+       134192
       ],
       [
        "2022-05",
-       151417
+       151330
       ],
       [
        "2022-06",
-       187657
+       187569
       ],
       [
        "2022-07",
-       187657
+       187569
       ],
       [
        "2022-08",
-       187657
+       187569
       ],
       [
        "2022-09",
-       187657
+       187569
       ],
       [
        "2022-10",
-       187657
+       187569
       ],
       [
        "2022-11",
-       187657
+       187569
       ],
       [
        "2022-12",
-       187657
+       187569
       ],
       [
        "2023-01",
-       187657
+       187569
       ],
       [
        "2023-02",
-       187657
+       187569
       ],
       [
        "2023-03",
-       194173
+       194085
       ],
       [
        "2023-04",
-       192680
+       192593
       ],
       [
        "2023-05",
-       192680
+       192593
       ],
       [
        "2023-06",
-       192680
+       192593
       ],
       [
        "2023-07",
-       192680
+       192593
       ],
       [
        "2023-08",
-       192975
+       192887
       ],
       [
        "2023-09",
-       191267
+       191180
       ],
       [
        "2023-10",
-       167617
+       167530
       ],
       [
        "2023-11",
-       167617
+       167530
       ],
       [
        "2023-12",
-       167617
+       167530
       ],
       [
        "2024-01",
-       167617
+       167530
       ],
       [
        "2024-02",
-       167617
+       167530
       ],
       [
        "2024-03",
-       167617
+       167530
       ],
       [
        "2024-04",
-       172832
+       172745
       ],
       [
        "2024-05",
-       178212
+       178125
       ],
       [
        "2024-06",
-       173769
+       173682
       ],
       [
        "2024-07",
-       190409
+       190322
       ],
       [
        "2024-08",
-       187731
+       187644
       ],
       [
        "2024-09",
-       187731
+       187644
       ],
       [
        "2024-10",
-       181317
+       181230
       ],
       [
        "2024-11",
-       164505
+       164418
       ],
       [
        "2024-12",
-       164505
+       164418
       ],
       [
        "2025-01",
-       164505
+       164418
       ],
       [
        "2025-02",
-       164505
+       164418
       ],
       [
        "2025-03",
-       164505
+       164418
       ],
       [
        "2025-04",
-       177808
+       177721
       ],
       [
        "2025-05",
-       188350
+       188263
       ],
       [
        "2025-06",
-       188350
+       188263
       ],
       [
        "2025-07",
-       188350
+       188263
       ],
       [
        "2025-08",
-       188350
+       188263
       ],
       [
        "2025-09",
-       188350
+       188263
       ],
       [
        "2025-10",
-       202979
+       202699
       ],
       [
        "2025-11",
-       182489
+       182478
       ],
       [
        "2025-12",
-       206441
+       206431
       ],
       [
        "2026-01",
-       191170
+       191160
       ],
       [
        "2026-02",
-       231539
+       231529
       ],
       [
        "2026-03",
-       211445
+       211434
       ],
       [
        "2026-04",
-       256197
+       256187
       ],
       [
        "2026-05",
-       256197
+       256187
       ],
       [
        "2026-06",
-       256197
+       256187
       ],
       [
        "2026-07",
-       256197
+       256187
       ],
       [
        "2026-08",
-       256197
+       256187
       ],
       [
        "2026-09",
-       252335
+       252325
       ],
       [
        "2026-10",
-       237716
+       237705
       ],
       [
        "2026-11",
-       237716
+       237705
       ],
       [
        "2026-12",
-       237716
+       237705
       ]
      ],
      "last_trades": [
@@ -373,12 +373,12 @@
       {
        "sym": "NLG",
        "shares": 5,
-       "entry": 35844,
+       "entry": 35373,
        "entry_date": "2025-10-13",
        "held": 30,
        "exit_date": "2025-11-24",
-       "exit": 35025,
-       "pnl": -5861
+       "exit": 34565,
+       "pnl": -5784
       },
       {
        "sym": "VRE",
@@ -425,16 +425,16 @@
     "rsi2_pullback": {
      "name": "rsi2_pullback",
      "start": "2021-01-01",
-     "end": "2026-12-15",
+     "end": "2026-12-17",
      "capital_vnd": 100000.0,
-     "final_vnd": 47145,
-     "profit_vnd": -52855,
-     "total_return_pct": -52.86,
-     "cagr_pct": -11.87,
-     "max_drawdown_pct": -54.94,
+     "final_vnd": 47344,
+     "profit_vnd": -52656,
+     "total_return_pct": -52.66,
+     "cagr_pct": -11.8,
+     "max_drawdown_pct": -54.75,
      "trades": 168,
      "win_rate_pct": 48.21,
-     "fees_and_slippage_vnd": 88544,
+     "fees_and_slippage_vnd": 88418,
      "nav_monthly": [
       [
        "2021-01",
@@ -442,287 +442,287 @@
       ],
       [
        "2021-02",
-       98048
+       98112
       ],
       [
        "2021-03",
-       96907
+       97056
       ],
       [
        "2021-04",
-       100467
+       100615
       ],
       [
        "2021-05",
-       91552
+       91700
       ],
       [
        "2021-06",
-       96483
+       96631
       ],
       [
        "2021-07",
-       89633
+       89781
       ],
       [
        "2021-08",
-       87157
+       87305
       ],
       [
        "2021-09",
-       84661
+       84809
       ],
       [
        "2021-10",
-       87545
+       87693
       ],
       [
        "2021-11",
-       81760
+       81908
       ],
       [
        "2021-12",
-       77937
+       78085
       ],
       [
        "2022-01",
-       76673
+       76821
       ],
       [
        "2022-02",
-       76240
+       76388
       ],
       [
        "2022-03",
-       73096
+       73244
       ],
       [
        "2022-04",
-       77211
+       77360
       ],
       [
        "2022-05",
-       68567
+       68717
       ],
       [
        "2022-06",
-       82338
+       82488
       ],
       [
        "2022-07",
-       71941
+       72091
       ],
       [
        "2022-08",
-       78724
+       78874
       ],
       [
        "2022-09",
-       74799
+       74948
       ],
       [
        "2022-10",
-       74706
+       74855
       ],
       [
        "2022-11",
-       67084
+       67236
       ],
       [
        "2022-12",
-       66287
+       66494
       ],
       [
        "2023-01",
-       63379
+       63665
       ],
       [
        "2023-02",
-       58424
+       58699
       ],
       [
        "2023-03",
-       57295
+       57571
       ],
       [
        "2023-04",
-       55500
+       55776
       ],
       [
        "2023-05",
-       55149
+       55424
       ],
       [
        "2023-06",
-       57689
+       57964
       ],
       [
        "2023-07",
-       59783
+       60056
       ],
       [
        "2023-08",
-       57387
+       57660
       ],
       [
        "2023-09",
-       55732
+       56005
       ],
       [
        "2023-10",
-       54841
+       55114
       ],
       [
        "2023-11",
-       56869
+       57141
       ],
       [
        "2023-12",
-       56078
+       56351
       ],
       [
        "2024-01",
-       55606
+       55870
       ],
       [
        "2024-02",
-       56818
+       57076
       ],
       [
        "2024-03",
-       57159
+       57417
       ],
       [
        "2024-04",
-       56855
+       57113
       ],
       [
        "2024-05",
-       55389
+       55647
       ],
       [
        "2024-06",
-       52608
+       52866
       ],
       [
        "2024-07",
-       53750
+       54008
       ],
       [
        "2024-08",
-       55394
+       55653
       ],
       [
        "2024-09",
-       56925
+       57183
       ],
       [
        "2024-10",
-       54692
+       54951
       ],
       [
        "2024-11",
-       52068
+       52326
       ],
       [
        "2024-12",
-       55062
+       55321
       ],
       [
        "2025-01",
-       54239
+       54498
       ],
       [
        "2025-02",
-       54484
+       54743
       ],
       [
        "2025-03",
-       52285
+       52543
       ],
       [
        "2025-04",
-       56447
+       56705
       ],
       [
        "2025-05",
-       57191
+       57450
       ],
       [
        "2025-06",
-       58529
+       58767
       ],
       [
        "2025-07",
-       60417
+       60656
       ],
       [
        "2025-08",
-       58686
+       58927
       ],
       [
        "2025-09",
-       59270
+       59512
       ],
       [
        "2025-10",
-       62737
+       62937
       ],
       [
        "2025-11",
-       61613
+       61813
       ],
       [
        "2025-12",
-       56667
+       56867
       ],
       [
        "2026-01",
-       58505
+       58704
       ],
       [
        "2026-02",
-       59025
+       59224
       ],
       [
        "2026-03",
-       50800
+       51000
       ],
       [
        "2026-04",
-       50800
+       51000
       ],
       [
        "2026-05",
-       50731
+       50931
       ],
       [
        "2026-06",
-       49875
+       50075
       ],
       [
        "2026-07",
-       49341
+       49541
       ],
       [
        "2026-08",
-       48885
+       49085
       ],
       [
        "2026-09",
-       47145
+       47344
       ],
       [
        "2026-10",
-       47145
+       47344
       ],
       [
        "2026-11",
-       47145
+       47344
       ],
       [
        "2026-12",
-       47145
+       47344
       ]
      ],
      "last_trades": [
@@ -811,12 +811,12 @@
     "buy_hold_basket": {
      "name": "buy_hold_basket",
      "start": "2021-01-04",
-     "end": "2026-12-15",
+     "end": "2026-12-17",
      "capital_vnd": 100000.0,
-     "final_vnd": 226377,
-     "profit_vnd": 126377,
-     "total_return_pct": 126.38,
-     "cagr_pct": 14.74,
+     "final_vnd": 230654,
+     "profit_vnd": 130654,
+     "total_return_pct": 130.65,
+     "cagr_pct": 15.08,
      "max_drawdown_pct": -49.45,
      "trades": 0,
      "win_rate_pct": null,
@@ -1000,7 +1000,7 @@
       ],
       [
        "2024-09",
-       317075
+       317074
       ],
       [
        "2024-10",
@@ -1108,7 +1108,7 @@
       ],
       [
        "2026-12",
-       226377
+       230654
       ]
      ],
      "last_trades": [],
@@ -1136,16 +1136,16 @@
     "rsi14_oversold": {
      "name": "rsi14_oversold",
      "start": "2021-01-01",
-     "end": "2026-12-15",
+     "end": "2026-12-17",
      "capital_vnd": 100000.0,
-     "final_vnd": 241872,
-     "profit_vnd": 141872,
-     "total_return_pct": 141.87,
-     "cagr_pct": 16.0,
-     "max_drawdown_pct": -18.68,
+     "final_vnd": 241851,
+     "profit_vnd": 141851,
+     "total_return_pct": 141.85,
+     "cagr_pct": 15.98,
+     "max_drawdown_pct": -18.63,
      "trades": 23,
      "win_rate_pct": 56.52,
-     "fees_and_slippage_vnd": 22879,
+     "fees_and_slippage_vnd": 22854,
      "nav_monthly": [
       [
        "2021-01",
@@ -1197,243 +1197,243 @@
       ],
       [
        "2022-01",
-       124198
+       124256
       ],
       [
        "2022-02",
-       132009
+       131965
       ],
       [
        "2022-03",
-       134305
+       134214
       ],
       [
        "2022-04",
-       131833
+       131742
       ],
       [
        "2022-05",
-       149378
+       149286
       ],
       [
        "2022-06",
-       185671
+       185580
       ],
       [
        "2022-07",
-       185671
+       185580
       ],
       [
        "2022-08",
-       185671
+       185580
       ],
       [
        "2022-09",
-       185671
+       185580
       ],
       [
        "2022-10",
-       185671
+       185580
       ],
       [
        "2022-11",
-       185671
+       185580
       ],
       [
        "2022-12",
-       185671
+       185580
       ],
       [
        "2023-01",
-       185671
+       185580
       ],
       [
        "2023-02",
-       185671
+       185580
       ],
       [
        "2023-03",
-       192632
+       192541
       ],
       [
        "2023-04",
-       191138
+       191046
       ],
       [
        "2023-05",
-       191138
+       191046
       ],
       [
        "2023-06",
-       191138
+       191046
       ],
       [
        "2023-07",
-       191138
+       191046
       ],
       [
        "2023-08",
-       191940
+       191849
       ],
       [
        "2023-09",
-       190229
+       190138
       ],
       [
        "2023-10",
-       166960
+       166869
       ],
       [
        "2023-11",
-       166960
+       166869
       ],
       [
        "2023-12",
-       166960
+       166869
       ],
       [
        "2024-01",
-       166960
+       166869
       ],
       [
        "2024-02",
-       166960
+       166869
       ],
       [
        "2024-03",
-       166960
+       166869
       ],
       [
        "2024-04",
-       172638
+       172547
       ],
       [
        "2024-05",
-       178026
+       177935
       ],
       [
        "2024-06",
-       174110
+       174019
       ],
       [
        "2024-07",
-       190775
+       190684
       ],
       [
        "2024-08",
-       188093
+       188002
       ],
       [
        "2024-09",
-       188093
+       188002
       ],
       [
        "2024-10",
-       182147
+       182056
       ],
       [
        "2024-11",
-       165665
+       165574
       ],
       [
        "2024-12",
-       165665
+       165574
       ],
       [
        "2025-01",
-       165665
+       165574
       ],
       [
        "2025-02",
-       165665
+       165574
       ],
       [
        "2025-03",
-       165665
+       165574
       ],
       [
        "2025-04",
-       179415
+       179324
       ],
       [
        "2025-05",
-       189973
+       189881
       ],
       [
        "2025-06",
-       189973
+       189881
       ],
       [
        "2025-07",
-       189973
+       189881
       ],
       [
        "2025-08",
-       189973
+       189881
       ],
       [
        "2025-09",
-       189973
+       189881
       ],
       [
        "2025-10",
-       205164
+       204873
       ],
       [
        "2025-11",
-       184643
+       184622
       ],
       [
        "2025-12",
-       209142
+       209120
       ],
       [
        "2026-01",
-       193847
+       193826
       ],
       [
        "2026-02",
-       234670
+       234648
       ],
       [
        "2026-03",
-       214936
+       214915
       ],
       [
        "2026-04",
-       259756
+       259735
       ],
       [
        "2026-05",
-       259756
+       259735
       ],
       [
        "2026-06",
-       259756
+       259735
       ],
       [
        "2026-07",
-       259756
+       259735
       ],
       [
        "2026-08",
-       259756
+       259735
       ],
       [
        "2026-09",
-       256513
+       256492
       ],
       [
        "2026-10",
-       241872
+       241851
       ],
       [
        "2026-11",
-       241872
+       241851
       ],
       [
        "2026-12",
-       241872
+       241851
       ]
      ],
      "last_trades": [
@@ -1470,12 +1470,12 @@
       {
        "sym": "NLG",
        "shares": 5,
-       "entry": 35844,
+       "entry": 35373,
        "entry_date": "2025-10-13",
        "held": 30,
        "exit_date": "2025-11-24",
-       "exit": 35025,
-       "pnl": -5330
+       "exit": 34565,
+       "pnl": -5260
       },
       {
        "sym": "VRE",
@@ -1522,16 +1522,16 @@
     "rsi2_pullback": {
      "name": "rsi2_pullback",
      "start": "2021-01-01",
-     "end": "2026-12-15",
+     "end": "2026-12-17",
      "capital_vnd": 100000.0,
-     "final_vnd": 51666,
-     "profit_vnd": -48334,
-     "total_return_pct": -48.33,
-     "cagr_pct": -10.5,
-     "max_drawdown_pct": -50.74,
+     "final_vnd": 49251,
+     "profit_vnd": -50749,
+     "total_return_pct": -50.75,
+     "cagr_pct": -11.21,
+     "max_drawdown_pct": -53.04,
      "trades": 173,
      "win_rate_pct": 51.45,
-     "fees_and_slippage_vnd": 70450,
+     "fees_and_slippage_vnd": 70890,
      "nav_monthly": [
       [
        "2021-01",
@@ -1539,287 +1539,287 @@
       ],
       [
        "2021-02",
-       99166
+       99224
       ],
       [
        "2021-03",
-       98870
+       99012
       ],
       [
        "2021-04",
-       102984
+       103126
       ],
       [
        "2021-05",
-       94673
+       94815
       ],
       [
        "2021-06",
-       100377
+       100519
       ],
       [
        "2021-07",
-       92463
+       92605
       ],
       [
        "2021-08",
-       90417
+       90559
       ],
       [
        "2021-09",
-       89071
+       89212
       ],
       [
        "2021-10",
-       92487
+       92629
       ],
       [
        "2021-11",
-       87291
+       87433
       ],
       [
        "2021-12",
-       83479
+       83621
       ],
       [
        "2022-01",
-       82816
+       82958
       ],
       [
        "2022-02",
-       83024
+       83166
       ],
       [
        "2022-03",
-       80459
+       80601
       ],
       [
        "2022-04",
-       85349
+       85491
       ],
       [
        "2022-05",
-       77097
+       77239
       ],
       [
        "2022-06",
-       87999
+       88141
       ],
       [
        "2022-07",
-       78231
+       78373
       ],
       [
        "2022-08",
-       85426
+       85568
       ],
       [
        "2022-09",
-       82082
+       82223
       ],
       [
        "2022-10",
-       81989
+       82130
       ],
       [
        "2022-11",
-       74944
+       75082
       ],
       [
        "2022-12",
-       71743
+       71931
       ],
       [
        "2023-01",
-       71106
+       71369
       ],
       [
        "2023-02",
-       66449
+       66100
       ],
       [
        "2023-03",
-       62766
+       62959
       ],
       [
        "2023-04",
-       61434
+       61627
       ],
       [
        "2023-05",
-       61539
+       61732
       ],
       [
        "2023-06",
-       64656
+       64849
       ],
       [
        "2023-07",
-       68063
+       68249
       ],
       [
        "2023-08",
-       64376
+       64561
       ],
       [
        "2023-09",
-       62314
+       62576
       ],
       [
        "2023-10",
-       61540
+       61793
       ],
       [
        "2023-11",
-       66580
+       66833
       ],
       [
        "2023-12",
-       66080
+       66333
       ],
       [
        "2024-01",
-       65215
+       65458
       ],
       [
        "2024-02",
-       66146
+       66382
       ],
       [
        "2024-03",
-       67346
+       67582
       ],
       [
        "2024-04",
-       67315
+       67551
       ],
       [
        "2024-05",
-       66786
+       67022
       ],
       [
        "2024-06",
-       63658
+       63894
       ],
       [
        "2024-07",
-       64611
+       64847
       ],
       [
        "2024-08",
-       65982
+       66218
       ],
       [
        "2024-09",
-       65382
+       65623
       ],
       [
        "2024-10",
-       62470
+       63015
       ],
       [
        "2024-11",
-       55638
+       56183
       ],
       [
        "2024-12",
-       59030
+       59574
       ],
       [
        "2025-01",
-       57555
+       58100
       ],
       [
        "2025-02",
-       58047
+       58591
       ],
       [
        "2025-03",
-       56196
+       56740
       ],
       [
        "2025-04",
-       60602
+       61147
       ],
       [
        "2025-05",
-       61503
+       62048
       ],
       [
        "2025-06",
-       63233
+       63756
       ],
       [
        "2025-07",
-       66772
+       67295
       ],
       [
        "2025-08",
-       63986
+       65783
       ],
       [
        "2025-09",
-       68107
+       69823
       ],
       [
        "2025-10",
-       71812
+       73482
       ],
       [
        "2025-11",
-       64333
+       66003
       ],
       [
        "2025-12",
-       59210
+       57093
       ],
       [
        "2026-01",
-       61797
+       59381
       ],
       [
        "2026-02",
-       62568
+       60153
       ],
       [
        "2026-03",
-       54661
+       52246
       ],
       [
        "2026-04",
-       54661
+       52246
       ],
       [
        "2026-05",
-       54686
+       52270
       ],
       [
        "2026-06",
-       54130
+       51715
       ],
       [
        "2026-07",
-       53728
+       51313
       ],
       [
        "2026-08",
-       53409
+       50994
       ],
       [
        "2026-09",
-       51666
+       49251
       ],
       [
        "2026-10",
-       51666
+       49251
       ],
       [
        "2026-11",
-       51666
+       49251
       ],
       [
        "2026-12",
-       51666
+       49251
       ]
      ],
      "last_trades": [
@@ -1908,12 +1908,12 @@
     "buy_hold_basket": {
      "name": "buy_hold_basket",
      "start": "2021-01-04",
-     "end": "2026-12-15",
+     "end": "2026-12-17",
      "capital_vnd": 100000.0,
-     "final_vnd": 226856,
-     "profit_vnd": 126856,
-     "total_return_pct": 126.86,
-     "cagr_pct": 14.78,
+     "final_vnd": 231139,
+     "profit_vnd": 131139,
+     "total_return_pct": 131.14,
+     "cagr_pct": 15.12,
      "max_drawdown_pct": -49.43,
      "trades": 0,
      "win_rate_pct": null,
@@ -2205,7 +2205,7 @@
       ],
       [
        "2026-12",
-       226856
+       231139
       ]
      ],
      "last_trades": [],
@@ -2222,53 +2222,53 @@
  },
  "screen": [
   {
-   "symbol": "NLG",
-   "date": "2026-12-15",
-   "close": 19050,
-   "change_pct": -2.31,
-   "shares_with_capital": 5,
-   "rsi14": 23.9,
-   "rsi2": 0.1,
+   "symbol": "VNM",
+   "date": "2026-12-17",
+   "close": 52200,
+   "change_pct": -0.19,
+   "shares_with_capital": 1,
+   "rsi14": 45.8,
+   "rsi2": 7.4,
    "above_sma200": false,
-   "value20_bn_vnd": 32.8,
-   "zone": "quá bán (RSI14 < 30)",
+   "value20_bn_vnd": 105.8,
+   "zone": "trung tính",
    "criteria": {
-    "mua_duoc_it_nhat_2_cp": true,
+    "mua_duoc_it_nhat_2_cp": false,
     "tren_sma200": false,
     "rsi2_duoi_10": true,
-    "thanh_khoan_20p_tren_50ty": false
+    "thanh_khoan_20p_tren_50ty": true
    },
    "criteria_met": 2
   },
   {
-   "symbol": "GVR",
-   "date": "2026-12-15",
-   "close": 28100,
-   "change_pct": -2.09,
-   "shares_with_capital": 3,
-   "rsi14": 44.4,
-   "rsi2": 4.3,
+   "symbol": "VRE",
+   "date": "2026-12-17",
+   "close": 23000,
+   "change_pct": -0.22,
+   "shares_with_capital": 4,
+   "rsi14": 42.6,
+   "rsi2": 21.9,
    "above_sma200": false,
-   "value20_bn_vnd": 30.7,
+   "value20_bn_vnd": 66.8,
    "zone": "trung tính",
    "criteria": {
     "mua_duoc_it_nhat_2_cp": true,
     "tren_sma200": false,
-    "rsi2_duoi_10": true,
-    "thanh_khoan_20p_tren_50ty": false
+    "rsi2_duoi_10": false,
+    "thanh_khoan_20p_tren_50ty": true
    },
    "criteria_met": 2
   },
   {
-   "symbol": "VIC",
-   "date": "2026-12-15",
-   "close": 241000,
-   "change_pct": -1.63,
+   "symbol": "VJC",
+   "date": "2026-12-17",
+   "close": 134200,
+   "change_pct": -0.45,
    "shares_with_capital": 0,
-   "rsi14": 51.3,
-   "rsi2": 13.0,
+   "rsi14": 48.6,
+   "rsi2": 24.4,
    "above_sma200": true,
-   "value20_bn_vnd": 387.0,
+   "value20_bn_vnd": 111.5,
    "zone": "trung tính",
    "criteria": {
     "mua_duoc_it_nhat_2_cp": false,
@@ -2280,52 +2280,14 @@
   },
   {
    "symbol": "VCB",
-   "date": "2026-12-15",
-   "close": 47500,
-   "change_pct": -0.63,
+   "date": "2026-12-17",
+   "close": 47400,
+   "change_pct": 0.32,
    "shares_with_capital": 2,
-   "rsi14": 31.9,
-   "rsi2": 13.2,
+   "rsi14": 32.3,
+   "rsi2": 36.8,
    "above_sma200": false,
-   "value20_bn_vnd": 188.6,
-   "zone": "trung tính",
-   "criteria": {
-    "mua_duoc_it_nhat_2_cp": true,
-    "tren_sma200": false,
-    "rsi2_duoi_10": false,
-    "thanh_khoan_20p_tren_50ty": true
-   },
-   "criteria_met": 2
-  },
-  {
-   "symbol": "KDH",
-   "date": "2026-12-15",
-   "close": 13150,
-   "change_pct": -0.38,
-   "shares_with_capital": 7,
-   "rsi14": 38.6,
-   "rsi2": 31.0,
-   "above_sma200": false,
-   "value20_bn_vnd": 110.2,
-   "zone": "trung tính",
-   "criteria": {
-    "mua_duoc_it_nhat_2_cp": true,
-    "tren_sma200": false,
-    "rsi2_duoi_10": false,
-    "thanh_khoan_20p_tren_50ty": true
-   },
-   "criteria_met": 2
-  },
-  {
-   "symbol": "VRE",
-   "date": "2026-12-15",
-   "close": 23500,
-   "change_pct": 0.0,
-   "shares_with_capital": 4,
-   "rsi14": 48.6,
-   "rsi2": 68.0,
-   "above_sma200": false,
-   "value20_bn_vnd": 72.1,
+   "value20_bn_vnd": 166.2,
    "zone": "trung tính",
    "criteria": {
     "mua_duoc_it_nhat_2_cp": true,
@@ -2337,12 +2299,88 @@
   },
   {
    "symbol": "BID",
-   "date": "2026-12-15",
-   "close": 24800,
-   "change_pct": 2.06,
+   "date": "2026-12-17",
+   "close": 24650,
+   "change_pct": 0.41,
    "shares_with_capital": 4,
-   "rsi14": 39.9,
-   "rsi2": 70.4,
+   "rsi14": 39.1,
+   "rsi2": 56.4,
+   "above_sma200": false,
+   "value20_bn_vnd": 91.7,
+   "zone": "trung tính",
+   "criteria": {
+    "mua_duoc_it_nhat_2_cp": true,
+    "tren_sma200": false,
+    "rsi2_duoi_10": false,
+    "thanh_khoan_20p_tren_50ty": true
+   },
+   "criteria_met": 2
+  },
+  {
+   "symbol": "VIC",
+   "date": "2026-12-17",
+   "close": 243800,
+   "change_pct": 0.12,
+   "shares_with_capital": 0,
+   "rsi14": 54.5,
+   "rsi2": 57.0,
+   "above_sma200": true,
+   "value20_bn_vnd": 359.9,
+   "zone": "trung tính",
+   "criteria": {
+    "mua_duoc_it_nhat_2_cp": false,
+    "tren_sma200": true,
+    "rsi2_duoi_10": false,
+    "thanh_khoan_20p_tren_50ty": true
+   },
+   "criteria_met": 2
+  },
+  {
+   "symbol": "CTG",
+   "date": "2026-12-17",
+   "close": 29850,
+   "change_pct": 0.17,
+   "shares_with_capital": 3,
+   "rsi14": 46.0,
+   "rsi2": 84.8,
+   "above_sma200": false,
+   "value20_bn_vnd": 123.4,
+   "zone": "trung tính",
+   "criteria": {
+    "mua_duoc_it_nhat_2_cp": true,
+    "tren_sma200": false,
+    "rsi2_duoi_10": false,
+    "thanh_khoan_20p_tren_50ty": true
+   },
+   "criteria_met": 2
+  },
+  {
+   "symbol": "KDH",
+   "date": "2026-12-17",
+   "close": 13350,
+   "change_pct": 1.52,
+   "shares_with_capital": 7,
+   "rsi14": 41.9,
+   "rsi2": 86.9,
+   "above_sma200": false,
+   "value20_bn_vnd": 88.8,
+   "zone": "trung tính",
+   "criteria": {
+    "mua_duoc_it_nhat_2_cp": true,
+    "tren_sma200": false,
+    "rsi2_duoi_10": false,
+    "thanh_khoan_20p_tren_50ty": true
+   },
+   "criteria_met": 2
+  },
+  {
+   "symbol": "PNJ",
+   "date": "2026-12-17",
+   "close": 15150,
+   "change_pct": 4.12,
+   "shares_with_capital": 6,
+   "rsi14": 62.1,
+   "rsi2": 99.5,
    "above_sma200": false,
    "value20_bn_vnd": 101.3,
    "zone": "trung tính",
@@ -2355,129 +2393,34 @@
    "criteria_met": 2
   },
   {
-   "symbol": "CTG",
-   "date": "2026-12-15",
-   "close": 29750,
-   "change_pct": 1.02,
-   "shares_with_capital": 3,
-   "rsi14": 44.3,
-   "rsi2": 74.7,
-   "above_sma200": false,
-   "value20_bn_vnd": 136.7,
-   "zone": "trung tính",
-   "criteria": {
-    "mua_duoc_it_nhat_2_cp": true,
-    "tren_sma200": false,
-    "rsi2_duoi_10": false,
-    "thanh_khoan_20p_tren_50ty": true
-   },
-   "criteria_met": 2
-  },
-  {
-   "symbol": "VJC",
-   "date": "2026-12-15",
-   "close": 140000,
-   "change_pct": 0.72,
-   "shares_with_capital": 0,
-   "rsi14": 66.4,
-   "rsi2": 96.9,
-   "above_sma200": true,
-   "value20_bn_vnd": 115.1,
-   "zone": "trung tính",
-   "criteria": {
-    "mua_duoc_it_nhat_2_cp": false,
-    "tren_sma200": true,
-    "rsi2_duoi_10": false,
-    "thanh_khoan_20p_tren_50ty": true
-   },
-   "criteria_met": 2
-  },
-  {
-   "symbol": "PNJ",
-   "date": "2026-12-15",
-   "close": 13600,
-   "change_pct": 6.67,
-   "shares_with_capital": 7,
-   "rsi14": 51.3,
-   "rsi2": 97.9,
-   "above_sma200": false,
-   "value20_bn_vnd": 92.4,
-   "zone": "trung tính",
-   "criteria": {
-    "mua_duoc_it_nhat_2_cp": true,
-    "tren_sma200": false,
-    "rsi2_duoi_10": false,
-    "thanh_khoan_20p_tren_50ty": true
-   },
-   "criteria_met": 2
-  },
-  {
    "symbol": "MSN",
-   "date": "2026-12-15",
+   "date": "2026-12-17",
    "close": 66500,
    "change_pct": 0.0,
    "shares_with_capital": 1,
    "rsi14": 37.7,
    "rsi2": 12.2,
    "above_sma200": false,
-   "value20_bn_vnd": 181.1,
+   "value20_bn_vnd": 169.2,
    "zone": "trung tính",
    "criteria": {
     "mua_duoc_it_nhat_2_cp": false,
     "tren_sma200": false,
     "rsi2_duoi_10": false,
     "thanh_khoan_20p_tren_50ty": true
-   },
-   "criteria_met": 1
-  },
-  {
-   "symbol": "DGC",
-   "date": "2026-12-15",
-   "close": 33300,
-   "change_pct": -1.04,
-   "shares_with_capital": 2,
-   "rsi14": 53.6,
-   "rsi2": 18.5,
-   "above_sma200": false,
-   "value20_bn_vnd": 18.7,
-   "zone": "trung tính",
-   "criteria": {
-    "mua_duoc_it_nhat_2_cp": true,
-    "tren_sma200": false,
-    "rsi2_duoi_10": false,
-    "thanh_khoan_20p_tren_50ty": false
-   },
-   "criteria_met": 1
-  },
-  {
-   "symbol": "PLX",
-   "date": "2026-12-15",
-   "close": 29250,
-   "change_pct": -0.17,
-   "shares_with_capital": 3,
-   "rsi14": 32.2,
-   "rsi2": 18.7,
-   "above_sma200": false,
-   "value20_bn_vnd": 36.9,
-   "zone": "trung tính",
-   "criteria": {
-    "mua_duoc_it_nhat_2_cp": true,
-    "tren_sma200": false,
-    "rsi2_duoi_10": false,
-    "thanh_khoan_20p_tren_50ty": false
    },
    "criteria_met": 1
   },
   {
    "symbol": "STB",
-   "date": "2026-12-15",
-   "close": 69700,
-   "change_pct": -0.43,
+   "date": "2026-12-17",
+   "close": 69600,
+   "change_pct": 0.0,
    "shares_with_capital": 1,
-   "rsi14": 49.2,
-   "rsi2": 22.2,
+   "rsi14": 48.8,
+   "rsi2": 18.0,
    "above_sma200": false,
-   "value20_bn_vnd": 169.1,
+   "value20_bn_vnd": 162.8,
    "zone": "trung tính",
    "criteria": {
     "mua_duoc_it_nhat_2_cp": false,
@@ -2488,91 +2431,15 @@
    "criteria_met": 1
   },
   {
-   "symbol": "SAB",
-   "date": "2026-12-15",
-   "close": 43550,
-   "change_pct": 0.81,
-   "shares_with_capital": 2,
-   "rsi14": 49.8,
-   "rsi2": 48.4,
+   "symbol": "GVR",
+   "date": "2026-12-17",
+   "close": 28250,
+   "change_pct": -0.18,
+   "shares_with_capital": 3,
+   "rsi14": 45.8,
+   "rsi2": 30.1,
    "above_sma200": false,
-   "value20_bn_vnd": 25.9,
-   "zone": "trung tính",
-   "criteria": {
-    "mua_duoc_it_nhat_2_cp": true,
-    "tren_sma200": false,
-    "rsi2_duoi_10": false,
-    "thanh_khoan_20p_tren_50ty": false
-   },
-   "criteria_met": 1
-  },
-  {
-   "symbol": "GAS",
-   "date": "2026-12-15",
-   "close": 70600,
-   "change_pct": 0.57,
-   "shares_with_capital": 1,
-   "rsi14": 45.1,
-   "rsi2": 59.1,
-   "above_sma200": false,
-   "value20_bn_vnd": 51.9,
-   "zone": "trung tính",
-   "criteria": {
-    "mua_duoc_it_nhat_2_cp": false,
-    "tren_sma200": false,
-    "rsi2_duoi_10": false,
-    "thanh_khoan_20p_tren_50ty": true
-   },
-   "criteria_met": 1
-  },
-  {
-   "symbol": "VNM",
-   "date": "2026-12-15",
-   "close": 54700,
-   "change_pct": 0.18,
-   "shares_with_capital": 1,
-   "rsi14": 53.9,
-   "rsi2": 63.8,
-   "above_sma200": false,
-   "value20_bn_vnd": 116.2,
-   "zone": "trung tính",
-   "criteria": {
-    "mua_duoc_it_nhat_2_cp": false,
-    "tren_sma200": false,
-    "rsi2_duoi_10": false,
-    "thanh_khoan_20p_tren_50ty": true
-   },
-   "criteria_met": 1
-  },
-  {
-   "symbol": "MWG",
-   "date": "2026-12-15",
-   "close": 70400,
-   "change_pct": 0.43,
-   "shares_with_capital": 1,
-   "rsi14": 48.9,
-   "rsi2": 68.9,
-   "above_sma200": false,
-   "value20_bn_vnd": 166.7,
-   "zone": "trung tính",
-   "criteria": {
-    "mua_duoc_it_nhat_2_cp": false,
-    "tren_sma200": false,
-    "rsi2_duoi_10": false,
-    "thanh_khoan_20p_tren_50ty": true
-   },
-   "criteria_met": 1
-  },
-  {
-   "symbol": "REE",
-   "date": "2026-12-15",
-   "close": 44600,
-   "change_pct": 0.11,
-   "shares_with_capital": 2,
-   "rsi14": 45.0,
-   "rsi2": 78.4,
-   "above_sma200": false,
-   "value20_bn_vnd": 27.4,
+   "value20_bn_vnd": 29.6,
    "zone": "trung tính",
    "criteria": {
     "mua_duoc_it_nhat_2_cp": true,
@@ -2584,14 +2451,14 @@
   },
   {
    "symbol": "VHM",
-   "date": "2026-12-15",
-   "close": 58000,
-   "change_pct": 0.35,
+   "date": "2026-12-17",
+   "close": 56600,
+   "change_pct": -0.7,
    "shares_with_capital": 1,
-   "rsi14": 48.6,
-   "rsi2": 94.7,
+   "rsi14": 44.0,
+   "rsi2": 33.2,
    "above_sma200": false,
-   "value20_bn_vnd": 396.7,
+   "value20_bn_vnd": 386.8,
    "zone": "trung tính",
    "criteria": {
     "mua_duoc_it_nhat_2_cp": false,
@@ -2600,23 +2467,156 @@
     "thanh_khoan_20p_tren_50ty": true
    },
    "criteria_met": 1
+  },
+  {
+   "symbol": "NLG",
+   "date": "2026-12-17",
+   "close": 18950,
+   "change_pct": 0.8,
+   "shares_with_capital": 5,
+   "rsi14": 26.5,
+   "rsi2": 43.6,
+   "above_sma200": false,
+   "value20_bn_vnd": 31.7,
+   "zone": "quá bán (RSI14 < 30)",
+   "criteria": {
+    "mua_duoc_it_nhat_2_cp": true,
+    "tren_sma200": false,
+    "rsi2_duoi_10": false,
+    "thanh_khoan_20p_tren_50ty": false
+   },
+   "criteria_met": 1
+  },
+  {
+   "symbol": "SAB",
+   "date": "2026-12-17",
+   "close": 43550,
+   "change_pct": 0.11,
+   "shares_with_capital": 2,
+   "rsi14": 49.9,
+   "rsi2": 53.7,
+   "above_sma200": false,
+   "value20_bn_vnd": 24.5,
+   "zone": "trung tính",
+   "criteria": {
+    "mua_duoc_it_nhat_2_cp": true,
+    "tren_sma200": false,
+    "rsi2_duoi_10": false,
+    "thanh_khoan_20p_tren_50ty": false
+   },
+   "criteria_met": 1
+  },
+  {
+   "symbol": "PLX",
+   "date": "2026-12-17",
+   "close": 29500,
+   "change_pct": 0.34,
+   "shares_with_capital": 3,
+   "rsi14": 35.7,
+   "rsi2": 75.2,
+   "above_sma200": false,
+   "value20_bn_vnd": 32.7,
+   "zone": "trung tính",
+   "criteria": {
+    "mua_duoc_it_nhat_2_cp": true,
+    "tren_sma200": false,
+    "rsi2_duoi_10": false,
+    "thanh_khoan_20p_tren_50ty": false
+   },
+   "criteria_met": 1
+  },
+  {
+   "symbol": "MWG",
+   "date": "2026-12-17",
+   "close": 70500,
+   "change_pct": 0.14,
+   "shares_with_capital": 1,
+   "rsi14": 49.4,
+   "rsi2": 76.6,
+   "above_sma200": false,
+   "value20_bn_vnd": 167.4,
+   "zone": "trung tính",
+   "criteria": {
+    "mua_duoc_it_nhat_2_cp": false,
+    "tren_sma200": false,
+    "rsi2_duoi_10": false,
+    "thanh_khoan_20p_tren_50ty": true
+   },
+   "criteria_met": 1
+  },
+  {
+   "symbol": "DGC",
+   "date": "2026-12-17",
+   "close": 34900,
+   "change_pct": 3.56,
+   "shares_with_capital": 2,
+   "rsi14": 62.8,
+   "rsi2": 89.5,
+   "above_sma200": false,
+   "value20_bn_vnd": 20.1,
+   "zone": "trung tính",
+   "criteria": {
+    "mua_duoc_it_nhat_2_cp": true,
+    "tren_sma200": false,
+    "rsi2_duoi_10": false,
+    "thanh_khoan_20p_tren_50ty": false
+   },
+   "criteria_met": 1
+  },
+  {
+   "symbol": "REE",
+   "date": "2026-12-17",
+   "close": 45500,
+   "change_pct": 0.89,
+   "shares_with_capital": 2,
+   "rsi14": 52.4,
+   "rsi2": 96.0,
+   "above_sma200": false,
+   "value20_bn_vnd": 24.9,
+   "zone": "trung tính",
+   "criteria": {
+    "mua_duoc_it_nhat_2_cp": true,
+    "tren_sma200": false,
+    "rsi2_duoi_10": false,
+    "thanh_khoan_20p_tren_50ty": false
+   },
+   "criteria_met": 1
+  },
+  {
+   "symbol": "GAS",
+   "date": "2026-12-17",
+   "close": 70100,
+   "change_pct": 0.14,
+   "shares_with_capital": 1,
+   "rsi14": 43.6,
+   "rsi2": 42.0,
+   "above_sma200": false,
+   "value20_bn_vnd": 46.7,
+   "zone": "trung tính",
+   "criteria": {
+    "mua_duoc_it_nhat_2_cp": false,
+    "tren_sma200": false,
+    "rsi2_duoi_10": false,
+    "thanh_khoan_20p_tren_50ty": false
+   },
+   "criteria_met": 0
   }
  ],
  "event_study": [
   {
    "condition": "Mọi phiên (mốc)",
-   "events": 35980,
+   "events": 36020,
    "avg_5d_pct": 0.22,
    "win_5d_pct": 49.4,
-   "avg_20d_pct": 0.97,
+   "avg_20d_pct": 0.96,
    "win_20d_pct": 50.8
   },
   {
    "condition": "RSI14 < 30",
-   "events": 1903,
-   "avg_5d_pct": 0.23,
+   "events": 1905,
+   "avg_5d_pct": 0.27,
    "win_5d_pct": 52.2,
-   "avg_20d_pct": 1.96,
+   "avg_20d_pct": 1.94,
    "win_20d_pct": 59.2
   },
   {
@@ -2631,21 +2631,21 @@
    "condition": "RSI2 < 10 và trên SMA200",
    "events": 1708,
    "avg_5d_pct": 0.63,
-   "win_5d_pct": 53.0,
+   "win_5d_pct": 52.9,
    "avg_20d_pct": 2.43,
    "win_20d_pct": 55.0
   },
   {
    "condition": "RSI2 < 10 và dưới SMA200",
-   "events": 2920,
-   "avg_5d_pct": -0.1,
+   "events": 2924,
+   "avg_5d_pct": -0.08,
    "win_5d_pct": 48.4,
-   "avg_20d_pct": 0.14,
+   "avg_20d_pct": 0.13,
    "win_20d_pct": 50.3
   },
   {
    "condition": "Đóng cửa chạm trần",
-   "events": 335,
+   "events": 336,
    "avg_5d_pct": 1.75,
    "win_5d_pct": 54.6,
    "avg_20d_pct": 2.89,
