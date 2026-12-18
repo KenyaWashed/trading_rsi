@@ -153,8 +153,29 @@ const VN_UDF = [
   ["vndirect", (a, b) => `https://dchart-api.vndirect.com.vn/dchart/history?resolution=D&symbol=VNINDEX&from=${a}&to=${b}`],
   ["dnse", (a, b) => `https://services.entrade.com.vn/chart-api/v2/ohlcs/index?resolution=1D&symbol=VNINDEX&from=${a}&to=${b}`],
 ];
+// Trong phiên, nến ngày của DNSE chưa có phiên hôm nay, nên lấy nến 5 phút rồi gộp thành nến ngày.
+async function vnIntraday(now) {
+  const u = (res, a) => `https://services.entrade.com.vn/chart-api/v2/ohlcs/index?resolution=${res}&symbol=VNINDEX&from=${a}&to=${now}`;
+  const r = await fetch(u("5", now - 4 * 86400), { headers: VN_UA });
+  if (!r.ok) throw new Error(`dnse5 ${r.status}`);
+  const j = await r.json(), n = (j.t || []).length;
+  if (!n) throw new Error("dnse5 rỗng");
+  const today = ymd(now, 7 * 3600), last = ymd(j.t[n - 1], 7 * 3600);
+  if (last !== today) throw new Error("dnse5 chưa có phiên hôm nay");
+  let o = null, h = -Infinity, l = Infinity, prev = null;
+  for (let i = 0; i < n; i++) {
+    const d = ymd(j.t[i], 7 * 3600);
+    if (d !== today) { prev = j.c[i]; continue; }
+    if (o === null) o = j.o[i];
+    h = Math.max(h, j.h[i]); l = Math.min(l, j.l[i]);
+  }
+  const c = j.c[n - 1];
+  if (!(c > 200 && c < 5000) || prev === null) throw new Error("dnse5 số lạ");
+  return { price: c, prev, time: j.t[n - 1], day: [today, o, h, l, c], src: "dnse-5m" };
+}
 async function vnQuote() {
   const now = Math.floor(Date.now() / 1000), errs = [];
+  try { return await vnIntraday(now); } catch (e) { errs.push(String(e && e.message || e)); }
   for (const [name, url] of VN_UDF) {
     try {
       const r = await fetch(url(now - 20 * 86400, now), { headers: VN_UA });
@@ -163,13 +184,13 @@ async function vnQuote() {
       if (!n) throw new Error(`${name} rỗng`);
       const i = n - 1;
       if (!(j.c[i] > 200 && j.c[i] < 5000)) throw new Error(`${name} số lạ`);
-      return { price: j.c[i], prev: n > 1 ? j.c[i - 1] : j.o[i], time: now, day: [ymd(j.t[i], 7 * 3600), j.o[i], j.h[i], j.l[i], j.c[i]], src: name };
+      return { price: j.c[i], prev: n > 1 ? j.c[i - 1] : j.o[i], time: j.t[i], day: [ymd(j.t[i], 7 * 3600), j.o[i], j.h[i], j.l[i], j.c[i]], src: name };
     } catch (e) { errs.push(String(e && e.message || e)); }
   }
   throw new Error(errs.join("; "));
 }
 async function quotes(ctx) {
-  const cache = caches.default, key = new Request("https://trading.dktr.workers.dev/__cache/quotes-v2");
+  const cache = caches.default, key = new Request("https://trading.dktr.workers.dev/__cache/quotes-v3");
   const hit = await cache.match(key);
   if (hit) return hit;
   const out = {}, errors = {};
