@@ -147,17 +147,29 @@ async function binanceQuote(sym) {
   const k = await r.json(), a = k[k.length - 1], b = k.length > 1 ? k[0] : null;
   return { price: +a[4], prev: b ? +b[4] : +a[1], time: Math.floor(Date.now() / 1000), day: [ymd(a[0] / 1000), +a[1], +a[2], +a[3], +a[4]], src: "binance" };
 }
+const VN_UA = { "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36", accept: "application/json" };
+// Hai API biểu đồ công khai dạng UDF {t,o,h,l,c}; VNDirect hay chặn máy chủ nước ngoài nên có DNSE dự phòng.
+const VN_UDF = [
+  ["vndirect", (a, b) => `https://dchart-api.vndirect.com.vn/dchart/history?resolution=D&symbol=VNINDEX&from=${a}&to=${b}`],
+  ["dnse", (a, b) => `https://services.entrade.com.vn/chart-api/v2/ohlcs/index?resolution=1D&symbol=VNINDEX&from=${a}&to=${b}`],
+];
 async function vnQuote() {
-  const now = Math.floor(Date.now() / 1000);
-  const r = await fetch(`https://dchart-api.vndirect.com.vn/dchart/history?resolution=D&symbol=VNINDEX&from=${now - 20 * 86400}&to=${now}`, { headers: UA });
-  if (!r.ok) throw new Error("vndirect " + r.status);
-  const j = await r.json(), n = (j.t || []).length;
-  if (!n) throw new Error("vndirect rỗng");
-  const i = n - 1;
-  return { price: j.c[i], prev: n > 1 ? j.c[i - 1] : j.o[i], time: now, day: [ymd(j.t[i], 7 * 3600), j.o[i], j.h[i], j.l[i], j.c[i]], src: "vndirect" };
+  const now = Math.floor(Date.now() / 1000), errs = [];
+  for (const [name, url] of VN_UDF) {
+    try {
+      const r = await fetch(url(now - 20 * 86400, now), { headers: VN_UA });
+      if (!r.ok) throw new Error(`${name} ${r.status}`);
+      const j = await r.json(), n = (j.t || []).length;
+      if (!n) throw new Error(`${name} rỗng`);
+      const i = n - 1;
+      if (!(j.c[i] > 200 && j.c[i] < 5000)) throw new Error(`${name} số lạ`);
+      return { price: j.c[i], prev: n > 1 ? j.c[i - 1] : j.o[i], time: now, day: [ymd(j.t[i], 7 * 3600), j.o[i], j.h[i], j.l[i], j.c[i]], src: name };
+    } catch (e) { errs.push(String(e && e.message || e)); }
+  }
+  throw new Error(errs.join("; "));
 }
 async function quotes(ctx) {
-  const cache = caches.default, key = new Request("https://trading.dktr.workers.dev/__cache/quotes-v1");
+  const cache = caches.default, key = new Request("https://trading.dktr.workers.dev/__cache/quotes-v2");
   const hit = await cache.match(key);
   if (hit) return hit;
   const out = {}, errors = {};
