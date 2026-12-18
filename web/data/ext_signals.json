@@ -1,12 +1,12 @@
 {
- "generated_at_utc": "2026-12-18T03:25:42+00:00",
+ "generated_at_utc": "2026-12-18T03:50:38+00:00",
  "regime": {
   "date": "2026-12-18",
   "verdict": "Trung tính",
   "votes": [
    {
     "name": "BTC 7 ngày",
-    "value": -5.36,
+    "value": -4.77,
     "vote": -1
    },
    {
@@ -1278,11 +1278,11 @@
    "name": "Vàng XAUUSD",
    "date": "2026-12-18",
    "date_note": "Nến ngày OANDA.",
-   "close": 3682.82,
+   "close": 3682.52,
    "trend": {
     "score": 0.0,
     "label": "Theo dõi",
-    "ma20": 3681.99,
+    "ma20": 3681.97,
     "ma60": 3916.85,
     "r5": -1.28,
     "r20": 4.08,
@@ -1632,7 +1632,7 @@
      ],
      [
       "2026-12",
-      1.9399
+      1.9398
      ]
     ],
     "AI-Trader: đứng ngoài khi vĩ mô Phòng thủ": [
@@ -1922,7 +1922,7 @@
      ],
      [
       "2026-12",
-      1.3252
+      1.3251
      ]
     ],
     "hikyuu: SG_Flex + dừng vùng an toàn": [
