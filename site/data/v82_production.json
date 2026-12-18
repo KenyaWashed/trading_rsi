@@ -1,6 +1,6 @@
 {
   "version": "MAVE-Q Production v8.2 (Momentum-Rotation Autopilot)",
-  "generated_at_utc": "2026-12-17T15:10:16.296090+00:00",
+  "generated_at_utc": "2026-12-18T03:24:55.782771+00:00",
   "preset_selected": "can_bang",
   "presets": {
     "an_toan": {
@@ -48,9 +48,9 @@
   },
   "news": {
     "news_regime_tone": "NEUTRAL_QUALITY_SCALP",
-    "headlines_count": 20,
-    "global_msci_spy_sentiment": -0.0736,
-    "safe_haven_demand": 0.0975
+    "headlines_count": 30,
+    "global_msci_spy_sentiment": -0.023,
+    "safe_haven_demand": 0.0383
   },
   "plan": {
     "as_of": "2026-12-17",
@@ -68,92 +68,92 @@
       "rebalance_band": 0.1,
       "description_vi": "2 mã động lượng mạnh nhất + rổ xu hướng, không margin, sàn sụt giảm 25%."
     },
-    "nav_vnd": 96516.0,
+    "nav_vnd": 96411.0,
     "governor": {
       "date": "2026-12-17",
-      "month_to_date": -0.0247,
+      "month_to_date": -0.0257,
       "monthly_stop_active": false,
       "rebalance_day": false,
       "trend_break_exits": [],
       "vol_scale": 1.0,
-      "dd_floor_mult": 0.87,
+      "dd_floor_mult": 0.867,
       "news_throttle": 1.0,
-      "gross_exposure": 0.87,
+      "gross_exposure": 0.867,
       "rolling_peak_nav": 100685.41,
       "derisk": false
     },
     "target_weights": {
-      "MSCI": 0.264
+      "MSCI": 0.2632
     },
     "current_weights": {
-      "MSCI": 0.264
+      "MSCI": 0.2632
     },
     "tickets": [],
     "warnings": [],
     "momentum_ranking": [
       {
-        "symbol": "MSCI",
-        "display_name": "MSCI Inc.",
-        "vote": 0.6,
-        "risk_adj_mom": 0.23,
-        "vol_ann": 0.238,
-        "close_vnd": 16500112.44
-      },
-      {
         "symbol": "XLV",
         "display_name": "Health Care Select Sector SPDR",
         "vote": 0.2,
-        "risk_adj_mom": 0.15,
-        "vol_ann": 0.194,
-        "close_vnd": 4605989.24
+        "risk_adj_mom": 0.23,
+        "vol_ann": 0.2,
+        "close_vnd": 4633823.68
+      },
+      {
+        "symbol": "MSCI",
+        "display_name": "MSCI Inc.",
+        "vote": 0.6,
+        "risk_adj_mom": 0.19,
+        "vol_ann": 0.238,
+        "close_vnd": 16432351.87
       },
       {
         "symbol": "QQQ",
         "display_name": "Invesco Nasdaq-100 ETF",
         "vote": -0.6,
-        "risk_adj_mom": -0.2,
-        "vol_ann": 0.365,
-        "close_vnd": 17172772.59
+        "risk_adj_mom": -0.1,
+        "vol_ann": 0.397,
+        "close_vnd": 17393518.56
       },
       {
         "symbol": "SPY",
         "display_name": "SPDR S&P 500 ETF",
         "vote": -0.6,
-        "risk_adj_mom": -0.39,
-        "vol_ann": 0.261,
-        "close_vnd": 18555102.09
-      },
-      {
-        "symbol": "AAPL",
-        "display_name": "Apple Inc.",
-        "vote": -0.2,
-        "risk_adj_mom": -0.4,
-        "vol_ann": 0.197,
-        "close_vnd": 8520449.47
-      },
-      {
-        "symbol": "EEM",
-        "display_name": "iShares MSCI Emerging Markets",
-        "vote": -0.6,
-        "risk_adj_mom": -0.41,
-        "vol_ann": 0.356,
-        "close_vnd": 1483058.08
+        "risk_adj_mom": -0.26,
+        "vol_ann": 0.288,
+        "close_vnd": 18742227.06
       },
       {
         "symbol": "URTH",
         "display_name": "iShares MSCI World ETF",
         "vote": -0.6,
-        "risk_adj_mom": -0.44,
-        "vol_ann": 0.241,
-        "close_vnd": 4997388.5
+        "risk_adj_mom": -0.3,
+        "vol_ann": 0.265,
+        "close_vnd": 5043518.35
+      },
+      {
+        "symbol": "EEM",
+        "display_name": "iShares MSCI Emerging Markets",
+        "vote": -0.6,
+        "risk_adj_mom": -0.31,
+        "vol_ann": 0.375,
+        "close_vnd": 1499346.83
+      },
+      {
+        "symbol": "AAPL",
+        "display_name": "Apple Inc.",
+        "vote": -0.2,
+        "risk_adj_mom": -0.31,
+        "vol_ann": 0.203,
+        "close_vnd": 8567361.55
       },
       {
         "symbol": "ACWI",
         "display_name": "iShares MSCI ACWI ETF",
         "vote": -0.6,
-        "risk_adj_mom": -0.44,
-        "vol_ann": 0.245,
-        "close_vnd": 3813652.51
+        "risk_adj_mom": -0.32,
+        "vol_ann": 0.265,
+        "close_vnd": 3845187.31
       }
     ]
   },
@@ -162,19 +162,19 @@
       "as_of": "2026-12-17",
       "governor": {
         "date": "2026-12-17",
-        "month_to_date": -0.0161,
+        "month_to_date": -0.0171,
         "monthly_stop_active": false,
         "rebalance_day": false,
         "trend_break_exits": [],
         "vol_scale": 1.0,
-        "dd_floor_mult": 0.831,
+        "dd_floor_mult": 0.827,
         "news_throttle": 1.0,
-        "gross_exposure": 0.831,
+        "gross_exposure": 0.827,
         "rolling_peak_nav": 101879.54,
         "derisk": false
       },
       "target_weights": {
-        "MSCI": 0.232
+        "MSCI": 0.2312
       },
       "tickets": [],
       "warnings": []
@@ -183,19 +183,19 @@
       "as_of": "2026-12-17",
       "governor": {
         "date": "2026-12-17",
-        "month_to_date": -0.0247,
+        "month_to_date": -0.0257,
         "monthly_stop_active": false,
         "rebalance_day": false,
         "trend_break_exits": [],
         "vol_scale": 1.0,
-        "dd_floor_mult": 0.87,
+        "dd_floor_mult": 0.867,
         "news_throttle": 1.0,
-        "gross_exposure": 0.87,
+        "gross_exposure": 0.867,
         "rolling_peak_nav": 100685.41,
         "derisk": false
       },
       "target_weights": {
-        "MSCI": 0.264
+        "MSCI": 0.2632
       },
       "tickets": [],
       "warnings": []
@@ -204,26 +204,26 @@
       "as_of": "2026-12-17",
       "governor": {
         "date": "2026-12-17",
-        "month_to_date": -0.0328,
+        "month_to_date": -0.0343,
         "monthly_stop_active": false,
         "rebalance_day": false,
         "trend_break_exits": [],
         "vol_scale": 1.0,
-        "dd_floor_mult": 0.904,
+        "dd_floor_mult": 0.902,
         "news_throttle": 1.0,
-        "gross_exposure": 0.904,
+        "gross_exposure": 0.902,
         "rolling_peak_nav": 100000.0,
         "derisk": false
       },
       "target_weights": {
-        "MSCI": 0.3638
+        "MSCI": 0.3629
       },
       "tickets": [],
       "warnings": []
     }
   },
   "paper_account": {
-    "nav_vnd": 96516.0,
+    "nav_vnd": 96411.0,
     "cash_vnd": 71040.0,
     "units": {
       "MSCI": 0.001544
@@ -232,7 +232,7 @@
   },
   "paper_accounts": {
     "an_toan": {
-      "nav_vnd": 97741.0,
+      "nav_vnd": 97648.0,
       "cash_vnd": 75070.0,
       "units": {
         "MSCI": 0.001374
@@ -240,7 +240,7 @@
       "started_capital_vnd": 100000.0
     },
     "can_bang": {
-      "nav_vnd": 96516.0,
+      "nav_vnd": 96411.0,
       "cash_vnd": 71040.0,
       "units": {
         "MSCI": 0.001544
@@ -248,7 +248,7 @@
       "started_capital_vnd": 100000.0
     },
     "manh_tay": {
-      "nav_vnd": 95107.0,
+      "nav_vnd": 94965.0,
       "cash_vnd": 60506.0,
       "units": {
         "MSCI": 0.002097
@@ -853,5 +853,5 @@
     }
   },
   "honesty_note_vi": "Kết quả backtest là mô phỏng quá khứ có phí; giai đoạn 2020-2021 có bong bóng crypto nên số liệu toàn kỳ lạc quan. Ước lượng thận trọng hơn là giai đoạn 2022-2026. Mục tiêu +20%/tháng hay x10/năm KHÔNG khả thi một cách bền vững (xem chứng nhận khả thi v10).",
-  "data_end": "2026-12-17"
+  "data_end": "2026-12-18"
 }
