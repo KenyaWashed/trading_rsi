@@ -1,13 +1,13 @@
 {
- "generated_at_utc": "2026-12-18T15:05:58+00:00",
+ "generated_at_utc": "2026-12-18T19:48:04+00:00",
  "regime": {
   "date": "2026-12-18",
   "verdict": "Trung tính",
   "votes": [
    {
     "name": "BTC 7 ngày",
-    "value": -4.77,
-    "vote": -1
+    "value": -2.83,
+    "vote": 0
    },
    {
     "name": "QQQ 20 phiên",
@@ -21,7 +21,7 @@
    },
    {
     "name": "Tài sản trú ẩn (vàng, đô la)",
-    "value": 2.27,
+    "value": 2.18,
     "vote": 0
    }
   ],
@@ -1278,14 +1278,14 @@
    "name": "Vàng XAUUSD",
    "date": "2026-12-18",
    "date_note": "Nến ngày OANDA.",
-   "close": 3637.78,
+   "close": 3659.0,
    "trend": {
-    "score": -2.5,
+    "score": -1.5,
     "label": "Theo dõi",
-    "ma20": 3679.74,
-    "ma60": 3916.1,
-    "r5": -2.48,
-    "r20": 2.81,
+    "ma20": 3680.8,
+    "ma60": 3916.45,
+    "r5": -1.92,
+    "r20": 3.41,
     "support": 3556.36,
     "resistance": 3833.47
    },
@@ -1297,8 +1297,8 @@
    "tests": [
     {
      "name": "Mua và giữ",
-     "total_pct": 91.6,
-     "cagr_pct": 11.5,
+     "total_pct": 92.7,
+     "cagr_pct": 11.6,
      "max_dd_pct": -34.7,
      "trades": 0,
      "time_in_pct": 100.0
@@ -1321,8 +1321,8 @@
     },
     {
      "name": "AI-Trader: đứng ngoài khi vĩ mô Phòng thủ",
-     "total_pct": 30.9,
-     "cagr_pct": 4.6,
+     "total_pct": 31.7,
+     "cagr_pct": 4.7,
      "max_dd_pct": -39.1,
      "trades": 95,
      "time_in_pct": 78.0
@@ -1632,7 +1632,7 @@
      ],
      [
       "2026-12",
-      1.9162
+      1.9274
      ]
     ],
     "AI-Trader: đứng ngoài khi vĩ mô Phòng thủ": [
@@ -1922,7 +1922,7 @@
      ],
      [
       "2026-12",
-      1.309
+      1.3166
      ]
     ],
     "hikyuu: SG_Flex + dừng vùng an toàn": [
@@ -2220,7 +2220,7 @@
     {
      "label": "Mọi ngày (mốc)",
      "n": 1520,
-     "avg": 1.01,
+     "avg": 1.02,
      "win": 57.7
     },
     {
@@ -2252,7 +2252,7 @@
     {
      "label": "Mọi ngày (mốc)",
      "n": 1520,
-     "avg": 1.01,
+     "avg": 1.02,
      "win": 57.7
     },
     {
