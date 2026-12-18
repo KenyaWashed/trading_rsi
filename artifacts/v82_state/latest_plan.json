@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-17",
+  "as_of": "2026-12-18",
   "preset": {
     "key": "can_bang",
     "name_vi": "Cân bằng (mặc định)",
@@ -14,92 +14,135 @@
     "rebalance_band": 0.1,
     "description_vi": "2 mã động lượng mạnh nhất + rổ xu hướng, không margin, sàn sụt giảm 25%."
   },
-  "nav_vnd": 96411.0,
+  "nav_vnd": 96677.0,
   "governor": {
-    "date": "2026-12-17",
-    "month_to_date": -0.0257,
+    "date": "2026-12-18",
+    "month_to_date": -0.023,
     "monthly_stop_active": false,
-    "rebalance_day": false,
+    "rebalance_day": true,
     "trend_break_exits": [],
     "vol_scale": 1.0,
-    "dd_floor_mult": 0.867,
+    "dd_floor_mult": 0.876,
     "news_throttle": 1.0,
-    "gross_exposure": 0.867,
-    "rolling_peak_nav": 100685.41,
-    "derisk": false
+    "gross_exposure": 0.876,
+    "rolling_peak_nav": 100685.41
   },
   "target_weights": {
-    "MSCI": 0.2632
+    "MSCI": 0.5254,
+    "XLV": 0.3502
   },
   "current_weights": {
-    "MSCI": 0.2632
+    "MSCI": 0.2652
   },
-  "tickets": [],
-  "warnings": [],
-  "momentum_ranking": [
+  "tickets": [
+    {
+      "symbol": "MSCI",
+      "display_name": "MSCI Inc.",
+      "side": "BUY",
+      "units": 0.001514,
+      "ref_price_vnd": 16604339.26,
+      "limit_price_vnd": 16654152.28,
+      "notional_vnd": 25153.0,
+      "current_weight": 0.2652,
+      "target_weight": 0.5254,
+      "reason_vi": "Động lượng mạnh: vote=+0.60, điểm động lượng điều chỉnh rủi ro=+0.36."
+    },
     {
       "symbol": "XLV",
       "display_name": "Health Care Select Sector SPDR",
-      "vote": 0.2,
-      "risk_adj_mom": 0.23,
-      "vol_ann": 0.2,
-      "close_vnd": 4633823.68
-    },
+      "side": "BUY",
+      "units": 0.007337,
+      "ref_price_vnd": 4614392.6,
+      "limit_price_vnd": 4628235.78,
+      "notional_vnd": 33860.0,
+      "current_weight": 0.0,
+      "target_weight": 0.3502,
+      "reason_vi": "Động lượng mạnh: vote=+0.20, điểm động lượng điều chỉnh rủi ro=+0.13."
+    }
+  ],
+  "warnings": [],
+  "momentum_ranking": [
     {
       "symbol": "MSCI",
       "display_name": "MSCI Inc.",
       "vote": 0.6,
-      "risk_adj_mom": 0.19,
-      "vol_ann": 0.238,
-      "close_vnd": 16432351.87
+      "risk_adj_mom": 0.36,
+      "vol_ann": 0.233,
+      "close_vnd": 16604339.26
+    },
+    {
+      "symbol": "XLV",
+      "display_name": "Health Care Select Sector SPDR",
+      "vote": 0.2,
+      "risk_adj_mom": 0.13,
+      "vol_ann": 0.19,
+      "close_vnd": 4614392.6
     },
     {
       "symbol": "QQQ",
       "display_name": "Invesco Nasdaq-100 ETF",
-      "vote": -0.6,
-      "risk_adj_mom": -0.1,
-      "vol_ann": 0.397,
-      "close_vnd": 17393518.56
+      "vote": -0.2,
+      "risk_adj_mom": 0.05,
+      "vol_ann": 0.379,
+      "close_vnd": 17344146.66
     },
     {
       "symbol": "SPY",
       "display_name": "SPDR S&P 500 ETF",
       "vote": -0.6,
-      "risk_adj_mom": -0.26,
-      "vol_ann": 0.288,
-      "close_vnd": 18742227.06
+      "risk_adj_mom": -0.14,
+      "vol_ann": 0.274,
+      "close_vnd": 18705780.02
     },
     {
       "symbol": "URTH",
       "display_name": "iShares MSCI World ETF",
       "vote": -0.6,
-      "risk_adj_mom": -0.3,
-      "vol_ann": 0.265,
-      "close_vnd": 5043518.35
+      "risk_adj_mom": -0.17,
+      "vol_ann": 0.252,
+      "close_vnd": 5048823.41
+    },
+    {
+      "symbol": "AAPL",
+      "display_name": "Apple Inc.",
+      "vote": -0.2,
+      "risk_adj_mom": -0.2,
+      "vol_ann": 0.201,
+      "close_vnd": 8635219.43
+    },
+    {
+      "symbol": "ACWI",
+      "display_name": "iShares MSCI ACWI ETF",
+      "vote": -0.6,
+      "risk_adj_mom": -0.21,
+      "vol_ann": 0.252,
+      "close_vnd": 3842418.82
     },
     {
       "symbol": "EEM",
       "display_name": "iShares MSCI Emerging Markets",
       "vote": -0.6,
       "risk_adj_mom": -0.31,
-      "vol_ann": 0.375,
-      "close_vnd": 1499346.83
+      "vol_ann": 0.37,
+      "close_vnd": 1470630.93
+    }
+  ],
+  "paper_fills": [
+    {
+      "date": "2026-12-18",
+      "symbol": "MSCI",
+      "side": "BUY",
+      "units": 0.001515,
+      "price_vnd": 16604339.26,
+      "fee_vnd": 20.12
     },
     {
-      "symbol": "AAPL",
-      "display_name": "Apple Inc.",
-      "vote": -0.2,
-      "risk_adj_mom": -0.31,
-      "vol_ann": 0.203,
-      "close_vnd": 8567361.55
-    },
-    {
-      "symbol": "ACWI",
-      "display_name": "iShares MSCI ACWI ETF",
-      "vote": -0.6,
-      "risk_adj_mom": -0.32,
-      "vol_ann": 0.265,
-      "close_vnd": 3845187.31
+      "date": "2026-12-18",
+      "symbol": "XLV",
+      "side": "BUY",
+      "units": 0.007337,
+      "price_vnd": 4614392.6,
+      "fee_vnd": 20.31
     }
   ]
 }

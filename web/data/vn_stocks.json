@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-18T12:49:28+00:00",
+ "generated_at_utc": "2026-12-18T15:05:58+00:00",
  "data_end": "2026-12-18",
  "universe": [
   "BID",
@@ -41,8 +41,8 @@
      "start": "2021-01-01",
      "end": "2026-12-18",
      "capital_vnd": 100000.0,
-     "final_vnd": 237705,
-     "profit_vnd": 137705,
+     "final_vnd": 237706,
+     "profit_vnd": 137706,
      "total_return_pct": 137.71,
      "cagr_pct": 15.64,
      "max_drawdown_pct": -18.71,
@@ -180,7 +180,7 @@
       ],
       [
        "2023-09",
-       191179
+       191180
       ],
       [
        "2023-10",
@@ -280,11 +280,11 @@
       ],
       [
        "2025-10",
-       202699
+       202700
       ],
       [
        "2025-11",
-       182478
+       182479
       ],
       [
        "2025-12",
@@ -328,15 +328,15 @@
       ],
       [
        "2026-10",
-       237705
+       237706
       ],
       [
        "2026-11",
-       237705
+       237706
       ],
       [
        "2026-12",
-       237705
+       237706
       ]
      ],
      "last_trades": [
@@ -813,10 +813,10 @@
      "start": "2021-01-04",
      "end": "2026-12-18",
      "capital_vnd": 100000.0,
-     "final_vnd": 228814,
-     "profit_vnd": 128814,
-     "total_return_pct": 128.81,
-     "cagr_pct": 14.92,
+     "final_vnd": 227869,
+     "profit_vnd": 127869,
+     "total_return_pct": 127.87,
+     "cagr_pct": 14.84,
      "max_drawdown_pct": -49.45,
      "trades": 0,
      "win_rate_pct": null,
@@ -1000,7 +1000,7 @@
       ],
       [
        "2024-09",
-       317075
+       317074
       ],
       [
        "2024-10",
@@ -1108,7 +1108,7 @@
       ],
       [
        "2026-12",
-       228814
+       227869
       ]
      ],
      "last_trades": [],
@@ -1201,7 +1201,7 @@
       ],
       [
        "2022-02",
-       131964
+       131965
       ],
       [
        "2022-03",
@@ -1257,19 +1257,19 @@
       ],
       [
        "2023-04",
-       191046
+       191047
       ],
       [
        "2023-05",
-       191046
+       191047
       ],
       [
        "2023-06",
-       191046
+       191047
       ],
       [
        "2023-07",
-       191046
+       191047
       ],
       [
        "2023-08",
@@ -1357,23 +1357,23 @@
       ],
       [
        "2025-05",
-       189881
+       189882
       ],
       [
        "2025-06",
-       189881
+       189882
       ],
       [
        "2025-07",
-       189881
+       189882
       ],
       [
        "2025-08",
-       189881
+       189882
       ],
       [
        "2025-09",
-       189881
+       189882
       ],
       [
        "2025-10",
@@ -1393,7 +1393,7 @@
       ],
       [
        "2026-02",
-       234648
+       234649
       ],
       [
        "2026-03",
@@ -1643,7 +1643,7 @@
       ],
       [
        "2023-04",
-       61628
+       61627
       ],
       [
        "2023-05",
@@ -1775,7 +1775,7 @@
       ],
       [
        "2026-01",
-       59382
+       59381
       ],
       [
        "2026-02",
@@ -1791,7 +1791,7 @@
       ],
       [
        "2026-05",
-       52271
+       52270
       ],
       [
        "2026-06",
@@ -1910,10 +1910,10 @@
      "start": "2021-01-04",
      "end": "2026-12-18",
      "capital_vnd": 100000.0,
-     "final_vnd": 229296,
-     "profit_vnd": 129296,
-     "total_return_pct": 129.3,
-     "cagr_pct": 14.96,
+     "final_vnd": 228350,
+     "profit_vnd": 128350,
+     "total_return_pct": 128.35,
+     "cagr_pct": 14.88,
      "max_drawdown_pct": -49.43,
      "trades": 0,
      "win_rate_pct": null,
@@ -2205,7 +2205,7 @@
       ],
       [
        "2026-12",
-       229296
+       228350
       ]
      ],
      "last_trades": [],
@@ -2222,15 +2222,72 @@
  },
  "screen": [
   {
+   "symbol": "VCB",
+   "date": "2026-12-18",
+   "close": 46700,
+   "change_pct": -0.32,
+   "shares_with_capital": 2,
+   "rsi14": 28.8,
+   "rsi2": 2.6,
+   "above_sma200": false,
+   "value20_bn_vnd": 181.2,
+   "zone": "quá bán (RSI14 < 30)",
+   "criteria": {
+    "mua_duoc_it_nhat_2_cp": true,
+    "tren_sma200": false,
+    "rsi2_duoi_10": true,
+    "thanh_khoan_20p_tren_50ty": true
+   },
+   "criteria_met": 3
+  },
+  {
+   "symbol": "KDH",
+   "date": "2026-12-18",
+   "close": 13000,
+   "change_pct": -1.14,
+   "shares_with_capital": 7,
+   "rsi14": 36.9,
+   "rsi2": 4.2,
+   "above_sma200": false,
+   "value20_bn_vnd": 85.6,
+   "zone": "trung tính",
+   "criteria": {
+    "mua_duoc_it_nhat_2_cp": true,
+    "tren_sma200": false,
+    "rsi2_duoi_10": true,
+    "thanh_khoan_20p_tren_50ty": true
+   },
+   "criteria_met": 3
+  },
+  {
    "symbol": "MSN",
    "date": "2026-12-18",
-   "close": 65800,
-   "change_pct": -0.3,
+   "close": 65500,
+   "change_pct": -0.76,
    "shares_with_capital": 1,
-   "rsi14": 34.7,
-   "rsi2": 1.7,
+   "rsi14": 33.5,
+   "rsi2": 1.1,
    "above_sma200": false,
-   "value20_bn_vnd": 164.4,
+   "value20_bn_vnd": 171.7,
+   "zone": "trung tính",
+   "criteria": {
+    "mua_duoc_it_nhat_2_cp": false,
+    "tren_sma200": false,
+    "rsi2_duoi_10": true,
+    "thanh_khoan_20p_tren_50ty": true
+   },
+   "criteria_met": 2
+  },
+  {
+   "symbol": "STB",
+   "date": "2026-12-18",
+   "close": 69200,
+   "change_pct": -0.43,
+   "shares_with_capital": 1,
+   "rsi14": 47.0,
+   "rsi2": 5.0,
+   "above_sma200": false,
+   "value20_bn_vnd": 184.3,
    "zone": "trung tính",
    "criteria": {
     "mua_duoc_it_nhat_2_cp": false,
@@ -2243,13 +2300,13 @@
   {
    "symbol": "VJC",
    "date": "2026-12-18",
-   "close": 132500,
-   "change_pct": -1.12,
+   "close": 132700,
+   "change_pct": -0.97,
    "shares_with_capital": 0,
-   "rsi14": 44.6,
-   "rsi2": 13.9,
+   "rsi14": 45.1,
+   "rsi2": 14.7,
    "above_sma200": true,
-   "value20_bn_vnd": 112.5,
+   "value20_bn_vnd": 117.8,
    "zone": "trung tính",
    "criteria": {
     "mua_duoc_it_nhat_2_cp": false,
@@ -2262,32 +2319,13 @@
   {
    "symbol": "VRE",
    "date": "2026-12-18",
-   "close": 23000,
-   "change_pct": -0.65,
+   "close": 22800,
+   "change_pct": -1.51,
    "shares_with_capital": 4,
-   "rsi14": 42.8,
-   "rsi2": 25.0,
+   "rsi14": 40.7,
+   "rsi2": 16.3,
    "above_sma200": false,
-   "value20_bn_vnd": 66.0,
-   "zone": "trung tính",
-   "criteria": {
-    "mua_duoc_it_nhat_2_cp": true,
-    "tren_sma200": false,
-    "rsi2_duoi_10": false,
-    "thanh_khoan_20p_tren_50ty": true
-   },
-   "criteria_met": 2
-  },
-  {
-   "symbol": "KDH",
-   "date": "2026-12-18",
-   "close": 13150,
-   "change_pct": 0.0,
-   "shares_with_capital": 7,
-   "rsi14": 38.6,
-   "rsi2": 31.0,
-   "above_sma200": false,
-   "value20_bn_vnd": 83.3,
+   "value20_bn_vnd": 68.7,
    "zone": "trung tính",
    "criteria": {
     "mua_duoc_it_nhat_2_cp": true,
@@ -2300,70 +2338,13 @@
   {
    "symbol": "CTG",
    "date": "2026-12-18",
-   "close": 29600,
-   "change_pct": 0.0,
+   "close": 29500,
+   "change_pct": -0.34,
    "shares_with_capital": 3,
-   "rsi14": 42.3,
-   "rsi2": 32.3,
+   "rsi14": 40.9,
+   "rsi2": 20.3,
    "above_sma200": false,
-   "value20_bn_vnd": 115.9,
-   "zone": "trung tính",
-   "criteria": {
-    "mua_duoc_it_nhat_2_cp": true,
-    "tren_sma200": false,
-    "rsi2_duoi_10": false,
-    "thanh_khoan_20p_tren_50ty": true
-   },
-   "criteria_met": 2
-  },
-  {
-   "symbol": "VCB",
-   "date": "2026-12-18",
-   "close": 47250,
-   "change_pct": 0.85,
-   "shares_with_capital": 2,
-   "rsi14": 33.0,
-   "rsi2": 54.0,
-   "above_sma200": false,
-   "value20_bn_vnd": 171.1,
-   "zone": "trung tính",
-   "criteria": {
-    "mua_duoc_it_nhat_2_cp": true,
-    "tren_sma200": false,
-    "rsi2_duoi_10": false,
-    "thanh_khoan_20p_tren_50ty": true
-   },
-   "criteria_met": 2
-  },
-  {
-   "symbol": "PNJ",
-   "date": "2026-12-18",
-   "close": 14350,
-   "change_pct": -3.04,
-   "shares_with_capital": 6,
-   "rsi14": 55.7,
-   "rsi2": 54.6,
-   "above_sma200": false,
-   "value20_bn_vnd": 109.6,
-   "zone": "trung tính",
-   "criteria": {
-    "mua_duoc_it_nhat_2_cp": true,
-    "tren_sma200": false,
-    "rsi2_duoi_10": false,
-    "thanh_khoan_20p_tren_50ty": true
-   },
-   "criteria_met": 2
-  },
-  {
-   "symbol": "BID",
-   "date": "2026-12-18",
-   "close": 24550,
-   "change_pct": 0.61,
-   "shares_with_capital": 4,
-   "rsi14": 38.7,
-   "rsi2": 56.7,
-   "above_sma200": false,
-   "value20_bn_vnd": 89.8,
+   "value20_bn_vnd": 120.7,
    "zone": "trung tính",
    "criteria": {
     "mua_duoc_it_nhat_2_cp": true,
@@ -2376,13 +2357,13 @@
   {
    "symbol": "VIC",
    "date": "2026-12-18",
-   "close": 244800,
-   "change_pct": 0.41,
+   "close": 243000,
+   "change_pct": -0.33,
    "shares_with_capital": 0,
-   "rsi14": 55.7,
-   "rsi2": 74.0,
+   "rsi14": 53.4,
+   "rsi2": 37.5,
    "above_sma200": true,
-   "value20_bn_vnd": 360.6,
+   "value20_bn_vnd": 379.0,
    "zone": "trung tính",
    "criteria": {
     "mua_duoc_it_nhat_2_cp": false,
@@ -2393,15 +2374,53 @@
    "criteria_met": 2
   },
   {
-   "symbol": "STB",
+   "symbol": "PNJ",
    "date": "2026-12-18",
-   "close": 69500,
-   "change_pct": 0.0,
-   "shares_with_capital": 1,
-   "rsi14": 48.4,
-   "rsi2": 13.1,
+   "close": 14300,
+   "change_pct": -3.38,
+   "shares_with_capital": 6,
+   "rsi14": 55.3,
+   "rsi2": 52.0,
    "above_sma200": false,
-   "value20_bn_vnd": 180.8,
+   "value20_bn_vnd": 114.9,
+   "zone": "trung tính",
+   "criteria": {
+    "mua_duoc_it_nhat_2_cp": true,
+    "tren_sma200": false,
+    "rsi2_duoi_10": false,
+    "thanh_khoan_20p_tren_50ty": true
+   },
+   "criteria_met": 2
+  },
+  {
+   "symbol": "BID",
+   "date": "2026-12-18",
+   "close": 24850,
+   "change_pct": 1.84,
+   "shares_with_capital": 4,
+   "rsi14": 42.8,
+   "rsi2": 75.7,
+   "above_sma200": false,
+   "value20_bn_vnd": 94.9,
+   "zone": "trung tính",
+   "criteria": {
+    "mua_duoc_it_nhat_2_cp": true,
+    "tren_sma200": false,
+    "rsi2_duoi_10": false,
+    "thanh_khoan_20p_tren_50ty": true
+   },
+   "criteria_met": 2
+  },
+  {
+   "symbol": "MWG",
+   "date": "2026-12-18",
+   "close": 69300,
+   "change_pct": -0.43,
+   "shares_with_capital": 1,
+   "rsi14": 44.1,
+   "rsi2": 12.2,
+   "above_sma200": false,
+   "value20_bn_vnd": 166.9,
    "zone": "trung tính",
    "criteria": {
     "mua_duoc_it_nhat_2_cp": false,
@@ -2412,15 +2431,15 @@
    "criteria_met": 1
   },
   {
-   "symbol": "MWG",
+   "symbol": "VHM",
    "date": "2026-12-18",
-   "close": 69500,
-   "change_pct": -0.14,
+   "close": 55400,
+   "change_pct": -0.54,
    "shares_with_capital": 1,
-   "rsi14": 44.9,
-   "rsi2": 16.0,
+   "rsi14": 40.5,
+   "rsi2": 15.9,
    "above_sma200": false,
-   "value20_bn_vnd": 160.3,
+   "value20_bn_vnd": 394.2,
    "zone": "trung tính",
    "criteria": {
     "mua_duoc_it_nhat_2_cp": false,
@@ -2433,33 +2452,14 @@
   {
    "symbol": "NLG",
    "date": "2026-12-18",
-   "close": 18900,
-   "change_pct": -0.53,
+   "close": 18600,
+   "change_pct": -2.11,
    "shares_with_capital": 5,
-   "rsi14": 26.7,
-   "rsi2": 33.7,
+   "rsi14": 25.0,
+   "rsi2": 16.8,
    "above_sma200": false,
-   "value20_bn_vnd": 32.8,
+   "value20_bn_vnd": 34.3,
    "zone": "quá bán (RSI14 < 30)",
-   "criteria": {
-    "mua_duoc_it_nhat_2_cp": true,
-    "tren_sma200": false,
-    "rsi2_duoi_10": false,
-    "thanh_khoan_20p_tren_50ty": false
-   },
-   "criteria_met": 1
-  },
-  {
-   "symbol": "SAB",
-   "date": "2026-12-18",
-   "close": 43450,
-   "change_pct": 0.0,
-   "shares_with_capital": 2,
-   "rsi14": 48.6,
-   "rsi2": 34.4,
-   "above_sma200": false,
-   "value20_bn_vnd": 24.4,
-   "zone": "trung tính",
    "criteria": {
     "mua_duoc_it_nhat_2_cp": true,
     "tren_sma200": false,
@@ -2471,70 +2471,13 @@
   {
    "symbol": "REE",
    "date": "2026-12-18",
-   "close": 44800,
-   "change_pct": -1.21,
+   "close": 44600,
+   "change_pct": -1.65,
    "shares_with_capital": 2,
-   "rsi14": 46.8,
-   "rsi2": 35.2,
+   "rsi14": 45.4,
+   "rsi2": 28.7,
    "above_sma200": false,
-   "value20_bn_vnd": 24.4,
-   "zone": "trung tính",
-   "criteria": {
-    "mua_duoc_it_nhat_2_cp": true,
-    "tren_sma200": false,
-    "rsi2_duoi_10": false,
-    "thanh_khoan_20p_tren_50ty": false
-   },
-   "criteria_met": 1
-  },
-  {
-   "symbol": "GVR",
-   "date": "2026-12-18",
-   "close": 28050,
-   "change_pct": 0.54,
-   "shares_with_capital": 3,
-   "rsi14": 44.6,
-   "rsi2": 40.4,
-   "above_sma200": false,
-   "value20_bn_vnd": 29.9,
-   "zone": "trung tính",
-   "criteria": {
-    "mua_duoc_it_nhat_2_cp": true,
-    "tren_sma200": false,
-    "rsi2_duoi_10": false,
-    "thanh_khoan_20p_tren_50ty": false
-   },
-   "criteria_met": 1
-  },
-  {
-   "symbol": "VHM",
-   "date": "2026-12-18",
-   "close": 56100,
-   "change_pct": 0.72,
-   "shares_with_capital": 1,
-   "rsi14": 43.0,
-   "rsi2": 40.8,
-   "above_sma200": false,
-   "value20_bn_vnd": 382.7,
-   "zone": "trung tính",
-   "criteria": {
-    "mua_duoc_it_nhat_2_cp": false,
-    "tren_sma200": false,
-    "rsi2_duoi_10": false,
-    "thanh_khoan_20p_tren_50ty": true
-   },
-   "criteria_met": 1
-  },
-  {
-   "symbol": "DGC",
-   "date": "2026-12-18",
-   "close": 34600,
-   "change_pct": -1.98,
-   "shares_with_capital": 2,
-   "rsi14": 59.2,
-   "rsi2": 53.9,
-   "above_sma200": false,
-   "value20_bn_vnd": 22.5,
+   "value20_bn_vnd": 24.9,
    "zone": "trung tính",
    "criteria": {
     "mua_duoc_it_nhat_2_cp": true,
@@ -2547,13 +2490,13 @@
   {
    "symbol": "VNM",
    "date": "2026-12-18",
-   "close": 52800,
-   "change_pct": 1.93,
+   "close": 52000,
+   "change_pct": 0.39,
    "shares_with_capital": 1,
-   "rsi14": 51.1,
-   "rsi2": 68.0,
+   "rsi14": 44.8,
+   "rsi2": 31.6,
    "above_sma200": false,
-   "value20_bn_vnd": 107.3,
+   "value20_bn_vnd": 111.7,
    "zone": "trung tính",
    "criteria": {
     "mua_duoc_it_nhat_2_cp": false,
@@ -2564,15 +2507,72 @@
    "criteria_met": 1
   },
   {
+   "symbol": "GVR",
+   "date": "2026-12-18",
+   "close": 28150,
+   "change_pct": 0.9,
+   "shares_with_capital": 3,
+   "rsi14": 45.6,
+   "rsi2": 50.2,
+   "above_sma200": false,
+   "value20_bn_vnd": 32.0,
+   "zone": "trung tính",
+   "criteria": {
+    "mua_duoc_it_nhat_2_cp": true,
+    "tren_sma200": false,
+    "rsi2_duoi_10": false,
+    "thanh_khoan_20p_tren_50ty": false
+   },
+   "criteria_met": 1
+  },
+  {
+   "symbol": "DGC",
+   "date": "2026-12-18",
+   "close": 34500,
+   "change_pct": -2.27,
+   "shares_with_capital": 2,
+   "rsi14": 58.5,
+   "rsi2": 51.0,
+   "above_sma200": false,
+   "value20_bn_vnd": 23.4,
+   "zone": "trung tính",
+   "criteria": {
+    "mua_duoc_it_nhat_2_cp": true,
+    "tren_sma200": false,
+    "rsi2_duoi_10": false,
+    "thanh_khoan_20p_tren_50ty": false
+   },
+   "criteria_met": 1
+  },
+  {
+   "symbol": "SAB",
+   "date": "2026-12-18",
+   "close": 43500,
+   "change_pct": 0.12,
+   "shares_with_capital": 2,
+   "rsi14": 49.3,
+   "rsi2": 52.7,
+   "above_sma200": false,
+   "value20_bn_vnd": 24.9,
+   "zone": "trung tính",
+   "criteria": {
+    "mua_duoc_it_nhat_2_cp": true,
+    "tren_sma200": false,
+    "rsi2_duoi_10": false,
+    "thanh_khoan_20p_tren_50ty": false
+   },
+   "criteria_met": 1
+  },
+  {
    "symbol": "PLX",
    "date": "2026-12-18",
-   "close": 29450,
-   "change_pct": 0.68,
+   "close": 29400,
+   "change_pct": 0.51,
    "shares_with_capital": 3,
-   "rsi14": 36.1,
-   "rsi2": 69.7,
+   "rsi14": 35.4,
+   "rsi2": 64.7,
    "above_sma200": false,
-   "value20_bn_vnd": 32.6,
+   "value20_bn_vnd": 37.1,
    "zone": "trung tính",
    "criteria": {
     "mua_duoc_it_nhat_2_cp": true,
@@ -2585,13 +2585,13 @@
   {
    "symbol": "GAS",
    "date": "2026-12-18",
-   "close": 70700,
-   "change_pct": 0.57,
+   "close": 70500,
+   "change_pct": 0.28,
    "shares_with_capital": 1,
-   "rsi14": 46.2,
-   "rsi2": 74.3,
+   "rsi14": 45.3,
+   "rsi2": 66.9,
    "above_sma200": false,
-   "value20_bn_vnd": 43.9,
+   "value20_bn_vnd": 47.7,
    "zone": "trung tính",
    "criteria": {
     "mua_duoc_it_nhat_2_cp": false,
@@ -2613,9 +2613,9 @@
   },
   {
    "condition": "RSI14 < 30",
-   "events": 1907,
+   "events": 1908,
    "avg_5d_pct": 0.28,
-   "win_5d_pct": 52.4,
+   "win_5d_pct": 52.3,
    "avg_20d_pct": 1.93,
    "win_20d_pct": 59.1
   },
@@ -2631,15 +2631,15 @@
    "condition": "RSI2 < 10 và trên SMA200",
    "events": 1708,
    "avg_5d_pct": 0.63,
-   "win_5d_pct": 52.9,
+   "win_5d_pct": 53.1,
    "avg_20d_pct": 2.43,
    "win_20d_pct": 55.0
   },
   {
    "condition": "RSI2 < 10 và dưới SMA200",
-   "events": 2927,
+   "events": 2930,
    "avg_5d_pct": -0.08,
-   "win_5d_pct": 48.4,
+   "win_5d_pct": 48.6,
    "avg_20d_pct": 0.12,
    "win_20d_pct": 50.2
   },
@@ -2655,7 +2655,7 @@
    "condition": "Đóng cửa chạm sàn",
    "events": 308,
    "avg_5d_pct": 2.26,
-   "win_5d_pct": 62.0,
+   "win_5d_pct": 61.7,
    "avg_20d_pct": 6.21,
    "win_20d_pct": 64.0
   }
