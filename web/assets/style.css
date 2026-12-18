@@ -226,3 +226,12 @@ svg.chart.fc .factor { fill: none; stroke: var(--warn); stroke-width: 2; stroke-
 .formula{margin-top:14px;border:1px solid var(--line,#2a2f3a);border-radius:10px;padding:8px 12px}
 .formula summary{cursor:pointer;font-weight:600}
 .formula .fbox{margin-top:10px}
+
+/* giá trực tiếp */
+.livestamp { font: 500 12px var(--mono); color: var(--muted); margin-right: 6px; white-space: nowrap; }
+.livestamp i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--tang); margin-right: 6px; vertical-align: 1px; animation: livepulse 2s ease-in-out infinite; }
+@keyframes livepulse { 50% { opacity: .35; } }
+.blink { animation: liveblink 1.2s ease-out; }
+@keyframes liveblink { from { background: color-mix(in srgb, var(--acc) 22%, transparent); } to { background: transparent; } }
+@media (max-width: 720px) { .livestamp { display: none; } }
+@media (prefers-reduced-motion: reduce) { .livestamp i, .blink { animation: none; } }

@@ -1,6 +1,7 @@
 // Worker "trading": serves the static site from ./dist and one small API for the live MT5 view.
 //   GET  /api/live/xauusd  -> latest snapshot sent by the KW_LivePublisher EA, plus an equity curve.
 //   POST /api/live/xauusd  -> from the EA only, with header X-Live-Token equal to the LIVE_TOKEN secret.
+//   GET  /api/quotes       -> live last price and today's candle for the tickers on the site, cached 60 seconds.
 //   GET  /api/xau/h1       -> hourly gold bars for the "Vàng theo giờ" page (Yahoo GC=F, else Binance PAXG/USDT), cached 5 minutes.
 // The EA only reads the MT5 account; nothing here can place or change a trade.
 import { DurableObject } from "cloudflare:workers";
@@ -115,10 +116,75 @@ async function xauH1(ctx) {
   return resp;
 }
 
+// ---- live quotes for every page: read-only market data, one shared cache for all visitors ----
+// key -> Yahoo symbol. Crypto falls back to Binance, VN-Index comes from VNDirect's public chart API.
+const QUOTE_TTL = 60;
+const YQ = {
+  SPX: "^GSPC", SPY: "SPY", QQQ: "QQQ", URTH: "URTH", ACWI: "ACWI", EEM: "EEM", XLV: "XLV", VIX: "^VIX",
+  NVDA: "NVDA", MSFT: "MSFT", AAPL: "AAPL", GOOGL: "GOOGL", MSCI: "MSCI",
+  GLD: "GLD", SLV: "SLV", GOLD_FUT: "GC=F", OIL: "CL=F", COPPER: "HG=F",
+  BTC: "BTC-USD", ETH: "ETH-USD", SOL: "SOL-USD",
+  DXY: "DX-Y.NYB", US10Y: "^TNX", EURUSD: "EURUSD=X", USDVND: "VND=X",
+};
+const BINANCE = { BTC: "BTCUSDT", ETH: "ETHUSDT", SOL: "SOLUSDT", PAXG: "PAXGUSDT" };
+const UA = { "user-agent": "Mozilla/5.0 (compatible; trading.dktr.workers.dev)", accept: "application/json" };
+const ymd = (t, off) => new Date((t + (off || 0)) * 1000).toISOString().slice(0, 10);
+async function yahooQuote(sym) {
+  const r = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?range=5d&interval=1d`, { headers: UA, cf: { cacheTtl: 30 } });
+  if (!r.ok) throw new Error("yahoo " + r.status);
+  const res = (await r.json()).chart.result[0], m = res.meta, q = res.indicators.quote[0], ts = res.timestamp || [];
+  const bars = ts.map((t, i) => [ymd(t, m.gmtoffset), q.open[i], q.high[i], q.low[i], q.close[i]]).filter((b) => b.slice(1).every((v) => typeof v === "number" && v > 0));
+  const price = m.regularMarketPrice;
+  if (!(price > 0) || !bars.length) throw new Error("yahoo rỗng");
+  const day = bars[bars.length - 1];
+  day[4] = price; day[2] = Math.max(day[2], price); day[3] = Math.min(day[3], price);
+  const prev = bars.length > 1 ? bars[bars.length - 2][4] : m.chartPreviousClose;
+  return { price, prev, time: m.regularMarketTime, day, src: "yahoo" };
+}
+async function binanceQuote(sym) {
+  const r = await fetch(`https://data-api.binance.vision/api/v3/klines?symbol=${sym}&interval=1d&limit=2`);
+  if (!r.ok) throw new Error("binance " + r.status);
+  const k = await r.json(), a = k[k.length - 1], b = k.length > 1 ? k[0] : null;
+  return { price: +a[4], prev: b ? +b[4] : +a[1], time: Math.floor(Date.now() / 1000), day: [ymd(a[0] / 1000), +a[1], +a[2], +a[3], +a[4]], src: "binance" };
+}
+async function vnQuote() {
+  const now = Math.floor(Date.now() / 1000);
+  const r = await fetch(`https://dchart-api.vndirect.com.vn/dchart/history?resolution=D&symbol=VNINDEX&from=${now - 20 * 86400}&to=${now}`, { headers: UA });
+  if (!r.ok) throw new Error("vndirect " + r.status);
+  const j = await r.json(), n = (j.t || []).length;
+  if (!n) throw new Error("vndirect rỗng");
+  const i = n - 1;
+  return { price: j.c[i], prev: n > 1 ? j.c[i - 1] : j.o[i], time: now, day: [ymd(j.t[i], 7 * 3600), j.o[i], j.h[i], j.l[i], j.c[i]], src: "vndirect" };
+}
+async function quotes(ctx) {
+  const cache = caches.default, key = new Request("https://trading.dktr.workers.dev/__cache/quotes-v1");
+  const hit = await cache.match(key);
+  if (hit) return hit;
+  const out = {}, errors = {};
+  const job = async (k, fns) => {
+    for (const fn of fns) {
+      try { out[k] = await fn(); return; } catch (e) { errors[k] = String(e && e.message || e).slice(0, 60); }
+    }
+  };
+  await Promise.all([
+    ...Object.entries(YQ).map(([k, s]) => job(k, BINANCE[k] ? [() => yahooQuote(s), () => binanceQuote(BINANCE[k])] : [() => yahooQuote(s)])),
+    job("PAXG", [() => binanceQuote(BINANCE.PAXG)]),
+    job("VNINDEX", [vnQuote]),
+  ]);
+  for (const k of Object.keys(out)) delete errors[k];
+  const n = Object.keys(out).length;
+  const body = { status: n ? "ok" : "error", fetched_at: Math.floor(Date.now() / 1000), ttl: QUOTE_TTL, quotes: out, errors };
+  const resp = new Response(JSON.stringify(body), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": `public, max-age=${n ? QUOTE_TTL : 15}` } });
+  if (n) ctx.waitUntil(cache.put(key, resp.clone()));
+  return resp;
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
-    if (url.pathname === "/api/xau/h1" && (request.method === "GET" || request.method === "HEAD")) return xauH1(ctx);
+    const get = request.method === "GET" || request.method === "HEAD";
+    if (url.pathname === "/api/xau/h1" && get) return xauH1(ctx);
+    if (url.pathname === "/api/quotes" && get) return quotes(ctx);
     const m = url.pathname.match(/^\/api\/live\/([a-z0-9]+)\/?$/);
     if (!m) return env.ASSETS.fetch(request);
     if (!CHANNELS.has(m[1])) return new Response(JSON.stringify({ error: "không có kênh này" }), { status: 404, headers: JSON_HEADERS });

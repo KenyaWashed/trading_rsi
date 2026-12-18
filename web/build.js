@@ -125,6 +125,7 @@ function layout({ href, section, title, desc, body, before = "" }) {
   <a class="brand" href="${link("/")}" aria-label="KenyaWashed trading, trang chủ"><svg class="mark" viewBox="88 144 336 224" fill="currentColor" aria-hidden="true"><path d="M93 148H385L377 172H101Z M363 198L419 210L409 272L313 310L323 290L391 260L397 228L357 220Z M179 348H299L313 364H165Z M107 180H371L273 340H205Z"/><path class="mark-candles" d="M205 250H209V318H205Z M198 262H216V306H198Z M237 214H241V300H237Z M230 228H248V284H230Z M269 192H273V262H269Z M262 200H280V248H262Z"/></svg><span class="bname"><b>Kenya</b><i>Washed</i></span><span class="bsub">trading</span></a>
   <nav class="topnav" aria-label="Điều hướng chính">${nav}</nav>
   <div class="top-right">
+    <span class="livestamp" hidden></span>
     <a class="ico" href="https://kenyawashed.dktr.workers.dev/" rel="noopener" aria-label="Trang kenyawashed" title="kenyawashed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-5.5h-5V20H4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></a>
     <a class="ico" href="https://github.com/KenyaWashed/trading_rsi" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg></a>
     <button class="theme-btn" type="button" aria-label="Đổi chế độ sáng tối" title="Đổi chế độ sáng tối"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button>
@@ -140,7 +141,7 @@ ${body}
 <div><div class="big">kenyawashed · trading</div><div>Mã nguồn: <a href="https://github.com/KenyaWashed/trading_rsi" rel="noopener">github.com/KenyaWashed/trading_rsi</a></div><p class="legend-vn"><span class="tran">Trần</span><span class="tang">Tăng</span><span class="tc">Tham chiếu</span><span class="giam">Giảm</span><span class="san">Sàn</span></p></div>
 <div style="max-width:640px"><p>Trang này để học và nghiên cứu, không phải lời khuyên đầu tư hay lời mời mua bán. Kết quả backtest và dự báo dựa trên dữ liệu quá khứ, có chi phí giả định và không đảm bảo lợi nhuận tương lai. Biểu đồ chỉ số lấy từ TradingView.</p><p class="meta">${SITE} · dựng lúc ${esc(new Date().toISOString().slice(0, 16).replace("T", " "))} UTC</p></div>
 </div></footer>
-<script src="${asset("app.js")}" defer></script>${body.includes('class="card tvbox"') ? `\n<script src="${asset("tv.js")}" defer></script>` : ""}${/class="card (lwbox|livebox|lwtabs|xauh1)/.test(body) ? `\n<script src="${asset("lightweight-charts.js")}" defer></script>\n<script src="${asset(body.includes('class="card xauh1') ? "xauh1.js" : "lwchart.js")}" defer></script>` : ""}
+<script src="${asset("app.js")}" defer></script>\n<script src="${asset("live.js")}" defer></script>${body.includes('class="card tvbox"') ? `\n<script src="${asset("tv.js")}" defer></script>` : ""}${/class="card (lwbox|livebox|lwtabs|xauh1)/.test(body) ? `\n<script src="${asset("lightweight-charts.js")}" defer></script>\n<script src="${asset(body.includes('class="card xauh1') ? "xauh1.js" : "lwchart.js")}" defer></script>` : ""}
 </body>
 </html>`;
 }
@@ -165,6 +166,20 @@ function readOhlc(file, since = "") {
   const rows = lines.map((l) => l.split(",")).map((c) => [c[ix("date")].slice(0, 10), ...["open", "high", "low", "close"].map((k) => +(+c[ix(k)]).toFixed(2))])
     .filter((r) => /^\d{4}-\d{2}-\d{2}$/.test(r[0]) && r[0] >= since && r.slice(1).every((v) => isFinite(v) && v > 0));
   return rows.length >= 30 ? rows : null;
+}
+// Khoá giá trực tiếp cho nến cuối của biểu đồ. Vàng OANDA không có trên Yahoo nên dùng vàng tương lai GC=F
+// nhân hệ số = giá OANDA / GC=F trên các ngày trùng nhau gần nhất (cũng là hệ số job dữ liệu dùng để nối dữ liệu).
+const QUOTE_OF = { XAUUSD_D: "GOLD_FUT", SPX: "SPX", DXY: "DXY", USDVND: "USDVND", OIL: "OIL", BTC: "BTC", VNINDEX: "VNINDEX" };
+function liveQuote(csv, ohlc) {
+  const key = QUOTE_OF[csv];
+  if (!key || !ohlc) return null;
+  if (csv !== "XAUUSD_D") return { key, scale: 1 };
+  const gf = readOhlc(path.join(REPO, "data/macro/GOLD_FUT.csv"), "2019-01-01");
+  if (!gf) return null;
+  const g = new Map(gf.map((r) => [r[0], r[4]]));
+  const rs = ohlc.slice(-15).filter((r) => g.has(r[0])).map((r) => r[4] / g.get(r[0])).sort((a, b) => a - b);
+  if (rs.length < 3) return null;
+  return { key, scale: +rs[Math.floor(rs.length / 2)].toFixed(5) };
 }
 const VNI_OHLC = readOhlc(path.join(REPO, "data/macro/VNINDEX.csv"));
 const XAU_OHLC = readOhlc(path.join(REPO, "data/macro/XAUUSD_D.csv"), "2016-01-01");
@@ -199,7 +214,7 @@ function fcTabData() {
       const sc = (v) => (v == null ? v : +(v * k).toFixed(digits + 2));
       fc = { ...fc, path: fc.path.map((p) => [p[0], ...p.slice(1).map(sc)]), best: fc.best ? { ...fc.best, path: fc.best.path.map(sc) } : null, factor: fc.factor ? fc.factor.map(sc) : null, scaled: Math.abs(k - 1) > 0.01 };
     }
-    out.push({ label, key, tv, digits, file: "fc_" + key + ".json", data: { symbol: key, source: "data/macro/" + csv + ".csv", digits, ohlc, forecast: fc, sets: [] } });
+    out.push({ label, key, tv, digits, file: "fc_" + key + ".json", data: { symbol: key, source: "data/macro/" + csv + ".csv", digits, ohlc, forecast: fc, sets: [], quote: liveQuote(csv, ohlc) } });
   }
   return out;
 }
@@ -350,9 +365,12 @@ function rebased(list, n = 260) {
     return { name, cls, points: s.map((p) => [p[0], (p[1] / b) * 100]) };
   });
 }
+// Ô số được live.js cập nhật từ /api/quotes (giá gần thời gian thực). f: p giá, d1 % phiên, dr thay đổi điểm, date ngày.
+const LIVE_KEYS = new Set(["SPX", "SPY", "QQQ", "URTH", "ACWI", "EEM", "XLV", "VIX", "NVDA", "MSFT", "AAPL", "GOOGL", "MSCI", "GLD", "SLV", "GOLD_FUT", "OIL", "COPPER", "BTC", "ETH", "SOL", "DXY", "US10Y", "EURUSD", "USDVND", "VNINDEX"]);
+const qa = (key, f, digits) => (LIVE_KEYS.has(key) ? ` data-q="${key}" data-f="${f}"${digits != null ? ` data-d="${digits}"` : ""}` : "");
 function perfTable(rows, opt = {}) {
   const u = (r, v) => (r.rate ? `<span class="${dir(v)}">${v == null ? "–" : (v > 0 ? "+" : "") + nf(v, 2)}</span>` : cpct(v));
-  return `<div class="scroll"><table class="tbl"><thead><tr><th>Tên</th><th class="n">Giá</th><th class="n">Phiên</th><th class="n">1 tuần</th><th class="n">1 tháng</th><th class="n">3 tháng</th><th class="n">Từ đầu năm</th><th class="n">1 năm</th>${opt.peak === false ? "" : '<th class="n">Từ đỉnh</th>'}<th>1 năm qua</th><th class="n">Ngày</th></tr></thead><tbody>${rows.map((r) => `<tr><td><b>${esc(r.name)}</b></td><td class="n">${nf(r.last, r.last > 1000 ? 0 : 2)}</td><td class="n">${u(r, r.d1)}</td><td class="n">${u(r, r.w1)}</td><td class="n">${u(r, r.m1)}</td><td class="n">${u(r, r.m3)}</td><td class="n">${u(r, r.ytd)}</td><td class="n">${u(r, r.y1)}</td>${opt.peak === false ? "" : `<td class="n">${r.rate ? "–" : cpct(r.from_peak)}</td>`}<td>${spark((r.series || []).map((p) => p[1]))}</td><td class="n dim">${esc(r.date)}</td></tr>`).join("")}</tbody></table></div>${opt.rateNote === false ? "" : rows.some((r) => r.rate) ? '<p class="meta">Lãi suất và lợi suất ghi thay đổi theo điểm phần trăm, không phải %.</p>' : ""}`;
+  return `<div class="scroll"><table class="tbl"><thead><tr><th>Tên</th><th class="n">Giá</th><th class="n">Phiên</th><th class="n">1 tuần</th><th class="n">1 tháng</th><th class="n">3 tháng</th><th class="n">Từ đầu năm</th><th class="n">1 năm</th>${opt.peak === false ? "" : '<th class="n">Từ đỉnh</th>'}<th>1 năm qua</th><th class="n">Ngày</th></tr></thead><tbody>${rows.map((r) => `<tr><td><b>${esc(r.name)}</b></td><td class="n"${qa(r.key, "p", r.last > 1000 ? 0 : 2)}>${nf(r.last, r.last > 1000 ? 0 : 2)}</td><td class="n"${qa(r.key, r.rate ? "dr" : "d1")}>${u(r, r.d1)}</td><td class="n">${u(r, r.w1)}</td><td class="n">${u(r, r.m1)}</td><td class="n">${u(r, r.m3)}</td><td class="n">${u(r, r.ytd)}</td><td class="n">${u(r, r.y1)}</td>${opt.peak === false ? "" : `<td class="n">${r.rate ? "–" : cpct(r.from_peak)}</td>`}<td>${spark((r.series || []).map((p) => p[1]))}</td><td class="n dim"${qa(r.key, "date")}>${esc(r.date)}</td></tr>`).join("")}</tbody></table></div>${opt.rateNote === false ? "" : rows.some((r) => r.rate) ? '<p class="meta">Lãi suất và lợi suất ghi thay đổi theo điểm phần trăm, không phải %.</p>' : ""}`;
 }
 
 // ---------- data ----------
@@ -384,14 +402,14 @@ function newsItem(n, opt = {}) {
 function pageMarket() {
   if (!market || !board) return layout({ href: "/", section: "market", title: "Thị trường", desc: "", body: `<h1>Thị trường</h1>${missing("web/data/market.json, board.json", EXPORT)}` });
   const wl = glob ? [...Object.values(glob.world).flat(), ...glob.commodities, ...glob.crypto, ...glob.macro] : [];
-  const tick = wl.map((r) => `<span class="ti"><b>${esc(r.key)}</b>${nf(r.last, r.last > 1000 ? 0 : 2)} ${r.rate ? `<span class="${dir(r.d1)}">${nf(r.d1, 2)}</span>` : cpct(r.d1)}</span>`).join("");
+  const tick = wl.map((r) => `<span class="ti"><b>${esc(r.key)}</b><span${qa(r.key, "p", r.last > 1000 ? 0 : 2)}>${nf(r.last, r.last > 1000 ? 0 : 2)}</span> <span${qa(r.key, r.rate ? "dr" : "d1")}>${r.rate ? `<span class="${dir(r.d1)}">${nf(r.d1, 2)}</span>` : cpct(r.d1)}</span></span>`).join("");
   const before = `<div class="ticker" aria-label="Giá thế giới"><div class="ticker-track"><span class="tset">${tick}</span><span class="tset" aria-hidden="true">${tick}</span></div></div>`;
   const vi = market.vn_index, s = vi ? vi.series : [];
   const pick = (k) => wl.find((r) => r.key === k);
   const mini = (k, label) => {
     const r = pick(k);
     if (!r) return "";
-    return `<div class="card kpi"><div class="label">${esc(label)}</div><div class="value">${nf(r.last, r.last > 1000 ? 0 : 2)}</div><div class="sub">${cpct(r.d1)} phiên · ${cpct(r.m1, 1)} 1 tháng</div>${spark(r.series.slice(-90).map((p) => p[1]), 220, 34)}</div>`;
+    return `<div class="card kpi"><div class="label">${esc(label)}</div><div class="value"${qa(k, "p", r.last > 1000 ? 0 : 2)}>${nf(r.last, r.last > 1000 ? 0 : 2)}</div><div class="sub"><span${qa(k, "d1")}>${cpct(r.d1)}</span> phiên · ${cpct(r.m1, 1)} 1 tháng</div>${spark(r.series.slice(-90).map((p) => p[1]), 220, 34)}</div>`;
   };
   const sec = board.sectors.map((x) => barRow(`${x.sector} (${x.members.length})`, x.d1, Math.max(...board.sectors.map((y) => Math.abs(y.d1))), x.d1 >= 0 ? "up" : "down")).join("");
   const mv = (rows) => `<table class="tbl"><thead><tr><th>Mã</th><th class="n">Giá</th><th class="n">Phiên</th><th class="n">GT (tỷ)</th><th>3 tháng</th></tr></thead><tbody>${rows.map((r) => `<tr><td><b class="${r.state}">${esc(r.symbol)}</b></td><td class="n ${r.state}">${nf(r.close)}</td><td class="n ${r.state}">${pct(r.d1)}</td><td class="n">${nf(r.value_bn, 0)}</td><td>${spark(r.spark)}</td></tr>`).join("")}</tbody></table>`;
@@ -405,7 +423,7 @@ function pageMarket() {
 <p class="meta">Phiên Việt Nam ${esc(board.date)} · xuất lúc ${when(market.generated_at_utc)} UTC</p></div>
 
 <div class="grid g4">
-  ${vi ? kpi("VN-Index", nf(vi.last, 2), `${cpct(vi.d1)} phiên · ${esc(vi.date)}`) : kpi("VN-Index", "–", "job dữ liệu đang cập nhật")}
+  ${vi ? kpi("VN-Index", `<span${qa("VNINDEX", "p", 2)}>${nf(vi.last, 2)}</span>`, `<span${qa("VNINDEX", "d1")}>${cpct(vi.d1)}</span> phiên · <span${qa("VNINDEX", "date")}>${esc(vi.date)}</span>`) : kpi("VN-Index", "–", "job dữ liệu đang cập nhật")}
   <div class="card kpi"><div class="label">Độ rộng ${board.count} mã</div>${stateBar(board.states)}</div>
   ${kpi("Giá trị giao dịch", nf(board.value_today_bn, 0) + " tỷ", `TB 20 phiên ${nf(board.value20_bn, 0)} tỷ (${pct((board.value_today_bn / board.value20_bn - 1) * 100, 0)})`)}
   ${kpi("Trên SMA200", `${board.above_sma200}/${board.count}`, `trên SMA50: ${board.above_sma50}/${board.count} mã`)}
@@ -1211,12 +1229,12 @@ fs.mkdirSync(path.join(DIST, "assets"), { recursive: true });
 for (const f of fs.readdirSync(path.join(ROOT, "assets"))) fs.copyFileSync(path.join(ROOT, "assets", f), path.join(DIST, "assets", f));
 {
   if (VNI_OHLC) fs.writeFileSync(path.join(DIST, "assets", "vnindex.json"), JSON.stringify({
-    symbol: "VNINDEX", source: "data/macro/VNINDEX.csv", digits: 2, ohlc: VNI_OHLC, forecast: chartForecast("VNINDEX"),
+    symbol: "VNINDEX", source: "data/macro/VNINDEX.csv", digits: 2, ohlc: VNI_OHLC, forecast: chartForecast("VNINDEX"), quote: liveQuote("VNINDEX", VNI_OHLC),
     sets: vnRsi ? [{ key: "bt", label: "Luật RSI ngày, chỉ mua", unit: "%", trades: dailyTrades(vnRsi.trades_all) }] : [],
   }));
   const m15 = xau && xau.results ? (xau.results.rsi_pk_dca || Object.values(xau.results)[0]) : null;
   if (XAU_OHLC) fs.writeFileSync(path.join(DIST, "assets", "xauusd.json"), JSON.stringify({
-    symbol: "XAUUSD", source: "data/macro/XAUUSD_D.csv", digits: 2, ohlc: XAU_OHLC, forecast: chartForecast("XAUUSD"),
+    symbol: "XAUUSD", source: "data/macro/XAUUSD_D.csv", digits: 2, ohlc: XAU_OHLC, forecast: chartForecast("XAUUSD"), quote: liveQuote("XAUUSD_D", XAU_OHLC),
     sets: [
       ...(xd ? [{ key: "bt", label: "Luật RSI ngày", unit: "%", trades: dailyTrades(xd.daily_backtest.trades_all || xd.daily_backtest.last_trades) }] : []),
       ...(m15 && (m15.clusters || []).length ? [{ key: "m15", label: "Cụm lệnh EA M15", tag: "EA", unit: " $", trades: m15.clusters.map((c) => ({ s: c.side === "BUY" ? 1 : -1, ti: c.open_time, pi: c.entry, to: c.close_time, po: c.exit, pnl: c.pnl })) }] : []),

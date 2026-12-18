@@ -216,6 +216,32 @@
       box._mo = new MutationObserver(theme);
       box._mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
+      // ---- live price: /api/quotes (live.js) redraws the last candle once a minute ----
+      if (d.quote && d.quote.key) {
+        var hovering = false;
+        chart.subscribeCrosshairMove(function (p) { hovering = !!(p && p.time != null); });
+        var onQuotes = function (ev) {
+          if (!box.isConnected) { window.removeEventListener("kw:quotes", onQuotes); return; }
+          var q = ev.detail && ev.detail.quotes ? ev.detail.quotes[d.quote.key] : null;
+          if (!q || !q.day || !(q.price > 0)) return;
+          var k = d.quote.scale || 1, dt = q.day[0], tail = rows[rows.length - 1];
+          var px = +(q.price * k).toFixed(4), hi = q.day[2] * k, lo = q.day[3] * k;
+          if (dt < tail.time) return;
+          var bar;
+          if (dt === tail.time) {
+            bar = { time: dt, open: tail.open, high: Math.max(tail.high, hi, px), low: Math.min(tail.low, lo, px), close: px };
+            rows[rows.length - 1] = bar;
+          } else {
+            bar = { time: dt, open: +(q.day[1] * k).toFixed(4), high: Math.max(hi, px), low: Math.min(lo, px), close: px };
+            rows.push(bar);
+          }
+          try { candles.update(bar); } catch (e) { return; }
+          if (!hovering) show(rows.length - 1);
+        };
+        window.addEventListener("kw:quotes", onQuotes);
+        if (window.__kwQuotes) onQuotes({ detail: window.__kwQuotes });
+      }
+
       // ---- live MT5 trades on the chart ----
       var liveUrl = box.getAttribute("data-live");
       if (liveUrl) {

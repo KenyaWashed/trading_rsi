@@ -13,6 +13,7 @@ on:
       - "MAVE-Q v8.2 Momentum-Rotation Production, v8.1 Multi-Market & v10 Research Circadian Pipeline"
       - "XAUUSD backtest (kênh vàng)"
       - "Chỉ báo nổi bật trên X"
+      - "Dữ liệu thị trường (nhẹ, 3 giờ một lần)"
     types: [completed]
   workflow_dispatch:
 
