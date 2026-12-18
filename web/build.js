@@ -385,6 +385,7 @@ const news = readJson(path.join(ROOT, "data/news.json"));
 const ext = readJson(path.join(ROOT, "data/ext_signals.json"));
 const xh1 = readJson(path.join(ROOT, "data/xau_h1.json"));
 const dres = readJson(path.join(ROOT, "data/direction_research.json"));
+const scal = readJson(path.join(ROOT, "data/scaling_research.json"));
 const xau = readJson(path.join(ROOT, "data/xauusd_backtest.json"));
 const bots = readJson(path.join(REPO, "channels/xauusd/reference/bots.json"));
 const seller = (xau && xau.seller_reference) || readJson(path.join(REPO, "channels/xauusd/reference/seller_backtest_2026.json"));
@@ -642,6 +643,8 @@ ${mf.vnindex_available ? "" : `<p class="note warn">VN-Index chưa có trong d�
 <h2>Yếu tố đang kéo đường dự báo</h2>
 ${["VNINDEX", "XAUUSD"].map((k) => factorCard(k)).join("")}
 
+${guardCard()}
+
 <h2>Tóm tắt bản dự báo mới nhất</h2>
 <div class="card scroll"><table class="tbl"><thead><tr><th>Chuỗi</th><th class="n">Hiện tại</th><th class="n">Đường đỏ sau 4 tháng</th><th class="n">Trung vị</th><th class="n">Thay đổi theo đường đỏ</th><th class="n">Vùng 80%</th><th class="n">Xác suất tăng</th></tr></thead><tbody>${sum}</tbody></table></div>
 
@@ -654,6 +657,7 @@ ${["VNINDEX", "XAUUSD"].map((k) => factorCard(k)).join("")}
 <li>Giá (chỉ số, vàng, tỷ giá, cổ phiếu, Bitcoin): đi ngẫu nhiên theo log với xu hướng bằng một nửa mức tăng bình quân 5 năm. Độ rộng dải lấy từ phân phối thay đổi 1 đến 84 phiên trong 5 năm, co giãn theo biến động gần đây.</li>
 <li>Lãi suất: cộng dồn thay đổi, không giả định xu hướng. VIX: quay dần về mức trung bình 5 năm. Bitcoin giao dịch cả cuối tuần nên tính 122 ngày lịch thay cho 84 phiên.</li>
 <li>Đường đỏ: mỗi lần phát hành, engine so 6 mô hình (giữ nguyên giá, trung vị của dải, động lượng 6 tháng, quay về SMA200, mô hình yếu tố, và trung bình đều của 5 mô hình đó) trên tối đa 24 bản gần nhất đã đủ 4 tháng, rồi lấy mô hình có sai số bình quân thấp nhất. Mô hình được chọn có thể đổi theo thời gian và không phải lúc nào cũng thắng.</li>
+<li>Từ 18/12/2026, mô hình được chọn phải qua thêm cổng kiểm định khoá ở trên; chưa qua thì đường đỏ là trung vị của dải.</li>
 <li>Mô hình yếu tố (VN-Index và vàng): trung bình đều của một công thức tuyến tính và một mô hình AI gradient boosting, cả hai dự báo lợi nhuận sau 5 đến 84 phiên từ RSI và kỹ thuật, lãi suất Mỹ, đô la và tỷ giá, dầu đồng vàng, rủi ro thế giới (VIX, S&amp;P 500, cổ phiếu mới nổi) và Bitcoin. Riêng vàng có thêm chủ đề yếu tố riêng: bạc, quỹ thợ mỏ GDX, tỷ lệ vàng/bạc và vàng/đồng so với trung bình 1 năm, lãi suất thực so với trung bình 1 năm, và RSI 14 tuần. Yếu tố của thị trường khác lấy số của phiên trước để không nhìn trước. Mô hình học lại mỗi ngày giao dịch trong job dữ liệu, phiên càng mới trọng số càng cao (nửa đời 2 năm). Đóng góp của từng chủ đề là hệ số nhân giá trị chuẩn hoá hôm nay.</li>
 <li>Tin tức chưa có lịch sử miễn phí đủ dài để học, nên từ 17/12/2026 web ghi điểm tin theo từng chủ đề mỗi ngày. Khi đủ khoảng một năm, tin tức sẽ được thử như một chủ đề nữa và chỉ giữ lại nếu kiểm chứng tốt hơn.</li>
 <li>Hiệu chỉnh: nếu các bản trước có quá ít lần giá cuối kỳ nằm trong vùng 80%, engine nới dải cho bản sau, chỉ dùng các bản đã xong trước ngày phát hành.</li>
@@ -1156,6 +1160,54 @@ ${extNavChart(ic.nav)}
 
 // ---------- Vàng theo giờ + kiểm chứng độ đúng hướng ----------
 const DR_NAME = { luon_tang: "Luôn đoán tăng", dong_luong: "Theo hướng cũ (động lượng)", logistic: "Hồi quy logistic", gbm: "Gradient boosting", chronos: "Chronos-Bolt (Amazon, mở sẵn)" };
+
+const MODEL_VI = { giu_nguyen: "Giữ nguyên giá", trung_vi: "Trung vị của dải", dong_luong: "Động lượng 6 tháng", ve_sma200: "Quay về SMA200", yeu_to: "Mô hình yếu tố", ket_hop: "Kết hợp 5 mô hình" };
+function guardCard() {
+  const rows = (mf && mf.series || []).filter((s) => s.latest && s.latest.guard);
+  if (!rows.length) return "";
+  const g0 = rows[0].latest.guard;
+  const tr = rows.map((s) => {
+    const g = s.latest.guard, w = g.walk_forward || {}, a = g.anchor || {};
+    const plain = g.model === "trung_vi" && !g.gated;
+    const unit = s.kind === "rate" ? " điểm" : "%";
+    const gain = plain || w.gain == null ? "–" : `<span class="${w.gain > 0 ? "up" : "down"}">${w.gain > 0 ? "+" : ""}${nf(w.gain, 2)}${unit}</span>`;
+    const thr = g.alpha;
+    const pv = plain || w.p == null ? "–" : `${nf(w.p, 3)} / ${nf(thr, 3)}`;
+    const clip = Object.values(g.clipped_steps || {}).reduce((x, y) => x + y, 0);
+    const st = g.model === "trung_vi" && !g.gated ? `<span class="meta">trung vị sẵn</span>` : g.gated ? `<span class="down">chưa qua, dùng trung vị</span>` : `<span class="up">qua cổng</span>`;
+    return `<tr><td>${esc(s.name)}</td><td>${esc(MODEL_VI[g.gated_from || g.model] || g.gated_from || g.model || "–")}</td><td class="n">${w.n || 0}</td><td class="n">${gain}</td><td class="n">${pv}</td><td class="n">${a.n || 0}</td><td class="n">${clip}</td><td>${st}</td></tr>`;
+  }).join("");
+  const nG = rows.filter((s) => s.latest.guard.gated).length;
+  return `<h2>Cổng kiểm định khoá</h2>
+<div class="card scroll"><p>Đường đỏ chỉ được thay trung vị của dải khi nó thắng trung vị đủ chắc trên các bản dự báo đã đủ 4 tháng. Cổng này viết cố định từ ${esc(g0.seal_from)} (phiên bản ${esc(g0.version)}), nằm ngoài vòng tự học, nên engine không thể tự sửa thước đo để trông đẹp hơn. Hôm nay ${nG}/${rows.length} chuỗi chưa qua cổng và đang dùng trung vị.</p>
+<table class="tbl"><thead><tr><th>Chuỗi</th><th>Mô hình được chọn</th><th class="n">Số bản kiểm chứng</th><th class="n">Hơn trung vị</th><th class="n">p / ngưỡng</th><th class="n">Bản sau ngày khoá</th><th class="n">Bước bị kẹp</th><th>Kết quả</th></tr></thead><tbody>${tr}</tbody></table>
+<ul class="meta">
+<li>Kiểm chứng: so sai số cuối kỳ của mô hình với trung vị trên cùng các bản, kiểm định một phía. Các bản phát hành mỗi tháng chồng nhau 4 tháng nên số mẫu thực chia 4. Ngưỡng 5% được chia cho số mô hình đã thử (hiệu chỉnh Bonferroni) vì chọn mô hình tốt nhất trong nhiều cái dễ trúng may.</li>
+<li>Bản sau ngày khoá là bộ thử giữ riêng: các bản phát hành từ ${esc(g0.seal_from)} chưa bao giờ dùng để chọn hay chỉnh mô hình. Khi đủ 6 bản, nếu mô hình thua trung vị ở đây thì cũng bị loại.</li>
+<li>Chống tự bịa: đường đỏ và đường yếu tố bị kẹp vào vùng 80% và vào mức thay đổi lớn nhất từng thấy trong lịch sử cùng số phiên. Dữ liệu cũ quá 10 ngày thì không vẽ đường đỏ riêng.</li>
+<li>Ý tưởng lấy từ bài Sage-Evolve-Preview (arXiv 2611.26132): bộ chấm điểm và cổng kiểm định đóng băng từ đầu, vòng tự học không được chạm vào.</li></ul></div>`;
+}
+function scalingCard() {
+  if (!scal || !Array.isArray(scal.tasks)) return "";
+  const p1 = (x) => (x == null ? "–" : nf(x * 100, 1) + "%");
+  const size = (r) => (r.family === "chronos" ? `${r.params_m} triệu tham số` : `${nf(r.size, 0)} nút cây`);
+  const order = ["gbm_nho", "gbm_vua", "gbm_lon", "chronos-bolt-tiny", "chronos-bolt-small", "chronos-2", "chronos-bolt-base"];
+  const head = scal.tasks.map((t) => `<th class="n">${esc(t.label)}</th>`).join("");
+  const base = scal.tasks.map((t) => `<td class="n">${p1(t.up_rate)}</td>`).join("");
+  const body = order.map((k) => {
+    const cells = scal.tasks.map((t) => {
+      const r = t.rows.find((x) => x.key === k);
+      if (!r) return `<td class="n">–</td>`;
+      return `<td class="n"><span class="${r.acc_all > t.up_rate ? "up" : "down"}">${p1(r.acc_all)}</span></td>`;
+    }).join("");
+    const r0 = scal.tasks[0].rows.find((x) => x.key === k);
+    return r0 ? `<tr><td>${esc(r0.name)}</td><td class="n">${size(r0)}</td>${cells}</tr>` : "";
+  }).join("");
+  return `<h2>Mô hình to hơn có đoán đúng hướng hơn không</h2>
+<div class="card scroll"><p>Không. Cùng dữ liệu vàng và cùng cách kiểm chứng tiến dần ${scal.test_years[0]}–${scal.test_years[scal.test_years.length - 1]}, mô hình to hơn không đoán đúng hướng tốt hơn. Gradient boosting càng lớn càng kém vì học thuộc nhiễu, và mô hình nền Chronos từ 9 đến 205 triệu tham số đều quanh 50–57%, không vượt rõ cách luôn đoán tăng.</p>
+<table class="tbl"><thead><tr><th>Mô hình</th><th class="n">Cỡ</th>${head}</tr></thead><tbody><tr><td>Luôn đoán tăng</td><td class="n">–</td>${base}</tr>${body}</tbody></table>
+<p class="meta">Số là tỷ lệ đoán đúng hướng trên mọi điểm kiểm chứng, màu xanh là cao hơn cách luôn đoán tăng. Chronos chạy không huấn luyện thêm, trên GitHub Actions miễn phí. Kết luận: muốn đoán tốt hơn cần thông tin mới (dữ liệu, sự kiện), không phải mô hình to hơn. Cập nhật ${when(scal.generated_utc)} UTC.</p></div>`;
+}
 function researchCard() {
   if (!dres || !Array.isArray(dres.tasks)) return "";
   const cov = (m, c) => (m.by_coverage || []).find((x) => x.coverage === c);
@@ -1179,7 +1231,8 @@ function pageXauH1() {
   const body = `<p class="lead">Nến vàng 60 phút chạy thật cạnh dải dự báo 24 giờ. Mỗi ngày dải mới phát hành lúc 0 giờ giờ Việt Nam từ giá lúc đó; đường đỏ là dải tính từ giờ mới nhất cho 24 giờ tới. So nến với dải để xem dự báo đúng hay lệch.</p>
 ${ok ? `<div class="card xauh1 lwbox" data-src="${asset("xau_h1.json")}" data-live="/api/xau/h1"><h3>Vàng theo giờ, giờ Việt Nam</h3>${rng}<div class="lwlegend meta"></div><div class="lwchart"><p class="meta">Đang tải biểu đồ… ${chk}</p></div><div class="grid g3 h1stat" style="margin-top:12px;gap:10px"></div>
 <p class="meta">Dải chấm là khoảng 80% khả năng, nét đứt xanh là giữa dải của từng ngày, nét đứt đỏ là 24 giờ tới. Dải học từ độ dao động của từng giờ trong ngày (giờ Mỹ mở cửa dao động mạnh hơn hẳn), nới hoặc thu theo mức dao động 10 ngày gần nhất, cập nhật mỗi ngày; nó cho biết giá thường đi xa tới đâu chứ không đoán hướng. Nến mới tải lại 5 phút một lần. <span class="h1src">${esc(xh1.source || "")}</span></p></div>` : `<div class="card"><p class="note">Biểu đồ theo giờ hiện sau lần chạy kế tiếp của job dữ liệu.</p></div>`}
-${researchCard()}`;
+${researchCard()}
+${scalingCard()}`;
   return layout({ href: "/xauusd-theo-gio", section: "xau", title: "Vàng theo giờ", desc: "Nến vàng 60 phút chạy thật so với dải dự báo 24 giờ, và kiểm chứng độ đúng hướng", body });
 }
 function page404() {

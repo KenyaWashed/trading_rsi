@@ -30,6 +30,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from . import guard
+
 QS = (0.10, 0.25, 0.50, 0.75, 0.90)
 H_TRADING = 84      # khoảng 4 tháng phiên giao dịch
 H_CALENDAR = 122    # tiền số giao dịch cả tuần
@@ -386,7 +388,7 @@ def run(series_map: dict[str, pd.Series], ledger_path: Path, months_back: int = 
         if not any(v["issued"][:7] == cur for v in frozen):
             fc = calibrated_issue(s, spec, s.index[-1], built + past_live_all(frozen), extra=extra)
             fc["origin"] = "phát hành thật"
-            frozen.append({k: v for k, v in fc.items() if k != "raw"} | {"raw_path": fc["raw"]["path"]})
+            frozen.append({k: v for k, v in fc.items() if k != "raw"} | {"raw_path": fc["raw"]["path"], "guard_version": guard.GUARD_VERSION})
             changed = True
         shown = [dict(v) for v in built if v["issued"][:7] not in live_months][-months_back:]
         shown += [dict(v) for v in frozen]
@@ -398,7 +400,8 @@ def run(series_map: dict[str, pd.Series], ledger_path: Path, months_back: int = 
             v["check"] = compare(v, s)
         latest = calibrated_issue(s, spec, s.index[-1], built + past_live_all(frozen), extra=extra)
         latest.pop("raw", None)
-        factor_path = latest.pop("points", {}).get("yeu_to")
+        latest_points = latest.pop("points", {})
+        factor_path = latest_points.get("yeu_to")
         extra_out = {}
         if extra is not None:
             extra_out["model_eval"] = evaluate(built, s)
@@ -412,6 +415,9 @@ def run(series_map: dict[str, pd.Series], ledger_path: Path, months_back: int = 
                 for name, prov in provs.items():
                     if name != pick and hasattr(prov, "weights"):
                         latest["factor"]["filter"] = prov.explain(s.index[-1])
+        # bộ chấm khoá (guard.py): giữ đường đỏ chỉ khi nó thắng trung vị đủ chắc, kẹp các đường điểm vào dải
+        latest["guard"] = guard.gate(latest, latest_points, built, frozen, s, compare,
+                                     len([k for k in POINT_MODELS if k in latest_points]))
         out.append({**extra_out,
             "key": key, "name": spec.name, "kind": spec.kind, "unit": spec.unit,
             "history": [[d.strftime("%Y-%m-%d"), round(float(v), 4)] for d, v in s.iloc[-400:].items()],
