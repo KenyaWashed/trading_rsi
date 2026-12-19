@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-19T17:15:02+00:00",
+ "generated_at_utc": "2026-12-19T17:18:51+00:00",
  "count": 120,
  "notable": [
   {
@@ -12,7 +12,7 @@
     "Vàng",
     "Fed và vĩ mô"
    ],
-   "score": 3.456,
+   "score": 3.452,
    "tone": -1
   },
   {
@@ -24,7 +24,7 @@
    "topics": [
     "Vàng"
    ],
-   "score": 3.17,
+   "score": 3.166,
    "tone": -1
   },
   {
@@ -36,7 +36,7 @@
    "topics": [
     "Vàng"
    ],
-   "score": 2.678,
+   "score": 2.674,
    "tone": 0
   },
   {
@@ -49,20 +49,8 @@
     "Fed và vĩ mô",
     "Địa chính trị"
    ],
-   "score": 2.609,
+   "score": 2.605,
    "tone": 1
-  },
-  {
-   "title": "Interest Rate Hikes, Cuts, or a Pause? What to Expect from the Fed in 2027 - Morningstar",
-   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxORFlMUGR2OVk2MlFvOFI1SGxzTTRELWJ6UlZNSnlnOWl3VFVwZ0VuZVp6cmlnNWUteVJhX2YxaHJVNGdFeXRsYURGdF9vUjNFemdONWRmSVFYa2xlUFk1RU5uUDlodEZlZDJBSmNpaHhmNElxNkl6cGVWSDd4dDdTZVM1eEFXbUxDb1dHa1F1bXJMQ05D?oc=5",
-   "source": "Morningstar",
-   "feed": "Google News: Fed",
-   "published_utc": "2026-12-18T19:19+00:00",
-   "topics": [
-    "Fed và vĩ mô"
-   ],
-   "score": 2.533,
-   "tone": 0
   },
   {
    "title": "Gold price forecast: Yellow metal hovers at low of ₹1.25 lakh amid Fed rate hike risks; should investors remain bullish? - Livemint",
@@ -74,7 +62,7 @@
     "Vàng",
     "Fed và vĩ mô"
    ],
-   "score": 2.42,
+   "score": 2.417,
    "tone": 0
   },
   {
@@ -86,7 +74,7 @@
    "topics": [
     "Chứng khoán VN"
    ],
-   "score": 2.314,
+   "score": 2.311,
    "tone": 0
   },
   {
@@ -100,7 +88,7 @@
     "Fed và vĩ mô",
     "Tiền số"
    ],
-   "score": 2.167,
+   "score": 2.164,
    "tone": -1
   },
   {
@@ -113,7 +101,7 @@
     "Vàng",
     "Fed và vĩ mô"
    ],
-   "score": 2.063,
+   "score": 2.061,
    "tone": 0
   },
   {
@@ -126,7 +114,19 @@
     "Vàng",
     "Fed và vĩ mô"
    ],
-   "score": 2.037,
+   "score": 2.034,
+   "tone": 0
+  },
+  {
+   "title": "Thử thách cho dòng vốn chứng khoán từ dấu mốc nâng hạng - Vietnam+ (VietnamPlus)",
+   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQbnVoUUlCV19PX1J2MksxakxFUm9ZZ2pPMVdjWFR4U2xsbnBQdnUwVklGZjhEVFQyZW80NjRlR3d1T1hUS2ZyZmR2ek9RUlE1NW04T0Jlb3A0cnRWQ3M0UjRRSXB4NWlSZUo5U18wTHpsZ1RHRUx5SVVTZnR6LV9oQmRtOTRvUFZZUE9lWkUtWjJ1dU0yMW9FTFpGSWdHNXc?oc=5",
+   "source": "Vietnam+ (VietnamPlus)",
+   "feed": "Google News: chứng khoán VN",
+   "published_utc": "2026-12-19T06:52+00:00",
+   "topics": [
+    "Chứng khoán VN"
+   ],
+   "score": 2.011,
    "tone": 0
   }
  ],
@@ -141,7 +141,7 @@
     "topics": [
      "Vàng"
     ],
-    "score": 0.996,
+    "score": 0.995,
     "tone": 0
    },
    {
@@ -153,7 +153,7 @@
     "topics": [
      "Vàng"
     ],
-    "score": 0.977,
+    "score": 0.975,
     "tone": 0
    },
    {
@@ -165,7 +165,7 @@
     "topics": [
      "Vàng"
     ],
-    "score": 0.954,
+    "score": 0.953,
     "tone": 0
    },
    {
@@ -177,7 +177,7 @@
     "topics": [
      "Vàng"
     ],
-    "score": 0.915,
+    "score": 0.914,
     "tone": 0
    },
    {
@@ -189,7 +189,7 @@
     "topics": [
      "Vàng"
     ],
-    "score": 0.912,
+    "score": 0.911,
     "tone": 0
    },
    {
@@ -203,7 +203,7 @@
      "Chứng khoán VN",
      "Fed và vĩ mô"
     ],
-    "score": 0.906,
+    "score": 0.905,
     "tone": -1
    },
    {
@@ -215,7 +215,7 @@
     "topics": [
      "Vàng"
     ],
-    "score": 3.17,
+    "score": 3.166,
     "tone": -1
    },
    {
@@ -227,7 +227,7 @@
     "topics": [
      "Vàng"
     ],
-    "score": 2.678,
+    "score": 2.674,
     "tone": 0
    },
    {
@@ -239,7 +239,7 @@
     "topics": [
      "Vàng"
     ],
-    "score": 1.774,
+    "score": 1.772,
     "tone": 1
    },
    {
@@ -251,7 +251,7 @@
     "topics": [
      "Vàng"
     ],
-    "score": 0.886,
+    "score": 0.885,
     "tone": -1
    },
    {
@@ -263,21 +263,8 @@
     "topics": [
      "Vàng"
     ],
-    "score": 0.875,
+    "score": 0.874,
     "tone": 0
-   },
-   {
-    "title": "Giá vàng thế giới giảm gần 47 USD/ounce, vàng trong nước phân hóa - Báo và Phát thanh, truyền hình Tuyên Quang",
-    "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQMEtRNE85M2dYWlJkTnhCOW1UQ0dwUi1Yd1M0dzIzLU5PYzVQdWZNVjNUMTgzSV9aTnBMTndkdE1GZmVPcEF3MTRrNUZNRDZJVno4a1BhUWVCSXRXcHQwT0tDZTFILWVqSHlXdjVrZWtYRXNvNTRoSE5fd3poMW91elFNYmJtcHdQVkpEbmMzNzB4c3VtMHpkMA?oc=5",
-    "source": "Báo và Phát thanh, truyền hình Tuyên Quang",
-    "feed": "Google News: giá vàng",
-    "published_utc": "2026-12-19T09:46+00:00",
-    "topics": [
-     "Vàng",
-     "Fed và vĩ mô"
-    ],
-    "score": 0.856,
-    "tone": -1
    },
    {
     "title": "Giá vàng thế giới chìm trong sắc đỏ ở phiên giao dịch cuối tuần - Laodong.vn",
@@ -288,7 +275,7 @@
     "topics": [
      "Vàng"
     ],
-    "score": 0.829,
+    "score": 0.828,
     "tone": 0
    },
    {
@@ -300,7 +287,7 @@
     "topics": [
      "Vàng"
     ],
-    "score": 0.812,
+    "score": 0.811,
     "tone": 1
    },
    {
@@ -312,8 +299,21 @@
     "topics": [
      "Vàng"
     ],
-    "score": 1.621,
+    "score": 1.619,
     "tone": -1
+   },
+   {
+    "title": "Gold price forecast: Yellow metal hovers at low of ₹1.25 lakh amid Fed rate hike risks; should investors remain bullish? - Livemint",
+    "link": "https://news.google.com/rss/articles/CBMikgJBVV95cUxNR1VfczNXWHFtVllSRnlaR3Z6RF81Rk53XzdWdVE0MVd2M3ZndUhiTk5MRWlMdWNNanlkTmRRclNqT3pQb05fcGhCTzhaT0lsZEdLenNZLVloeHg4SWEtVjQ1YzFlY1FGaGx0WnNtdUphdmIyOTU5T2tJQlRqcVBnZ01QRkZGZmZucEV1dUFoVXNuSE96S2s1RDVIX2pfVEZlaGNwcGJ6em5ueGdDWWFPVXVhYU0xRmFlcXJqMF9OeE1FQ2stU2t6OFFWRWxpSzFRWVVUdmNUV2NodlZFNGRmZGFUV1d3TmhfTmlmTVlEZktKN3N2T3pWdjh1NGxaTDFhek84WE5tMzNoUGhWQU9iZU5R0gGXAkFVX3lxTE9KNURzYks5Y1VFRE0ydEtYb3RjTi1Pcm1CWFRDUXloSUc2NzBqTm5PeUI1NjRvTVNIdGNzS1dxWHNFaWdWRzVOR0RiSHpCM2pmQnVqSmhaamJKOFpxNm9PcUtfSU9KOHNYaVN3OGZKbzNBYW5RNmduYnJOQUZ6TVJPVGx3Z1ZjNUd0S3oxeFZvS21iNEhodmNQSWM5SVlub0FIbGlBU2xSZlV6WXNOZkNoVGxfbVFwVzhfdDEwNmpndDRsbmNpTnlVdXhUQTlhdVdKd2JKRjA2MUFuOXpRd2I4MFZ5SThDZE9veFV6X2dONmxpSmJsQlVvTWlERV9ZX0hoZkhLWFI5a2UzSkxmTmVkZ2Vac2R4dw?oc=5",
+    "source": "Livemint",
+    "feed": "Google News: gold price",
+    "published_utc": "2026-12-19T06:56+00:00",
+    "topics": [
+     "Vàng",
+     "Fed và vĩ mô"
+    ],
+    "score": 2.417,
+    "tone": 0
    }
   ],
   "Chứng khoán VN": [
@@ -362,7 +362,7 @@
     "topics": [
      "Chứng khoán VN"
     ],
-    "score": 2.314,
+    "score": 2.311,
     "tone": 0
    },
    {
@@ -388,7 +388,7 @@
      "Chứng khoán VN",
      "Fed và vĩ mô"
     ],
-    "score": 0.906,
+    "score": 0.905,
     "tone": -1
    },
    {
@@ -400,7 +400,7 @@
     "topics": [
      "Chứng khoán VN"
     ],
-    "score": 1.338,
+    "score": 1.336,
     "tone": 0
    },
    {
@@ -448,7 +448,7 @@
     "topics": [
      "Chứng khoán VN"
     ],
-    "score": 2.014,
+    "score": 2.011,
     "tone": 0
    },
    {
@@ -472,7 +472,7 @@
     "topics": [
      "Chứng khoán VN"
     ],
-    "score": 0.734,
+    "score": 0.733,
     "tone": 0
    },
    {
@@ -496,23 +496,11 @@
     "topics": [
      "Chứng khoán VN"
     ],
-    "score": 0.679,
+    "score": 0.678,
     "tone": -1
    }
   ],
   "Fed và vĩ mô": [
-   {
-    "title": "Trump Says He’d “Like To” Fire Lisa Cook, the Fed’s Rate-Hike Hawk - 24/7 Wall St.",
-    "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOM2RuVXVqVXZvOXZHMG9IeEt5VXh0Rjg4djE5SUUxSEw1TDRZWjg0QVg4ZVRIMGJ1Z281MWlnT3ViREFPQmhCOFFxTDlHZEd4bFE3N29JYmhlMG9USC1SUmliV21hS1RtaGRLQTJJYnFLWnhnV0UtRG90QzJZVGpkNHBfektmb0hjcW9Zb1lubkJ6bnBjMl9tTGRuRWp0TXFXN3k0R2U2c1Y?oc=5",
-    "source": "24/7 Wall St.",
-    "feed": "Google News: Fed",
-    "published_utc": "2026-12-19T16:57+00:00",
-    "topics": [
-     "Fed và vĩ mô"
-    ],
-    "score": 1.988,
-    "tone": 0
-   },
    {
     "title": "Trump Says He’d “Like To” Fire Lisa Cook, the Fed’s Rate-Hike Hawk",
     "link": "https://247wallst.com/investing/2026/12/19/trump-says-hed-like-to-fire-lisa-cook-the-feds-rate-hike-hawk/?.tsrc=rss",
@@ -522,7 +510,7 @@
     "topics": [
      "Fed và vĩ mô"
     ],
-    "score": 1.988,
+    "score": 1.985,
     "tone": 0
    },
    {
@@ -546,7 +534,7 @@
     "topics": [
      "Fed và vĩ mô"
     ],
-    "score": 1.869,
+    "score": 1.867,
     "tone": 0
    },
    {
@@ -558,7 +546,7 @@
     "topics": [
      "Fed và vĩ mô"
     ],
-    "score": 1.83,
+    "score": 1.828,
     "tone": 0
    },
    {
@@ -572,20 +560,7 @@
      "Chứng khoán VN",
      "Fed và vĩ mô"
     ],
-    "score": 0.906,
-    "tone": -1
-   },
-   {
-    "title": "Giá vàng thế giới giảm gần 47 USD/ounce, vàng trong nước phân hóa - Báo và Phát thanh, truyền hình Tuyên Quang",
-    "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQMEtRNE85M2dYWlJkTnhCOW1UQ0dwUi1Yd1M0dzIzLU5PYzVQdWZNVjNUMTgzSV9aTnBMTndkdE1GZmVPcEF3MTRrNUZNRDZJVno4a1BhUWVCSXRXcHQwT0tDZTFILWVqSHlXdjVrZWtYRXNvNTRoSE5fd3poMW91elFNYmJtcHdQVkpEbmMzNzB4c3VtMHpkMA?oc=5",
-    "source": "Báo và Phát thanh, truyền hình Tuyên Quang",
-    "feed": "Google News: giá vàng",
-    "published_utc": "2026-12-19T09:46+00:00",
-    "topics": [
-     "Vàng",
-     "Fed và vĩ mô"
-    ],
-    "score": 0.856,
+    "score": 0.905,
     "tone": -1
    },
    {
@@ -597,7 +572,7 @@
     "topics": [
      "Fed và vĩ mô"
     ],
-    "score": 1.687,
+    "score": 1.685,
     "tone": 0
    },
    {
@@ -610,7 +585,7 @@
      "Vàng",
      "Fed và vĩ mô"
     ],
-    "score": 2.42,
+    "score": 2.417,
     "tone": 0
    },
    {
@@ -623,7 +598,7 @@
      "Vàng",
      "Fed và vĩ mô"
     ],
-    "score": 3.456,
+    "score": 3.452,
     "tone": -1
    },
    {
@@ -661,7 +636,7 @@
      "Fed và vĩ mô",
      "Tiền số"
     ],
-    "score": 2.167,
+    "score": 2.164,
     "tone": -1
    },
    {
@@ -674,7 +649,7 @@
      "Vàng",
      "Fed và vĩ mô"
     ],
-    "score": 0.704,
+    "score": 0.703,
     "tone": 0
    },
    {
@@ -687,8 +662,34 @@
      "Vàng",
      "Fed và vĩ mô"
     ],
-    "score": 0.693,
+    "score": 0.692,
     "tone": 1
+   },
+   {
+    "title": "Gold price heads for second weekly loss on hawkish Fed signals - Mining.com.au",
+    "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE03VjNiV25TUDBPa3h3cXpiQ05LQnVYaHd2RW9GZV9FVl8yZUNxOWgxOUw5TTNMZC1iZUJqNl9hLTVLQ1g3ZlkxVGFFLWtkb2Q5eENZSl9jSzRGeC1Vd09qMGZOS1E?oc=5",
+    "source": "Mining.com.au",
+    "feed": "Google News: gold price",
+    "published_utc": "2026-12-18T23:17+00:00",
+    "topics": [
+     "Vàng",
+     "Fed và vĩ mô"
+    ],
+    "score": 2.061,
+    "tone": 0
+   },
+   {
+    "title": "Gold resumes sharp slide on Fed rate-hike outlook (GLD:NYSEARCA) - Seeking Alpha",
+    "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNN09kb3lPYXRyQkpReEFuRWJNQjUwR3NTZkhmOTBvRGRfV0c2VnZQTFNCeThrNW9aOTRha1ZtNlpVWHhlb1p1Uy1MUnBpbU9vam9qbXVfZFNIbHA5TVJSM0s5SDJqMFFOOGl5a2Y5TDdVTUQyc3pwU3FQbGZkeWlOcjhtUFlyYzJuU0Zzd2FBYmc?oc=5",
+    "source": "Seeking Alpha",
+    "feed": "Google News: gold price",
+    "published_utc": "2026-12-18T22:40+00:00",
+    "topics": [
+     "Vàng",
+     "Fed và vĩ mô"
+    ],
+    "score": 2.034,
+    "tone": 0
    }
   ],
   "Tiền số": [
@@ -789,18 +790,6 @@
     "tone": 0
    },
    {
-    "title": "Should You Buy Bitcoin While It's Under $50,000? The Answer Might Shock You. - Nasdaq",
-    "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQQzdaVGhWTzdySUcwWHNQV0xKdEViV3ZfYTdfeDYzaTJqRnpWOGl4N0c3LWdSN0xXeWh2TGZrdG8wRkt2WWpabDVUX0VWMl95cHdfdG9YMHAwWVlCUnZEMW1IX3dhSnNubVNHYnBuUklPRHI5ODdDSGxQRDJXYlY3aXlTR3Q4RFNiV0cxTnBUYUs2U0hjUjAzRHNSVlVWSEQz?oc=5",
-    "source": "Nasdaq",
-    "feed": "Google News: bitcoin",
-    "published_utc": "2026-12-19T13:20+00:00",
-    "topics": [
-     "Tiền số"
-    ],
-    "score": 0.0,
-    "tone": 0
-   },
-   {
     "title": "Bitcoin Price $47,255: 7% Saturday Jump in Extreme Fear - FinanceFeeds",
     "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPU2pCWGdGb0hqRzZOcW9xZ2ZNcjNraXNaamR3dmJQQ0xCa2ZraEZMWTVYWEI4MUtCNlNDLWV5a3hCYW11TGRxZFdxWEY2UmJPNGtoYWdDbkVteGZrV2UzcHlYUjhoSVRpUWxWczV4SEVKTXVMTFlyaFhlMDdpRTJfWndDNVp5MG9fQ1VuUUFQQ3RRODBhZE82a0FQWWZRT3ZENG5JWl9KODBnYU0?oc=5",
     "source": "FinanceFeeds",
@@ -813,6 +802,30 @@
     "tone": 1
    },
    {
+    "title": "Should You Buy Bitcoin While It's Under $50,000? The Answer Might Shock You. - Nasdaq",
+    "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQQzdaVGhWTzdySUcwWHNQV0xKdEViV3ZfYTdfeDYzaTJqRnpWOGl4N0c3LWdSN0xXeWh2TGZrdG8wRkt2WWpabDVUX0VWMl95cHdfdG9YMHAwWVlCUnZEMW1IX3dhSnNubVNHYnBuUklPRHI5ODdDSGxQRDJXYlY3aXlTR3Q4RFNiV0cxTnBUYUs2U0hjUjAzRHNSVlVWSEQz?oc=5",
+    "source": "Nasdaq",
+    "feed": "Google News: bitcoin",
+    "published_utc": "2026-12-19T13:20+00:00",
+    "topics": [
+     "Tiền số"
+    ],
+    "score": 0.0,
+    "tone": 0
+   },
+   {
+    "title": "Bitcoin price flashes a recovery signal, but investors aren't buying it - Cryptonews.net",
+    "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9GT3F4SXd3WHA0WDZrNWVOaHJ4LU5Sb0diU3hyRGUyWGpDN0psRms4cnVkRVhNam5XM2RjUGV4MVVMLU1yUzFpaDZ1NUxjd1h5aWdpdHhSNHI?oc=5",
+    "source": "Cryptonews.net",
+    "feed": "Google News: bitcoin",
+    "published_utc": "2026-12-19T12:33+00:00",
+    "topics": [
+     "Tiền số"
+    ],
+    "score": 0.0,
+    "tone": 0
+   },
+   {
     "title": "Will Bitcoin Crash in 2027? What the Data Says. - The Motley Fool",
     "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQTTN5ckF5MGVsVE5hcWtubVRub3B1VFlzVFZqVkdNZ0VudUZ0LWxoTmF0aHU4ajgyU3RhcC1Hb1ZlaDZnbFd6dnRqaHpTZ1BCOTdYTW1aeUNvdEhFUk9VUkdqcnJlZC1JQ1IzNFdsZWRvRzNVdmF4M0ZQUktLYk9yRXB0ZVpOal9qT25ZX0RCaTJuZw?oc=5",
     "source": "The Motley Fool",
@@ -821,7 +834,7 @@
     "topics": [
      "Tiền số"
     ],
-    "score": 1.793,
+    "score": 1.79,
     "tone": -1
    },
    {
@@ -859,20 +872,8 @@
      "Fed và vĩ mô",
      "Tiền số"
     ],
-    "score": 2.167,
+    "score": 2.164,
     "tone": -1
-   },
-   {
-    "title": "What Bitcoin's Recent Price Swings Show About How the Market Is Built - San Angelo Standard Times",
-    "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQVzk5Z0xKS0FrT1k2Mjl3UGVUc3dCVGRPU0ZCa3QzYWFKdm5ScGFhOURqNTFDM3dlRjNZLUcydEplQUpGVG5FVWtxSVpVZGhybnFma1hFWWZVdXJGVXRkWHJQT2xXSjIycHh2dl9fa2thRGFfVnBrTklMQ0stR1RfV3JQbmdESU90bjR4Wllac3dhT3lqMnhOX1RkaGJIYTdLVW12YjZNeVNmT0h4Ti1aWjZudDF0aUc4YXBxSEZXbUp3WFE1LUhENEFuNXBqeUNhU21JUGJzUEVWMExEa0U2WGM3N2dzT3JFeUE?oc=5",
-    "source": "San Angelo Standard Times",
-    "feed": "Google News: bitcoin",
-    "published_utc": "2026-12-18T23:06+00:00",
-    "topics": [
-     "Tiền số"
-    ],
-    "score": 0.0,
-    "tone": 0
    }
   ],
   "Địa chính trị": [
@@ -885,7 +886,7 @@
     "topics": [
      "Địa chính trị"
     ],
-    "score": 1.856,
+    "score": 1.854,
     "tone": 0
    },
    {
@@ -897,7 +898,7 @@
     "topics": [
      "Địa chính trị"
     ],
-    "score": 1.812,
+    "score": 1.809,
     "tone": 0
    },
    {
@@ -909,7 +910,7 @@
     "topics": [
      "Địa chính trị"
     ],
-    "score": 1.473,
+    "score": 1.471,
     "tone": 0
    },
    {
@@ -922,7 +923,7 @@
      "Fed và vĩ mô",
      "Địa chính trị"
     ],
-    "score": 2.609,
+    "score": 2.605,
     "tone": 1
    }
   ],
