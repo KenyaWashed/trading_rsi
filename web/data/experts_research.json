@@ -1,0 +1,309 @@
+{
+ "generated_at": "2026-12-19 08:06 UTC",
+ "alpha": 0.025,
+ "rule": "Bật yếu tố chuyên gia cho một chuỗi chỉ khi bản có chuyên gia sai ít hơn bản không có, p một phía < 0,025, từ 24 bản trở lên.",
+ "sources": [
+  {
+   "name": "Survey of Professional Forecasters (Fed Philadelphia)",
+   "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/survey-of-professional-forecasters/historical-data/medianLevel.xlsx",
+   "who": "Trung vị khoảng 30–40 nhà kinh tế ở ngân hàng, quỹ và công ty tư vấn",
+   "freq": "mỗi quý",
+   "first": "1968Q4",
+   "last": "2026Q4",
+   "rows": 817
+  },
+  {
+   "name": "Short-Term Energy Outlook (EIA, Mỹ)",
+   "url": "https://www.eia.gov/outlooks/steo/outlook.php",
+   "who": "Cơ quan Thông tin Năng lượng Mỹ",
+   "freq": "mỗi tháng",
+   "first": "2007-10",
+   "last": "2026-12",
+   "rows": 231
+  }
+ ],
+ "direct": [
+  {
+   "source": "SPF",
+   "var": "TBOND",
+   "label": "Lợi suất Mỹ 10 năm",
+   "horizon": "quý tới",
+   "unit": "điểm %",
+   "all": {
+    "n": 138,
+    "mae_exp": 0.42,
+    "mae_base": 0.29,
+    "skill": -0.447,
+    "dir_hit": 0.457,
+    "dir_n": 129,
+    "p": 0.9967
+   },
+   "since2016": {
+    "n": 42,
+    "mae_exp": 0.362,
+    "mae_base": 0.291,
+    "skill": -0.247,
+    "dir_hit": 0.583,
+    "dir_n": 36,
+    "p": 0.8421
+   },
+   "from": "1992-03"
+  },
+  {
+   "source": "SPF",
+   "var": "TBOND",
+   "label": "Lợi suất Mỹ 10 năm",
+   "horizon": "4 quý tới",
+   "unit": "điểm %",
+   "all": {
+    "n": 135,
+    "mae_exp": 0.834,
+    "mae_base": 0.658,
+    "skill": -0.268,
+    "dir_hit": 0.48,
+    "dir_n": 127,
+    "p": 0.9804
+   },
+   "since2016": {
+    "n": 39,
+    "mae_exp": 0.68,
+    "mae_base": 0.702,
+    "skill": 0.031,
+    "dir_hit": 0.605,
+    "dir_n": 38,
+    "p": 0.4378
+   },
+   "from": "1992-03"
+  },
+  {
+   "source": "EIA",
+   "var": "WTI",
+   "label": "Giá dầu WTI",
+   "horizon": "4 tháng tới",
+   "unit": "%",
+   "all": {
+    "n": 224,
+    "mae_exp": 19.333,
+    "mae_base": 17.796,
+    "skill": -0.086,
+    "dir_hit": 0.505,
+    "dir_n": 198,
+    "p": 0.9095
+   },
+   "since2016": {
+    "n": 127,
+    "mae_exp": 18.704,
+    "mae_base": 16.899,
+    "skill": -0.107,
+    "dir_hit": 0.504,
+    "dir_n": 115,
+    "p": 0.8723
+   },
+   "from": "2007-10"
+  },
+  {
+   "source": "EIA",
+   "var": "WTI",
+   "label": "Giá dầu WTI",
+   "horizon": "12 tháng tới",
+   "unit": "%",
+   "all": {
+    "n": 216,
+    "mae_exp": 26.815,
+    "mae_base": 28.235,
+    "skill": 0.05,
+    "dir_hit": 0.612,
+    "dir_n": 201,
+    "p": 0.2279
+   },
+   "since2016": {
+    "n": 119,
+    "mae_exp": 26.381,
+    "mae_base": 27.708,
+    "skill": 0.048,
+    "dir_hit": 0.606,
+    "dir_n": 109,
+    "p": 0.3127
+   },
+   "from": "2007-10"
+  }
+ ],
+ "factor": [
+  {
+   "key": "VNINDEX",
+   "name": "Chỉ số đại diện Việt Nam",
+   "n": 67,
+   "factors": [
+    "SPF: lợi suất 10 năm kỳ vọng đổi trong 1 năm",
+    "SPF: lãi suất 3 tháng kỳ vọng đổi trong 1 năm",
+    "SPF: lạm phát CPI kỳ vọng 1 năm tới",
+    "SPF: thất nghiệp kỳ vọng đổi trong 1 năm",
+    "EIA: giá dầu kỳ vọng sau 4 tháng"
+   ],
+   "from": "2020-12-31",
+   "mae_path_off": 5.904,
+   "mae_path_on": 5.942,
+   "mae_end_off": 7.62,
+   "mae_end_on": 7.59,
+   "dir_off": 0.701,
+   "dir_on": 0.567,
+   "vs_off": {
+    "n": 67,
+    "n_eff": 16.8,
+    "gain": -0.037,
+    "err_base": 5.904,
+    "err_red": 5.942,
+    "p": 0.5363
+   },
+   "vs_median": {
+    "n": 67,
+    "n_eff": 16.8,
+    "gain": -0.158,
+    "err_base": 5.783,
+    "err_red": 5.942,
+    "p": 0.6345
+   },
+   "adopt": false
+  },
+  {
+   "key": "XAUUSD",
+   "name": "Vàng XAUUSD",
+   "n": 68,
+   "factors": [
+    "SPF: lợi suất 10 năm kỳ vọng đổi trong 1 năm",
+    "SPF: lãi suất 3 tháng kỳ vọng đổi trong 1 năm",
+    "SPF: lạm phát CPI kỳ vọng 1 năm tới",
+    "SPF: thất nghiệp kỳ vọng đổi trong 1 năm",
+    "EIA: giá dầu kỳ vọng sau 4 tháng"
+   ],
+   "from": "2020-12-30",
+   "mae_path_off": 5.782,
+   "mae_path_on": 5.429,
+   "mae_end_off": 8.43,
+   "mae_end_on": 7.94,
+   "dir_off": 0.632,
+   "dir_on": 0.721,
+   "vs_off": {
+    "n": 68,
+    "n_eff": 17.0,
+    "gain": 0.353,
+    "err_base": 5.782,
+    "err_red": 5.429,
+    "p": 0.1457
+   },
+   "vs_median": {
+    "n": 68,
+    "n_eff": 17.0,
+    "gain": 0.129,
+    "err_base": 5.558,
+    "err_red": 5.429,
+    "p": 0.3968
+   },
+   "adopt": false
+  }
+ ],
+ "latest": {
+  "spf": {
+   "survey": "2026Q4",
+   "avail": "2026-12-01",
+   "source": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/survey-of-professional-forecasters/historical-data/medianLevel.xlsx",
+   "vars": {
+    "UNEMP": [
+     4.19,
+     4.2,
+     4.2,
+     4.29,
+     4.3
+    ],
+    "TBILL": [
+     4.12,
+     4.14,
+     4.15,
+     4.1,
+     4.09
+    ],
+    "TBOND": [
+     5.0,
+     4.95,
+     4.9,
+     4.86,
+     4.78
+    ],
+    "CPI": [
+     4.0,
+     2.6,
+     2.38,
+     2.37,
+     2.39
+    ],
+    "CORECPI": [
+     2.99,
+     2.8,
+     2.6,
+     2.52,
+     2.5
+    ]
+   }
+  },
+  "eia": {
+   "vintage": "2026-12",
+   "avail": "2026-12-15",
+   "source": "https://www.eia.gov/outlooks/steo/archives/dec26_base.xlsx",
+   "wti": [
+    [
+     "2026-12",
+     85.0
+    ],
+    [
+     "2027-01",
+     85.0
+    ],
+    [
+     "2027-02",
+     86.0
+    ],
+    [
+     "2027-03",
+     85.0
+    ],
+    [
+     "2027-04",
+     84.0
+    ],
+    [
+     "2027-05",
+     83.0
+    ],
+    [
+     "2027-06",
+     81.0
+    ],
+    [
+     "2027-07",
+     79.0
+    ],
+    [
+     "2027-08",
+     77.0
+    ],
+    [
+     "2027-09",
+     75.0
+    ],
+    [
+     "2027-10",
+     73.0
+    ],
+    [
+     "2027-11",
+     71.0
+    ],
+    [
+     "2027-12",
+     69.0
+    ]
+   ]
+  }
+ },
+ "not_available": "Dự báo giá vàng của chuyên gia: không có nguồn miễn phí lưu từng bản theo ngày (khảo sát LBMA chỉ mỗi năm một lần; dự báo của ngân hàng nằm rải rác trong bài báo). Mạng X cần API trả phí, đang tắt."
+}
