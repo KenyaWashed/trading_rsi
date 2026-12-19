@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-19T17:18:51+00:00",
+ "generated_at_utc": "2026-12-19T17:25:52+00:00",
  "vn_index": {
   "series": [
    [
@@ -6312,7 +6312,7 @@
   "from_peak": -32.65
  },
  "news": {
-  "fetched_at_utc": "2026-12-19T17:13:28.399425+00:00",
+  "fetched_at_utc": "2026-12-19T17:24:10.014723+00:00",
   "tone": "NEUTRAL_QUALITY_SCALP",
   "items": [
    {
@@ -6366,6 +6366,13 @@
    },
    {
     "source": "Yahoo_Macro_SPY_MSCI",
+    "title": "An ETF Executive Predicted a BlackRock XRP ETF by Early 2027. What Is BlackRock Saying Now?",
+    "published": "Sat, 19 Dec 2026 17:13:59 +0000",
+    "link": "https://247wallst.com/investing/cryptocurrency/2026/12/19/an-etf-executive-predicted-a-blackrock-xrp-etf-by-early-2027-what-is-blackrock-saying-now/?.tsrc=rss",
+    "sentiment": 0.0
+   },
+   {
+    "source": "Yahoo_Macro_SPY_MSCI",
     "title": "Bitcoin ETF Forecast: How Much Could Spot Bitcoin ETFs Hold by 2030?",
     "published": "Sat, 19 Dec 2026 15:30:05 +0000",
     "link": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-etf-forecast-much-could-153005751.html?.tsrc=rss",
@@ -6376,13 +6383,6 @@
     "title": "Traders Are Shorting 51 Million Shares of BlackRock’s Bitcoin ETF. What’s Driving the Selling?",
     "published": "Sat, 19 Dec 2026 14:33:50 +0000",
     "link": "https://247wallst.com/investing/cryptocurrency/2026/12/19/traders-are-shorting-51-million-shares-of-blackrocks-bitcoin-etf-whats-driving-the-selling/?.tsrc=rss",
-    "sentiment": 0.0
-   },
-   {
-    "source": "Yahoo_Macro_SPY_MSCI",
-    "title": "Bold Claim: “Bitcoin Hits $200K by the End of 2027” per Salim Ismail. Coinbase and Strategy Holders Would Be the Big Winners",
-    "published": "Sat, 19 Dec 2026 14:20:55 +0000",
-    "link": "https://www.tikr.com/blog/bold-claim-bitcoin-hits-200k-by-the-end-of-2027-per-salim-ismail-coinbase-and-strategy-holders-would-be-the-big-winners?ref=yahoofinance&tlnk=yf-261219-f8h6pcjv&.tsrc=rss",
     "sentiment": 0.0
    },
    {

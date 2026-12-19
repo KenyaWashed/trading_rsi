@@ -1,5 +1,5 @@
 {
-  "fetched_at_utc": "2026-12-19T17:14:42.604999+00:00",
+  "fetched_at_utc": "2026-12-19T17:25:30.779230+00:00",
   "headlines_count": 30,
   "global_msci_spy_sentiment": -0.0736,
   "vietnam_macro_sentiment": 0.0,
@@ -81,6 +81,16 @@
     {
       "source": "Yahoo_Macro_SPY_MSCI",
       "scope": "GLOBAL",
+      "title": "An ETF Executive Predicted a BlackRock XRP ETF by Early 2027. What Is BlackRock Saying Now?",
+      "published": "Sat, 19 Dec 2026 17:13:59 +0000",
+      "link": "https://247wallst.com/investing/cryptocurrency/2026/12/19/an-etf-executive-predicted-a-blackrock-xrp-etf-by-early-2027-what-is-blackrock-saying-now/?.tsrc=rss",
+      "sentiment_score": 0.0,
+      "safe_haven_bias": 0.0,
+      "rumor_discounted": false
+    },
+    {
+      "source": "Yahoo_Macro_SPY_MSCI",
+      "scope": "GLOBAL",
       "title": "Bitcoin ETF Forecast: How Much Could Spot Bitcoin ETFs Hold by 2030?",
       "published": "Sat, 19 Dec 2026 15:30:05 +0000",
       "link": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-etf-forecast-much-could-153005751.html?.tsrc=rss",
@@ -94,16 +104,6 @@
       "title": "Traders Are Shorting 51 Million Shares of BlackRock’s Bitcoin ETF. What’s Driving the Selling?",
       "published": "Sat, 19 Dec 2026 14:33:50 +0000",
       "link": "https://247wallst.com/investing/cryptocurrency/2026/12/19/traders-are-shorting-51-million-shares-of-blackrocks-bitcoin-etf-whats-driving-the-selling/?.tsrc=rss",
-      "sentiment_score": 0.0,
-      "safe_haven_bias": 0.0,
-      "rumor_discounted": false
-    },
-    {
-      "source": "Yahoo_Macro_SPY_MSCI",
-      "scope": "GLOBAL",
-      "title": "Bold Claim: “Bitcoin Hits $200K by the End of 2027” per Salim Ismail. Coinbase and Strategy Holders Would Be the Big Winners",
-      "published": "Sat, 19 Dec 2026 14:20:55 +0000",
-      "link": "https://www.tikr.com/blog/bold-claim-bitcoin-hits-200k-by-the-end-of-2027-per-salim-ismail-coinbase-and-strategy-holders-would-be-the-big-winners?ref=yahoofinance&tlnk=yf-261219-f8h6pcjv&.tsrc=rss",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
