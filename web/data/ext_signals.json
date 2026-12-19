@@ -1,27 +1,27 @@
 {
- "generated_at_utc": "2026-12-19T00:31:54+00:00",
+ "generated_at_utc": "2026-12-19T08:02:08+00:00",
  "regime": {
   "date": "2026-12-19",
-  "verdict": "Trung tính",
+  "verdict": "Ưa rủi ro",
   "votes": [
    {
     "name": "BTC 7 ngày",
-    "value": -3.77,
+    "value": -0.81,
     "vote": 0
    },
    {
     "name": "QQQ 20 phiên",
-    "value": 2.29,
-    "vote": 0
+    "value": 4.13,
+    "vote": 1
    },
    {
     "name": "QQQ so với nhóm phòng thủ",
-    "value": 6.11,
+    "value": 7.48,
     "vote": 1
    },
    {
     "name": "Tài sản trú ẩn (vàng, đô la)",
-    "value": 2.34,
+    "value": 2.19,
     "vote": 0
    }
   ],
@@ -260,11 +260,11 @@
    ],
    [
     "2026-12-18",
-    "Trung tính"
+    "Ưa rủi ro"
    ],
    [
     "2026-12-19",
-    "Trung tính"
+    "Ưa rủi ro"
    ]
   ]
  },
@@ -1278,14 +1278,14 @@
    "name": "Vàng XAUUSD",
    "date": "2026-12-18",
    "date_note": "Nến ngày OANDA.",
-   "close": 3662.09,
+   "close": 3664.88,
    "trend": {
-    "score": -1.5,
+    "score": -2.0,
     "label": "Theo dõi",
-    "ma20": 3680.95,
-    "ma60": 3916.51,
-    "r5": -1.83,
-    "r20": 3.5,
+    "ma20": 3681.09,
+    "ma60": 3916.55,
+    "r5": -1.76,
+    "r20": 3.58,
     "support": 3556.36,
     "resistance": 3833.47
    },
@@ -1297,7 +1297,7 @@
    "tests": [
     {
      "name": "Mua và giữ",
-     "total_pct": 92.9,
+     "total_pct": 93.0,
      "cagr_pct": 11.7,
      "max_dd_pct": -34.7,
      "trades": 0,
@@ -1321,8 +1321,8 @@
     },
     {
      "name": "AI-Trader: đứng ngoài khi vĩ mô Phòng thủ",
-     "total_pct": 31.8,
-     "cagr_pct": 4.7,
+     "total_pct": 31.9,
+     "cagr_pct": 4.8,
      "max_dd_pct": -39.1,
      "trades": 95,
      "time_in_pct": 78.0
@@ -1632,7 +1632,7 @@
      ],
      [
       "2026-12",
-      1.929
+      1.9305
      ]
     ],
     "AI-Trader: đứng ngoài khi vĩ mô Phòng thủ": [
@@ -1922,7 +1922,7 @@
      ],
      [
       "2026-12",
-      1.3178
+      1.3188
      ]
     ],
     "hikyuu: SG_Flex + dừng vùng an toàn": [
@@ -2309,7 +2309,7 @@
   "top": [
    {
     "symbol": "MSN",
-    "score": 0.68
+    "score": 0.67
    },
    {
     "symbol": "NLG",
@@ -2331,11 +2331,11 @@
   "bottom": [
    {
     "symbol": "GVR",
-    "score": -0.39
+    "score": -0.4
    },
    {
     "symbol": "DGC",
-    "score": -0.89
+    "score": -0.9
    },
    {
     "symbol": "PNJ",

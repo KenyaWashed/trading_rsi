@@ -1,6 +1,6 @@
 {
   "version": "MAVE-Q Production v8.2 (Momentum-Rotation Autopilot)",
-  "generated_at_utc": "2026-12-18T15:05:30.995407+00:00",
+  "generated_at_utc": "2026-12-19T08:00:33.731862+00:00",
   "preset_selected": "can_bang",
   "presets": {
     "an_toan": {
@@ -49,8 +49,8 @@
   "news": {
     "news_regime_tone": "NEUTRAL_QUALITY_SCALP",
     "headlines_count": 30,
-    "global_msci_spy_sentiment": -0.0485,
-    "safe_haven_demand": 0.0383
+    "global_msci_spy_sentiment": 0.0191,
+    "safe_haven_demand": 0.0433
   },
   "plan": {
     "as_of": "2026-12-18",
@@ -68,50 +68,64 @@
       "rebalance_band": 0.1,
       "description_vi": "2 mã động lượng mạnh nhất + rổ xu hướng, không margin, sàn sụt giảm 25%."
     },
-    "nav_vnd": 96677.0,
+    "nav_vnd": 96892.0,
     "governor": {
       "date": "2026-12-18",
-      "month_to_date": -0.023,
+      "month_to_date": -0.0209,
       "monthly_stop_active": false,
       "rebalance_day": true,
       "trend_break_exits": [],
       "vol_scale": 1.0,
-      "dd_floor_mult": 0.876,
+      "dd_floor_mult": 0.883,
       "news_throttle": 1.0,
-      "gross_exposure": 0.876,
+      "gross_exposure": 0.883,
       "rolling_peak_nav": 100685.41
     },
     "target_weights": {
-      "MSCI": 0.5254,
-      "XLV": 0.3502
+      "AAPL": 0.0542,
+      "MSCI": 0.3736,
+      "XLV": 0.4547
     },
     "current_weights": {
-      "MSCI": 0.2652
+      "MSCI": 0.5242,
+      "XLV": 0.3521
     },
     "tickets": [
       {
+        "symbol": "AAPL",
+        "display_name": "Apple Inc.",
+        "side": "BUY",
+        "units": 0.000595,
+        "ref_price_vnd": 8820602.66,
+        "limit_price_vnd": 8847064.46,
+        "notional_vnd": 5251.0,
+        "current_weight": 0.0,
+        "target_weight": 0.0542,
+        "reason_vi": "Động lượng mạnh: vote=+0.20, điểm động lượng điều chỉnh rủi ro=+0.08."
+      },
+      {
         "symbol": "MSCI",
         "display_name": "MSCI Inc.",
-        "side": "BUY",
-        "units": 0.001514,
-        "ref_price_vnd": 16604339.26,
-        "limit_price_vnd": 16654152.28,
-        "notional_vnd": 25153.0,
-        "current_weight": 0.2652,
-        "target_weight": 0.5254,
-        "reason_vi": "Động lượng mạnh: vote=+0.60, điểm động lượng điều chỉnh rủi ro=+0.36."
+        "side": "SELL",
+        "units": 0.000878,
+        "ref_price_vnd": 16603655.28,
+        "limit_price_vnd": 16553844.31,
+        "notional_vnd": 14587.0,
+        "current_weight": 0.5242,
+        "target_weight": 0.3736,
+        "reason_vi": "Giảm tỷ trọng theo tái cân bằng tuần / quản trị rủi ro."
       },
       {
         "symbol": "XLV",
         "display_name": "Health Care Select Sector SPDR",
         "side": "BUY",
-        "units": 0.007337,
-        "ref_price_vnd": 4614392.6,
-        "limit_price_vnd": 4628235.78,
-        "notional_vnd": 33860.0,
-        "current_weight": 0.0,
-        "target_weight": 0.3502,
-        "reason_vi": "Động lượng mạnh: vote=+0.20, điểm động lượng điều chỉnh rủi ro=+0.13."
+        "units": 0.002138,
+        "ref_price_vnd": 4649514.42,
+        "limit_price_vnd": 4663462.97,
+        "notional_vnd": 9943.0,
+        "current_weight": 0.3521,
+        "target_weight": 0.4547,
+        "reason_vi": "Động lượng mạnh: vote=+0.60, điểm động lượng điều chỉnh rủi ro=+0.24."
       }
     ],
     "warnings": [],
@@ -122,81 +136,89 @@
         "vote": 0.6,
         "risk_adj_mom": 0.36,
         "vol_ann": 0.233,
-        "close_vnd": 16604339.26
+        "close_vnd": 16603655.28
       },
       {
         "symbol": "XLV",
         "display_name": "Health Care Select Sector SPDR",
-        "vote": 0.2,
-        "risk_adj_mom": 0.13,
-        "vol_ann": 0.19,
-        "close_vnd": 4614392.6
+        "vote": 0.6,
+        "risk_adj_mom": 0.24,
+        "vol_ann": 0.191,
+        "close_vnd": 4649514.42
       },
       {
         "symbol": "QQQ",
         "display_name": "Invesco Nasdaq-100 ETF",
         "vote": -0.2,
-        "risk_adj_mom": 0.05,
-        "vol_ann": 0.379,
-        "close_vnd": 17344146.66
+        "risk_adj_mom": 0.2,
+        "vol_ann": 0.384,
+        "close_vnd": 17703359.14
+      },
+      {
+        "symbol": "AAPL",
+        "display_name": "Apple Inc.",
+        "vote": 0.2,
+        "risk_adj_mom": 0.08,
+        "vol_ann": 0.25,
+        "close_vnd": 8820602.66
       },
       {
         "symbol": "SPY",
         "display_name": "SPDR S&P 500 ETF",
         "vote": -0.6,
-        "risk_adj_mom": -0.14,
-        "vol_ann": 0.274,
-        "close_vnd": 18705780.02
+        "risk_adj_mom": 0.05,
+        "vol_ann": 0.284,
+        "close_vnd": 18995790.23
       },
       {
         "symbol": "URTH",
         "display_name": "iShares MSCI World ETF",
         "vote": -0.6,
-        "risk_adj_mom": -0.17,
-        "vol_ann": 0.252,
-        "close_vnd": 5048823.41
-      },
-      {
-        "symbol": "AAPL",
-        "display_name": "Apple Inc.",
-        "vote": -0.2,
-        "risk_adj_mom": -0.2,
-        "vol_ann": 0.201,
-        "close_vnd": 8635219.43
+        "risk_adj_mom": -0.03,
+        "vol_ann": 0.259,
+        "close_vnd": 5110966.83
       },
       {
         "symbol": "ACWI",
         "display_name": "iShares MSCI ACWI ETF",
         "vote": -0.6,
-        "risk_adj_mom": -0.21,
-        "vol_ann": 0.252,
-        "close_vnd": 3842418.82
+        "risk_adj_mom": -0.06,
+        "vol_ann": 0.258,
+        "close_vnd": 3891396.01
       },
       {
         "symbol": "EEM",
         "display_name": "iShares MSCI Emerging Markets",
         "vote": -0.6,
-        "risk_adj_mom": -0.31,
-        "vol_ann": 0.37,
-        "close_vnd": 1470630.93
+        "risk_adj_mom": -0.22,
+        "vol_ann": 0.359,
+        "close_vnd": 1489860.73
       }
     ],
     "paper_fills": [
       {
         "date": "2026-12-18",
         "symbol": "MSCI",
+        "side": "SELL",
+        "units": 0.000878,
+        "price_vnd": 16603655.28,
+        "fee_vnd": 11.66
+      },
+      {
+        "date": "2026-12-18",
+        "symbol": "AAPL",
         "side": "BUY",
-        "units": 0.001515,
-        "price_vnd": 16604339.26,
-        "fee_vnd": 20.12
+        "units": 0.000595,
+        "price_vnd": 8820602.66,
+        "fee_vnd": 3.41
       },
       {
         "date": "2026-12-18",
         "symbol": "XLV",
         "side": "BUY",
-        "units": 0.007337,
-        "price_vnd": 4614392.6,
-        "fee_vnd": 20.31
+        "units": 0.002138,
+        "price_vnd": 4649514.42,
+        "fee_vnd": 5.96
       }
     ]
   },
@@ -205,90 +227,106 @@
       "as_of": "2026-12-18",
       "governor": {
         "date": "2026-12-18",
-        "month_to_date": -0.0147,
+        "month_to_date": -0.0123,
         "monthly_stop_active": false,
         "rebalance_day": true,
         "trend_break_exits": [],
         "vol_scale": 1.0,
-        "dd_floor_mult": 0.837,
+        "dd_floor_mult": 0.847,
         "news_throttle": 1.0,
-        "gross_exposure": 0.837,
+        "gross_exposure": 0.847,
         "rolling_peak_nav": 101879.54
       },
       "target_weights": {
-        "MSCI": 0.4602,
-        "XLV": 0.3765
+        "AAPL": 0.079,
+        "MSCI": 0.3811,
+        "XLV": 0.3867
       },
       "tickets": [
         {
-          "symbol": "MSCI",
-          "display_name": "MSCI Inc.",
+          "symbol": "AAPL",
+          "display_name": "Apple Inc.",
           "side": "BUY",
-          "units": 0.001339,
-          "ref_price_vnd": 16604339.26,
-          "limit_price_vnd": 16654152.28,
-          "notional_vnd": 22234.0,
-          "current_weight": 0.2331,
-          "target_weight": 0.4602,
-          "reason_vi": "Động lượng mạnh: vote=+0.60, điểm động lượng điều chỉnh rủi ro=+0.36."
+          "units": 0.000879,
+          "ref_price_vnd": 8820602.66,
+          "limit_price_vnd": 8847064.46,
+          "notional_vnd": 7755.0,
+          "current_weight": 0.0,
+          "target_weight": 0.079,
+          "reason_vi": "Động lượng mạnh: vote=+0.20, điểm động lượng điều chỉnh rủi ro=+0.08."
         },
         {
-          "symbol": "XLV",
-          "display_name": "Health Care Select Sector SPDR",
-          "side": "BUY",
-          "units": 0.007987,
-          "ref_price_vnd": 4614392.6,
-          "limit_price_vnd": 4628235.78,
-          "notional_vnd": 36857.0,
-          "current_weight": 0.0,
-          "target_weight": 0.3765,
-          "reason_vi": "Động lượng mạnh: vote=+0.20, điểm động lượng điều chỉnh rủi ro=+0.13."
+          "symbol": "MSCI",
+          "display_name": "MSCI Inc.",
+          "side": "SELL",
+          "units": 0.000459,
+          "ref_price_vnd": 16603655.28,
+          "limit_price_vnd": 16553844.31,
+          "notional_vnd": 7635.0,
+          "current_weight": 0.4589,
+          "target_weight": 0.3811,
+          "reason_vi": "Giảm tỷ trọng theo tái cân bằng tuần / quản trị rủi ro."
         }
       ],
-      "warnings": []
+      "warnings": [
+        "XLV: lệnh 818₫ nhỏ hơn mức tối thiểu sàn 2,000₫ – bỏ qua."
+      ]
     },
     "can_bang": {
       "as_of": "2026-12-18",
       "governor": {
         "date": "2026-12-18",
-        "month_to_date": -0.023,
+        "month_to_date": -0.0209,
         "monthly_stop_active": false,
         "rebalance_day": true,
         "trend_break_exits": [],
         "vol_scale": 1.0,
-        "dd_floor_mult": 0.876,
+        "dd_floor_mult": 0.883,
         "news_throttle": 1.0,
-        "gross_exposure": 0.876,
+        "gross_exposure": 0.883,
         "rolling_peak_nav": 100685.41
       },
       "target_weights": {
-        "MSCI": 0.5254,
-        "XLV": 0.3502
+        "AAPL": 0.0542,
+        "MSCI": 0.3736,
+        "XLV": 0.4547
       },
       "tickets": [
         {
+          "symbol": "AAPL",
+          "display_name": "Apple Inc.",
+          "side": "BUY",
+          "units": 0.000595,
+          "ref_price_vnd": 8820602.66,
+          "limit_price_vnd": 8847064.46,
+          "notional_vnd": 5251.0,
+          "current_weight": 0.0,
+          "target_weight": 0.0542,
+          "reason_vi": "Động lượng mạnh: vote=+0.20, điểm động lượng điều chỉnh rủi ro=+0.08."
+        },
+        {
           "symbol": "MSCI",
           "display_name": "MSCI Inc.",
-          "side": "BUY",
-          "units": 0.001514,
-          "ref_price_vnd": 16604339.26,
-          "limit_price_vnd": 16654152.28,
-          "notional_vnd": 25153.0,
-          "current_weight": 0.2652,
-          "target_weight": 0.5254,
-          "reason_vi": "Động lượng mạnh: vote=+0.60, điểm động lượng điều chỉnh rủi ro=+0.36."
+          "side": "SELL",
+          "units": 0.000878,
+          "ref_price_vnd": 16603655.28,
+          "limit_price_vnd": 16553844.31,
+          "notional_vnd": 14587.0,
+          "current_weight": 0.5242,
+          "target_weight": 0.3736,
+          "reason_vi": "Giảm tỷ trọng theo tái cân bằng tuần / quản trị rủi ro."
         },
         {
           "symbol": "XLV",
           "display_name": "Health Care Select Sector SPDR",
           "side": "BUY",
-          "units": 0.007337,
-          "ref_price_vnd": 4614392.6,
-          "limit_price_vnd": 4628235.78,
-          "notional_vnd": 33860.0,
-          "current_weight": 0.0,
-          "target_weight": 0.3502,
-          "reason_vi": "Động lượng mạnh: vote=+0.20, điểm động lượng điều chỉnh rủi ro=+0.13."
+          "units": 0.002138,
+          "ref_price_vnd": 4649514.42,
+          "limit_price_vnd": 4663462.97,
+          "notional_vnd": 9943.0,
+          "current_weight": 0.3521,
+          "target_weight": 0.4547,
+          "reason_vi": "Động lượng mạnh: vote=+0.60, điểm động lượng điều chỉnh rủi ro=+0.24."
         }
       ],
       "warnings": []
@@ -297,79 +335,58 @@
       "as_of": "2026-12-18",
       "governor": {
         "date": "2026-12-18",
-        "month_to_date": -0.0306,
+        "month_to_date": -0.0297,
         "monthly_stop_active": false,
         "rebalance_day": true,
         "trend_break_exits": [],
         "vol_scale": 1.0,
-        "dd_floor_mult": 0.909,
+        "dd_floor_mult": 0.911,
         "news_throttle": 1.0,
-        "gross_exposure": 0.909,
+        "gross_exposure": 0.911,
         "rolling_peak_nav": 100000.0
       },
       "target_weights": {
-        "MSCI": 0.7271,
-        "XLV": 0.1818
+        "AAPL": 0.0447,
+        "MSCI": 0.6906,
+        "XLV": 0.1754
       },
-      "tickets": [
-        {
-          "symbol": "MSCI",
-          "display_name": "MSCI Inc.",
-          "side": "BUY",
-          "units": 0.002077,
-          "ref_price_vnd": 16604339.26,
-          "limit_price_vnd": 16654152.28,
-          "notional_vnd": 34497.0,
-          "current_weight": 0.3653,
-          "target_weight": 0.7271,
-          "reason_vi": "Động lượng mạnh: vote=+0.60, điểm động lượng điều chỉnh rủi ro=+0.36."
-        },
-        {
-          "symbol": "XLV",
-          "display_name": "Health Care Select Sector SPDR",
-          "side": "BUY",
-          "units": 0.003755,
-          "ref_price_vnd": 4614392.6,
-          "limit_price_vnd": 4628235.78,
-          "notional_vnd": 17329.0,
-          "current_weight": 0.0,
-          "target_weight": 0.1818,
-          "reason_vi": "Động lượng mạnh: vote=+0.20, điểm động lượng điều chỉnh rủi ro=+0.13."
-        }
-      ],
+      "tickets": [],
       "warnings": []
     }
   },
   "paper_account": {
-    "nav_vnd": 96636.0,
-    "cash_vnd": 11988.0,
+    "nav_vnd": 96871.0,
+    "cash_vnd": 11356.0,
     "units": {
-      "MSCI": 0.003059,
-      "XLV": 0.007337
+      "MSCI": 0.002181,
+      "XLV": 0.009475,
+      "AAPL": 0.000595
     },
     "started_capital_vnd": 100000.0
   },
   "paper_accounts": {
     "an_toan": {
-      "nav_vnd": 97845.0,
-      "cash_vnd": 15963.0,
+      "nav_vnd": 98112.0,
+      "cash_vnd": 15829.0,
       "units": {
-        "MSCI": 0.002712,
-        "XLV": 0.007986
+        "MSCI": 0.002253,
+        "XLV": 0.007986,
+        "AAPL": 0.000878
       },
       "started_capital_vnd": 100000.0
     },
     "can_bang": {
-      "nav_vnd": 96636.0,
-      "cash_vnd": 11988.0,
+      "nav_vnd": 96871.0,
+      "cash_vnd": 11356.0,
       "units": {
-        "MSCI": 0.003059,
-        "XLV": 0.007337
+        "MSCI": 0.002181,
+        "XLV": 0.009475,
+        "AAPL": 0.000595
       },
       "started_capital_vnd": 100000.0
     },
     "manh_tay": {
-      "nav_vnd": 95288.0,
+      "nav_vnd": 95417.0,
       "cash_vnd": 8654.0,
       "units": {
         "MSCI": 0.004174,
