@@ -42,6 +42,9 @@ class BacktestConfig:
     # Mặc định 0 như tài khoản không swap (Exness có cho vàng); đặt số dương để mô phỏng sàn có thu swap.
     swap_long_pct_yr: float = 0.0
     swap_short_pct_yr: float = 0.0
+    # chặn lỗ trong ngày: equity xấu nhất trong ngày (giờ máy chủ) tụt quá X% so với đầu ngày thì đóng hết cụm
+    # và không mở lệnh mới tới hết ngày. 0 = tắt.
+    daily_loss_cap_pct: float = 0.0
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -190,10 +193,15 @@ def run_backtest(m15: pd.DataFrame, params: StrategyParams | None = None, config
     last_atr = math.nan
     srv_day = (idx + pd.Timedelta(hours=3)).normalize() if n else idx
     swap_on = cfg.swap_long_pct_yr > 0 or cfg.swap_short_pct_yr > 0
+    day_start_eq = balance
+    day_locked = False
     for i in range(n):
         if blown:
             bal_arr[i] = eq_arr[i] = eqw_arr[i] = balance
             continue
+        if i > 0 and srv_day[i] != srv_day[i - 1]:
+            day_start_eq = eq_arr[i - 1]
+            day_locked = False
         if swap_on and i > 0 and srv_day[i] != srv_day[i - 1]:
             nights = 3 if srv_day[i].weekday() == 3 else 1  # qua đêm thứ Tư sang thứ Năm tính 3 đêm
             for side in (1, -1):
@@ -272,6 +280,16 @@ def run_backtest(m15: pd.DataFrame, params: StrategyParams | None = None, config
             blown = True
             worst = balance
 
+        if cfg.daily_loss_cap_pct > 0 and not day_locked and worst <= day_start_eq * (1 - cfg.daily_loss_cap_pct / 100.0):
+            # chạm chặn lỗ ngày: đóng hết ở mức chặn (xấp xỉ), khoá lệnh mới tới hết ngày
+            for side in (1, -1):
+                if open_cl[side] is not None:
+                    close_cluster(side, i, c[i], "DAILY_CAP")
+            pending_entry.clear()
+            pending_add.clear()
+            day_locked = True
+            worst = min(worst, balance)
+
         # 3) Khi nến đóng: quản lý cụm đang mở
         atr_i = a[i]
         for side in (1, -1):
@@ -313,7 +331,7 @@ def run_backtest(m15: pd.DataFrame, params: StrategyParams | None = None, config
                         pause_until[-1] = i + p.pause_bars
 
         # 5) Tín hiệu lệnh đầu (khớp ở nến sau)
-        if i >= 1 and math.isfinite(r[i]) and math.isfinite(r[i - 1]) and math.isfinite(atr_i) and atr_i > 0:
+        if not day_locked and i >= 1 and math.isfinite(r[i]) and math.isfinite(r[i - 1]) and math.isfinite(atr_i) and atr_i > 0:
             for side in (1, -1):
                 if open_cl[side] is not None or side in pending_entry:
                     continue

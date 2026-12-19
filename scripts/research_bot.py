@@ -128,6 +128,7 @@ def main() -> None:
     ap.add_argument("--start", default=START)
     ap.add_argument("--end", default=pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%d"))
     ap.add_argument("--workers", type=int, default=os.cpu_count() or 2)
+    ap.add_argument("--mode", choices=["grid", "risk"], default="grid")
     a = ap.parse_args()
     warm = (pd.Timestamp(a.start) - pd.Timedelta(days=60)).strftime("%Y-%m-%d")
     raw = xd.load_hf_oanda_5m(warm, a.end, cache_dir=ROOT / "data/xauusd_hf")
@@ -135,6 +136,8 @@ def main() -> None:
     M15 = m15.loc[pd.Timestamp(a.start, tz="UTC"):]
     print(f"Dữ liệu: {len(M15)} nến M15, {M15.index[0]} → {M15.index[-1]}")
 
+    if a.mode == "risk":
+        return risk_mode()
     cfg_risk = BacktestConfig(lot_mode="risk", risk_pct=RISK_PCT, **COST)
     cfg_fixed = BacktestConfig(lot_mode="fixed", fixed_lot=1.0, **COST)
     combos = [dict(zip(GRID, v, strict=True)) for v in itertools.product(*GRID.values())]
@@ -206,6 +209,36 @@ def main() -> None:
     }
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
     print("So sánh", json.dumps(comp, ensure_ascii=False), "| kiểm định", test, "| khuyên đổi:", adopt)
+
+
+RISK_VARIANTS = {
+    # khai báo trước: cùng tham số mặc định của hướng dẫn EA, chỉ đổi luật rủi ro
+    "r0.25": dict(risk_pct=0.25), "r0.5": dict(risk_pct=0.5), "r1.0": dict(risk_pct=1.0),
+    "r0.5_chan_ngay_2": dict(risk_pct=0.5, daily_loss_cap_pct=2.0), "r0.5_chan_ngay_3": dict(risk_pct=0.5, daily_loss_cap_pct=3.0),
+    "r0.5_swap": dict(risk_pct=0.5, swap_long_pct_yr=6.0, swap_short_pct_yr=1.0),
+}
+
+
+def risk_mode() -> None:
+    """Luật rủi ro cho bộ mặc định. Cổng: chặn lỗ ngày chỉ được khuyên khi Sharpe không thấp hơn và sụt giảm sâu nhất nhỏ hơn bản r0.5."""
+    jobs = [(k, PRESETS["rsi_pk_dca"], BacktestConfig(lot_mode="risk", **COST, **v)) for k, v in RISK_VARIANTS.items()]
+    with ProcessPoolExecutor(max_workers=min(len(jobs), os.cpu_count() or 2)) as ex:
+        res = {r["key"]: r for r in ex.map(run_one, jobs)}
+    days = res["r0.5"]["eq"].index
+    R = pd.DataFrame({k: rets_of(v["eq"].reindex(days).ffill()) for k, v in res.items()})
+    rows = []
+    for k in RISK_VARIANTS:
+        st = stats(R[k][R.index.year >= 2018])
+        rows.append({"key": k, **RISK_VARIANTS[k], **st, "trades": res[k]["trades"], "blown": res[k]["blown"]})
+        print("Rủi ro", rows[-1])
+    base = next(r for r in rows if r["key"] == "r0.5")
+    for r in rows:
+        if "daily_loss_cap_pct" in r:
+            r["adopt"] = bool(r["sharpe"] >= base["sharpe"] and r["max_dd_pct"] > base["max_dd_pct"])
+    d = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
+    d["risk_variants"] = rows
+    d["risk_generated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    OUT.write_text(json.dumps(d, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
 
 
 if __name__ == "__main__":

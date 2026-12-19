@@ -6,6 +6,9 @@ on:
       start:
         description: "Ngày bắt đầu dữ liệu"
         default: "2016-01-01"
+      mode:
+        description: "grid (lưới tham số) hoặc risk (luật rủi ro)"
+        default: "grid"
 
 permissions:
   contents: write
@@ -35,8 +38,8 @@ jobs:
           pip install -e .
       - name: Lưới tham số và walk-forward theo năm
         run: |
-          python scripts/research_bot.py --start "${{ github.event.inputs.start || '2016-01-01' }}" | tee research.log
-          grep -E "Dữ liệu|Chạy|WF|So sánh" research.log >> "$GITHUB_STEP_SUMMARY" || true
+          python scripts/research_bot.py --start "${{ github.event.inputs.start || '2016-01-01' }}" --mode "${{ github.event.inputs.mode || 'grid' }}" | tee research.log
+          grep -E "Dữ liệu|Chạy|WF|So sánh|Rủi ro" research.log >> "$GITHUB_STEP_SUMMARY" || true
       - name: Lưu kết quả
         run: |
           git config user.name "github-actions[bot]"
