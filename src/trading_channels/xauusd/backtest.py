@@ -45,6 +45,8 @@ class BacktestConfig:
     # chặn lỗ trong ngày: equity xấu nhất trong ngày (giờ máy chủ) tụt quá X% so với đầu ngày thì đóng hết cụm
     # và không mở lệnh mới tới hết ngày. 0 = tắt.
     daily_loss_cap_pct: float = 0.0
+    # khung giờ không mở lệnh mới (tin Mỹ): tuple các cặp (bắt đầu, kết thúc) dạng chuỗi giờ UTC
+    news_windows: tuple = ()
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -195,6 +197,14 @@ def run_backtest(m15: pd.DataFrame, params: StrategyParams | None = None, config
     swap_on = cfg.swap_long_pct_yr > 0 or cfg.swap_short_pct_yr > 0
     day_start_eq = balance
     day_locked = False
+    news_block = np.zeros(n, dtype=bool)
+    if cfg.news_windows and n:
+        for a_, b_ in cfg.news_windows:
+            ta, tb = pd.Timestamp(a_), pd.Timestamp(b_)
+            if idx.tz is None:
+                ta, tb = ta.tz_localize(None), tb.tz_localize(None)
+            lo_, hi_ = idx.searchsorted(ta), idx.searchsorted(tb, side="right")
+            news_block[lo_:hi_] = True
     for i in range(n):
         if blown:
             bal_arr[i] = eq_arr[i] = eqw_arr[i] = balance
@@ -331,7 +341,7 @@ def run_backtest(m15: pd.DataFrame, params: StrategyParams | None = None, config
                         pause_until[-1] = i + p.pause_bars
 
         # 5) Tín hiệu lệnh đầu (khớp ở nến sau)
-        if not day_locked and i >= 1 and math.isfinite(r[i]) and math.isfinite(r[i - 1]) and math.isfinite(atr_i) and atr_i > 0:
+        if not day_locked and not news_block[i] and i >= 1 and math.isfinite(r[i]) and math.isfinite(r[i - 1]) and math.isfinite(atr_i) and atr_i > 0:
             for side in (1, -1):
                 if open_cl[side] is not None or side in pending_entry:
                     continue

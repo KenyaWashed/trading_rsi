@@ -128,7 +128,7 @@ def main() -> None:
     ap.add_argument("--start", default=START)
     ap.add_argument("--end", default=pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%d"))
     ap.add_argument("--workers", type=int, default=os.cpu_count() or 2)
-    ap.add_argument("--mode", choices=["grid", "risk"], default="grid")
+    ap.add_argument("--mode", choices=["grid", "risk", "rules"], default="grid")
     a = ap.parse_args()
     warm = (pd.Timestamp(a.start) - pd.Timedelta(days=60)).strftime("%Y-%m-%d")
     raw = xd.load_hf_oanda_5m(warm, a.end, cache_dir=ROOT / "data/xauusd_hf")
@@ -138,6 +138,8 @@ def main() -> None:
 
     if a.mode == "risk":
         return risk_mode()
+    if a.mode == "rules":
+        return rules_mode()
     cfg_risk = BacktestConfig(lot_mode="risk", risk_pct=RISK_PCT, **COST)
     cfg_fixed = BacktestConfig(lot_mode="fixed", fixed_lot=1.0, **COST)
     combos = [dict(zip(GRID, v, strict=True)) for v in itertools.product(*GRID.values())]
@@ -238,6 +240,57 @@ def risk_mode() -> None:
     d = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
     d["risk_variants"] = rows
     d["risk_generated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    OUT.write_text(json.dumps(d, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
+
+
+def news_windows() -> tuple:
+    """Giờ tin Mỹ theo UTC (xấp xỉ, bỏ qua chênh giờ mùa hè): CPI và việc làm 8:30 sáng New York -> chặn 12:00–14:30 UTC;
+    quyết định Fed 2 giờ chiều New York -> chặn 17:30–20:00 UTC. Ngày lấy từ data/events/us_events.csv."""
+    ev = pd.read_csv(ROOT / "data/events/us_events.csv", comment="#", parse_dates=["date"])
+    out = []
+    for _, r in ev.iterrows():
+        d = r["date"].strftime("%Y-%m-%d")
+        if r["event"] in ("cpi", "nfp"):
+            out.append((f"{d} 12:00+00:00", f"{d} 14:30+00:00"))
+        elif r["event"] == "fomc":
+            out.append((f"{d} 17:30+00:00", f"{d} 20:00+00:00"))
+    return tuple(out)
+
+
+def rules_mode() -> None:
+    """Hai luật khai báo trước cho EA bản 1.10 (rủi ro 0,25%):
+    - Chặn giờ tin Mỹ: khuyên bật khi Sharpe không thấp hơn và sụt sâu nhất không tệ hơn bản gốc.
+    - Chỉ mua: mỗi năm chọn giữa hai chiều và chỉ mua theo Sharpe các năm trước (walk-forward); khuyên đổi khi
+      lợi nhuận tháng hơn bản gốc với p một phía < 0,05."""
+    nw = news_windows()
+    base = dict(lot_mode="risk", risk_pct=0.25, **COST)
+    variants = {"goc": (PRESETS["rsi_pk_dca"], {}), "chan_tin": (PRESETS["rsi_pk_dca"], {"news_windows": nw}),
+                "chi_mua": (replace(PRESETS["rsi_pk_dca"], allow_sell=False), {}),
+                "chi_ban": (replace(PRESETS["rsi_pk_dca"], allow_buy=False), {})}
+    jobs = [(k, p_, BacktestConfig(**base, **extra)) for k, (p_, extra) in variants.items()]
+    with ProcessPoolExecutor(max_workers=len(jobs)) as ex:
+        res = {r["key"]: r for r in ex.map(run_one, jobs)}
+    days = res["goc"]["eq"].index
+    R = pd.DataFrame({k: rets_of(v["eq"].reindex(days).ffill()) for k, v in res.items()})
+    rows = {k: {**stats(R[k][R.index.year >= 2018]), "trades": res[k]["trades"], "blown": res[k]["blown"]} for k in variants}
+    for k, v in rows.items():
+        print("Luật", k, v)
+    years = sorted(set(days.year))
+    parts, picks = [], []
+    for y in years[2:]:
+        past = R[R.index.year < y]
+        k = "chi_mua" if sharpe(past["chi_mua"]) > sharpe(past["goc"]) else "goc"
+        parts.append(R.loc[R.index.year == y, k])
+        picks.append({"year": y, "pick": k})
+    wf = pd.concat(parts)
+    test = paired_monthly(wf, R.loc[wf.index, "goc"])
+    out = {"rows": rows, "news_adopt": bool(rows["chan_tin"]["sharpe"] >= rows["goc"]["sharpe"] and rows["chan_tin"]["max_dd_pct"] >= rows["goc"]["max_dd_pct"]),
+           "long_only_wf": {**stats(wf), "picks": picks, "test": test,
+                            "adopt": bool(test.get("p") is not None and test["p"] < ALPHA)}, "n_news_windows": len(nw)}
+    print("Kết luận", json.dumps(out, ensure_ascii=False, default=str))
+    d = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
+    d["rules"] = out
+    d["rules_generated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     OUT.write_text(json.dumps(d, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
 
 
