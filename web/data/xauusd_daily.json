@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-19T17:09:47+00:00",
+ "generated_at_utc": "2026-12-19T17:15:03+00:00",
  "source": "XAUUSD nến ngày OANDA (Hugging Face bunqi/OANDA_XAUUSD_Gold)",
  "symbol": "XAUUSD",
  "snapshot": {
@@ -10471,7 +10471,7 @@
     ],
     [
      "2026-03-02",
-     0.081
+     0.082
     ],
     [
      "2026-03-10",

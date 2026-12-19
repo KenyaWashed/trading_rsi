@@ -1,9 +1,9 @@
 {
-  "fetched_at_utc": "2026-12-19T17:08:17.433906+00:00",
+  "fetched_at_utc": "2026-12-19T17:13:28.399425+00:00",
   "headlines_count": 30,
   "global_msci_spy_sentiment": -0.0736,
   "vietnam_macro_sentiment": 0.0,
-  "safe_haven_demand": 0.0517,
+  "safe_haven_demand": 0.0383,
   "rumor_traps_discounted": 0,
   "news_regime_tone": "NEUTRAL_QUALITY_SCALP",
   "fetch_warnings": [],
@@ -14,6 +14,16 @@
       "title": "S&P 500 On Track For Grim Milestone Last Seen In 1941. 98 Years Of Market History Says Here’s What Happens Next",
       "published": "Sat, 19 Dec 2026 09:49:56 +0000",
       "link": "https://247wallst.com/investing/2026/12/19/sp-500-on-track-for-grim-milestone-last-seen-in-1941-98-years-of-market-history-says-heres-what-happens-next/?.tsrc=rss",
+      "sentiment_score": 0.0,
+      "safe_haven_bias": 0.0,
+      "rumor_discounted": false
+    },
+    {
+      "source": "Yahoo_Macro_SPY_MSCI",
+      "scope": "GLOBAL",
+      "title": "Trump Says He’d “Like To” Fire Lisa Cook, the Fed’s Rate-Hike Hawk",
+      "published": "Sat, 19 Dec 2026 16:57:30 +0000",
+      "link": "https://247wallst.com/investing/2026/12/19/trump-says-hed-like-to-fire-lisa-cook-the-feds-rate-hike-hawk/?.tsrc=rss",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
@@ -66,16 +76,6 @@
       "link": "https://www.tikr.com/blog/opinion-the-entire-market-right-now-is-the-ai-trade-index-fund-holders-own-nvidias-risk-either-way?ref=yahoofinance&tlnk=yf-261219-7g4x8fjv&.tsrc=rss",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
-      "rumor_discounted": false
-    },
-    {
-      "source": "Yahoo_Macro_SPY_MSCI",
-      "scope": "GLOBAL",
-      "title": "A 63-Year-Old Retiree Put $90,000 Into Newmont, Agnico Eagle and Royal Gold for Income. Three Years Later Her Gold Stocks Pay $2,259 a Year and Have More Than Doubled",
-      "published": "Sat, 19 Dec 2026 04:21:00 +0000",
-      "link": "https://247wallst.com/personal-finance/2026/12/18/a-63-year-old-retiree-put-90000-into-newmont-agnico-eagle-and-royal-gold-for-income-three-years-later-her-gold-stocks-pay-2259-a-year-and-have-more-than-doubled/?.tsrc=rss",
-      "sentiment_score": 0.0,
-      "safe_haven_bias": 0.4,
       "rumor_discounted": false
     },
     {

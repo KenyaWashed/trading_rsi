@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-19T17:09:47+00:00",
+ "generated_at_utc": "2026-12-19T17:15:03+00:00",
  "vn_index": {
   "series": [
    [
@@ -6312,7 +6312,7 @@
   "from_peak": -32.65
  },
  "news": {
-  "fetched_at_utc": "2026-12-19T17:08:17.433906+00:00",
+  "fetched_at_utc": "2026-12-19T17:13:28.399425+00:00",
   "tone": "NEUTRAL_QUALITY_SCALP",
   "items": [
    {
@@ -6320,6 +6320,13 @@
     "title": "S&P 500 On Track For Grim Milestone Last Seen In 1941. 98 Years Of Market History Says Here’s What Happens Next",
     "published": "Sat, 19 Dec 2026 09:49:56 +0000",
     "link": "https://247wallst.com/investing/2026/12/19/sp-500-on-track-for-grim-milestone-last-seen-in-1941-98-years-of-market-history-says-heres-what-happens-next/?.tsrc=rss",
+    "sentiment": 0.0
+   },
+   {
+    "source": "Yahoo_Macro_SPY_MSCI",
+    "title": "Trump Says He’d “Like To” Fire Lisa Cook, the Fed’s Rate-Hike Hawk",
+    "published": "Sat, 19 Dec 2026 16:57:30 +0000",
+    "link": "https://247wallst.com/investing/2026/12/19/trump-says-hed-like-to-fire-lisa-cook-the-feds-rate-hike-hawk/?.tsrc=rss",
     "sentiment": 0.0
    },
    {
@@ -6355,13 +6362,6 @@
     "title": "Opinion: “The Entire Market Right Now Is the AI Trade.” Index Fund Holders Own Nvidia’s Risk Either Way",
     "published": "Sat, 19 Dec 2026 11:06:59 +0000",
     "link": "https://www.tikr.com/blog/opinion-the-entire-market-right-now-is-the-ai-trade-index-fund-holders-own-nvidias-risk-either-way?ref=yahoofinance&tlnk=yf-261219-7g4x8fjv&.tsrc=rss",
-    "sentiment": 0.0
-   },
-   {
-    "source": "Yahoo_Macro_SPY_MSCI",
-    "title": "A 63-Year-Old Retiree Put $90,000 Into Newmont, Agnico Eagle and Royal Gold for Income. Three Years Later Her Gold Stocks Pay $2,259 a Year and Have More Than Doubled",
-    "published": "Sat, 19 Dec 2026 04:21:00 +0000",
-    "link": "https://247wallst.com/personal-finance/2026/12/18/a-63-year-old-retiree-put-90000-into-newmont-agnico-eagle-and-royal-gold-for-income-three-years-later-her-gold-stocks-pay-2259-a-year-and-have-more-than-doubled/?.tsrc=rss",
     "sentiment": 0.0
    },
    {

@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-19T17:09:47+00:00",
+ "generated_at_utc": "2026-12-19T17:15:02+00:00",
  "count": 120,
  "notable": [
   {
@@ -12,7 +12,7 @@
     "Vàng",
     "Fed và vĩ mô"
    ],
-   "score": 3.463,
+   "score": 3.456,
    "tone": -1
   },
   {
@@ -24,7 +24,7 @@
    "topics": [
     "Vàng"
    ],
-   "score": 3.176,
+   "score": 3.17,
    "tone": -1
   },
   {
@@ -36,7 +36,7 @@
    "topics": [
     "Vàng"
    ],
-   "score": 2.683,
+   "score": 2.678,
    "tone": 0
   },
   {
@@ -49,8 +49,20 @@
     "Fed và vĩ mô",
     "Địa chính trị"
    ],
-   "score": 2.613,
+   "score": 2.609,
    "tone": 1
+  },
+  {
+   "title": "Interest Rate Hikes, Cuts, or a Pause? What to Expect from the Fed in 2027 - Morningstar",
+   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxORFlMUGR2OVk2MlFvOFI1SGxzTTRELWJ6UlZNSnlnOWl3VFVwZ0VuZVp6cmlnNWUteVJhX2YxaHJVNGdFeXRsYURGdF9vUjNFemdONWRmSVFYa2xlUFk1RU5uUDlodEZlZDJBSmNpaHhmNElxNkl6cGVWSDd4dDdTZVM1eEFXbUxDb1dHa1F1bXJMQ05D?oc=5",
+   "source": "Morningstar",
+   "feed": "Google News: Fed",
+   "published_utc": "2026-12-18T19:19+00:00",
+   "topics": [
+    "Fed và vĩ mô"
+   ],
+   "score": 2.533,
+   "tone": 0
   },
   {
    "title": "Gold price forecast: Yellow metal hovers at low of ₹1.25 lakh amid Fed rate hike risks; should investors remain bullish? - Livemint",
@@ -62,7 +74,7 @@
     "Vàng",
     "Fed và vĩ mô"
    ],
-   "score": 2.424,
+   "score": 2.42,
    "tone": 0
   },
   {
@@ -74,7 +86,7 @@
    "topics": [
     "Chứng khoán VN"
    ],
-   "score": 2.319,
+   "score": 2.314,
    "tone": 0
   },
   {
@@ -88,7 +100,7 @@
     "Fed và vĩ mô",
     "Tiền số"
    ],
-   "score": 2.171,
+   "score": 2.167,
    "tone": -1
   },
   {
@@ -101,7 +113,7 @@
     "Vàng",
     "Fed và vĩ mô"
    ],
-   "score": 2.067,
+   "score": 2.063,
    "tone": 0
   },
   {
@@ -114,19 +126,7 @@
     "Vàng",
     "Fed và vĩ mô"
    ],
-   "score": 2.041,
-   "tone": 0
-  },
-  {
-   "title": "Thử thách cho dòng vốn chứng khoán từ dấu mốc nâng hạng - Vietnam+ (VietnamPlus)",
-   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQbnVoUUlCV19PX1J2MksxakxFUm9ZZ2pPMVdjWFR4U2xsbnBQdnUwVklGZjhEVFQyZW80NjRlR3d1T1hUS2ZyZmR2ek9RUlE1NW04T0Jlb3A0cnRWQ3M0UjRRSXB4NWlSZUo5U18wTHpsZ1RHRUx5SVVTZnR6LV9oQmRtOTRvUFZZUE9lWkUtWjJ1dU0yMW9FTFpGSWdHNXc?oc=5",
-   "source": "Vietnam+ (VietnamPlus)",
-   "feed": "Google News: chứng khoán VN",
-   "published_utc": "2026-12-19T06:52+00:00",
-   "topics": [
-    "Chứng khoán VN"
-   ],
-   "score": 2.017,
+   "score": 2.037,
    "tone": 0
   }
  ],
@@ -141,7 +141,7 @@
     "topics": [
      "Vàng"
     ],
-    "score": 0.998,
+    "score": 0.996,
     "tone": 0
    },
    {
@@ -153,7 +153,7 @@
     "topics": [
      "Vàng"
     ],
-    "score": 0.978,
+    "score": 0.977,
     "tone": 0
    },
    {
@@ -165,7 +165,7 @@
     "topics": [
      "Vàng"
     ],
-    "score": 0.956,
+    "score": 0.954,
     "tone": 0
    },
    {
@@ -177,7 +177,7 @@
     "topics": [
      "Vàng"
     ],
-    "score": 0.917,
+    "score": 0.915,
     "tone": 0
    },
    {
@@ -189,7 +189,7 @@
     "topics": [
      "Vàng"
     ],
-    "score": 0.913,
+    "score": 0.912,
     "tone": 0
    },
    {
@@ -203,7 +203,7 @@
      "Chứng khoán VN",
      "Fed và vĩ mô"
     ],
-    "score": 0.908,
+    "score": 0.906,
     "tone": -1
    },
    {
@@ -215,7 +215,7 @@
     "topics": [
      "Vàng"
     ],
-    "score": 3.176,
+    "score": 3.17,
     "tone": -1
    },
    {
@@ -227,7 +227,7 @@
     "topics": [
      "Vàng"
     ],
-    "score": 2.683,
+    "score": 2.678,
     "tone": 0
    },
    {
@@ -239,7 +239,7 @@
     "topics": [
      "Vàng"
     ],
-    "score": 1.777,
+    "score": 1.774,
     "tone": 1
    },
    {
@@ -251,7 +251,7 @@
     "topics": [
      "Vàng"
     ],
-    "score": 0.888,
+    "score": 0.886,
     "tone": -1
    },
    {
@@ -263,7 +263,7 @@
     "topics": [
      "Vàng"
     ],
-    "score": 0.876,
+    "score": 0.875,
     "tone": 0
    },
    {
@@ -276,7 +276,7 @@
      "Vàng",
      "Fed và vĩ mô"
     ],
-    "score": 0.857,
+    "score": 0.856,
     "tone": -1
    },
    {
@@ -288,8 +288,20 @@
     "topics": [
      "Vàng"
     ],
-    "score": 0.83,
+    "score": 0.829,
     "tone": 0
+   },
+   {
+    "title": "Giá vàng hôm nay (13-9): Đồng loạt tăng - Baolangson.vn",
+    "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5iN2otYWNHMWNWSXU5Y3R4SnZZY0h1Q0ZneGgyT2NyaU9BX1I1VGl3RUNxOVJtTW9mdGZCSnVfbnRrQ2FXeHZDZm44M3UzclJpUERBVk1XWkVwR0lhWW5WMlZqUG93a3ZsZnoxTWZDb3RuRzZMcThOS0hjNA?oc=5",
+    "source": "Baolangson.vn",
+    "feed": "Google News: giá vàng",
+    "published_utc": "2026-12-19T07:14+00:00",
+    "topics": [
+     "Vàng"
+    ],
+    "score": 0.812,
+    "tone": 1
    },
    {
     "title": "Bảng giá vàng hôm nay 19/12: Vàng SJC, vàng nhẫn quay đầu giảm mạnh 1 triệu đồng/lượng - VietnamBiz",
@@ -300,21 +312,8 @@
     "topics": [
      "Vàng"
     ],
-    "score": 1.624,
+    "score": 1.621,
     "tone": -1
-   },
-   {
-    "title": "Gold price forecast: Yellow metal hovers at low of ₹1.25 lakh amid Fed rate hike risks; should investors remain bullish? - Livemint",
-    "link": "https://news.google.com/rss/articles/CBMikgJBVV95cUxNR1VfczNXWHFtVllSRnlaR3Z6RF81Rk53XzdWdVE0MVd2M3ZndUhiTk5MRWlMdWNNanlkTmRRclNqT3pQb05fcGhCTzhaT0lsZEdLenNZLVloeHg4SWEtVjQ1YzFlY1FGaGx0WnNtdUphdmIyOTU5T2tJQlRqcVBnZ01QRkZGZmZucEV1dUFoVXNuSE96S2s1RDVIX2pfVEZlaGNwcGJ6em5ueGdDWWFPVXVhYU0xRmFlcXJqMF9OeE1FQ2stU2t6OFFWRWxpSzFRWVVUdmNUV2NodlZFNGRmZGFUV1d3TmhfTmlmTVlEZktKN3N2T3pWdjh1NGxaTDFhek84WE5tMzNoUGhWQU9iZU5R0gGXAkFVX3lxTE9KNURzYks5Y1VFRE0ydEtYb3RjTi1Pcm1CWFRDUXloSUc2NzBqTm5PeUI1NjRvTVNIdGNzS1dxWHNFaWdWRzVOR0RiSHpCM2pmQnVqSmhaamJKOFpxNm9PcUtfSU9KOHNYaVN3OGZKbzNBYW5RNmduYnJOQUZ6TVJPVGx3Z1ZjNUd0S3oxeFZvS21iNEhodmNQSWM5SVlub0FIbGlBU2xSZlV6WXNOZkNoVGxfbVFwVzhfdDEwNmpndDRsbmNpTnlVdXhUQTlhdVdKd2JKRjA2MUFuOXpRd2I4MFZ5SThDZE9veFV6X2dONmxpSmJsQlVvTWlERV9ZX0hoZkhLWFI5a2UzSkxmTmVkZ2Vac2R4dw?oc=5",
-    "source": "Livemint",
-    "feed": "Google News: gold price",
-    "published_utc": "2026-12-19T06:56+00:00",
-    "topics": [
-     "Vàng",
-     "Fed và vĩ mô"
-    ],
-    "score": 2.424,
-    "tone": 0
    }
   ],
   "Chứng khoán VN": [
@@ -323,6 +322,18 @@
     "link": "https://cafef.vn/chung-khoan-viet-nam-dang-re-den-muc-nao-188261219224241234.chn",
     "source": "CafeF Chứng khoán",
     "feed": "CafeF Chứng khoán",
+    "published_utc": "2026-12-19T17:06+00:00",
+    "topics": [
+     "Chứng khoán VN"
+    ],
+    "score": 0.0,
+    "tone": 0
+   },
+   {
+    "title": "Chứng khoán Việt Nam đang \"rẻ\" đến mức nào? - CafeF",
+    "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNVURjYkxId1A0M1NuUzYyZVJadTB6TEpSVV90eDk3WVB5VThwalhxMHF2NzZWc29JeUJTQ3RFNnc4NjhuQUVkckFlQUdkcl84ZEp1aW9veDRrekV3Uk1YZndYcjFCUmMzOEZwanBLOWszVHlDc0M2amxoY241TUhfNkRpbWtwaXc?oc=5",
+    "source": "CafeF",
+    "feed": "Google News: chứng khoán VN",
     "published_utc": "2026-12-19T17:06+00:00",
     "topics": [
      "Chứng khoán VN"
@@ -351,7 +362,7 @@
     "topics": [
      "Chứng khoán VN"
     ],
-    "score": 2.319,
+    "score": 2.314,
     "tone": 0
    },
    {
@@ -377,7 +388,7 @@
      "Chứng khoán VN",
      "Fed và vĩ mô"
     ],
-    "score": 0.908,
+    "score": 0.906,
     "tone": -1
    },
    {
@@ -389,7 +400,7 @@
     "topics": [
      "Chứng khoán VN"
     ],
-    "score": 1.34,
+    "score": 1.338,
     "tone": 0
    },
    {
@@ -437,7 +448,7 @@
     "topics": [
      "Chứng khoán VN"
     ],
-    "score": 2.017,
+    "score": 2.014,
     "tone": 0
    },
    {
@@ -461,7 +472,7 @@
     "topics": [
      "Chứng khoán VN"
     ],
-    "score": 0.735,
+    "score": 0.734,
     "tone": 0
    },
    {
@@ -485,20 +496,8 @@
     "topics": [
      "Chứng khoán VN"
     ],
-    "score": 0.68,
+    "score": 0.679,
     "tone": -1
-   },
-   {
-    "title": "Chủ tịch VSDC đề xuất \"chứng khoán hóa các khoản vay bất động sản\"",
-    "link": "https://cafef.vn/chu-tich-vsdc-de-xuat-chung-khoan-hoa-cac-khoan-vay-bat-dong-san-188261218222824416.chn",
-    "source": "CafeF Chứng khoán",
-    "feed": "CafeF Chứng khoán",
-    "published_utc": "2026-12-18T17:06+00:00",
-    "topics": [
-     "Chứng khoán VN"
-    ],
-    "score": 0.0,
-    "tone": 0
    }
   ],
   "Fed và vĩ mô": [
@@ -511,7 +510,19 @@
     "topics": [
      "Fed và vĩ mô"
     ],
-    "score": 1.991,
+    "score": 1.988,
+    "tone": 0
+   },
+   {
+    "title": "Trump Says He’d “Like To” Fire Lisa Cook, the Fed’s Rate-Hike Hawk",
+    "link": "https://247wallst.com/investing/2026/12/19/trump-says-hed-like-to-fire-lisa-cook-the-feds-rate-hike-hawk/?.tsrc=rss",
+    "source": "Yahoo_Macro_SPY_MSCI",
+    "feed": "pipeline v8.2",
+    "published_utc": "2026-12-19T16:57+00:00",
+    "topics": [
+     "Fed và vĩ mô"
+    ],
+    "score": 1.988,
     "tone": 0
    },
    {
@@ -535,7 +546,7 @@
     "topics": [
      "Fed và vĩ mô"
     ],
-    "score": 1.872,
+    "score": 1.869,
     "tone": 0
    },
    {
@@ -547,7 +558,7 @@
     "topics": [
      "Fed và vĩ mô"
     ],
-    "score": 1.834,
+    "score": 1.83,
     "tone": 0
    },
    {
@@ -561,7 +572,7 @@
      "Chứng khoán VN",
      "Fed và vĩ mô"
     ],
-    "score": 0.908,
+    "score": 0.906,
     "tone": -1
    },
    {
@@ -574,7 +585,7 @@
      "Vàng",
      "Fed và vĩ mô"
     ],
-    "score": 0.857,
+    "score": 0.856,
     "tone": -1
    },
    {
@@ -586,7 +597,7 @@
     "topics": [
      "Fed và vĩ mô"
     ],
-    "score": 1.69,
+    "score": 1.687,
     "tone": 0
    },
    {
@@ -599,7 +610,7 @@
      "Vàng",
      "Fed và vĩ mô"
     ],
-    "score": 2.424,
+    "score": 2.42,
     "tone": 0
    },
    {
@@ -612,7 +623,7 @@
      "Vàng",
      "Fed và vĩ mô"
     ],
-    "score": 3.463,
+    "score": 3.456,
     "tone": -1
    },
    {
@@ -650,7 +661,7 @@
      "Fed và vĩ mô",
      "Tiền số"
     ],
-    "score": 2.171,
+    "score": 2.167,
     "tone": -1
    },
    {
@@ -663,7 +674,7 @@
      "Vàng",
      "Fed và vĩ mô"
     ],
-    "score": 0.705,
+    "score": 0.704,
     "tone": 0
    },
    {
@@ -676,21 +687,8 @@
      "Vàng",
      "Fed và vĩ mô"
     ],
-    "score": 0.694,
+    "score": 0.693,
     "tone": 1
-   },
-   {
-    "title": "Gold price heads for second weekly loss on hawkish Fed signals - Mining.com.au",
-    "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE03VjNiV25TUDBPa3h3cXpiQ05LQnVYaHd2RW9GZV9FVl8yZUNxOWgxOUw5TTNMZC1iZUJqNl9hLTVLQ1g3ZlkxVGFFLWtkb2Q5eENZSl9jSzRGeC1Vd09qMGZOS1E?oc=5",
-    "source": "Mining.com.au",
-    "feed": "Google News: gold price",
-    "published_utc": "2026-12-18T23:17+00:00",
-    "topics": [
-     "Vàng",
-     "Fed và vĩ mô"
-    ],
-    "score": 2.067,
-    "tone": 0
    }
   ],
   "Tiền số": [
@@ -823,7 +821,7 @@
     "topics": [
      "Tiền số"
     ],
-    "score": 1.796,
+    "score": 1.793,
     "tone": -1
    },
    {
@@ -861,7 +859,7 @@
      "Fed và vĩ mô",
      "Tiền số"
     ],
-    "score": 2.171,
+    "score": 2.167,
     "tone": -1
    },
    {
@@ -887,7 +885,7 @@
     "topics": [
      "Địa chính trị"
     ],
-    "score": 1.859,
+    "score": 1.856,
     "tone": 0
    },
    {
@@ -899,7 +897,7 @@
     "topics": [
      "Địa chính trị"
     ],
-    "score": 1.815,
+    "score": 1.812,
     "tone": 0
    },
    {
@@ -911,7 +909,7 @@
     "topics": [
      "Địa chính trị"
     ],
-    "score": 1.476,
+    "score": 1.473,
     "tone": 0
    },
    {
@@ -924,7 +922,7 @@
      "Fed và vĩ mô",
      "Địa chính trị"
     ],
-    "score": 2.613,
+    "score": 2.609,
     "tone": 1
    }
   ],
