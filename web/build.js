@@ -386,6 +386,7 @@ const ext = readJson(path.join(ROOT, "data/ext_signals.json"));
 const xh1 = readJson(path.join(ROOT, "data/xau_h1.json"));
 const dres = readJson(path.join(ROOT, "data/direction_research.json"));
 const scal = readJson(path.join(ROOT, "data/scaling_research.json"));
+const xres = readJson(path.join(ROOT, "data/experts_research.json"));
 const xau = readJson(path.join(ROOT, "data/xauusd_backtest.json"));
 const bots = readJson(path.join(REPO, "channels/xauusd/reference/bots.json"));
 const seller = (xau && xau.seller_reference) || readJson(path.join(REPO, "channels/xauusd/reference/seller_backtest_2026.json"));
@@ -644,6 +645,7 @@ ${mf.vnindex_available ? "" : `<p class="note warn">VN-Index chưa có trong d�
 ${["VNINDEX", "XAUUSD"].map((k) => factorCard(k)).join("")}
 
 ${guardCard()}
+${expertsCard()}
 
 <h2>Tóm tắt bản dự báo mới nhất</h2>
 <div class="card scroll"><table class="tbl"><thead><tr><th>Chuỗi</th><th class="n">Hiện tại</th><th class="n">Đường đỏ sau 4 tháng</th><th class="n">Trung vị</th><th class="n">Thay đổi theo đường đỏ</th><th class="n">Vùng 80%</th><th class="n">Xác suất tăng</th></tr></thead><tbody>${sum}</tbody></table></div>
@@ -1162,6 +1164,34 @@ ${extNavChart(ic.nav)}
 const DR_NAME = { luon_tang: "Luôn đoán tăng", dong_luong: "Theo hướng cũ (động lượng)", logistic: "Hồi quy logistic", gbm: "Gradient boosting", chronos: "Chronos-Bolt (Amazon, mở sẵn)" };
 
 const MODEL_VI = { giu_nguyen: "Giữ nguyên giá", trung_vi: "Trung vị của dải", dong_luong: "Động lượng 6 tháng", ve_sma200: "Quay về SMA200", yeu_to: "Mô hình yếu tố", ket_hop: "Kết hợp 5 mô hình" };
+function expertsCard() {
+  if (!xres || !Array.isArray(xres.direct)) return "";
+  const e2 = (x, u) => (x == null ? "–" : u === "%" ? nf(x, 1) + "%" : nf(x, 2) + " điểm");
+  const p1 = (x) => (x == null ? "–" : nf(x * 100, 0) + "%");
+  const src = (k) => (k === "SPF" ? "SPF (Fed Philadelphia)" : "EIA");
+  const drows = xres.direct.map((d) => `<tr><td>${esc(src(d.source))}</td><td>${esc(d.label)}, ${esc(d.horizon)}</td><td class="n">${nf(d.all.n, 0)}</td><td class="n"><span class="${d.all.mae_exp < d.all.mae_base ? "up" : "down"}">${e2(d.all.mae_exp, d.unit)}</span></td><td class="n">${e2(d.all.mae_base, d.unit)}</td><td class="n">${p1(d.all.dir_hit)}</td></tr>`).join("");
+  const frows = (xres.factor || []).map((f) => `<tr><td>${esc(f.name)}</td><td class="n">${nf(f.n, 0)}</td><td class="n">${nf(f.mae_path_off, 2)}% · ${p1(f.dir_off)}</td><td class="n"><span class="${f.mae_path_on < f.mae_path_off ? "up" : "down"}">${nf(f.mae_path_on, 2)}%</span> · ${p1(f.dir_on)}</td><td class="n">${nf(f.vs_off.p, 2)} / ${nf(xres.alpha, 3)}</td><td>${f.adopt ? "<b>đã bật</b>" : "chưa bật"}</td></tr>`).join("");
+  const L = xres.latest || {};
+  const sp = L.spf && L.spf.vars ? L.spf.vars : null;
+  const path5 = (a) => a.map((v) => nf(v, 2)).join(" → ");
+  const spTxt = sp ? `<li>SPF quý ${esc(L.spf.survey.replace("Q", "/"))} (biết từ ${esc(L.spf.avail)}): lợi suất Mỹ 10 năm từ quý này tới 4 quý sau ${sp.TBOND ? path5(sp.TBOND) : "–"}%; lãi suất 3 tháng ${sp.TBILL ? path5(sp.TBILL) : "–"}%; lạm phát CPI ${sp.CPI ? path5(sp.CPI) : "–"}%.</li>` : "";
+  const ei = L.eia && L.eia.wti ? L.eia.wti : null;
+  const eiTxt = ei ? `<li>EIA bản ${esc(L.eia.vintage)} (biết từ ${esc(L.eia.avail)}): dầu WTI ${ei.filter((_, i) => i === 0 || i === 4 || i === ei.length - 1).map(([m, v]) => `${esc(m)}: ${nf(v, 0)} USD`).join(", ")}.</li>` : "";
+  const srcs = (xres.sources || []).map((s) => `<li><a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.name)}</a>: ${esc(s.who)}, ${esc(s.freq)}, từ ${esc(s.first)} tới ${esc(s.last)}.</li>`).join("");
+  const anyAdopt = (xres.factor || []).some((f) => f.adopt);
+  return `<h2>Thêm dự báo của chuyên gia có giúp không</h2>
+<div class="card"><p>${anyAdopt ? "Một phần có: xem cột kết quả." : "Chưa đủ chắc."} Mình lấy dự báo công khai, có ngày phát hành từng bản, của các nhà kinh tế trong khảo sát SPF và của cơ quan năng lượng Mỹ EIA, rồi chấm theo hai cách. Mỗi bản chỉ được dùng từ sau ngày nó công bố, nên không nhìn trước.</p>
+<h3>1. Dự báo của chuyên gia so với đoán giữ nguyên mức hiện tại</h3>
+<div class="scroll"><table class="tbl"><thead><tr><th>Nguồn</th><th>Dự báo</th><th class="n">Số bản</th><th class="n">Sai số chuyên gia</th><th class="n">Sai số giữ nguyên</th><th class="n">Đúng chiều</th></tr></thead><tbody>${drows}</tbody></table></div>
+<p class="meta">Sai số bình quân so với mức trung bình thật của quý (hoặc tháng) được dự báo. Màu xanh là chuyên gia sai ít hơn giữ nguyên. Lợi suất 10 năm: các nhà kinh tế sai nhiều hơn đoán giữ nguyên ở cả hai kỳ trên toàn giai đoạn từ 1992. Dầu: EIA kém giữ nguyên ở 4 tháng, nhỉnh hơn một chút ở 12 tháng nhưng chưa chắc.</p>
+<h3>2. Đưa dự báo chuyên gia vào đường yếu tố của engine</h3>
+<div class="scroll"><table class="tbl"><thead><tr><th>Chuỗi</th><th class="n">Số bản</th><th class="n">Không có chuyên gia (sai số · đúng chiều)</th><th class="n">Có chuyên gia</th><th class="n">p / ngưỡng</th><th>Kết quả</th></tr></thead><tbody>${frows}</tbody></table></div>
+<p class="meta">Dựng lại các bản dự báo 4 tháng hằng tháng từ cuối 2020, cùng quy tắc với web, một lần không và một lần có 5 yếu tố chuyên gia (SPF: lợi suất 10 năm, lãi suất 3 tháng và thất nghiệp kỳ vọng đổi trong 1 năm, lạm phát kỳ vọng; EIA: giá dầu kỳ vọng sau 4 tháng). Quy tắc viết trước khi chạy: chỉ bật khi bản có chuyên gia sai ít hơn với p một phía dưới ${nf(xres.alpha, 3)} (0,05 chia 2 chuỗi), số mẫu hiệu dụng chia 4 vì các bản chồng nhau. ${(xres.factor || []).filter((f) => !f.adopt && f.vs_off.gain > 0).map((f) => `${esc(f.name)} sai ít hơn khoảng ${nf((1 - f.mae_path_on / f.mae_path_off) * 100, 0)}% khi có chuyên gia, nhưng với khoảng ${nf(f.vs_off.n_eff, 0)} mẫu độc lập thì mức này vẫn có thể do may (p ${nf(f.vs_off.p, 2)}), nên chưa bật.`).join(" ")} Khi có thêm vài tháng dữ liệu mới, chạy lại phép thử này với đúng quy tắc trên.</p>
+<h3>Chuyên gia đang nói gì</h3>
+<ul>${spTxt}${eiTxt}</ul>
+<p class="meta">Nguồn, miễn phí và công khai:</p><ul class="meta">${srcs}</ul>
+<p class="meta">${esc(xres.not_available || "")} Dữ liệu từng bản lưu trong data/experts/ của repo, mỗi dòng ghi ngày phát hành và tệp gốc. Cập nhật ${esc(xres.generated_at || "")}.</p></div>`;
+}
 function guardCard() {
   const rows = (mf && mf.series || []).filter((s) => s.latest && s.latest.guard);
   if (!rows.length) return "";
