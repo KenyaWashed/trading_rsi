@@ -52,4 +52,4 @@ jobs:
           git add -f data/forecasts 2>/dev/null || true
           git add -f data/news 2>/dev/null || true
           git diff --cached --quiet || git commit -m "chore(web): cập nhật backtest XAUUSD và dữ liệu thị trường"
-          git push
+          for i in 1 2 3; do git pull --rebase --autostash -X theirs -q origin main && git push && break; sleep 5; done
