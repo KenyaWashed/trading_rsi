@@ -84,6 +84,18 @@ def main() -> None:
         m = res.metrics
         print(f"{name:14s} net {m['net_profit_pct']:7.2f}%  PF {m.get('profit_factor')}  eqDD {m['max_equity_dd_pct']}%  clusters {m.get('clusters')}")
 
+    # cấu hình khuyên dùng của EA 1.10: tham số mặc định, rủi ro 0,25% mỗi lệnh, không vào lệnh quanh giờ tin Mỹ
+    from dataclasses import replace as _replace
+
+    from trading_channels.xauusd.news import us_news_windows
+    ea_cfg = _replace(bcfg, lot_mode="risk", risk_pct=0.25, news_windows=us_news_windows())
+    res = run_backtest(m15, PRESETS["rsi_pk_dca"], ea_cfg)
+    eq = res.equity["equity"].resample("1D").last().dropna()
+    results["ea_110"] = {**res.summary(), "equity_daily": [[ts.strftime("%Y-%m-%d"), round(float(v), 2)] for ts, v in eq.items()]}
+    results["ea_110"]["config"]["news_windows"] = len(ea_cfg.news_windows)
+    m = res.metrics
+    print(f"{'ea_110':14s} net {m['net_profit_pct']:7.2f}%  PF {m.get('profit_factor')}  eqDD {m['max_equity_dd_pct']}%  clusters {m.get('clusters')}")
+
     seller = json.loads((ROOT / "channels/xauusd/reference/seller_backtest_2026.json").read_text(encoding="utf-8"))
     payload = {
         "generated_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),

@@ -838,7 +838,7 @@ ${extSummary("xau")}
 }
 
 function pageXauBacktest() {
-  const presetName = { rsi_pk_dca: "RSI PK + DCA dương (như EA)", no_dca: "Một lệnh, không nhồi", no_filters: "Bỏ lọc EMA và phân kỳ", negative_grid: "Grid DCA âm (rủi ro cao)" };
+  const presetName = { rsi_pk_dca: "RSI PK + DCA dương (như EA)", no_dca: "Một lệnh, không nhồi", no_filters: "Bỏ lọc EMA và phân kỳ", negative_grid: "Grid DCA âm (rủi ro cao)", ea_110: "EA 1.10: rủi ro 0,25%, tránh giờ tin" };
   let daily = xauMissing();
   if (xd) {
     const b = xd.daily_backtest, r = b.rule;

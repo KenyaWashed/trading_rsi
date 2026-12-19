@@ -244,17 +244,8 @@ def risk_mode() -> None:
 
 
 def news_windows() -> tuple:
-    """Giờ tin Mỹ theo UTC (xấp xỉ, bỏ qua chênh giờ mùa hè): CPI và việc làm 8:30 sáng New York -> chặn 12:00–14:30 UTC;
-    quyết định Fed 2 giờ chiều New York -> chặn 17:30–20:00 UTC. Ngày lấy từ data/events/us_events.csv."""
-    ev = pd.read_csv(ROOT / "data/events/us_events.csv", comment="#", parse_dates=["date"])
-    out = []
-    for _, r in ev.iterrows():
-        d = r["date"].strftime("%Y-%m-%d")
-        if r["event"] in ("cpi", "nfp"):
-            out.append((f"{d} 12:00+00:00", f"{d} 14:30+00:00"))
-        elif r["event"] == "fomc":
-            out.append((f"{d} 17:30+00:00", f"{d} 20:00+00:00"))
-    return tuple(out)
+    from trading_channels.xauusd.news import us_news_windows
+    return us_news_windows()
 
 
 def rules_mode() -> None:
