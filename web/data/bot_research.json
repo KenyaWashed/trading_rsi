@@ -4225,5 +4225,128 @@
   },
   "n_news_windows": 383
  },
- "rules_generated_at": "2026-12-19 17:11 UTC"
+ "rules_generated_at": "2026-12-19 17:11 UTC",
+ "robust": {
+  "yearly": [
+   {
+    "year": 2016,
+    "chuan": -9.2,
+    "spread_0.5": -14.5,
+    "spread_0.8_truot_0.2": -43.7,
+    "giu_vang": 8.5,
+    "trades": 303
+   },
+   {
+    "year": 2017,
+    "chuan": -19.2,
+    "spread_0.5": -29.5,
+    "spread_0.8_truot_0.2": -49.7,
+    "giu_vang": 13.3,
+    "trades": 292
+   },
+   {
+    "year": 2018,
+    "chuan": -31.7,
+    "spread_0.5": -37.2,
+    "spread_0.8_truot_0.2": -41.9,
+    "giu_vang": -1.7,
+    "trades": 270
+   },
+   {
+    "year": 2019,
+    "chuan": -4.9,
+    "spread_0.5": -19.2,
+    "spread_0.8_truot_0.2": -56.1,
+    "giu_vang": 18.3,
+    "trades": 303
+   },
+   {
+    "year": 2020,
+    "chuan": 65.3,
+    "spread_0.5": 36.2,
+    "spread_0.8_truot_0.2": -82.7,
+    "giu_vang": 25.1,
+    "trades": 262
+   },
+   {
+    "year": 2021,
+    "chuan": -29.0,
+    "spread_0.5": -26.9,
+    "spread_0.8_truot_0.2": -100.0,
+    "giu_vang": -3.7,
+    "trades": 283
+   },
+   {
+    "year": 2022,
+    "chuan": 29.6,
+    "spread_0.5": -9.3,
+    "spread_0.8_truot_0.2": 0.0,
+    "giu_vang": -0.3,
+    "trades": 283
+   },
+   {
+    "year": 2023,
+    "chuan": 11.7,
+    "spread_0.5": 6.3,
+    "spread_0.8_truot_0.2": 0.0,
+    "giu_vang": 13.1,
+    "trades": 315
+   },
+   {
+    "year": 2024,
+    "chuan": 1.2,
+    "spread_0.5": -4.1,
+    "spread_0.8_truot_0.2": 0.0,
+    "giu_vang": 27.2,
+    "trades": 271
+   },
+   {
+    "year": 2025,
+    "chuan": 69.1,
+    "spread_0.5": 104.3,
+    "spread_0.8_truot_0.2": 0.0,
+    "giu_vang": 64.7,
+    "trades": 274
+   },
+   {
+    "year": 2026,
+    "chuan": 104.9,
+    "spread_0.5": 133.0,
+    "spread_0.8_truot_0.2": 0.0,
+    "giu_vang": -13.8,
+    "trades": 219
+   }
+  ],
+  "costs": {
+   "chuan": {
+    "total_pct": 286.7,
+    "cagr_pct": 15.8,
+    "max_dd_pct": -45.4,
+    "sharpe": 0.7,
+    "trades": 3075,
+    "spread": 0.25,
+    "slippage": 0.05
+   },
+   "spread_0.5": {
+    "total_pct": 122.5,
+    "cagr_pct": 9.1,
+    "max_dd_pct": -65.3,
+    "sharpe": 0.46,
+    "trades": 3196,
+    "spread": 0.5,
+    "slippage": 0.05
+   },
+   "spread_0.8_truot_0.2": {
+    "total_pct": -100.0,
+    "cagr_pct": -90.6,
+    "max_dd_pct": -100.0,
+    "sharpe": -0.25,
+    "trades": 1957,
+    "spread": 0.8,
+    "slippage": 0.2
+   }
+  },
+  "losing_years": 5
+ },
+ "robust_generated_at": "2026-12-19 17:24 UTC"
 }
