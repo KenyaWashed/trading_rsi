@@ -1,6 +1,6 @@
 {
   "version": "MAVE-Q Production v8.2 (Momentum-Rotation Autopilot)",
-  "generated_at_utc": "2026-12-19T08:00:33.731862+00:00",
+  "generated_at_utc": "2026-12-19T17:00:07.172971+00:00",
   "preset_selected": "can_bang",
   "presets": {
     "an_toan": {
@@ -49,8 +49,8 @@
   "news": {
     "news_regime_tone": "NEUTRAL_QUALITY_SCALP",
     "headlines_count": 30,
-    "global_msci_spy_sentiment": 0.0191,
-    "safe_haven_demand": 0.0433
+    "global_msci_spy_sentiment": -0.0736,
+    "safe_haven_demand": 0.0517
   },
   "plan": {
     "as_of": "2026-12-18",
@@ -68,66 +68,30 @@
       "rebalance_band": 0.1,
       "description_vi": "2 mã động lượng mạnh nhất + rổ xu hướng, không margin, sàn sụt giảm 25%."
     },
-    "nav_vnd": 96892.0,
+    "nav_vnd": 96871.0,
     "governor": {
       "date": "2026-12-18",
-      "month_to_date": -0.0209,
+      "month_to_date": -0.0211,
       "monthly_stop_active": false,
       "rebalance_day": true,
       "trend_break_exits": [],
       "vol_scale": 1.0,
-      "dd_floor_mult": 0.883,
+      "dd_floor_mult": 0.882,
       "news_throttle": 1.0,
-      "gross_exposure": 0.883,
+      "gross_exposure": 0.882,
       "rolling_peak_nav": 100685.41
     },
     "target_weights": {
       "AAPL": 0.0542,
-      "MSCI": 0.3736,
-      "XLV": 0.4547
+      "MSCI": 0.3734,
+      "XLV": 0.4543
     },
     "current_weights": {
-      "MSCI": 0.5242,
-      "XLV": 0.3521
+      "AAPL": 0.0542,
+      "MSCI": 0.3738,
+      "XLV": 0.4548
     },
-    "tickets": [
-      {
-        "symbol": "AAPL",
-        "display_name": "Apple Inc.",
-        "side": "BUY",
-        "units": 0.000595,
-        "ref_price_vnd": 8820602.66,
-        "limit_price_vnd": 8847064.46,
-        "notional_vnd": 5251.0,
-        "current_weight": 0.0,
-        "target_weight": 0.0542,
-        "reason_vi": "Động lượng mạnh: vote=+0.20, điểm động lượng điều chỉnh rủi ro=+0.08."
-      },
-      {
-        "symbol": "MSCI",
-        "display_name": "MSCI Inc.",
-        "side": "SELL",
-        "units": 0.000878,
-        "ref_price_vnd": 16603655.28,
-        "limit_price_vnd": 16553844.31,
-        "notional_vnd": 14587.0,
-        "current_weight": 0.5242,
-        "target_weight": 0.3736,
-        "reason_vi": "Giảm tỷ trọng theo tái cân bằng tuần / quản trị rủi ro."
-      },
-      {
-        "symbol": "XLV",
-        "display_name": "Health Care Select Sector SPDR",
-        "side": "BUY",
-        "units": 0.002138,
-        "ref_price_vnd": 4649514.42,
-        "limit_price_vnd": 4663462.97,
-        "notional_vnd": 9943.0,
-        "current_weight": 0.3521,
-        "target_weight": 0.4547,
-        "reason_vi": "Động lượng mạnh: vote=+0.60, điểm động lượng điều chỉnh rủi ro=+0.24."
-      }
-    ],
+    "tickets": [],
     "warnings": [],
     "momentum_ranking": [
       {
@@ -194,32 +158,6 @@
         "vol_ann": 0.359,
         "close_vnd": 1489860.73
       }
-    ],
-    "paper_fills": [
-      {
-        "date": "2026-12-18",
-        "symbol": "MSCI",
-        "side": "SELL",
-        "units": 0.000878,
-        "price_vnd": 16603655.28,
-        "fee_vnd": 11.66
-      },
-      {
-        "date": "2026-12-18",
-        "symbol": "AAPL",
-        "side": "BUY",
-        "units": 0.000595,
-        "price_vnd": 8820602.66,
-        "fee_vnd": 3.41
-      },
-      {
-        "date": "2026-12-18",
-        "symbol": "XLV",
-        "side": "BUY",
-        "units": 0.002138,
-        "price_vnd": 4649514.42,
-        "fee_vnd": 5.96
-      }
     ]
   },
   "plans_by_preset": {
@@ -227,108 +165,44 @@
       "as_of": "2026-12-18",
       "governor": {
         "date": "2026-12-18",
-        "month_to_date": -0.0123,
+        "month_to_date": -0.0124,
         "monthly_stop_active": false,
         "rebalance_day": true,
         "trend_break_exits": [],
         "vol_scale": 1.0,
-        "dd_floor_mult": 0.847,
+        "dd_floor_mult": 0.846,
         "news_throttle": 1.0,
-        "gross_exposure": 0.847,
+        "gross_exposure": 0.846,
         "rolling_peak_nav": 101879.54
       },
       "target_weights": {
         "AAPL": 0.079,
-        "MSCI": 0.3811,
-        "XLV": 0.3867
+        "MSCI": 0.3809,
+        "XLV": 0.3865
       },
-      "tickets": [
-        {
-          "symbol": "AAPL",
-          "display_name": "Apple Inc.",
-          "side": "BUY",
-          "units": 0.000879,
-          "ref_price_vnd": 8820602.66,
-          "limit_price_vnd": 8847064.46,
-          "notional_vnd": 7755.0,
-          "current_weight": 0.0,
-          "target_weight": 0.079,
-          "reason_vi": "Động lượng mạnh: vote=+0.20, điểm động lượng điều chỉnh rủi ro=+0.08."
-        },
-        {
-          "symbol": "MSCI",
-          "display_name": "MSCI Inc.",
-          "side": "SELL",
-          "units": 0.000459,
-          "ref_price_vnd": 16603655.28,
-          "limit_price_vnd": 16553844.31,
-          "notional_vnd": 7635.0,
-          "current_weight": 0.4589,
-          "target_weight": 0.3811,
-          "reason_vi": "Giảm tỷ trọng theo tái cân bằng tuần / quản trị rủi ro."
-        }
-      ],
-      "warnings": [
-        "XLV: lệnh 818₫ nhỏ hơn mức tối thiểu sàn 2,000₫ – bỏ qua."
-      ]
+      "tickets": [],
+      "warnings": []
     },
     "can_bang": {
       "as_of": "2026-12-18",
       "governor": {
         "date": "2026-12-18",
-        "month_to_date": -0.0209,
+        "month_to_date": -0.0211,
         "monthly_stop_active": false,
         "rebalance_day": true,
         "trend_break_exits": [],
         "vol_scale": 1.0,
-        "dd_floor_mult": 0.883,
+        "dd_floor_mult": 0.882,
         "news_throttle": 1.0,
-        "gross_exposure": 0.883,
+        "gross_exposure": 0.882,
         "rolling_peak_nav": 100685.41
       },
       "target_weights": {
         "AAPL": 0.0542,
-        "MSCI": 0.3736,
-        "XLV": 0.4547
+        "MSCI": 0.3734,
+        "XLV": 0.4543
       },
-      "tickets": [
-        {
-          "symbol": "AAPL",
-          "display_name": "Apple Inc.",
-          "side": "BUY",
-          "units": 0.000595,
-          "ref_price_vnd": 8820602.66,
-          "limit_price_vnd": 8847064.46,
-          "notional_vnd": 5251.0,
-          "current_weight": 0.0,
-          "target_weight": 0.0542,
-          "reason_vi": "Động lượng mạnh: vote=+0.20, điểm động lượng điều chỉnh rủi ro=+0.08."
-        },
-        {
-          "symbol": "MSCI",
-          "display_name": "MSCI Inc.",
-          "side": "SELL",
-          "units": 0.000878,
-          "ref_price_vnd": 16603655.28,
-          "limit_price_vnd": 16553844.31,
-          "notional_vnd": 14587.0,
-          "current_weight": 0.5242,
-          "target_weight": 0.3736,
-          "reason_vi": "Giảm tỷ trọng theo tái cân bằng tuần / quản trị rủi ro."
-        },
-        {
-          "symbol": "XLV",
-          "display_name": "Health Care Select Sector SPDR",
-          "side": "BUY",
-          "units": 0.002138,
-          "ref_price_vnd": 4649514.42,
-          "limit_price_vnd": 4663462.97,
-          "notional_vnd": 9943.0,
-          "current_weight": 0.3521,
-          "target_weight": 0.4547,
-          "reason_vi": "Động lượng mạnh: vote=+0.60, điểm động lượng điều chỉnh rủi ro=+0.24."
-        }
-      ],
+      "tickets": [],
       "warnings": []
     },
     "manh_tay": {

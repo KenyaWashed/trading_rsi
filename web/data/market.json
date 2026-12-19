@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-19T15:02:25+00:00",
+ "generated_at_utc": "2026-12-19T17:01:34+00:00",
  "vn_index": {
   "series": [
    [
@@ -4214,38 +4214,38 @@
   {
    "symbol": "BTC",
    "name": "Bitcoin Spot (BTC/USD)",
-   "last": 47231.27,
+   "last": 47159.99,
    "date": "2026-12-19",
-   "d1": 3.34,
-   "w1": -0.78,
-   "m1": -23.7,
-   "ytd": -46.03,
-   "y1": -46.39,
-   "from_peak": -62.14
+   "d1": 3.19,
+   "w1": -0.93,
+   "m1": -23.81,
+   "ytd": -46.11,
+   "y1": -46.47,
+   "from_peak": -62.2
   },
   {
    "symbol": "ETH",
    "name": "Ethereum Spot (ETH/USD)",
-   "last": 1575.13,
+   "last": 1561.14,
    "date": "2026-12-19",
-   "d1": 3.98,
-   "w1": 8.06,
-   "m1": -10.26,
-   "ytd": -46.91,
-   "y1": -47.11,
-   "from_peak": -67.4
+   "d1": 3.06,
+   "w1": 7.1,
+   "m1": -11.06,
+   "ytd": -47.38,
+   "y1": -47.58,
+   "from_peak": -67.69
   },
   {
    "symbol": "SOL",
    "name": "Solana Spot (SOL/USD)",
-   "last": 60.15,
+   "last": 60.17,
    "date": "2026-12-19",
-   "d1": 4.26,
-   "w1": 5.36,
-   "m1": -17.68,
-   "ytd": -51.68,
-   "y1": -52.33,
-   "from_peak": -77.03
+   "d1": 4.3,
+   "w1": 5.39,
+   "m1": -17.65,
+   "ytd": -51.66,
+   "y1": -52.32,
+   "from_peak": -77.02
   },
   {
    "symbol": "NVDA",
@@ -6312,21 +6312,49 @@
   "from_peak": -32.65
  },
  "news": {
-  "fetched_at_utc": "2026-12-19T08:00:33.584160+00:00",
+  "fetched_at_utc": "2026-12-19T17:00:07.033032+00:00",
   "tone": "NEUTRAL_QUALITY_SCALP",
   "items": [
    {
     "source": "Yahoo_Macro_SPY_MSCI",
-    "title": "A 45-Year-Old Had $50,000 and Three Ways to Own Gold in May 2006. Now 65, the Gold Fund Is Worth About $259,700 and Newmont Stock About $149,700",
-    "published": "Fri, 18 Dec 2026 23:47:00 +0000",
-    "link": "https://247wallst.com/personal-finance/2026/12/18/a-45-year-old-had-50000-and-three-ways-to-own-gold-in-may-2006-now-65-the-gold-fund-is-worth-about-259700-and-newmont-stock-about-149700/?.tsrc=rss",
+    "title": "S&P 500 On Track For Grim Milestone Last Seen In 1941. 98 Years Of Market History Says Here’s What Happens Next",
+    "published": "Sat, 19 Dec 2026 09:49:56 +0000",
+    "link": "https://247wallst.com/investing/2026/12/19/sp-500-on-track-for-grim-milestone-last-seen-in-1941-98-years-of-market-history-says-heres-what-happens-next/?.tsrc=rss",
     "sentiment": 0.0
    },
    {
     "source": "Yahoo_Macro_SPY_MSCI",
-    "title": "S&P 500 Sectors Look Mixed Heading Into Year-End — Here’s What Will Change That in Early 2027",
-    "published": "Fri, 18 Dec 2026 22:43:41 +0000",
-    "link": "https://www.barchart.com/story/news/9357256/s-p-500-sectors-look-mixed-heading-into-year-end-heres-what-will-change-that-in-early-2027?.tsrc=rss",
+    "title": "This Alternative S&P 500 Index Fund Is Outperforming SPY This Year and Is Worth a Look",
+    "published": "Sat, 19 Dec 2026 16:20:02 +0000",
+    "link": "https://www.fool.com/investing/2026/12/19/his-alternative-s-and-p-500-index-is-outperforming-spy-this-year-and-is-worth-a-look/?.tsrc=rss",
+    "sentiment": 0.0
+   },
+   {
+    "source": "Yahoo_Macro_SPY_MSCI",
+    "title": "Silver Is Gold’s Wilder Sibling. What That Means for a Retiree Holding Both",
+    "published": "Sat, 19 Dec 2026 15:00:55 +0000",
+    "link": "https://247wallst.com/personal-finance/2026/12/19/silver-is-golds-wilder-sibling-what-that-means-for-a-retiree-holding-both/?.tsrc=rss",
+    "sentiment": 0.0
+   },
+   {
+    "source": "Yahoo_Macro_SPY_MSCI",
+    "title": "The S&P 500 Is 43 Points From Ending a 3-Month Losing Streak",
+    "published": "Sat, 19 Dec 2026 12:17:51 +0000",
+    "link": "https://247wallst.com/investing/2026/12/19/the-sp-500-is-43-points-from-ending-a-3-month-losing-streak/?.tsrc=rss",
+    "sentiment": 0.0
+   },
+   {
+    "source": "Yahoo_Macro_SPY_MSCI",
+    "title": "The Magnificent 7 Are Set to Trail the Other 493 Stocks for the First Time Since 2022",
+    "published": "Sat, 19 Dec 2026 12:01:27 +0000",
+    "link": "https://247wallst.com/investing/2026/12/19/the-magnificent-7-are-set-to-trail-the-other-493-stocks-for-the-first-time-since-2022/?.tsrc=rss",
+    "sentiment": 0.0
+   },
+   {
+    "source": "Yahoo_Macro_SPY_MSCI",
+    "title": "Opinion: “The Entire Market Right Now Is the AI Trade.” Index Fund Holders Own Nvidia’s Risk Either Way",
+    "published": "Sat, 19 Dec 2026 11:06:59 +0000",
+    "link": "https://www.tikr.com/blog/opinion-the-entire-market-right-now-is-the-ai-trade-index-fund-holders-own-nvidias-risk-either-way?ref=yahoofinance&tlnk=yf-261219-7g4x8fjv&.tsrc=rss",
     "sentiment": 0.0
    },
    {
@@ -6338,51 +6366,23 @@
    },
    {
     "source": "Yahoo_Macro_SPY_MSCI",
-    "title": "US Stock Indices End Week Higher Amid Rebound In AI Trade— ANT, BB, MSFT, NKE In Focus",
-    "published": "Sat, 19 Dec 2026 01:02:35 +0000",
-    "link": "https://stocktwits.com/news-articles/markets/equity/us-stock-indices-end-week-higher-amid-rebound-in-ai-trade-ant-bb-msft-nke-in-focus/cNdIQ0SRa5v?.tsrc=rss",
-    "sentiment": 0.5005
-   },
-   {
-    "source": "Yahoo_Macro_SPY_MSCI",
-    "title": "$140 Billion of Stock Buying Could Be Coming Before Year-End, JPMorgan Says",
-    "published": "Fri, 18 Dec 2026 21:32:16 +0000",
-    "link": "https://247wallst.com/investing/2026/12/18/140-billion-of-stock-buying-could-be-coming-before-year-end-jpmorgan-says/?.tsrc=rss",
+    "title": "Bitcoin ETF Forecast: How Much Could Spot Bitcoin ETFs Hold by 2030?",
+    "published": "Sat, 19 Dec 2026 15:30:05 +0000",
+    "link": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-etf-forecast-much-could-153005751.html?.tsrc=rss",
     "sentiment": 0.0
    },
    {
     "source": "Yahoo_Macro_SPY_MSCI",
-    "title": "Bitcoin trades above $47k as custody risks reshape crypto market",
-    "published": "Sat, 19 Dec 2026 06:26:06 +0000",
-    "link": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-trades-above-47k-custody-062606052.html?.tsrc=rss",
+    "title": "Traders Are Shorting 51 Million Shares of BlackRock’s Bitcoin ETF. What’s Driving the Selling?",
+    "published": "Sat, 19 Dec 2026 14:33:50 +0000",
+    "link": "https://247wallst.com/investing/cryptocurrency/2026/12/19/traders-are-shorting-51-million-shares-of-blackrocks-bitcoin-etf-whats-driving-the-selling/?.tsrc=rss",
     "sentiment": 0.0
    },
    {
     "source": "Yahoo_Macro_SPY_MSCI",
-    "title": "Citi Slashes Strategy Price Target By More Than Half As AI Quantum Fears Weigh On Bitcoin’s 2027 Outlook",
-    "published": "Sat, 19 Dec 2026 03:52:14 +0000",
-    "link": "https://stocktwits.com/news-articles/markets/equity/citi-slashes-strategy-price-target-by-more-than-half-as-ai-quantum-fears-weigh-on-bitcoin-s-2027-outlook/cNdIizWRa5x?.tsrc=rss",
-    "sentiment": 0.0
-   },
-   {
-    "source": "Yahoo_Macro_SPY_MSCI",
-    "title": "Dave Portnoy Dumped His Bitcoin at a Loss Just Before the 2020-21 Bull Run — Had He Held On, It Would Be Worth $8 Million Today",
-    "published": "Sat, 19 Dec 2026 02:30:04 +0000",
-    "link": "https://finance.yahoo.com/markets/crypto/articles/dave-portnoy-dumped-bitcoin-loss-023004752.html?.tsrc=rss",
-    "sentiment": 0.5005
-   },
-   {
-    "source": "Yahoo_Macro_SPY_MSCI",
-    "title": "Why the Faster Ethereum Timeline Applies to One Elliptic Curve, Not Every Asset",
-    "published": "Sat, 19 Dec 2026 01:15:00 +0000",
-    "link": "https://unchainedcrypto.com/why-the-faster-ethereum-timeline-applies-to-one-elliptic-curve-not-every-asset/?.tsrc=rss",
-    "sentiment": 0.0
-   },
-   {
-    "source": "Yahoo_Macro_SPY_MSCI",
-    "title": "Weekly Wrap: Bitcoin Posts Another Losing Week",
-    "published": "Fri, 18 Dec 2026 23:54:00 +0000",
-    "link": "https://www.cryptoprowl.com/releases/weekly-wrap-bitcoin-posts-another-losing-week-8458?.tsrc=rss",
+    "title": "Bold Claim: “Bitcoin Hits $200K by the End of 2027” per Salim Ismail. Coinbase and Strategy Holders Would Be the Big Winners",
+    "published": "Sat, 19 Dec 2026 14:20:55 +0000",
+    "link": "https://www.tikr.com/blog/bold-claim-bitcoin-hits-200k-by-the-end-of-2027-per-salim-ismail-coinbase-and-strategy-holders-would-be-the-big-winners?ref=yahoofinance&tlnk=yf-261219-f8h6pcjv&.tsrc=rss",
     "sentiment": 0.0
    },
    {
