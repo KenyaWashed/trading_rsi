@@ -387,6 +387,8 @@ const xh1 = readJson(path.join(ROOT, "data/xau_h1.json"));
 const dres = readJson(path.join(ROOT, "data/direction_research.json"));
 const scal = readJson(path.join(ROOT, "data/scaling_research.json"));
 const xres = readJson(path.join(ROOT, "data/experts_research.json"));
+const bres = readJson(path.join(ROOT, "data/bot_research.json"));
+const vres = readJson(path.join(ROOT, "data/vn_rule_research.json"));
 const xau = readJson(path.join(ROOT, "data/xauusd_backtest.json"));
 const bots = readJson(path.join(REPO, "channels/xauusd/reference/bots.json"));
 const seller = (xau && xau.seller_reference) || readJson(path.join(REPO, "channels/xauusd/reference/seller_backtest_2026.json"));
@@ -894,6 +896,7 @@ ${daily}
   <p class="note warn">${esc(seller ? seller.note : "")} Lãi tập trung vào tháng 1, 3 và 11; 5 tháng âm nhẹ.</p></div>
   ${ours}
 </div>
+${botCard()}
 <h2>Backtest thế nào cho đúng</h2>
 <div class="grid g2">
   <div class="card"><h3>Engine Python trong repo</h3><ul class="tight">
@@ -913,6 +916,39 @@ ${daily}
   return layout({ href: "/xauusd-backtest", section: "xau", title: "Backtest XAUUSD", desc: "Backtest theo ngày và EA M15, so với báo cáo MT5", body });
 }
 
+function botCard() {
+  if (!bres || !bres.compare) return "";
+  const c = bres.compare, S = (x) => (x ? `${cpct(x.total_pct, 0)}</td><td class="n">${pct(x.cagr_pct, 1)}</td><td class="n">${pct(x.max_dd_pct, 0, false)}</td><td class="n">${nf(x.sharpe, 2)}` : "–");
+  const span = bres.picks && bres.picks.length ? `${bres.picks[0].year}–${bres.picks[bres.picks.length - 1].year}` : "";
+  const rv = (bres.risk_variants || []);
+  const rvName = { "r0.25": "Rủi ro 0,25% mỗi lệnh", "r0.5": "Rủi ro 0,5% mỗi lệnh", "r1.0": "Rủi ro 1% mỗi lệnh", "r0.5_chan_ngay_2": "0,5% + chặn lỗ ngày 2%", "r0.5_chan_ngay_3": "0,5% + chặn lỗ ngày 3%", "r0.5_swap": "0,5% có tính phí qua đêm" };
+  const rvRows = rv.map((r) => `<tr><td>${esc(rvName[r.key] || r.key)}${r.blown ? " <b class=\"down\">(cháy tài khoản)</b>" : ""}</td><td class="n">${S(r)}</td></tr>`).join("");
+  const picks = (bres.picks || []).map((p) => `<tr><td>${p.year}</td><td><code>${esc(p.pick)}</code></td><td class="n">${cpct(p.year_pct, 0)}</td><td class="n">${cpct(p.default_pct, 0)}</td><td class="n">${cpct(p.gold_pct, 0)}</td></tr>`).join("");
+  const d1 = (bres.default || {}).mac_dinh_1lot || {};
+  return `<h2>Kiểm chứng 10 năm: tối ưu tham số có giúp không</h2>
+<div class="card"><p><b>Không.</b> Mình chạy lại EA trên nến OANDA từ 2016 tới nay với ${nf(bres.setup.n_combos)} bộ tham số khai báo trước, rồi mỗi đầu năm chọn bộ tốt nhất từ các năm trước để dùng cho năm sau (walk-forward). Cách chọn lại này thua hẳn bộ mặc định của hướng dẫn EA, nên EA giữ tham số mặc định. Điều quyết định là cỡ lệnh: 1 lot cố định trên 10.000 USD như người bán ${d1.blown ? "cháy tài khoản" : "lỗ nặng"}, còn cỡ lệnh theo % rủi ro thì sống được.</p>
+<div class="scroll"><table class="tbl"><thead><tr><th>${esc(span)}</th><th class="n">Tổng</th><th class="n">Mỗi năm</th><th class="n">Sụt sâu nhất</th><th class="n">Sharpe</th></tr></thead><tbody>
+<tr><td>Chọn lại tham số mỗi năm</td><td class="n">${S(c.walk_forward)}</td></tr>
+<tr><td>Tham số mặc định, rủi ro ${nf(bres.setup.risk_pct, 1)}% mỗi lệnh</td><td class="n">${S(c.mac_dinh)}</td></tr>
+<tr><td>Giữ vàng</td><td class="n">${S(c.giu_vang)}</td></tr></tbody></table></div>
+${rv.length ? `<h3>Luật rủi ro cho tham số mặc định (2018–2026)</h3><div class="scroll"><table class="tbl"><thead><tr><th>Luật</th><th class="n">Tổng</th><th class="n">Mỗi năm</th><th class="n">Sụt sâu nhất</th><th class="n">Sharpe</th></tr></thead><tbody>${rvRows}</tbody></table></div>
+<p class="meta">Rủi ro 1% mỗi lệnh cháy tài khoản vì cụm DCA có tới 6 lệnh. Chặn lỗ trong ngày làm kết quả kém đi (cắt đúng lúc giá hồi) nên không bật. EA bản 1.10 đặt mặc định 0,25% mỗi lệnh: lãi ít hơn 0,5% nhưng sụt sâu nhất khoảng một nửa vốn thay vì ba phần tư. Sharpe vẫn thấp hơn giữ vàng, tức bot chưa hơn việc chỉ giữ vàng.</p>` : ""}
+<details><summary>Bộ được chọn từng năm</summary><div class="scroll"><table class="tbl"><thead><tr><th>Năm</th><th>Bộ chọn từ các năm trước</th><th class="n">Năm đó</th><th class="n">Mặc định</th><th class="n">Giữ vàng</th></tr></thead><tbody>${picks}</tbody></table></div></details>
+<p class="meta">Vốn 10.000 USD, spread ${nf(bres.setup.spread, 2)} + trượt giá ${nf(bres.setup.slippage, 2)} USD/oz, khớp giá mở nến sau tín hiệu. Cổng viết trước khi chạy: chỉ đổi tham số khi lợi nhuận tháng của cách chọn lại hơn mặc định với p một phía dưới ${nf(bres.setup.alpha, 2)}; kết quả p = ${nf((bres.test_vs_default || {}).p, 2)}. ${esc(bres.data)}. Cập nhật ${esc(bres.generated_at)}.</p></div>`;
+}
+function vnRuleCard() {
+  if (!vres || !vres.compare) return "";
+  const c = vres.compare, S = (x) => `${cpct(x.total_pct, 0)}</td><td class="n">${pct(x.max_dd_pct, 0, false)}</td><td class="n">${nf(x.sharpe, 2)}</td><td class="n">${nf(x.time_in_market_pct, 0)}%`;
+  const span = vres.picks.length ? `${vres.picks[0].year}–${vres.picks[vres.picks.length - 1].year}` : "";
+  const fb = vres.family_best_full_period_hindsight || {};
+  return `<h2>Luật RSI cho VN-Index: thử ${nf(vres.n_rules)} luật, chọn theo walk-forward</h2>
+<div class="card"><p>Mỗi đầu năm chọn luật tốt nhất từ các năm trước rồi dùng cho năm sau. Kết quả: luật theo xu hướng (giữ khi VN-Index đóng cửa trên đường EMA) thường được chọn và hơn luật RSI hiện tại, nhưng chưa đủ chắc để đổi (p = ${nf(vres.test_vs_current.p, 2)}, cần dưới 0,05). Cả hai đều thua việc giữ VN-Index về lợi nhuận; điểm được là sụt giảm nhỏ hơn.</p>
+<div class="scroll"><table class="tbl"><thead><tr><th>${esc(span)}</th><th class="n">Tổng</th><th class="n">Sụt sâu nhất</th><th class="n">Sharpe</th><th class="n">Thời gian có hàng</th></tr></thead><tbody>
+<tr><td>Chọn luật mỗi năm (walk-forward)</td><td class="n">${S(c.walk_forward)}</td></tr>
+<tr><td>Luật RSI hiện tại</td><td class="n">${S(c.luat_hien_tai)}</td></tr>
+<tr><td>Giữ VN-Index</td><td class="n">${S(c.giu_vnindex)}</td></tr></tbody></table></div>
+<p class="meta">Ba họ luật: RSI cắt lên (${nf((fb.rsi_pk || {}).n_rules)} biến thể), theo xu hướng EMA (${nf((fb.xu_huong || {}).n_rules)}), hồi ngắn RSI 2 ngày (${nf((fb.rsi2 || {}).n_rules)}). Chỉ mua hoặc đứng ngoài, phí ${nf(vres.cost_pct, 1)}% mỗi chiều, khớp giá mở phiên sau. VN-Index không mua trực tiếp được; gần nhất là quỹ ETF theo chỉ số. ${esc(vres.data)}. Cập nhật ${esc(vres.generated_at)}.</p></div>`;
+}
 function pageXauReports() {
   if (!xd) return layout({ href: "/xauusd-bao-cao", section: "xau", title: "Báo cáo", desc: "", body: `<h1>Báo cáo vàng</h1>${xauMissing()}` });
   const rep = (list, label) => `<div class="scroll"><table class="tbl"><thead><tr><th>${label}</th><th class="n">Đóng kỳ trước</th><th class="n">Cao</th><th class="n">Thấp</th><th class="n">Đóng</th><th class="n">Thay đổi</th><th class="n">Biên độ/ATR</th><th>Ngày tốt nhất</th><th>Ngày xấu nhất</th><th class="n">RSI cuối</th><th>Yếu tố cùng kỳ</th></tr></thead><tbody>${list.map((w) => `<tr><td><b>${esc(w.start)} → ${esc(w.end)}</b></td><td class="n">${nf(w.prev_close, 2)}</td><td class="n">${nf(w.high, 2)}</td><td class="n">${nf(w.low, 2)}</td><td class="n">${nf(w.close, 2)}</td><td class="n">${cpct(w.chg_pct)}</td><td class="n">${nf(w.range_vs_atr, 1)}</td><td>${w.best_day ? `${esc(w.best_day.date.slice(5))} ${cpct(w.best_day.pct)}` : "–"}</td><td>${w.worst_day ? `${esc(w.worst_day.date.slice(5))} ${cpct(w.worst_day.pct)}` : "–"}</td><td class="n">${nf(w.rsi_end, 0)}</td><td class="meta">${(w.factors || []).map((f) => `${esc(f.key)} <span class="${dir(f.chg)}">${f.chg > 0 ? "+" : ""}${nf(f.chg, f.unit === "%" ? 1 : 2)}${f.unit === "%" ? "%" : ""}</span>`).join(" · ")}</td></tr>`).join("")}</tbody></table></div>`;
@@ -1028,6 +1064,7 @@ ${extSummary("vn")}
 <h2>Lệnh gần nhất của luật RSI14</h2>
 <div class="card scroll"><table class="tbl"><thead><tr><th>Mã</th><th class="n">SL</th><th class="n">Ngày mua</th><th class="n">Giá mua</th><th class="n">Ngày bán</th><th class="n">Giá bán</th><th class="n">Số phiên</th><th class="n">Lãi/lỗ (đ)</th></tr></thead><tbody>${trades}</tbody></table></div>
 
+${vnRuleCard()}
 <h2>Giới hạn của kết quả</h2>
 <ul class="tight">
   <li>Rổ là ${esc((vn.universe || []).length)} mã lớn đang còn niêm yết hôm nay, nên có thiên lệch sống sót: những mã đã huỷ niêm yết không có trong dữ liệu.</li>

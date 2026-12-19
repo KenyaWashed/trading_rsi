@@ -9,16 +9,16 @@
 //| lỗi nếu có.                                                      |
 //+------------------------------------------------------------------+
 #property copyright "KenyaWashed / trading_rsi"
-#property version   "1.00"
+#property version   "1.10"
 #property description "RSI M15 pullback theo EMA200 H4+H1, DCA duong, hoa von, trailing ATR H1"
 
 #include <Trade/Trade.mqh>
 
 input group "1. Lot va bat/tat"
 input bool   InpEnableDCA          = true;   // Bat DCA duong (nhoi thuan chieu)
-input int    InpLotMode            = 0;      // Kieu lot: 0 = co dinh, 1 = % rui ro
+input int    InpLotMode            = 1;      // Kieu lot: 0 = co dinh, 1 = % rui ro (mac dinh: backtest 2016-2026 cho thay lot co dinh 1 lot/10.000 USD chay tai khoan)
 input double InpFixedLot           = 0.02;   // Lot moi lenh (co dinh)
-input double InpRiskPct            = 0.5;    // % rui ro neu lenh dau dinh SL
+input double InpRiskPct            = 0.25;   // % rui ro moi lenh neu dinh SL (backtest 2016-2026: 0,25% sut sau nhat -53%, 0,5% -76%, 1% chay tai khoan)
 input double InpMaxLot             = 1.0;    // Lot toi da moi lenh
 input int    InpMaxOrders          = 6;      // So lenh toi da moi cum
 input bool   InpAllowBuy           = true;   // Cho phep MUA
@@ -46,6 +46,11 @@ input int    InpPivotSpan          = 3;
 input int    InpDivLookback        = 60;
 input int    InpSlippagePoints     = 30;
 
+input group "4. An toan"
+input int    InpMaxSpreadPoints    = 80;     // Khong mo/nhoi lenh khi spread lon hon (point), 0 = tat
+input double InpDailyLossPct       = 0;      // Equity tut X% so voi dau ngay thi dong het va nghi het ngay, 0 = tat
+input int    InpNewsBlockMin       = 30;     // Khong mo lenh moi trong +-X phut quanh tin My quan trong (lich MT5), 0 = tat
+
 CTrade trade;
 int hRsi = INVALID_HANDLE, hAtr = INVALID_HANDLE, hEma1 = INVALID_HANDLE, hEma4 = INVALID_HANDLE;
 datetime lastBarTime = 0;
@@ -64,6 +69,9 @@ struct SideState
 SideState st[2];                    // 0 = MUA, 1 = BAN
 
 int    pivHiBar = -1000000, pivLoBar = -1000000;
+datetime dayStart = 0;
+double   dayStartEquity = 0;
+bool     dayLocked = false;
 double pivHiPrice = 0, pivHiRsi = 0, pivLoPrice = 0, pivLoRsi = 0;
 
 //+------------------------------------------------------------------+
@@ -112,7 +120,13 @@ double NormLot(double lot)
 // dem lenh cua cum, gia trung binh, gia lenh moi nhat
 int ClusterInfo(const int side, double &avg, double &newest)
   {
-   int n = 0; double sumPx = 0, sumLot = 0; datetime tNew = 0; newest = 0;
+   double newestLot;
+   return(ClusterInfoLot(side, avg, newest, newestLot));
+  }
+
+int ClusterInfoLot(const int side, double &avg, double &newest, double &newestLot)
+  {
+   int n = 0; double sumPx = 0, sumLot = 0; datetime tNew = 0; newest = 0; newestLot = 0;
    ENUM_POSITION_TYPE want = (side == 0) ? POSITION_TYPE_BUY : POSITION_TYPE_SELL;
    for(int i = PositionsTotal() - 1; i >= 0; i--)
      {
@@ -123,7 +137,7 @@ int ClusterInfo(const int side, double &avg, double &newest)
       double px = PositionGetDouble(POSITION_PRICE_OPEN), lt = PositionGetDouble(POSITION_VOLUME);
       sumPx += px * lt; sumLot += lt; n++;
       datetime t = (datetime)PositionGetInteger(POSITION_TIME);
-      if(t >= tNew) { tNew = t; newest = px; }
+      if(t >= tNew) { tNew = t; newest = px; newestLot = lt; }
      }
    avg = (sumLot > 0) ? sumPx / sumLot : 0;
    return(n);
@@ -155,13 +169,13 @@ bool OpenOrder(const int side, const double lot, const double sl)
 //+------------------------------------------------------------------+
 void ManageCluster(const int side, const double atr)
   {
-   double avg, newest;
-   int n = ClusterInfo(side, avg, newest);
+   double avg, newest, newestLot;
+   int n = ClusterInfoLot(side, avg, newest, newestLot);
    if(n == 0) { st[side].be = false; st[side].trailing = false; st[side].step = 0; return; }
    if(st[side].step <= 0) // EA khoi dong lai giua chung: dung lai trang thai tu lenh dang mo
      {
       st[side].step = InpAddStepAtr * atr; st[side].lastAdd = newest; st[side].best = newest;
-      st[side].trailing = InpTrailFromFirst; st[side].lot = NormLot(InpFixedLot);
+      st[side].trailing = InpTrailFromFirst; st[side].lot = NormLot(newestLot > 0 ? newestLot : InpFixedLot);
       st[side].sl = (side == 0) ? newest - InpSlAtr * atr : newest + InpSlAtr * atr;
      }
    double spread = SymbolInfoInteger(_Symbol, SYMBOL_SPREAD) * _Point;
@@ -171,7 +185,7 @@ void ManageCluster(const int side, const double atr)
    double pxClose = (side == 0) ? cl : cl + spread;
    int dir = (side == 0) ? 1 : -1;
 
-   if(InpEnableDCA && n < InpMaxOrders && dir * (pxClose - st[side].lastAdd) >= st[side].step)
+   if(InpEnableDCA && n < InpMaxOrders && !dayLocked && SpreadOk() && dir * (pxClose - st[side].lastAdd) >= st[side].step)
      {
       if(OpenOrder(side, st[side].lot, st[side].sl))
         {
@@ -221,9 +235,62 @@ void UpdateDivergence()
      }
   }
 
+bool SpreadOk()
+  {
+   if(InpMaxSpreadPoints <= 0) return(true);
+   return(SymbolInfoInteger(_Symbol, SYMBOL_SPREAD) <= InpMaxSpreadPoints);
+  }
+
+// tin My quan trong (lich kinh te cua MT5) trong +-InpNewsBlockMin phut. Trong Strategy Tester lich rong nen khong chan.
+bool NewsNear()
+  {
+   if(InpNewsBlockMin <= 0) return(false);
+   datetime now = TimeTradeServer();
+   MqlCalendarValue vals[];
+   int n = CalendarValueHistory(vals, now - InpNewsBlockMin * 60, now + InpNewsBlockMin * 60, "US", NULL);
+   for(int i = 0; i < n; i++)
+     {
+      MqlCalendarEvent ev;
+      if(CalendarEventById(vals[i].event_id, ev) && ev.importance == CALENDAR_IMPORTANCE_HIGH)
+         return(true);
+     }
+   return(false);
+  }
+
+void CloseAllMine()
+  {
+   for(int i = PositionsTotal() - 1; i >= 0; i--)
+     {
+      ulong tk = PositionGetTicket(i);
+      if(tk == 0 || !PositionSelectByTicket(tk)) continue;
+      if(PositionGetString(POSITION_SYMBOL) != _Symbol || PositionGetInteger(POSITION_MAGIC) != InpMagic) continue;
+      trade.PositionClose(tk);
+     }
+  }
+
+// chan lo trong ngay (theo gio may chu): kiem tra moi tick
+void CheckDailyLoss()
+  {
+   MqlDateTime d; TimeToStruct(TimeTradeServer(), d);
+   d.hour = 0; d.min = 0; d.sec = 0;
+   datetime today = StructToTime(d);
+   if(today != dayStart)
+     {
+      dayStart = today; dayStartEquity = AccountInfoDouble(ACCOUNT_EQUITY); dayLocked = false;
+     }
+   if(InpDailyLossPct <= 0 || dayLocked || dayStartEquity <= 0) return;
+   if(AccountInfoDouble(ACCOUNT_EQUITY) <= dayStartEquity * (1.0 - InpDailyLossPct / 100.0))
+     {
+      CloseAllMine();
+      dayLocked = true;
+      Print("KW_RSI_PK_DCA: cham chan lo ngay ", DoubleToString(InpDailyLossPct, 1), "%, dong het va nghi toi het ngay");
+     }
+  }
+
 //+------------------------------------------------------------------+
 void OnTick()
   {
+   CheckDailyLoss();
    datetime t0 = iTime(_Symbol, PERIOD_M15, 0);
    if(t0 == lastBarTime) return;          // chi xu ly khi nen M15 moi mo (nen 1 vua dong)
    lastBarTime = t0;
@@ -237,6 +304,7 @@ void OnTick()
 
    double cl = iClose(_Symbol, PERIOD_M15, 1);
    int now = AbsBar(1);
+   if(dayLocked || !SpreadOk() || NewsNear()) return;
    for(int s = 0; s < 2; s++)
      {
       double avg, newest;
