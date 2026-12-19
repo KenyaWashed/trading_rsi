@@ -1,0 +1,37 @@
+name: Kiểm chứng dự báo của chuyên gia
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: "research-experts"
+  cancel-in-progress: true
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - name: Cài thư viện
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e . openpyxl xlrd
+      - name: Tải dự báo công khai và chạy phép thử khoá
+        run: |
+          python scripts/research_experts.py | tee research.log
+          grep -E "SPF:|STEO:|Chấm thẳng|Engine" research.log >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Lưu kết quả
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/experts web/data/experts_research.json
+          git diff --cached --quiet || git commit -m "chore(research): dự báo của chuyên gia và kết quả kiểm chứng [skip ci]"
+          for i in 1 2 3; do git pull --rebase --autostash -X theirs -q origin main && git push && break; sleep 5; done

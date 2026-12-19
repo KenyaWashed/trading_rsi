@@ -42,6 +42,7 @@ TOPICS = {
     "vang_rieng": "Yếu tố riêng của vàng",
     "tam_ly": "Biến động kỳ vọng và tâm lý",
     "su_kien": "Lịch sự kiện Mỹ",
+    "chuyen_gia": "Dự báo của chuyên gia và tổ chức",
 }
 
 # Chuỗi ngoài -> (chủ đề, kiểu): "ret" là lợi nhuận log, "diff" là thay đổi điểm %, "lvl" là mức log.
@@ -60,6 +61,9 @@ GOLD_ONLY = ("SILVER", "GDX", "COT_GOLD")
 # và vàng, nên tạm để ngoài mô hình; web vẫn hiển thị số liệu. Đổi thành True để thử lại khi có thêm dữ liệu.
 USE_SENTIMENT = False
 USE_EVENTS = True
+# Dự báo công khai của chuyên gia (SPF của Fed Philadelphia, STEO của EIA), xem experts.py. Chỉ bật khi đã qua
+# phép thử khoá trong scripts/research_experts.py (thắng bản không có chuyên gia, p dưới ngưỡng Bonferroni).
+EXPERT_TARGETS: tuple[str, ...] = ()  # các chuỗi mục tiêu được dùng yếu tố chuyên gia
 EVENTS_CSV = Path(__file__).resolve().parents[3] / "data" / "events" / "us_events.csv"
 
 
@@ -171,6 +175,10 @@ def features(target: pd.Series, exog: dict[str, pd.Series], target_key: str = ""
             since = pd.Series(lc.to_numpy() - ref, index=idx)
             since[idx <= d[0]] = np.nan
             add(f"Lợi nhuận từ sau {lab} gần nhất", since, "su_kien")
+    if target_key in EXPERT_TARGETS:
+        from .experts import expert_signals, on_calendar
+        for name, sig in expert_signals().items():
+            add(name, on_calendar(sig, idx), "chuyen_gia")
     df = pd.DataFrame(X, index=idx)
     return df, topic
 
