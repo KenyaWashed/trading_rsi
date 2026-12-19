@@ -4067,5 +4067,74 @@
    "2026-12-09",
    8.3846
   ]
- ]
+ ],
+ "risk_variants": [
+  {
+   "key": "r0.25",
+   "risk_pct": 0.25,
+   "total_pct": 197.8,
+   "cagr_pct": 12.6,
+   "max_dd_pct": -53.1,
+   "sharpe": 0.59,
+   "trades": 3172,
+   "blown": false
+  },
+  {
+   "key": "r0.5",
+   "risk_pct": 0.5,
+   "total_pct": 729.6,
+   "cagr_pct": 25.8,
+   "max_dd_pct": -75.9,
+   "sharpe": 0.69,
+   "trades": 3172,
+   "blown": false
+  },
+  {
+   "key": "r1.0",
+   "risk_pct": 1.0,
+   "total_pct": -100.0,
+   "cagr_pct": -90.0,
+   "max_dd_pct": -100.0,
+   "sharpe": 0.19,
+   "trades": 2270,
+   "blown": true
+  },
+  {
+   "key": "r0.5_chan_ngay_2",
+   "risk_pct": 0.5,
+   "daily_loss_cap_pct": 2.0,
+   "total_pct": 183.4,
+   "cagr_pct": 12.0,
+   "max_dd_pct": -74.2,
+   "sharpe": 0.47,
+   "trades": 2955,
+   "blown": false,
+   "adopt": false
+  },
+  {
+   "key": "r0.5_chan_ngay_3",
+   "risk_pct": 0.5,
+   "daily_loss_cap_pct": 3.0,
+   "total_pct": 90.8,
+   "cagr_pct": 7.3,
+   "max_dd_pct": -82.1,
+   "sharpe": 0.37,
+   "trades": 3058,
+   "blown": false,
+   "adopt": false
+  },
+  {
+   "key": "r0.5_swap",
+   "risk_pct": 0.5,
+   "swap_long_pct_yr": 6.0,
+   "swap_short_pct_yr": 1.0,
+   "total_pct": 387.1,
+   "cagr_pct": 18.7,
+   "max_dd_pct": -82.3,
+   "sharpe": 0.57,
+   "trades": 3172,
+   "blown": false
+  }
+ ],
+ "risk_generated_at": "2026-12-19 17:08 UTC"
 }
