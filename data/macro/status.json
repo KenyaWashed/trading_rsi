@@ -1,5 +1,5 @@
 {
- "fetched_at_utc": "2026-12-19T19:08:16+00:00",
+ "fetched_at_utc": "2026-12-19T23:53:25+00:00",
  "ok": [
   "DXY",
   "US10Y",
@@ -17,13 +17,14 @@
   "GVZ",
   "MOVE",
   "REAL10Y",
-  "BREAKEVEN",
   "FEDFUNDS",
   "XAUUSD_D",
   "XAUUSD_H1",
-  "COT_GOLD",
   "VNINDEX"
  ],
- "failed": {},
+ "failed": {
+  "BREAKEVEN": "HTTPStatusError: Client error '403 Forbidden' for url 'https://fred.stlouisfed.org/graph/fredgraph.csv?id=T10YIE'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403",
+  "COT_GOLD": "HTTPStatusError: Server error '503 Service Temporarily Unavailable' for url 'https://publicreporting.cftc.gov/resource/72hh-3qpy.json?%24where=cftc_contract_market_code%3D%27088691%27&%24order=report_date_as_yyyy_mm_dd&%24limit=5000&%24select=report_date_as_yyyy_mm_dd%2Copen_interest_all%2Cm_money_positions_long_all%2Cm_money_positions_short_all'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503"
+ },
  "XAUUSD_D_extended_from_GC=F": 6
 }
