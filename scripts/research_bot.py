@@ -128,7 +128,7 @@ def main() -> None:
     ap.add_argument("--start", default=START)
     ap.add_argument("--end", default=pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%d"))
     ap.add_argument("--workers", type=int, default=os.cpu_count() or 2)
-    ap.add_argument("--mode", choices=["grid", "risk", "rules"], default="grid")
+    ap.add_argument("--mode", choices=["grid", "risk", "rules", "robust"], default="grid")
     a = ap.parse_args()
     warm = (pd.Timestamp(a.start) - pd.Timedelta(days=60)).strftime("%Y-%m-%d")
     raw = xd.load_hf_oanda_5m(warm, a.end, cache_dir=ROOT / "data/xauusd_hf")
@@ -140,6 +140,8 @@ def main() -> None:
         return risk_mode()
     if a.mode == "rules":
         return rules_mode()
+    if a.mode == "robust":
+        return robust_mode()
     cfg_risk = BacktestConfig(lot_mode="risk", risk_pct=RISK_PCT, **COST)
     cfg_fixed = BacktestConfig(lot_mode="fixed", fixed_lot=1.0, **COST)
     combos = [dict(zip(GRID, v, strict=True)) for v in itertools.product(*GRID.values())]
@@ -282,6 +284,31 @@ def rules_mode() -> None:
     d = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
     d["rules"] = out
     d["rules_generated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    OUT.write_text(json.dumps(d, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
+
+
+def robust_mode() -> None:
+    """Độ bền của cấu hình EA 1.10 (không chọn gì thêm): kết quả từng năm, và chi phí giao dịch xấu hơn."""
+    nw = news_windows()
+    costs = {"chuan": dict(spread=0.25, slippage=0.05), "spread_0.5": dict(spread=0.5, slippage=0.05),
+             "spread_0.8_truot_0.2": dict(spread=0.8, slippage=0.2)}
+    jobs = [(k, PRESETS["rsi_pk_dca"], BacktestConfig(lot_mode="risk", risk_pct=0.25, news_windows=nw, **c)) for k, c in costs.items()]
+    with ProcessPoolExecutor(max_workers=len(jobs)) as ex:
+        res = {r["key"]: r for r in ex.map(run_one, jobs)}
+    days = res["chuan"]["eq"].index
+    R = pd.DataFrame({k: rets_of(v["eq"].reindex(days).ffill()) for k, v in res.items()})
+    gold = M15["close"].resample("1D").last().reindex(days).ffill()
+    R["giu_vang"] = gold.pct_change().fillna(0.0)
+    yearly = [{"year": int(y), **{k: stats(R.loc[R.index.year == y, k]).get("total_pct") for k in [*costs, "giu_vang"]},
+               "trades": res["chuan"]["yearly_trades"].get(int(y))} for y in sorted(set(days.year))]
+    cost_rows = {k: {**stats(R[k][R.index.year >= 2018]), "trades": res[k]["trades"], **costs[k]} for k in costs}
+    for r in yearly:
+        print("Năm", r)
+    for k, v in cost_rows.items():
+        print("Chi phí", k, v)
+    d = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
+    d["robust"] = {"yearly": yearly, "costs": cost_rows, "losing_years": sum(1 for r in yearly if (r["chuan"] or 0) < 0)}
+    d["robust_generated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     OUT.write_text(json.dumps(d, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
 
 

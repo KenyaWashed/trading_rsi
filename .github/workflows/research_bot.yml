@@ -39,7 +39,7 @@ jobs:
       - name: Lưới tham số và walk-forward theo năm
         run: |
           python scripts/research_bot.py --start "${{ github.event.inputs.start || '2016-01-01' }}" --mode "${{ github.event.inputs.mode || 'grid' }}" | tee research.log
-          grep -E "Dữ liệu|Chạy|WF|So sánh|Rủi ro|Luật|Kết luận" research.log >> "$GITHUB_STEP_SUMMARY" || true
+          grep -E "Dữ liệu|Chạy|WF|So sánh|Rủi ro|Luật|Kết luận|Năm|Chi phí" research.log >> "$GITHUB_STEP_SUMMARY" || true
       - name: Lưu kết quả
         run: |
           git config user.name "github-actions[bot]"
