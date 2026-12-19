@@ -4136,5 +4136,94 @@
    "blown": false
   }
  ],
- "risk_generated_at": "2026-12-19 17:08 UTC"
+ "risk_generated_at": "2026-12-19 17:08 UTC",
+ "rules": {
+  "rows": {
+   "goc": {
+    "total_pct": 197.8,
+    "cagr_pct": 12.6,
+    "max_dd_pct": -53.1,
+    "sharpe": 0.59,
+    "trades": 3172,
+    "blown": false
+   },
+   "chan_tin": {
+    "total_pct": 286.7,
+    "cagr_pct": 15.8,
+    "max_dd_pct": -45.4,
+    "sharpe": 0.7,
+    "trades": 3075,
+    "blown": false
+   },
+   "chi_mua": {
+    "total_pct": 477.5,
+    "cagr_pct": 21.0,
+    "max_dd_pct": -38.3,
+    "sharpe": 0.95,
+    "trades": 1879,
+    "blown": false
+   },
+   "chi_ban": {
+    "total_pct": 22.7,
+    "cagr_pct": 2.2,
+    "max_dd_pct": -58.8,
+    "sharpe": 0.2,
+    "trades": 1293,
+    "blown": false
+   }
+  },
+  "news_adopt": true,
+  "long_only_wf": {
+   "total_pct": 477.5,
+   "cagr_pct": 21.0,
+   "max_dd_pct": -38.3,
+   "sharpe": 0.95,
+   "picks": [
+    {
+     "year": 2018,
+     "pick": "chi_mua"
+    },
+    {
+     "year": 2019,
+     "pick": "chi_mua"
+    },
+    {
+     "year": 2020,
+     "pick": "chi_mua"
+    },
+    {
+     "year": 2021,
+     "pick": "chi_mua"
+    },
+    {
+     "year": 2022,
+     "pick": "chi_mua"
+    },
+    {
+     "year": 2023,
+     "pick": "chi_mua"
+    },
+    {
+     "year": 2024,
+     "pick": "chi_mua"
+    },
+    {
+     "year": 2025,
+     "pick": "chi_mua"
+    },
+    {
+     "year": 2026,
+     "pick": "chi_mua"
+    }
+   ],
+   "test": {
+    "n": 108,
+    "mean_diff_pct": 0.58,
+    "p": 0.102
+   },
+   "adopt": false
+  },
+  "n_news_windows": 383
+ },
+ "rules_generated_at": "2026-12-19 17:11 UTC"
 }
