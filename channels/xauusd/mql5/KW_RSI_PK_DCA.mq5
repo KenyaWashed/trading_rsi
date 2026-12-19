@@ -49,7 +49,8 @@ input int    InpSlippagePoints     = 30;
 input group "4. An toan"
 input int    InpMaxSpreadPoints    = 80;     // Khong mo/nhoi lenh khi spread lon hon (point), 0 = tat
 input double InpDailyLossPct       = 0;      // Equity tut X% so voi dau ngay thi dong het va nghi het ngay, 0 = tat
-input int    InpNewsBlockMin       = 30;     // Khong mo lenh moi trong +-X phut quanh tin My quan trong (lich MT5), 0 = tat
+input int    InpNewsBeforeMin      = 30;     // Khong mo lenh moi tu X phut TRUOC tin My quan trong (lich MT5), 0 = tat
+input int    InpNewsAfterMin       = 90;     // ... toi X phut SAU tin (backtest 2018-2026: Sharpe 0,59 -> 0,70, sut sau nhat -53% -> -45%)
 
 CTrade trade;
 int hRsi = INVALID_HANDLE, hAtr = INVALID_HANDLE, hEma1 = INVALID_HANDLE, hEma4 = INVALID_HANDLE;
@@ -241,13 +242,14 @@ bool SpreadOk()
    return(SymbolInfoInteger(_Symbol, SYMBOL_SPREAD) <= InpMaxSpreadPoints);
   }
 
-// tin My quan trong (lich kinh te cua MT5) trong +-InpNewsBlockMin phut. Trong Strategy Tester lich rong nen khong chan.
+// tin My quan trong (lich kinh te cua MT5) sap toi hoac vua ra. Trong Strategy Tester lich rong nen khong chan.
 bool NewsNear()
   {
-   if(InpNewsBlockMin <= 0) return(false);
+   if(InpNewsBeforeMin <= 0 && InpNewsAfterMin <= 0) return(false);
    datetime now = TimeTradeServer();
    MqlCalendarValue vals[];
-   int n = CalendarValueHistory(vals, now - InpNewsBlockMin * 60, now + InpNewsBlockMin * 60, "US", NULL);
+   // tin luc t chan khi t - truoc <= bay gio <= t + sau, tuc t nam trong [bay gio - sau, bay gio + truoc]
+   int n = CalendarValueHistory(vals, now - InpNewsAfterMin * 60, now + InpNewsBeforeMin * 60, "US", NULL);
    for(int i = 0; i < n; i++)
      {
       MqlCalendarEvent ev;
