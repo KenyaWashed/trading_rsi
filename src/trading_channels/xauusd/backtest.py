@@ -38,6 +38,10 @@ class BacktestConfig:
     commission_per_lot: float = 0.0  # USD mỗi lot mỗi chiều
     slippage: float = 0.0  # USD/oz cộng thêm khi khớp lệnh thị trường và khi cắt lỗ
     stop_out_pct: float = 0.0  # equity xấu nhất <= % vốn đầu thì coi như cháy tài khoản
+    # phí qua đêm (swap), % mỗi năm trên giá trị lệnh, tính khi qua ngày giờ máy chủ (UTC+3), thứ Tư tính 3 đêm.
+    # Mặc định 0 như tài khoản không swap (Exness có cho vàng); đặt số dương để mô phỏng sàn có thu swap.
+    swap_long_pct_yr: float = 0.0
+    swap_short_pct_yr: float = 0.0
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -184,10 +188,19 @@ def run_backtest(m15: pd.DataFrame, params: StrategyParams | None = None, config
 
     blown = False
     last_atr = math.nan
+    srv_day = (idx + pd.Timedelta(hours=3)).normalize() if n else idx
+    swap_on = cfg.swap_long_pct_yr > 0 or cfg.swap_short_pct_yr > 0
     for i in range(n):
         if blown:
             bal_arr[i] = eq_arr[i] = eqw_arr[i] = balance
             continue
+        if swap_on and i > 0 and srv_day[i] != srv_day[i - 1]:
+            nights = 3 if srv_day[i].weekday() == 3 else 1  # qua đêm thứ Tư sang thứ Năm tính 3 đêm
+            for side in (1, -1):
+                cl = open_cl[side]
+                if cl is not None:
+                    rate = cfg.swap_long_pct_yr if side == 1 else cfg.swap_short_pct_yr
+                    balance -= sum(ep * lt * cs for ep, lt in zip(cl.entries, cl.lots, strict=True)) * rate / 100.0 / 360.0 * nights
         sp = max(float(sp_arr[i]), 0.0)
         # 1) Khớp lệnh chờ ở giá mở nến i
         for side in (1, -1):

@@ -1,0 +1,212 @@
+"""Tối ưu bot vàng RSI PK DCA mà không học vẹt: kiểm chứng walk-forward nhiều năm.
+
+Chạy trong GitHub Actions (cần mạng tới Hugging Face, nến 5 phút OANDA).
+
+1. Mỗi bộ tham số trong một lưới nhỏ, khai báo trước (GRID), chạy trên toàn bộ dữ liệu từ START,
+   vốn 10.000 USD, cỡ lệnh theo rủi ro (RISK_PCT % vốn mỗi lệnh nếu chạm cắt lỗ), spread 0,25 + trượt 0,05 USD/oz.
+2. Walk-forward theo năm: đầu mỗi năm Y, chọn bộ có Sharpe ngày cao nhất trên mọi năm trước Y (cần ít nhất
+   MIN_TRADES lệnh), rồi ghi kết quả của bộ đó trong năm Y. Nối các năm thành một đường vốn ngoài mẫu.
+3. So với: bộ mặc định của hướng dẫn EA (cùng cỡ lệnh theo rủi ro), bộ mặc định với 1 lot cố định như người bán,
+   giữ vàng, và đứng ngoài.
+4. Cổng khoá (viết trước khi chạy): chỉ khuyên đổi tham số khi lợi nhuận tháng của walk-forward hơn bộ mặc định,
+   kiểm định cặp một phía p < 0,05, và Sharpe ngoài mẫu dương. Không qua thì giữ mặc định.
+
+Kết quả: web/data/bot_research.json
+"""
+
+from __future__ import annotations
+
+import argparse
+import itertools
+import json
+import math
+import os
+import sys
+import time
+from concurrent.futures import ProcessPoolExecutor
+from dataclasses import replace
+from datetime import datetime, timezone
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from trading_channels.xauusd import data as xd  # noqa: E402
+from trading_channels.xauusd.backtest import BacktestConfig, run_backtest  # noqa: E402
+from trading_channels.xauusd.strategy import PRESETS, StrategyParams  # noqa: E402
+
+START = "2016-01-01"
+RISK_PCT = 0.5
+MIN_TRADES = 40
+ALPHA = 0.05
+COST = dict(spread=0.25, slippage=0.05)
+GRID = {
+    "levels": [(40.0, 60.0), (45.0, 55.0), (50.0, 50.0)],
+    "sl_atr": [1.0, 1.5, 2.0],
+    "trail_atr": [2.0, 3.0, 4.0],
+    "max_orders": [1, 3, 6],
+    "filters": ["day_du", "chi_h4"],
+}
+OUT = ROOT / "web" / "data" / "bot_research.json"
+M15: pd.DataFrame | None = None
+
+
+def params_of(c: dict) -> StrategyParams:
+    base = PRESETS["rsi_pk_dca"]
+    kw = dict(rsi_buy_level=c["levels"][0], rsi_sell_level=c["levels"][1], sl_atr=c["sl_atr"], trail_atr=c["trail_atr"],
+              max_orders=c["max_orders"], enable_dca=c["max_orders"] > 1, trail_from_first=c["max_orders"] == 1)
+    if c["filters"] == "chi_h4":
+        kw.update(use_ema_h1=False, divergence_pause=False)
+    return replace(base, **kw, tags=())
+
+
+def key_of(c: dict) -> str:
+    return f"rsi{c['levels'][0]:.0f}-{c['levels'][1]:.0f}_sl{c['sl_atr']}_tr{c['trail_atr']}_n{c['max_orders']}_{c['filters']}"
+
+
+def daily_equity(res) -> pd.Series:
+    return res["equity"]
+
+
+def run_one(args) -> dict:
+    key, p, cfg = args
+    t0 = time.time()
+    r = run_backtest(M15, p, cfg)
+    eq = r.equity["equity"].resample("1D").last().dropna()
+    eq = eq[eq.index.dayofweek < 5]
+    m = r.metrics
+    cl = r.clusters
+    yearly_trades = {}
+    if len(cl):
+        yt = pd.to_datetime(cl["open_time"]).dt.year.value_counts()
+        yearly_trades = {int(k): int(v) for k, v in yt.items()}
+    return {"key": key, "eq": eq, "blown": bool(m.get("stopped_out")) or float(eq.min()) <= 0, "secs": round(time.time() - t0, 1),
+            "trades": int(m.get("clusters") or 0), "yearly_trades": yearly_trades,
+            "pf": m.get("profit_factor"), "win": m.get("cluster_win_rate")}
+
+
+def rets_of(eq: pd.Series) -> pd.Series:
+    e = eq.clip(lower=1e-6)
+    r = e.pct_change().fillna(0.0)
+    r[eq.shift(1) <= 0] = 0.0
+    return r
+
+
+def sharpe(r: pd.Series) -> float:
+    r = r.dropna()
+    return float(r.mean() / r.std() * math.sqrt(252)) if len(r) > 20 and r.std() > 0 else -9.0
+
+
+def stats(r: pd.Series) -> dict:
+    if not len(r):
+        return {}
+    eq = (1 + r).cumprod()
+    yrs = max(len(r) / 252, 1e-9)
+    dd = float((eq / eq.cummax() - 1).min())
+    return {"total_pct": round((float(eq.iloc[-1]) - 1) * 100, 1), "cagr_pct": round((float(eq.iloc[-1]) ** (1 / yrs) - 1) * 100, 1),
+            "max_dd_pct": round(dd * 100, 1), "sharpe": round(sharpe(r), 2)}
+
+
+def paired_monthly(a: pd.Series, b: pd.Series) -> dict:
+    """a, b: lợi nhuận ngày. Kiểm định một phía: tháng của a hơn tháng của b?"""
+    ma = (1 + a).groupby(a.index.tz_localize(None).to_period("M")).prod() - 1
+    mb = (1 + b).groupby(b.index.tz_localize(None).to_period("M")).prod() - 1
+    d = (ma - mb).dropna()
+    n = len(d)
+    if n < 6 or d.std() == 0:
+        return {"n": n, "p": None}
+    t = float(d.mean() / (d.std(ddof=1) / math.sqrt(n)))
+    return {"n": n, "mean_diff_pct": round(float(d.mean()) * 100, 2), "p": round(0.5 * math.erfc(t / math.sqrt(2)), 4)}
+
+
+def main() -> None:
+    global M15
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--start", default=START)
+    ap.add_argument("--end", default=pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%d"))
+    ap.add_argument("--workers", type=int, default=os.cpu_count() or 2)
+    a = ap.parse_args()
+    warm = (pd.Timestamp(a.start) - pd.Timedelta(days=60)).strftime("%Y-%m-%d")
+    raw = xd.load_hf_oanda_5m(warm, a.end, cache_dir=ROOT / "data/xauusd_hf")
+    m15 = xd.build_frames(raw).m15
+    M15 = m15.loc[pd.Timestamp(a.start, tz="UTC"):]
+    print(f"Dữ liệu: {len(M15)} nến M15, {M15.index[0]} → {M15.index[-1]}")
+
+    cfg_risk = BacktestConfig(lot_mode="risk", risk_pct=RISK_PCT, **COST)
+    cfg_fixed = BacktestConfig(lot_mode="fixed", fixed_lot=1.0, **COST)
+    combos = [dict(zip(GRID, v, strict=True)) for v in itertools.product(*GRID.values())]
+    jobs = [(key_of(c), params_of(c), cfg_risk) for c in combos]
+    jobs.append(("mac_dinh", PRESETS["rsi_pk_dca"], cfg_risk))
+    jobs.append(("mac_dinh_1lot", PRESETS["rsi_pk_dca"], cfg_fixed))
+    t0 = time.time()
+    with ProcessPoolExecutor(max_workers=a.workers) as ex:
+        res = {r["key"]: r for r in ex.map(run_one, jobs, chunksize=2)}
+    print(f"Chạy {len(jobs)} bộ trong {time.time() - t0:.0f}s")
+
+    days = res["mac_dinh"]["eq"].index
+    R = pd.DataFrame({k: rets_of(v["eq"].reindex(days).ffill()) for k, v in res.items()})
+    gold = M15["close"].resample("1D").last().reindex(days).ffill()
+    R["giu_vang"] = gold.pct_change().fillna(0.0)
+    years = sorted(set(days.year))
+    grid_keys = [key_of(c) for c in combos]
+
+    wf_parts, picks = [], []
+    for y in years[2:]:  # cần ít nhất 2 năm để chọn
+        past = R[R.index.year < y]
+        cands = []
+        for k in grid_keys:
+            ntr = sum(v for yy, v in res[k]["yearly_trades"].items() if yy < y)
+            if ntr < MIN_TRADES or (res[k]["eq"][res[k]["eq"].index.year < y] <= 0).any():
+                continue
+            cands.append((sharpe(past[k]), k))
+        if not cands:
+            continue
+        s_best, k_best = max(cands)
+        cur = R.loc[R.index.year == y, k_best]
+        wf_parts.append(cur)
+        picks.append({"year": y, "pick": k_best, "past_sharpe": round(s_best, 2), "year_pct": stats(cur).get("total_pct"),
+                      "default_pct": stats(R.loc[R.index.year == y, "mac_dinh"]).get("total_pct"),
+                      "gold_pct": stats(R.loc[R.index.year == y, "giu_vang"]).get("total_pct")})
+        print("WF", picks[-1])
+    wf = pd.concat(wf_parts) if wf_parts else pd.Series(dtype=float)
+    span = wf.index
+    comp = {
+        "walk_forward": stats(wf),
+        "mac_dinh": stats(R.loc[span, "mac_dinh"]),
+        "mac_dinh_1lot": stats(R.loc[span, "mac_dinh_1lot"]),
+        "giu_vang": stats(R.loc[span, "giu_vang"]),
+    }
+    test = paired_monthly(wf, R.loc[span, "mac_dinh"])
+    adopt = bool(test.get("p") is not None and test["p"] < ALPHA and comp["walk_forward"].get("sharpe", -1) > 0)
+    # bộ hay được chọn nhất ở các năm gần đây: ứng viên cho EA, chỉ dùng nếu qua cổng
+    last_pick = picks[-1]["pick"] if picks else None
+    full_sh = sorted(((sharpe(R[k]), k) for k in grid_keys if not res[k]["blown"]), reverse=True)
+    top = [{"key": k, "sharpe_full": round(s, 2), **stats(R[k]), "trades": res[k]["trades"], "pf": res[k]["pf"]} for s, k in full_sh[:8]]
+    blown = sorted(k for k in grid_keys if res[k]["blown"])
+    yearly = []
+    for y in years:
+        row = {"year": y}
+        for k in ("mac_dinh", "mac_dinh_1lot", "giu_vang"):
+            row[k] = stats(R.loc[R.index.year == y, k]).get("total_pct")
+        yearly.append(row)
+    out = {
+        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+        "data": f"OANDA XAUUSD nến 5 phút (Hugging Face bunqi/OANDA_XAUUSD_Gold), gộp M15, {M15.index[0].date()} → {M15.index[-1].date()}",
+        "setup": {"capital": 10000, "risk_pct": RISK_PCT, **COST, "grid": {k: [list(x) if isinstance(x, tuple) else x for x in v] for k, v in GRID.items()},
+                  "n_combos": len(combos), "min_trades": MIN_TRADES, "alpha": ALPHA},
+        "compare": comp, "test_vs_default": test, "adopt": adopt, "picks": picks, "last_pick": last_pick,
+        "last_pick_params": params_of(next(c for c in combos if key_of(c) == last_pick)).to_dict() if last_pick else None,
+        "top_full_period": top, "blown": blown, "yearly": yearly,
+        "default": {k: {"trades": res[k]["trades"], "pf": res[k]["pf"], "win": res[k]["win"], "blown": res[k]["blown"]} for k in ("mac_dinh", "mac_dinh_1lot")},
+        "wf_equity": [[d.strftime("%Y-%m-%d"), round(float(v), 4)] for d, v in (1 + wf).cumprod().iloc[::5].items()],
+        "default_equity": [[d.strftime("%Y-%m-%d"), round(float(v), 4)] for d, v in (1 + R.loc[span, "mac_dinh"]).cumprod().iloc[::5].items()],
+    }
+    OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
+    print("So sánh", json.dumps(comp, ensure_ascii=False), "| kiểm định", test, "| khuyên đổi:", adopt)
+
+
+if __name__ == "__main__":
+    main()
