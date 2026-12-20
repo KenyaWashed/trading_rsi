@@ -4527,5 +4527,110 @@
    "coverage_pct": 100.0
   }
  },
- "spread_generated_at": "2026-12-20 04:36 UTC"
+ "spread_generated_at": "2026-12-20 04:36 UTC",
+ "vote": {
+  "period": [
+   "2021-06-01",
+   "2026-05-20"
+  ],
+  "rows": {
+   "that": {
+    "total_pct": 66.3,
+    "cagr_pct": 10.4,
+    "max_dd_pct": -56.8,
+    "sharpe": 0.53,
+    "trades": 1410,
+    "blown": false
+   },
+   "bo_phieu_loc": {
+    "total_pct": 276.2,
+    "cagr_pct": 29.5,
+    "max_dd_pct": -21.8,
+    "sharpe": 1.35,
+    "trades": 703,
+    "blown": false
+   },
+   "bo_phieu_mem": {
+    "total_pct": 99.1,
+    "cagr_pct": 14.4,
+    "max_dd_pct": -57.4,
+    "sharpe": 0.7,
+    "trades": 1287,
+    "blown": false
+   },
+   "giu_vang": {
+    "total_pct": 152.5,
+    "cagr_pct": 19.8,
+    "max_dd_pct": -20.1,
+    "sharpe": 1.13,
+    "trades": null,
+    "blown": false
+   }
+  },
+  "gates": {
+   "bo_phieu_loc": {
+    "n": 60,
+    "mean_diff_pct": 1.35,
+    "p": 0.0142,
+    "passed": true
+   },
+   "bo_phieu_mem": {
+    "n": 60,
+    "mean_diff_pct": 0.3,
+    "p": 0.12,
+    "passed": false
+   }
+  },
+  "alpha": 0.025,
+  "share_strict_pct": {
+   "long_only": 51.7,
+   "short_only": 6.3,
+   "none": 41.9
+  },
+  "yearly": [
+   {
+    "year": 2021,
+    "that": -31.9,
+    "bo_phieu_loc": -12.8,
+    "bo_phieu_mem": -30.8,
+    "giu_vang": -1.1
+   },
+   {
+    "year": 2022,
+    "that": -7.7,
+    "bo_phieu_loc": -4.6,
+    "bo_phieu_mem": -12.0,
+    "giu_vang": -1.2
+   },
+   {
+    "year": 2023,
+    "that": 5.1,
+    "bo_phieu_loc": 25.1,
+    "bo_phieu_mem": 7.5,
+    "giu_vang": 12.8
+   },
+   {
+    "year": 2024,
+    "that": 6.1,
+    "bo_phieu_loc": 41.0,
+    "bo_phieu_mem": 28.1,
+    "giu_vang": 25.9
+   },
+   {
+    "year": 2025,
+    "that": 64.1,
+    "bo_phieu_loc": 96.0,
+    "bo_phieu_mem": 60.5,
+    "giu_vang": 65.3
+   },
+   {
+    "year": 2026,
+    "that": 44.7,
+    "bo_phieu_loc": 30.8,
+    "bo_phieu_mem": 48.0,
+    "giu_vang": 10.1
+   }
+  ],
+  "generated_at": "2026-12-20 05:58 UTC"
+ }
 }
