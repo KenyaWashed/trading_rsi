@@ -4348,5 +4348,184 @@
   },
   "losing_years": 5
  },
- "robust_generated_at": "2026-12-19 17:24 UTC"
+ "robust_generated_at": "2026-12-19 17:24 UTC",
+ "spread": {
+  "period": [
+   "2021-06-01",
+   "2026-05-20"
+  ],
+  "source": "huggingface.co/datasets/CarlosSilva1/xauusd-ticks (CC-BY-4.0, Silva 2026)",
+  "rows": {
+   "that": {
+    "total_pct": 66.3,
+    "cagr_pct": 10.4,
+    "max_dd_pct": -56.8,
+    "sharpe": 0.53,
+    "trades": 1410,
+    "blown": false
+   },
+   "that_loc_0.5": {
+    "total_pct": -12.9,
+    "cagr_pct": -2.7,
+    "max_dd_pct": -56.0,
+    "sharpe": -0.04,
+    "trades": 1100,
+    "blown": false
+   },
+   "that_loc_0.8": {
+    "total_pct": 51.4,
+    "cagr_pct": 8.4,
+    "max_dd_pct": -56.6,
+    "sharpe": 0.46,
+    "trades": 1381,
+    "blown": false
+   },
+   "co_dinh_0.25": {
+    "total_pct": 131.2,
+    "cagr_pct": 17.8,
+    "max_dd_pct": -40.1,
+    "sharpe": 0.76,
+    "trades": 1399,
+    "blown": false
+   }
+  },
+  "adopt_filter": {
+   "that_loc_0.5": false,
+   "that_loc_0.8": false
+  },
+  "profile": {
+   "median": 0.384,
+   "p90_of_bars": 0.67,
+   "share_bars_over_0.5": 26.7,
+   "share_bars_over_0.8": 4.1,
+   "news_median": 0.389,
+   "normal_median": 0.384,
+   "by_hour_utc": [
+    [
+     0,
+     0.407
+    ],
+    [
+     1,
+     0.404
+    ],
+    [
+     2,
+     0.398
+    ],
+    [
+     3,
+     0.397
+    ],
+    [
+     4,
+     0.397
+    ],
+    [
+     5,
+     0.397
+    ],
+    [
+     6,
+     0.384
+    ],
+    [
+     7,
+     0.38
+    ],
+    [
+     8,
+     0.373
+    ],
+    [
+     9,
+     0.374
+    ],
+    [
+     10,
+     0.37
+    ],
+    [
+     11,
+     0.373
+    ],
+    [
+     12,
+     0.377
+    ],
+    [
+     13,
+     0.377
+    ],
+    [
+     14,
+     0.374
+    ],
+    [
+     15,
+     0.369
+    ],
+    [
+     16,
+     0.367
+    ],
+    [
+     17,
+     0.368
+    ],
+    [
+     18,
+     0.365
+    ],
+    [
+     19,
+     0.357
+    ],
+    [
+     20,
+     0.389
+    ],
+    [
+     21,
+     0.427
+    ],
+    [
+     22,
+     0.457
+    ],
+    [
+     23,
+     0.44
+    ]
+   ],
+   "by_year": [
+    [
+     2021,
+     0.354
+    ],
+    [
+     2022,
+     0.374
+    ],
+    [
+     2023,
+     0.33
+    ],
+    [
+     2024,
+     0.38
+    ],
+    [
+     2025,
+     0.583
+    ],
+    [
+     2026,
+     0.71
+    ]
+   ],
+   "coverage_pct": 100.0
+  }
+ },
+ "spread_generated_at": "2026-12-20 04:36 UTC"
 }
