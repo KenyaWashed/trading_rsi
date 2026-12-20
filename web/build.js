@@ -969,6 +969,15 @@ ${bres.spread ? (() => { const P = bres.spread.profile, R = bres.spread.rows;
 <p>Spread thật đắt hơn giả định cũ: trung vị ${nf(P.median, 2)} USD/oz, tăng theo giá vàng (${esc(yrs)}). Spread cao nhất khoảng 21–23 giờ UTC, lúc chuyển ngày giao dịch. Với spread thật, EA 1.10 lãi ít hơn và sụt sâu hơn hẳn, trong khi giữ vàng cùng kỳ tăng khoảng 138%, sụt sâu nhất khoảng 21%. Lọc spread khi vào lệnh làm kết quả kém đi nên EA để tắt.</p>
 <div class="scroll"><table class="tbl"><thead><tr><th>Cách tính chi phí</th><th class="n">Tổng</th><th class="n">Mỗi năm</th><th class="n">Sụt sâu nhất</th><th class="n">Sharpe</th></tr></thead><tbody>${keys.map((k) => `<tr><td>${esc(nm[k] || k)}</td><td class="n">${S(R[k])}</td></tr>`).join("")}</tbody></table></div>
 <p class="meta">Spread lấy từ dữ liệu giá mua/bán từng tick của bộ ${esc(bres.spread.source)}, lấy trung vị trong mỗi nến M15; đây là spread của một sàn, sàn khác có thể khác. Giá nến vẫn là OANDA.</p>`; })() : ""}
+${bres.vote ? (() => { const V = bres.vote, R = V.rows, G = V.gates, K = V.check || {}, A = K.A_rows || {}, Bm = K.B_chi_mua || {};
+  const nm = { that: "EA 1.10 (spread thật, chặn tin)", bo_phieu_loc: "EA + bỏ phiếu D1, lọc chặt", bo_phieu_mem: "EA + bỏ phiếu D1, lọc mềm", giu_vang: "Giữ vàng" };
+  const rows = ["that", "bo_phieu_loc", "bo_phieu_mem", "giu_vang"].map((k) => `<tr><td>${esc(nm[k])}</td><td class="n">${S(R[k])}</td></tr>`).join("") + (Bm.sharpe != null ? `<tr><td>EA chỉ mua (đối chứng)</td><td class="n">${S(Bm)}</td></tr>` : "");
+  const yrs = (K.A_yearly || []).map((y) => `<tr class="dimrow"><td>${y.year}*</td><td class="n">${cpct(y.ea_110, 0)}</td><td class="n">${cpct(y.bo_phieu_loc, 0)}</td><td class="n">${cpct(y.giu_vang, 0)}</td></tr>`).join("") + (V.yearly || []).map((y) => `<tr><td>${y.year}</td><td class="n">${cpct(y.that, 0)}</td><td class="n">${cpct(y.bo_phieu_loc, 0)}</td><td class="n">${cpct(y.giu_vang, 0)}</td></tr>`).join("");
+  return `<h3>EA 1.20: lọc chiều bằng bỏ phiếu 4 bot khung ngày</h3>
+<p><b>${K.adopt ? "Qua cổng và qua cả hai lần kiểm tra thêm, nên EA 1.20 bật sẵn bộ lọc này." : "Chưa qua đủ cổng, EA để tắt."}</b> Mỗi ngày 4 bot (RSI ngày, EMA50/200, Supertrend 10/3, Donchian 20/10) bỏ phiếu; từ 2 phiếu mua thì EA chỉ được mở lệnh mua, từ 2 phiếu bán thì chỉ bán, còn lại không mở lệnh mới. Với spread thật ${esc(V.period[0].slice(0, 7))} → ${esc(V.period[1].slice(0, 7))}: Sharpe ${nf(R.that.sharpe, 2)} lên ${nf(R.bo_phieu_loc.sharpe, 2)}, sụt sâu nhất ${pct(R.that.max_dd_pct, 0, false)} còn ${pct(R.bo_phieu_loc.max_dd_pct, 0, false)}, p = ${nf(G.bo_phieu_loc.p, 3)} (ngưỡng ${nf(V.alpha, 3)} vì thử 2 bản).</p>
+<div class="scroll"><table class="tbl"><thead><tr><th>${esc(V.period[0].slice(0, 7))} → ${esc(V.period[1].slice(0, 7))}</th><th class="n">Tổng</th><th class="n">Mỗi năm</th><th class="n">Sụt sâu nhất</th><th class="n">Sharpe</th></tr></thead><tbody>${rows}</tbody></table></div>
+<p class="meta">Kiểm tra thêm, khai báo trước khi chạy: (A) ${esc((K.A_period || [])[0] || "")} → ${esc((K.A_period || [])[1] || "")}, vàng đi ngang rồi giảm, spread cố định 0,25: EA 1.10 ${cpct((A.ea_110 || {}).total_pct, 0)} (Sharpe ${nf((A.ea_110 || {}).sharpe, 2)}), có bộ lọc ${cpct((A.bo_phieu_loc || {}).total_pct, 0)} (Sharpe ${nf((A.bo_phieu_loc || {}).sharpe, 2)}), giữ vàng ${cpct((A.giu_vang || {}).total_pct, 0)} (Sharpe ${nf((A.giu_vang || {}).sharpe, 2)}). (B) Hơn bản EA chỉ mua (Sharpe ${nf(Bm.sharpe, 2)}), nên phần hơn không chỉ là bỏ lệnh bán khi vàng tăng. Phần lớn thời gian bộ lọc cho mua (${nf(V.share_strict_pct.long_only, 0)}%), đứng ngoài ${nf(V.share_strict_pct.none, 0)}%, chỉ bán ${nf(V.share_strict_pct.short_only, 0)}%. Ý tưởng bỏ phiếu được chọn sau khi xem Bot Arena ngày, nên vẫn có thể lạc quan hơn thực tế: hãy chạy demo trước.</p>
+<details><summary>Từng năm (* là giai đoạn kiểm tra thêm, spread cố định)</summary><div class="scroll"><table class="tbl"><thead><tr><th>Năm</th><th class="n">EA 1.10</th><th class="n">EA + bỏ phiếu</th><th class="n">Giữ vàng</th></tr></thead><tbody>${yrs}</tbody></table></div></details>`; })() : ""}
 <details><summary>Bộ được chọn từng năm</summary><div class="scroll"><table class="tbl"><thead><tr><th>Năm</th><th>Bộ chọn từ các năm trước</th><th class="n">Năm đó</th><th class="n">Mặc định</th><th class="n">Giữ vàng</th></tr></thead><tbody>${picks}</tbody></table></div></details>
 <p class="meta">Vốn 10.000 USD, spread ${nf(bres.setup.spread, 2)} + trượt giá ${nf(bres.setup.slippage, 2)} USD/oz, khớp giá mở nến sau tín hiệu. Cổng viết trước khi chạy: chỉ đổi tham số khi lợi nhuận tháng của cách chọn lại hơn mặc định với p một phía dưới ${nf(bres.setup.alpha, 2)}; kết quả p = ${nf((bres.test_vs_default || {}).p, 2)}. ${esc(bres.data)}. Cập nhật ${esc(bres.generated_at)}.</p></div>`;
 }
@@ -1178,7 +1187,7 @@ function pageArena() {
 <div class="card"><ul class="tight">
   <li>Tín hiệu ở giá đóng cửa, vào lệnh giá mở hôm sau; phí ${nf(arena.cost_pct_side, 2)}% mỗi chiều; không đòn bẩy; chưa tính phí qua đêm.</li>
   <li>Bot TradingView là bản tự viết lại của các chiến lược mẫu có sẵn (MA Cross, MACD Strategy, Supertrend Strategy, Bollinger Bands Strategy) với tham số mặc định. Script trả phí hoặc đóng mã không lấy được.</li>
-  <li>EA M15 (KW RSI PK DCA 1.10) chạy trên khung khác nên ở trang <a href="${link("/xauusd-backtest")}">Backtest</a>, không đưa vào bảng này.</li>
+  <li>EA M15 chạy trên khung khác nên ở trang <a href="${link("/xauusd-backtest")}">Backtest</a>, không đưa vào bảng này.${bres && bres.vote && bres.vote.check && bres.vote.check.adopt ? ` Bỏ phiếu 4 bot ở đây không thắng bot RSI ngày, nhưng khi dùng làm bộ lọc chiều cho EA M15 thì qua cổng (Sharpe ${nf(bres.vote.rows.that.sharpe, 2)} lên ${nf(bres.vote.rows.bo_phieu_loc.sharpe, 2)} với spread thật), nên EA 1.20 dùng nó.` : ""}</li>
   <li>${esc(arena.data)}. Mã nguồn <code>scripts/research_arena.py</code>. Cập nhật ${esc(arena.generated_at)}.</li>
 </ul></div>`;
   return layout({ href: "/bot-arena", section: "arena", title: "Bot Arena", desc: "Các bot vàng đấu trên cùng dữ liệu, xếp hạng theo tháng", body });
@@ -1199,21 +1208,22 @@ const ARCH = {
     ["s_rule", 2, "Luật RSI PK", "tín hiệu vào lệnh", "dùng", "Tham số mặc định của hướng dẫn EA. Dò lại tham số mỗi năm (walk-forward) thua bộ mặc định."],
     ["flt_news", 2, "Chặn giờ tin", "trước 30, sau 90 phút", "dùng", "Sharpe 0,59 lên 0,70, sụt sâu nhất −53% còn −45% (2018–2026)."],
     ["flt_ml", 2, "Bộ lọc học máy", "meta-label, ba rào", "thử, bỏ", "4 cách thử đều kém RSI gốc, không qua cổng p < 0,05."],
-    ["flt_ind", 2, "7 chỉ báo thêm", "ADX, MACD, Donchian…", "thử, bỏ", "Thử 7 bản gắn thêm chỉ báo, ngưỡng p chia 7. Chưa bản nào qua cổng; bỏ phiếu 4 bot là ứng viên theo dõi tiếp."],
+    ["flt_vote", 2, "Bỏ phiếu D1", "RSI, EMA, Supertrend, Donchian", "dùng", "EA 1.20: từ 2 phiếu cùng chiều mới mở lệnh theo chiều đó. Spread thật 2021–2026: Sharpe 0,53 lên 1,35, sụt sâu nhất −57% còn −22%; qua thêm kiểm tra 2016–2021."],
+    ["flt_ind", 2, "6 chỉ báo khác", "ADX, MACD, phá đỉnh…", "thử, bỏ", "Thử thêm ADX, EMA50/200, thoát Supertrend, phá đỉnh 20 phiên, MACD, lọc biến động trên bot ngày; ngưỡng p chia 7, không bản nào qua cổng."],
     ["flt_spread", 2, "Lọc spread", "ngưỡng 0,5 và 0,8", "tắt", "Với spread thật, lọc spread làm kết quả kém đi nên EA để tắt."],
     ["r_size", 3, "Lot theo rủi ro", "0,25% mỗi lệnh", "dùng", "1 lot cố định như người bán cháy tài khoản trong 10 năm; rủi ro 1% cũng cháy."],
     ["r_dca", 3, "DCA dương", "tối đa 6 lệnh", "dùng", "Chỉ nhồi khi giá đã đi đúng hướng; mỗi cụm có dừng lỗ chặn."],
     ["r_exit", 3, "Thoát lệnh", "dừng lỗ, bám 3 ATR", "dùng", "Chặn lỗ khoảng 1 ATR từ điểm vào; khi có lãi, dời dừng lỗ theo 3 ATR."],
     ["r_cap", 3, "Chặn lỗ ngày", "2% và 3%", "tắt", "Cắt đúng lúc giá hồi nên làm kết quả kém đi; để tắt."],
     ["x_py", 4, "Engine Python", "backtest M15 và ngày", "dùng", "Khớp giá mở nến sau, ask = bid + spread, có test chống nhìn trước tương lai."],
-    ["x_mt5", 4, "EA MT5 1.10", "KW_RSI_PK_DCA.mq5", "chờ", "Mã đã sẵn, chờ compile (F7) và chạy trên MT5 demo."],
+    ["x_mt5", 4, "EA MT5 1.20", "KW_RSI_PK_DCA.mq5", "chờ", "Mã đã sẵn (có bộ lọc bỏ phiếu D1), chờ compile (F7) và chạy trên MT5 demo."],
     ["v_gate", 5, "Cổng kiểm chứng", "walk-forward, p < 0,05", "dùng", "Mọi thay đổi phải hơn bản cũ ngoài mẫu với p một phía dưới 0,05, cổng viết trước khi chạy."],
     ["o_arena", 5, "Bot Arena", "19 bot, xếp theo tháng", "dùng", "So bot của mình và các bản cải tiến với giữ vàng, chiến lược mẫu TradingView và luật kinh điển."],
     ["o_live", 5, "MT5 chạy thật", "tài khoản demo", "chờ", "EA KW_LivePublisher gửi lệnh lên web khi có secret LIVE_PUSH_TOKEN."],
   ],
   edges: [["d_oanda", "f_rsi"], ["d_oanda", "f_trend"], ["d_oanda", "f_atr"], ["d_macro", "f_ml"], ["d_oanda", "f_ml"], ["d_cal", "flt_news"], ["d_tick", "flt_spread"], ["d_tick", "x_py"],
     ["f_rsi", "s_rule"], ["f_trend", "s_rule"], ["f_ml", "flt_ml"], ["f_rsi", "flt_ml"], ["f_atr", "r_exit"], ["f_atr", "r_dca"],
-    ["s_rule", "flt_news"], ["s_rule", "flt_ml"], ["s_rule", "flt_spread"], ["s_rule", "flt_ind"], ["flt_ind", "r_size"], ["flt_news", "r_size"], ["flt_ml", "r_size"], ["flt_spread", "r_size"], ["r_size", "r_dca"], ["r_dca", "r_exit"], ["r_exit", "r_cap"],
+    ["s_rule", "flt_news"], ["s_rule", "flt_ml"], ["s_rule", "flt_spread"], ["s_rule", "flt_ind"], ["flt_ind", "r_size"], ["s_rule", "flt_vote"], ["flt_vote", "r_size"], ["d_oanda", "flt_vote"], ["flt_news", "r_size"], ["flt_ml", "r_size"], ["flt_spread", "r_size"], ["r_size", "r_dca"], ["r_dca", "r_exit"], ["r_exit", "r_cap"],
     ["r_exit", "x_py"], ["r_exit", "x_mt5"], ["r_cap", "x_py"], ["x_py", "v_gate"], ["x_mt5", "o_live"], ["v_gate", "o_arena"], ["v_gate", "s_rule"]],
 };
 function pageArch() {
@@ -1242,8 +1252,8 @@ function pageArch() {
 </div>
 <h2>Đọc sơ đồ thế nào</h2>
 <div class="grid g2">
-<div class="card"><h3>Luồng chính</h3><p>Nến OANDA cho RSI, EMA200 và ATR. Luật RSI PK sinh tín hiệu; tín hiệu qua bộ chặn giờ tin Mỹ, rồi tới phần quản lý lệnh: lot theo 0,25% rủi ro, nhồi DCA dương, dừng lỗ ATR. Cùng một luật chạy ở engine Python để backtest và ở EA MT5 để chạy thật.</p></div>
-<div class="card"><h3>Vòng kiểm chứng</h3><p>Đường cong trên cùng là vòng lặp: mọi thay đổi (tham số, bộ lọc, mô hình) phải qua cổng walk-forward rồi mới quay lại luật. Đã thử dò tham số mỗi năm, chặn lỗ ngày, lọc spread và 4 cách học máy và 7 bản chỉ báo; chỉ bộ chặn giờ tin qua cổng. Kết quả từng bot ở <a href="${link("/bot-arena")}">Bot Arena</a>.</p></div>
+<div class="card"><h3>Luồng chính</h3><p>Nến OANDA cho RSI, EMA200 và ATR. Luật RSI PK sinh tín hiệu; tín hiệu qua bộ chặn giờ tin Mỹ, rồi tới phần quản lý lệnh: lot theo 0,25% rủi ro, nhồi DCA dương, dừng lỗ ATR. Từ bản 1.20, EA chỉ mở lệnh theo chiều bỏ phiếu khung ngày. Cùng một luật chạy ở engine Python để backtest và ở EA MT5 để chạy thật.</p></div>
+<div class="card"><h3>Vòng kiểm chứng</h3><p>Đường cong trên cùng là vòng lặp: mọi thay đổi (tham số, bộ lọc, mô hình) phải qua cổng walk-forward rồi mới quay lại luật. Đã thử dò tham số mỗi năm, chặn lỗ ngày, lọc spread và 4 cách học máy và 7 bản chỉ báo; qua cổng có bộ chặn giờ tin và bộ lọc bỏ phiếu khung ngày cho EA M15. Kết quả từng bot ở <a href="${link("/bot-arena")}">Bot Arena</a>.</p></div>
 </div>`;
   return layout({ href: "/kien-truc", section: "research", title: "Kiến trúc trading_rsi", desc: "Sơ đồ tương tác: dữ liệu, tín hiệu, bộ lọc, quản lý lệnh, MT5", body });
 }

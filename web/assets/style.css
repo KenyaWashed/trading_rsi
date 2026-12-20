@@ -299,3 +299,4 @@ tr.followed td:first-child { box-shadow: inset 3px 0 0 var(--warn); }
 .arch-info .ai-k { font: 12px var(--mono); color: var(--tran); }
 .arch-info .ai-t { font: 600 17px var(--sans); color: var(--fg); margin: 3px 0; }
 .arch-info .ai-d { margin: 0; color: var(--fg2); }
+.tbl tr.dimrow td { color: var(--muted); }

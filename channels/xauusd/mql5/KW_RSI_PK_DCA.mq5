@@ -9,8 +9,8 @@
 //| lỗi nếu có.                                                      |
 //+------------------------------------------------------------------+
 #property copyright "KenyaWashed / trading_rsi"
-#property version   "1.10"
-#property description "RSI M15 pullback theo EMA200 H4+H1, DCA duong, hoa von, trailing ATR H1"
+#property version   "1.20"
+#property description "RSI M15 pullback theo EMA200 H4+H1, DCA duong, hoa von, trailing ATR H1, loc chieu bo phieu D1"
 
 #include <Trade/Trade.mqh>
 
@@ -52,6 +52,12 @@ input double InpDailyLossPct       = 0;      // Equity tut X% so voi dau ngay th
 input int    InpNewsBeforeMin      = 30;     // Khong mo lenh moi tu X phut TRUOC tin My quan trong (lich MT5), 0 = tat
 input int    InpNewsAfterMin       = 90;     // ... toi X phut SAU tin (backtest 2018-2026: Sharpe 0,59 -> 0,70, sut sau nhat -53% -> -45%)
 
+input group "5. Bo phieu 4 bot khung ngay (ban 1.20)"
+input bool   InpVoteFilter         = true;   // Chi vao lenh theo chieu bo phieu D1 (RSI ngay, EMA50/200, Supertrend 10/3, Donchian 20/10)
+input int    InpVoteMin            = 2;      // Can it nhat X phieu cung chieu; it hon thi khong mo lenh moi
+// Backtest M15 spread that 2021-06..2026-05: Sharpe 0,53 -> 1,35, sut sau nhat -57% -> -22%; 2016-2021: Sharpe -0,05 -> 0,57.
+// Phieu lay tu nen D1 da dong cach 1 phien (shift 2), giong backtest, de chac khong nhin truoc.
+
 CTrade trade;
 int hRsi = INVALID_HANDLE, hAtr = INVALID_HANDLE, hEma1 = INVALID_HANDLE, hEma4 = INVALID_HANDLE;
 datetime lastBarTime = 0;
@@ -74,6 +80,120 @@ datetime dayStart = 0;
 double   dayStartEquity = 0;
 bool     dayLocked = false;
 double pivHiPrice = 0, pivHiRsi = 0, pivLoPrice = 0, pivLoRsi = 0;
+
+datetime voteDay = 0;
+int      voteNow = 0;
+
+//+------------------------------------------------------------------+
+// Bo phieu 4 bot khung ngay, tinh lai moi khi co nen D1 moi. Ket qua: so phieu -4..4.
+#define VN 700
+double EmaAt(const double &x[], const int n, const int period, double &out[])
+  {
+   ArrayResize(out, n);
+   double a = 2.0 / (period + 1.0), sum = 0;
+   for(int i = 0; i < n; i++)
+     {
+      if(i < period - 1) { sum += x[i]; out[i] = EMPTY_VALUE; continue; }
+      if(i == period - 1) { sum += x[i]; out[i] = sum / period; continue; }
+      out[i] = a * x[i] + (1 - a) * out[i - 1];
+     }
+   return(out[n - 1]);
+  }
+
+int ComputeVote()
+  {
+   MqlRates rt[];
+   ArraySetAsSeries(rt, false);
+   int n = CopyRates(_Symbol, PERIOD_D1, 2, VN, rt);   // nen da dong, cu nhat truoc; phan tu cuoi la shift 2
+   if(n < 260) return(0);
+   double o[], h[], l[], c[];
+   ArrayResize(o, n); ArrayResize(h, n); ArrayResize(l, n); ArrayResize(c, n);
+   for(int i = 0; i < n; i++) { o[i] = rt[i].open; h[i] = rt[i].high; l[i] = rt[i].low; c[i] = rt[i].close; }
+   // RSI14 Wilder
+   double rs[]; ArrayResize(rs, n); rs[0] = 50;
+   double ag = 0, al = 0;
+   for(int i = 1; i < n; i++)
+     {
+      double d = c[i] - c[i - 1], g = d > 0 ? d : 0, lo = d < 0 ? -d : 0;
+      if(i == 1) { ag = g; al = lo; } else { ag += (g - ag) / 14.0; al += (lo - al) / 14.0; }
+      rs[i] = (al == 0) ? 100 : 100 - 100 / (1 + ag / al);
+     }
+   double e50[], e200[];
+   EmaAt(c, n, 50, e50); EmaAt(c, n, 200, e200);
+   // TR, ATR14 (SMA) cho luat RSI ngay; ATR10 (RMA) cho Supertrend
+   double tr[], atr14[], atr10[];
+   ArrayResize(tr, n); ArrayResize(atr14, n); ArrayResize(atr10, n);
+   for(int i = 0; i < n; i++)
+     {
+      tr[i] = (i == 0) ? h[i] - l[i] : MathMax(h[i] - l[i], MathMax(MathAbs(h[i] - c[i - 1]), MathAbs(l[i] - c[i - 1])));
+      if(i >= 13) { double s14 = 0; for(int k = i - 13; k <= i; k++) s14 += tr[k]; atr14[i] = s14 / 14.0; } else atr14[i] = EMPTY_VALUE;
+      atr10[i] = (i == 0) ? tr[i] : atr10[i - 1] + (tr[i] - atr10[i - 1]) / 10.0;
+     }
+   // 1) luat RSI ngay: vi the quyet dinh o gia dong
+   int side = 0, pending = 0; double stop = 0, best = 0;
+   int rsiDec = 0;
+   for(int i = 1; i < n; i++)
+     {
+      if(pending != 0 && side == 0 && atr14[i - 1] != EMPTY_VALUE)
+        { side = pending; best = o[i]; stop = o[i] - side * 1.5 * atr14[i - 1]; }
+      pending = 0;
+      if(side != 0)
+        {
+         bool hit = (side > 0 && l[i] <= stop) || (side < 0 && h[i] >= stop);
+         if(hit) side = 0;
+         else if(atr14[i] != EMPTY_VALUE)
+           {
+            best = (side > 0) ? MathMax(best, h[i]) : MathMin(best, l[i]);
+            double trail = best - side * 3.0 * atr14[i];
+            if((side > 0 && trail > stop) || (side < 0 && trail < stop)) stop = trail;
+           }
+        }
+      if(side == 0 && e200[i] != EMPTY_VALUE && atr14[i] != EMPTY_VALUE)
+        {
+         if(c[i] > e200[i] && rs[i - 1] < 45 && rs[i] >= 45) pending = 1;
+         else if(c[i] < e200[i] && rs[i - 1] > 55 && rs[i] <= 55) pending = -1;
+        }
+      rsiDec = (side != 0) ? side : pending;
+     }
+   // 2) EMA50 tren EMA200 (chi mua)
+   int ma = (e50[n - 1] != EMPTY_VALUE && e200[n - 1] != EMPTY_VALUE && e50[n - 1] > e200[n - 1]) ? 1 : 0;
+   // 3) Supertrend 10/3
+   double fu = 0, fd = 0; int trend = 1;
+   for(int i = 0; i < n; i++)
+     {
+      double hl2 = (h[i] + l[i]) / 2, up = hl2 - 3.0 * atr10[i], dn = hl2 + 3.0 * atr10[i];
+      if(i < 10) { fu = up; fd = dn; continue; }
+      double pfu = fu, pfd = fd;
+      fu = (c[i - 1] > pfu) ? MathMax(up, pfu) : up;
+      fd = (c[i - 1] < pfd) ? MathMin(dn, pfd) : dn;
+      if(trend == -1 && c[i] > pfd) trend = 1;
+      else if(trend == 1 && c[i] < pfu) trend = -1;
+     }
+   // 4) Donchian 20/10
+   int dc = 0;
+   for(int i = 20; i < n; i++)
+     {
+      double hh = h[i - 20], ll = l[i - 20], hx = h[i - 10], lx = l[i - 10];
+      for(int k = i - 20; k < i; k++) { hh = MathMax(hh, h[k]); ll = MathMin(ll, l[k]); }
+      for(int k = i - 10; k < i; k++) { hx = MathMax(hx, h[k]); lx = MathMin(lx, l[k]); }
+      bool el = c[i] > hh, xl = c[i] < lx, es = c[i] < ll, xs = c[i] > hx;
+      if(dc == 1 && xl) dc = 0; else if(dc == -1 && xs) dc = 0;
+      if(dc == 0) { if(el) dc = 1; else if(es) dc = -1; }
+      else if(dc == 1 && es) dc = -1;
+      else if(dc == -1 && el) dc = 1;
+     }
+   return(rsiDec + ma + trend + dc);
+  }
+
+bool VoteAllows(const int dir)
+  {
+   if(!InpVoteFilter) return(true);
+   datetime d0 = iTime(_Symbol, PERIOD_D1, 0);
+   if(d0 != voteDay) { voteNow = ComputeVote(); voteDay = d0; Print("KW_RSI_PK_DCA: phieu D1 = ", voteNow); }
+   if(voteNow >= InpVoteMin) return(dir == 1);
+   if(voteNow <= -InpVoteMin) return(dir == -1);
+   return(false);
+  }
 
 //+------------------------------------------------------------------+
 int OnInit()
@@ -314,6 +434,7 @@ void OnTick()
       if((s == 0 && !InpAllowBuy) || (s == 1 && !InpAllowSell)) continue;
       if(now <= st[s].pauseUntil) continue;
       int dir = (s == 0) ? 1 : -1;
+      if(!VoteAllows(dir)) continue;
       if(InpUseEmaH4 && (e4 == EMPTY_VALUE || dir * (cl - e4) <= 0)) continue;
       if(InpUseEmaH1 && (e1 == EMPTY_VALUE || dir * (cl - e1) <= 0)) continue;
       bool sig = (s == 0) ? (r2 < InpRsiBuy && r1 >= InpRsiBuy) : (r2 > InpRsiSell && r1 <= InpRsiSell);
