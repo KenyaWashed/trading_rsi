@@ -1174,24 +1174,24 @@ const ARCH = {
   nodes: [
     ["d_oanda", 0, "Nến OANDA", "M15 và ngày, 2010–nay", "dùng", "Giá vàng OANDA 5 phút trên Hugging Face, gộp lên M15 cho EA và lên ngày cho bot ngày."],
     ["d_tick", 0, "Spread thật", "tick 2021–2026", "dùng", "Bộ tick CarlosSilva1/xauusd-ticks (CC-BY-4.0): spread trung vị 0,38 USD/oz, cao nhất 21–23 giờ UTC."],
-    ["d_macro", 0, "Vĩ mô", "DXY, lợi suất, VIX, bạc, dầu", "dùng", "Dùng cho dự báo vĩ mô và 28 đặc trưng học máy."],
+    ["d_macro", 0, "Vĩ mô", "DXY, lợi suất, VIX", "dùng", "Dùng cho dự báo vĩ mô và 28 đặc trưng học máy."],
     ["d_cal", 0, "Lịch tin Mỹ", "CPI, NFP, FOMC", "dùng", "383 khung giờ tin quan trọng từ 2016; EA đọc lịch kinh tế của MT5."],
     ["f_rsi", 1, "RSI14", "và phân kỳ", "dùng", "Lõi của bot: vào lệnh khi RSI hồi rồi cắt lại 45 (mua) hoặc 55 (bán)."],
     ["f_trend", 1, "EMA200", "H1, H4, ngày", "dùng", "Lọc xu hướng: chỉ mua trên EMA200, chỉ bán dưới. Chỉ dùng nến đã đóng."],
     ["f_atr", 1, "ATR14", "đo biến động", "dùng", "Đặt dừng lỗ và khoảng nhồi lệnh theo biến động thật."],
     ["f_ml", 1, "28 đặc trưng", "cho học máy", "thử, bỏ", "RSI, EMA, MACD, Bollinger, lợi suất, DXY, VIX... đưa vào gradient boosting. AUC ngoài mẫu khoảng 0,5."],
     ["s_rule", 2, "Luật RSI PK", "tín hiệu vào lệnh", "dùng", "Tham số mặc định của hướng dẫn EA. Dò lại tham số mỗi năm (walk-forward) thua bộ mặc định."],
-    ["flt_news", 2, "Chặn giờ tin", "30 phút trước, 90 phút sau", "dùng", "Sharpe 0,59 lên 0,70, sụt sâu nhất −53% còn −45% (2018–2026)."],
+    ["flt_news", 2, "Chặn giờ tin", "trước 30, sau 90 phút", "dùng", "Sharpe 0,59 lên 0,70, sụt sâu nhất −53% còn −45% (2018–2026)."],
     ["flt_ml", 2, "Bộ lọc học máy", "meta-label, ba rào", "thử, bỏ", "4 cách thử đều kém RSI gốc, không qua cổng p < 0,05."],
     ["flt_spread", 2, "Lọc spread", "ngưỡng 0,5 và 0,8", "tắt", "Với spread thật, lọc spread làm kết quả kém đi nên EA để tắt."],
     ["r_size", 3, "Lot theo rủi ro", "0,25% mỗi lệnh", "dùng", "1 lot cố định như người bán cháy tài khoản trong 10 năm; rủi ro 1% cũng cháy."],
     ["r_dca", 3, "DCA dương", "tối đa 6 lệnh", "dùng", "Chỉ nhồi khi giá đã đi đúng hướng; mỗi cụm có dừng lỗ chặn."],
-    ["r_exit", 3, "Thoát lệnh", "dừng lỗ ATR, bám 3 ATR", "dùng", "Chặn lỗ khoảng 1 ATR từ điểm vào; khi có lãi, dời dừng lỗ theo 3 ATR."],
+    ["r_exit", 3, "Thoát lệnh", "dừng lỗ, bám 3 ATR", "dùng", "Chặn lỗ khoảng 1 ATR từ điểm vào; khi có lãi, dời dừng lỗ theo 3 ATR."],
     ["r_cap", 3, "Chặn lỗ ngày", "2% và 3%", "tắt", "Cắt đúng lúc giá hồi nên làm kết quả kém đi; để tắt."],
     ["x_py", 4, "Engine Python", "backtest M15 và ngày", "dùng", "Khớp giá mở nến sau, ask = bid + spread, có test chống nhìn trước tương lai."],
     ["x_mt5", 4, "EA MT5 1.10", "KW_RSI_PK_DCA.mq5", "chờ", "Mã đã sẵn, chờ compile (F7) và chạy trên MT5 demo."],
-    ["v_gate", 5, "Cổng kiểm chứng", "walk-forward, kiểm định cặp", "dùng", "Mọi thay đổi phải hơn bản cũ ngoài mẫu với p một phía dưới 0,05, cổng viết trước khi chạy."],
-    ["o_arena", 5, "Bot Arena", "12 bot xếp hạng theo tháng", "dùng", "So bot của mình với giữ vàng, chiến lược mẫu TradingView và luật kinh điển."],
+    ["v_gate", 5, "Cổng kiểm chứng", "walk-forward, p < 0,05", "dùng", "Mọi thay đổi phải hơn bản cũ ngoài mẫu với p một phía dưới 0,05, cổng viết trước khi chạy."],
+    ["o_arena", 5, "Bot Arena", "12 bot, xếp theo tháng", "dùng", "So bot của mình với giữ vàng, chiến lược mẫu TradingView và luật kinh điển."],
     ["o_live", 5, "MT5 chạy thật", "tài khoản demo", "chờ", "EA KW_LivePublisher gửi lệnh lên web khi có secret LIVE_PUSH_TOKEN."],
   ],
   edges: [["d_oanda", "f_rsi"], ["d_oanda", "f_trend"], ["d_oanda", "f_atr"], ["d_macro", "f_ml"], ["d_oanda", "f_ml"], ["d_cal", "flt_news"], ["d_tick", "flt_spread"], ["d_tick", "x_py"],
@@ -1200,7 +1200,7 @@ const ARCH = {
     ["r_exit", "x_py"], ["r_exit", "x_mt5"], ["r_cap", "x_py"], ["x_py", "v_gate"], ["x_mt5", "o_live"], ["v_gate", "o_arena"], ["v_gate", "s_rule"]],
 };
 function pageArch() {
-  const W = 1240, colW = W / ARCH.cols.length, nw = 168, nh = 56, top = 64, gap = 22;
+  const W = 1260, colW = W / ARCH.cols.length, nw = 184, nh = 56, top = 64, gap = 22;
   const pos = {};
   const byCol = ARCH.cols.map((_, c) => ARCH.nodes.filter((n) => n[1] === c));
   const H = top + Math.max(...byCol.map((l) => l.length)) * (nh + gap) + 20;
