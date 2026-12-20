@@ -128,10 +128,12 @@ def main() -> None:
     ap.add_argument("--start", default=START)
     ap.add_argument("--end", default=pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%d"))
     ap.add_argument("--workers", type=int, default=os.cpu_count() or 2)
-    ap.add_argument("--mode", choices=["grid", "risk", "rules", "robust", "spread"], default="grid")
+    ap.add_argument("--mode", choices=["grid", "risk", "rules", "robust", "spread", "vote"], default="grid")
     a = ap.parse_args()
     if a.mode == "spread":
         return spread_mode(a.workers)
+    if a.mode == "vote":
+        return vote_mode(a.workers)
     warm = (pd.Timestamp(a.start) - pd.Timedelta(days=60)).strftime("%Y-%m-%d")
     raw = xd.load_hf_oanda_5m(warm, a.end, cache_dir=ROOT / "data/xauusd_hf")
     m15 = xd.build_frames(raw).m15
@@ -400,6 +402,65 @@ def spread_mode(workers: int) -> None:
     d["spread"] = {"period": [start, end], "source": f"huggingface.co/datasets/{TICKS_REPO} (CC-BY-4.0, Silva 2026)",
                    "rows": rows, "adopt_filter": adopt, "profile": prof}
     d["spread_generated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    OUT.write_text(json.dumps(d, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
+
+
+
+def vote_mode(workers: int) -> None:
+    """Bỏ phiếu 4 bot ngày làm bộ lọc chiều cho EA 1.10 M15, spread thật từ tick (2021-06 → 2026-05).
+
+    Cổng khai báo trước khi chạy (20/12): 2 bản, ngưỡng p chia 2 (Bonferroni 0,025).
+    - bo_phieu_loc: chỉ vào lệnh theo chiều phiếu khi |phiếu| >= 2, còn lại không vào lệnh mới.
+    - bo_phieu_mem: chỉ chặn lệnh ngược chiều phiếu khi |phiếu| >= 2, còn lại cho cả hai chiều.
+    Bản nào có lợi nhuận tháng hơn EA 1.10 (spread thật, chặn tin) với p một phía < 0,025 và Sharpe cao hơn thì qua.
+    Phiếu của ngày d (nến ngày OANDA) chỉ dùng cho nến M15 từ d + 1 ngày 22:00 UTC: trễ hơn cần thiết để chắc không nhìn trước.
+    """
+    global M15
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from research_arena import load as arena_load, vote_series  # noqa: E402
+
+    start, end = "2021-06-01", "2026-05-20"
+    sp = tick_spreads(start, end)
+    raw = xd.load_hf_oanda_5m("2021-04-01", end, cache_dir=ROOT / "data/xauusd_hf")
+    m15 = xd.build_frames(raw).m15
+    hour_prof = sp["med"].groupby(sp.index.hour).median()
+    real = sp["med"].reindex(m15.index)
+    fill = pd.Series(m15.index.hour, index=m15.index).map(hour_prof)
+    m15["spread_px"] = real.fillna(fill).fillna(float(sp["med"].median()))
+    g, _ = arena_load()
+    v = vote_series(g)
+    avail = pd.Series(v.to_numpy(), index=(v.index + pd.Timedelta(hours=46)).tz_localize("UTC"))
+    vm = avail.reindex(avail.index.union(m15.index)).ffill().reindex(m15.index).fillna(0.0)
+    strict = np.where(vm >= 2, 1, np.where(vm <= -2, -1, 0))
+    soft = np.where(vm >= 2, 1, np.where(vm <= -2, -1, 2))
+    nw = news_windows()
+    base = dict(lot_mode="risk", risk_pct=0.25, slippage=0.05, news_windows=nw)
+    frames = {"that": m15.copy(), "bo_phieu_loc": m15.assign(dir_ok=strict), "bo_phieu_mem": m15.assign(dir_ok=soft)}
+    res = {}
+    for k, f in frames.items():
+        M15 = f.loc[pd.Timestamp(start, tz="UTC"):]
+        res[k] = run_one((k, PRESETS["rsi_pk_dca"], BacktestConfig(**base)))
+        print("Phiếu chạy", k, res[k]["trades"], "lệnh")
+    days = res["that"]["eq"].index
+    R = pd.DataFrame({k: rets_of(r["eq"].reindex(days).ffill()) for k, r in res.items()})
+    gold = M15["close"].resample("1D").last().dropna()
+    R["giu_vang"] = gold.pct_change().reindex(days).fillna(0.0)
+    rows = {k: {**stats(R[k]), "trades": res[k].get("trades") if k in res else None, "blown": res[k].get("blown") if k in res else False} for k in R.columns}
+    alpha = 0.05 / 2
+    gates = {}
+    for k in ("bo_phieu_loc", "bo_phieu_mem"):
+        t = paired_monthly(R[k], R["that"])
+        gates[k] = {**t, "passed": bool(t.get("p") is not None and t["p"] < alpha and rows[k]["sharpe"] > rows["that"]["sharpe"])}
+    yearly = (1 + R).groupby(R.index.year).prod() - 1
+    share = {"long_only": round(float((strict == 1).mean()) * 100, 1), "short_only": round(float((strict == -1).mean()) * 100, 1),
+             "none": round(float((strict == 0).mean()) * 100, 1)}
+    for k, val in rows.items():
+        print("Phiếu", k, val)
+    print("Phiếu cổng", json.dumps(gates, ensure_ascii=False), "tỷ lệ", share)
+    d = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
+    d["vote"] = {"period": [start, end], "rows": rows, "gates": gates, "alpha": alpha, "share_strict_pct": share,
+                 "yearly": [{"year": int(y), **{k: round(float(yearly.loc[y, k]) * 100, 1) for k in R.columns}} for y in yearly.index],
+                 "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")}
     OUT.write_text(json.dumps(d, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
 
 

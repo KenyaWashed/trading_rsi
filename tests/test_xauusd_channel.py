@@ -119,3 +119,17 @@ def test_parse_mt5_report(tmp_path) -> None:
     assert out["profit_factor"] == pytest.approx(1.85)
     assert out["max_equity_dd_pct"] == pytest.approx(10.23)
     assert out["trades"] == 516
+
+
+def test_dir_ok_filter_limits_entry_side(m15: pd.DataFrame) -> None:
+    cfg = BacktestConfig(lot_mode="fixed", fixed_lot=0.1)
+    p = PRESETS["rsi_pk_dca"]
+    base = run_backtest(m15, p, cfg).clusters
+    longs = run_backtest(m15.assign(dir_ok=1), p, cfg).clusters
+    none = run_backtest(m15.assign(dir_ok=0), p, cfg).clusters
+    both = run_backtest(m15.assign(dir_ok=2), p, cfg).clusters
+    assert len(none) == 0
+    assert len(both) == len(base)
+    assert set(longs["side"]) <= {"BUY"}
+    shorts = run_backtest(m15.assign(dir_ok=-1), p, cfg).clusters
+    assert set(shorts["side"]) <= {"SELL"}

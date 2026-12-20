@@ -222,6 +222,20 @@ def adx(h, l, c, n=14):
     return dx.ewm(alpha=1 / n, adjust=False, min_periods=n).mean()
 
 
+def vote_series(g: pd.DataFrame) -> pd.Series:
+    """Số phiếu (-4..4) ở giá đóng mỗi ngày của 4 bot: RSI ngày, MA Cross 50/200, Supertrend 10/3, Donchian 20/10.
+    Mỗi bot góp vị thế nó quyết định ở giá đóng hôm đó (MA Cross chỉ mua nên 0 hoặc 1)."""
+    o, h, l, c = g["open"], g["high"], g["low"], g["close"]
+    base = D.daily_backtest(o, h, l, c, D.DailyRule())
+    rsi_dec = base["daily"]["pos"].shift(-1).fillna(float(base["open_side"]))
+    ma = (ema(c, 50) > ema(c, 200)).astype(float)
+    st = supertrend(h, l, c)
+    hh, ll = h.rolling(20).max().shift(), l.rolling(20).min().shift()
+    hx, lx = h.rolling(10).max().shift(), l.rolling(10).min().shift()
+    dc = hold_state(c > hh, c < lx, c < ll, c > hx)
+    return rsi_dec + ma + st + dc
+
+
 # ---------- đặc trưng cho mô hình ----------
 def features(g: pd.DataFrame, mac: dict) -> pd.DataFrame:
     o, h, l, c = g["open"], g["high"], g["low"], g["close"]
@@ -524,9 +538,7 @@ def main():
     atrp = atr_rma(h, l, c, 14) / c
     calm = (atrp <= atrp.shift().rolling(252, min_periods=120).quantile(0.8)).to_numpy()
     R["rsi_vol"], Q["rsi_vol"] = rsi_bot(o, h, l, c, allow_l=calm, allow_s=calm)
-    # rsi_kw.pos là vị thế đang giữ trong ngày; các bot kia là vị thế quyết định ở giá đóng. Dùng vị thế quyết định cho cả 4.
-    rsi_dec = Q["rsi_kw"].shift(-1).fillna(0)
-    votes = rsi_dec + Q["ma_cross"] + Q["supertrend"] + Q["donchian"]
+    votes = vote_series(g)
     qv = pd.Series(np.where(votes >= 2, 1.0, np.where(votes <= -2, -1.0, 0.0)), index=c.index)
     R["bo_phieu"], Q["bo_phieu"] = sim(qv, o, c), qv
 

@@ -131,6 +131,8 @@ def run_backtest(m15: pd.DataFrame, params: StrategyParams | None = None, config
     e4 = m15["ema_h4"].to_numpy(float)
     # spread theo nến nếu dữ liệu có (xuất từ MT5: cột spread_px = spread điểm × point), không thì cố định
     sp_arr = m15["spread_px"].fillna(cfg.spread).to_numpy(float) if "spread_px" in m15.columns else np.full(len(m15), cfg.spread)
+    # bộ lọc chiều từ khung lớn (tuỳ chọn): cột dir_ok theo nến, 2 = cho cả hai chiều, 1 = chỉ mua, -1 = chỉ bán, 0 = không vào
+    dir_arr = m15["dir_ok"].fillna(2).to_numpy(int) if "dir_ok" in m15.columns else None
     sp = cfg.spread
     cs = cfg.contract_size
     n = len(m15)
@@ -349,6 +351,8 @@ def run_backtest(m15: pd.DataFrame, params: StrategyParams | None = None, config
                 if open_cl[side] is not None or side in pending_entry:
                     continue
                 if (side == 1 and not p.allow_buy) or (side == -1 and not p.allow_sell):
+                    continue
+                if dir_arr is not None and dir_arr[i] != 2 and dir_arr[i] != side:
                     continue
                 if i <= pause_until[side]:
                     continue
