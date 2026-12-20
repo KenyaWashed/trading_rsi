@@ -1120,10 +1120,16 @@ function pageArena() {
     return `<tr data-bot="${esc(k)}"><td class="n">${i + 1}</td><td><b>${esc(b.name)}</b><div class="meta">${esc(b.src)}</div></td><td>${grpPill(b.group)}</td><td class="n">${nf(b.mean_rank, 2)}</td><td class="n">${nf(b.month_wins)}</td><td class="n">${cpct(b.month_avg_pct, 2)}</td><td class="n">${nf(b.month_pos_pct, 0)}%</td><td class="n">${b.beat_hold_months_pct == null ? "–" : nf(b.beat_hold_months_pct, 0) + "%"}</td><td class="n">${cpct(b.total_pct, 0)}</td><td class="n">${pct(b.max_dd_pct, 0, false)}</td><td class="n">${nf(b.sharpe, 2)}</td><td class="n">${nf(b.in_market_pct, 0)}%</td><td><button type="button" class="follow" data-bot="${esc(k)}" aria-pressed="false" title="Theo dõi bot này">☆</button></td></tr>`; }).join("");
   const last = arena.monthly.slice(-24);
   const heat = `<div class="scroll"><table class="tbl heat"><thead><tr><th>Bot</th>${last.map((m) => `<th class="n">${esc(m.month.slice(2).replace("-", "/"))}</th>`).join("")}</tr></thead><tbody>${order.map((k) => `<tr data-bot="${esc(k)}"><td>${esc(B[k].name)}</td>${last.map((m) => { const v = m[k], best = Math.max(...order.map((x) => m[x])); const a = Math.min(Math.abs(v) / 8, 1); return `<td class="n hc${v === best ? " win" : ""}" style="--a:${a.toFixed(2)}" data-s="${v > 0 ? "u" : v < 0 ? "d" : "z"}">${nf(v, 1)}</td>`; }).join("")}</tr>`).join("")}</tbody></table></div>`;
-  const yr = `<div class="scroll"><table class="tbl"><thead><tr><th>Năm</th>${order.map((k) => `<th class="n" title="${esc(B[k].name)}">${esc(B[k].name.split(" (")[0].replace("trading_rsi", "RSI").slice(0, 16))}</th>`).join("")}</tr></thead><tbody>${arena.yearly.map((y) => { const best = Math.max(...order.map((k) => y[k])); return `<tr><td>${y.year}</td>${order.map((k) => `<td class="n${y[k] === best ? " win" : ""}">${cpct(y[k], 1)}</td>`).join("")}</tr>`; }).join("")}</tbody></table></div>`;
+  const yk = order.slice(0, 10).concat(["giu_vang", "rsi_kw"].filter((k) => order.indexOf(k) >= 10));
+  const yr = `<div class="scroll"><table class="tbl"><thead><tr><th>Năm</th>${yk.map((k) => `<th class="n" title="${esc(B[k].name)}">${esc(B[k].name.split(" (")[0].replace("trading_rsi", "RSI").slice(0, 16))}</th>`).join("")}</tr></thead><tbody>${arena.yearly.map((y) => { const best = Math.max(...yk.map((k) => y[k])); return `<tr><td>${y.year}</td>${yk.map((k) => `<td class="n${y[k] === best ? " win" : ""}">${cpct(y[k], 1)}</td>`).join("")}</tr>`; }).join("")}</tbody></table></div>`;
   const G = arena.gates, mlName = { rsi_loc_ml: "RSI + bộ lọc hướng 10 phiên (gradient boosting)", mo_hinh_ml: "Mô hình lớn, RSI là đặc trưng (gradient boosting)", rsi_meta_tb: "RSI + meta-label ba rào (López de Prado)", sharpe_net: "Học thẳng Sharpe sau phí (Lim, Zohren, Roberts)" };
-  const gateRows = Object.entries(G).map(([k, g]) => `<tr><td>${esc(mlName[k] || k)}</td><td class="n">${nf(g.sharpe, 2)}</td><td class="n">${cpct(g.mean_diff_pct, 2)}</td><td class="n">${nf(g.p, 3)}</td><td>${g.passed ? '<span class="pill ok">Qua cổng</span>' : '<span class="pill no">Không qua</span>'}</td></tr>`).join("");
+  const MLG = Object.fromEntries(Object.entries(G).filter(([, g]) => g.group !== "chỉ báo"));
+  const INDG = Object.fromEntries(Object.entries(G).filter(([, g]) => g.group === "chỉ báo"));
+  const gateRows = Object.entries(MLG).map(([k, g]) => `<tr><td>${esc(mlName[k] || k)}</td><td class="n">${nf(g.sharpe, 2)}</td><td class="n">${cpct(g.mean_diff_pct, 2)}</td><td class="n">${nf(g.p, 3)}</td><td>${g.passed ? '<span class="pill ok">Qua cổng</span>' : '<span class="pill no">Không qua</span>'}</td></tr>`).join("");
   const anyPass = Object.values(G).some((g) => g.passed), ml = arena.ml, mt = arena.meta_tb;
+  const IO = arena.ind_old || {}, ioP = arena.ind_old_period || ["", ""];
+  const indRows = Object.entries(INDG).map(([k, g]) => { const o = IO[k] || {}; return `<tr><td>${esc(B[k].name)}<div class="meta">${esc(B[k].src)}</div></td><td class="n">${cpct(B[k].total_pct, 0)}</td><td class="n">${nf(g.sharpe, 2)}</td><td class="n">${nf(g.p, 3)}</td><td class="n">${cpct(o.total_pct, 0)}</td><td class="n">${nf(o.sharpe, 2)}</td><td>${g.passed ? '<span class="pill ok">Qua cổng</span>' : '<span class="pill no">Không qua</span>'}</td></tr>`; }).join("");
+  const ia = Object.values(INDG)[0] || {};
   const body = `
 <h1>Bot Arena</h1>
 <p class="lede">${nf(order.length)} bot vàng đấu trên cùng dữ liệu nến ngày, cùng phí ${nf(arena.cost_pct_side, 2)}% mỗi chiều, cùng cách khớp lệnh, từ ${esc(arena.period[0].slice(0, 7))} tới ${esc(arena.period[1].slice(0, 7))} (${nf(arena.months)} tháng). Mỗi tháng xếp hạng theo lãi tháng đó; bảng dưới xếp theo hạng trung bình.</p>
@@ -1131,9 +1137,9 @@ function pageArena() {
   <div class="kpi"><div class="label">Hạng trung bình tốt nhất</div><div class="value" style="font-size:20px">${esc(B[top].name)}</div><div class="sub">hạng ${nf(B[top].mean_rank, 2)} · Sharpe ${nf(B[top].sharpe, 2)}</div></div>
   <div class="kpi"><div class="label">Sharpe cao nhất</div><div class="value" style="font-size:20px">${esc(B[arena.best_sharpe].name)}</div><div class="sub">${nf(B[arena.best_sharpe].sharpe, 2)} · sụt sâu nhất ${pct(B[arena.best_sharpe].max_dd_pct, 0, false)}</div></div>
   <div class="kpi"><div class="label">Bot của mình</div><div class="value">hạng ${nf(rankOf(mine))}/${nf(order.length)}</div><div class="sub">Sharpe ${nf(B[mine].sharpe, 2)} · sụt ${pct(B[mine].max_dd_pct, 0, false)}</div></div>
-  <div class="kpi"><div class="label">Học máy qua cổng</div><div class="value">${nf(Object.values(G).filter((g) => g.passed).length)}/${nf(Object.keys(G).length)}</div><div class="sub">walk-forward, p &lt; ${nf(arena.alpha, 2)}</div></div>
+  <div class="kpi"><div class="label">Cải tiến qua cổng</div><div class="value">${nf(Object.values(G).filter((g) => g.passed).length)}/${nf(Object.keys(G).length)}</div><div class="sub">${nf(Object.keys(MLG).length)} cách học máy, ${nf(Object.keys(INDG).length)} bản chỉ báo</div></div>
 </div>
-<div class="note">${anyPass ? "Có cách học máy qua cổng, xem bảng bên dưới." : `Chưa bot nào thắng chắc giữ vàng. Bot RSI của mình sụt ít hơn giữ vàng (${pct(B[mine].max_dd_pct, 0, false)} so với ${pct(B.giu_vang.max_dd_pct, 0, false)}) nhưng lãi ít hơn nhiều. Không cách học máy nào trong 4 cách thử làm bot RSI tốt hơn.`}</div>
+<div class="note">${anyPass ? "Có cách học máy qua cổng, xem bảng bên dưới." : `Chưa bot nào thắng chắc giữ vàng. Bot RSI của mình sụt ít hơn giữ vàng (${pct(B[mine].max_dd_pct, 0, false)} so với ${pct(B.giu_vang.max_dd_pct, 0, false)}) nhưng lãi ít hơn nhiều. Không cách học máy hay bản chỉ báo nào thắng bot RSI gốc một cách chắc chắn.`}</div>
 
 <h2>Bảng xếp hạng</h2>
 <div class="card scroll" id="arena"><table class="tbl" id="arena-table"><thead><tr><th class="n">#</th><th>Bot</th><th>Nhóm</th><th class="n">Hạng TB</th><th class="n">Tháng nhất</th><th class="n">Lãi tháng TB</th><th class="n">Tháng lãi</th><th class="n">Hơn giữ vàng</th><th class="n">Tổng</th><th class="n">Sụt sâu nhất</th><th class="n">Sharpe</th><th class="n">Có lệnh</th><th></th></tr></thead><tbody>${rows}</tbody></table>
@@ -1145,8 +1151,18 @@ function pageArena() {
 <h2>24 tháng gần nhất</h2>
 <div class="card">${heat}<p class="meta">Lãi mỗi tháng (%). Ô viền sáng là bot đứng nhất tháng đó.</p></div>
 
-<h2>Từng năm</h2>
+<h2>Từng năm (10 bot hạng cao nhất)</h2>
 <div class="card">${yr}</div>
+
+<h2>Thêm chỉ báo cho bot RSI</h2>
+<div class="card"><p>Theo hướng algo trading, mình thử 7 cách gắn thêm chỉ báo vào bot RSI, khai báo trước khi chạy, tham số mặc định của tác giả, không dò. Thử 7 bản cùng lúc thì dễ có bản thắng nhờ may, nên ngưỡng p chia 7: phải dưới ${nf(ia.alpha, 4)} và Sharpe cao hơn bot RSI gốc (${nf(B[mine].sharpe, 2)}). Cột bên phải chạy lại trên ${esc(ioP[0])} → ${esc(ioP[1])}, giai đoạn vàng đi ngang và giảm, để xem cải tiến có còn khi thị trường đổi tính.</p>
+<div class="scroll"><table class="tbl"><thead><tr><th>Bản</th><th class="n">Tổng 2019–2026</th><th class="n">Sharpe</th><th class="n">p so với RSI</th><th class="n">Tổng 2011–2018</th><th class="n">Sharpe</th><th>Kết quả</th></tr></thead><tbody>${indRows}<tr><td>Bot RSI gốc</td><td class="n">${cpct(B[mine].total_pct, 0)}</td><td class="n">${nf(B[mine].sharpe, 2)}</td><td class="n">–</td><td class="n">${cpct((IO.rsi_kw || {}).total_pct, 0)}</td><td class="n">${nf((IO.rsi_kw || {}).sharpe, 2)}</td><td></td></tr><tr><td>Giữ vàng</td><td class="n">${cpct(B.giu_vang.total_pct, 0)}</td><td class="n">${nf(B.giu_vang.sharpe, 2)}</td><td class="n">–</td><td class="n">${cpct((IO.giu_vang || {}).total_pct, 0)}</td><td class="n">${nf((IO.giu_vang || {}).sharpe, 2)}</td><td></td></tr></tbody></table></div>
+<ul class="tight">
+  <li><b>Phá đỉnh 20 phiên</b> lãi nhiều nhất giai đoạn 2019–2026 (${cpct(B.rsi_breakout.total_pct, 0)}, Sharpe ${nf(B.rsi_breakout.sharpe, 2)}) nhưng p = ${nf(INDG.rsi_breakout.p, 2)}, và ở 2011–2018 lại thua bot gốc. Phần lãi thêm đến từ nhịp vàng tăng dài, không phải lợi thế bền.</li>
+  <li><b>Bỏ phiếu 4 bot</b> ổn định nhất qua hai giai đoạn: 2011–2018 lãi ${cpct((IO.bo_phieu || {}).total_pct, 0)} khi giữ vàng lỗ, nhưng 2019–2026 Sharpe thấp hơn bot gốc. Đây là ứng viên đáng theo dõi tiếp, chưa đủ bằng chứng để thay.</li>
+  <li><b>ADX và thoát theo Supertrend</b> làm bot kém hẳn: lọc ADX bỏ mất nhiều lệnh hồi trong xu hướng; Supertrend thoát quá sớm.</li>
+</ul>
+<p class="meta">Nguồn chỉ báo: ADX của J. Welles Wilder ("New Concepts in Technical Trading Systems", 1978); MACD của Gerald Appel; Supertrend và Donchian theo công thức công khai; tự viết lại, không chép script.</p></div>
 
 <h2>Huấn luyện mô hình theo tác vụ trading: kết quả</h2>
 <div class="card"><p>Mình thử 4 cách dùng học máy với RSI, đều huấn luyện lại đầu mỗi năm chỉ bằng dữ liệu trước năm đó, cấu hình cố định không dò. Cổng viết trước khi chạy: chỉ thay bot RSI nếu lãi tháng hơn với p một phía dưới ${nf(arena.alpha, 2)} và Sharpe cao hơn (bot RSI: ${nf(B[mine].sharpe, 2)}).</p>
@@ -1183,6 +1199,7 @@ const ARCH = {
     ["s_rule", 2, "Luật RSI PK", "tín hiệu vào lệnh", "dùng", "Tham số mặc định của hướng dẫn EA. Dò lại tham số mỗi năm (walk-forward) thua bộ mặc định."],
     ["flt_news", 2, "Chặn giờ tin", "trước 30, sau 90 phút", "dùng", "Sharpe 0,59 lên 0,70, sụt sâu nhất −53% còn −45% (2018–2026)."],
     ["flt_ml", 2, "Bộ lọc học máy", "meta-label, ba rào", "thử, bỏ", "4 cách thử đều kém RSI gốc, không qua cổng p < 0,05."],
+    ["flt_ind", 2, "7 chỉ báo thêm", "ADX, MACD, Donchian…", "thử, bỏ", "Thử 7 bản gắn thêm chỉ báo, ngưỡng p chia 7. Chưa bản nào qua cổng; bỏ phiếu 4 bot là ứng viên theo dõi tiếp."],
     ["flt_spread", 2, "Lọc spread", "ngưỡng 0,5 và 0,8", "tắt", "Với spread thật, lọc spread làm kết quả kém đi nên EA để tắt."],
     ["r_size", 3, "Lot theo rủi ro", "0,25% mỗi lệnh", "dùng", "1 lot cố định như người bán cháy tài khoản trong 10 năm; rủi ro 1% cũng cháy."],
     ["r_dca", 3, "DCA dương", "tối đa 6 lệnh", "dùng", "Chỉ nhồi khi giá đã đi đúng hướng; mỗi cụm có dừng lỗ chặn."],
@@ -1191,12 +1208,12 @@ const ARCH = {
     ["x_py", 4, "Engine Python", "backtest M15 và ngày", "dùng", "Khớp giá mở nến sau, ask = bid + spread, có test chống nhìn trước tương lai."],
     ["x_mt5", 4, "EA MT5 1.10", "KW_RSI_PK_DCA.mq5", "chờ", "Mã đã sẵn, chờ compile (F7) và chạy trên MT5 demo."],
     ["v_gate", 5, "Cổng kiểm chứng", "walk-forward, p < 0,05", "dùng", "Mọi thay đổi phải hơn bản cũ ngoài mẫu với p một phía dưới 0,05, cổng viết trước khi chạy."],
-    ["o_arena", 5, "Bot Arena", "12 bot, xếp theo tháng", "dùng", "So bot của mình với giữ vàng, chiến lược mẫu TradingView và luật kinh điển."],
+    ["o_arena", 5, "Bot Arena", "19 bot, xếp theo tháng", "dùng", "So bot của mình và các bản cải tiến với giữ vàng, chiến lược mẫu TradingView và luật kinh điển."],
     ["o_live", 5, "MT5 chạy thật", "tài khoản demo", "chờ", "EA KW_LivePublisher gửi lệnh lên web khi có secret LIVE_PUSH_TOKEN."],
   ],
   edges: [["d_oanda", "f_rsi"], ["d_oanda", "f_trend"], ["d_oanda", "f_atr"], ["d_macro", "f_ml"], ["d_oanda", "f_ml"], ["d_cal", "flt_news"], ["d_tick", "flt_spread"], ["d_tick", "x_py"],
     ["f_rsi", "s_rule"], ["f_trend", "s_rule"], ["f_ml", "flt_ml"], ["f_rsi", "flt_ml"], ["f_atr", "r_exit"], ["f_atr", "r_dca"],
-    ["s_rule", "flt_news"], ["s_rule", "flt_ml"], ["s_rule", "flt_spread"], ["flt_news", "r_size"], ["flt_ml", "r_size"], ["flt_spread", "r_size"], ["r_size", "r_dca"], ["r_dca", "r_exit"], ["r_exit", "r_cap"],
+    ["s_rule", "flt_news"], ["s_rule", "flt_ml"], ["s_rule", "flt_spread"], ["s_rule", "flt_ind"], ["flt_ind", "r_size"], ["flt_news", "r_size"], ["flt_ml", "r_size"], ["flt_spread", "r_size"], ["r_size", "r_dca"], ["r_dca", "r_exit"], ["r_exit", "r_cap"],
     ["r_exit", "x_py"], ["r_exit", "x_mt5"], ["r_cap", "x_py"], ["x_py", "v_gate"], ["x_mt5", "o_live"], ["v_gate", "o_arena"], ["v_gate", "s_rule"]],
 };
 function pageArch() {
@@ -1226,7 +1243,7 @@ function pageArch() {
 <h2>Đọc sơ đồ thế nào</h2>
 <div class="grid g2">
 <div class="card"><h3>Luồng chính</h3><p>Nến OANDA cho RSI, EMA200 và ATR. Luật RSI PK sinh tín hiệu; tín hiệu qua bộ chặn giờ tin Mỹ, rồi tới phần quản lý lệnh: lot theo 0,25% rủi ro, nhồi DCA dương, dừng lỗ ATR. Cùng một luật chạy ở engine Python để backtest và ở EA MT5 để chạy thật.</p></div>
-<div class="card"><h3>Vòng kiểm chứng</h3><p>Đường cong trên cùng là vòng lặp: mọi thay đổi (tham số, bộ lọc, mô hình) phải qua cổng walk-forward rồi mới quay lại luật. Đã thử dò tham số mỗi năm, chặn lỗ ngày, lọc spread và 4 cách học máy; chỉ bộ chặn giờ tin qua cổng. Kết quả từng bot ở <a href="${link("/bot-arena")}">Bot Arena</a>.</p></div>
+<div class="card"><h3>Vòng kiểm chứng</h3><p>Đường cong trên cùng là vòng lặp: mọi thay đổi (tham số, bộ lọc, mô hình) phải qua cổng walk-forward rồi mới quay lại luật. Đã thử dò tham số mỗi năm, chặn lỗ ngày, lọc spread và 4 cách học máy và 7 bản chỉ báo; chỉ bộ chặn giờ tin qua cổng. Kết quả từng bot ở <a href="${link("/bot-arena")}">Bot Arena</a>.</p></div>
 </div>`;
   return layout({ href: "/kien-truc", section: "research", title: "Kiến trúc trading_rsi", desc: "Sơ đồ tương tác: dữ liệu, tín hiệu, bộ lọc, quản lý lệnh, MT5", body });
 }

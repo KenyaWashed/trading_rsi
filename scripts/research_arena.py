@@ -7,6 +7,16 @@ Cổng viết trước khi chạy (không đổi sau khi thấy kết quả):
 - Tham số mọi bot là mặc định công bố (TradingView built-in hoặc bài gốc), không dò. Mô hình học máy dùng một cấu
   hình cố định, huấn luyện lại đầu mỗi năm chỉ bằng dữ liệu trước năm đó (walk-forward), bỏ 10 phiên đệm.
 
+Bản chỉ báo của bot RSI (khai báo 20/12 trước khi chạy, tham số mặc định của tác giả, không dò):
+- rsi_adx: chỉ vào khi ADX14 > 20 (Wilder 1978, có xu hướng đủ mạnh).
+- rsi_golden: thêm lọc EMA50 trên EMA200 cho lệnh mua, dưới cho lệnh bán.
+- rsi_st_exit: thoát khi Supertrend 10/3 đảo chiều thay cho dừng lỗ bám 3 ATR (giữ lệnh thắng lâu hơn).
+- rsi_breakout: thêm điểm vào khi giá phá đỉnh/đáy 20 phiên theo chiều EMA200 (Donchian).
+- rsi_macd: chỉ vào khi histogram MACD 12/26/9 đang tăng (mua) hoặc giảm (bán).
+- rsi_vol: không vào khi ATR% cao hơn phân vị 80% của 252 phiên trước (tránh lúc biến động quá mạnh).
+- bo_phieu: bỏ phiếu 4 bot (RSI, MA Cross, Supertrend, Donchian): 2 phiếu mua trở lên thì mua, 2 phiếu bán thì bán.
+Cổng cho nhóm này: 7 bản thử cùng lúc nên ngưỡng p chia 7 (Bonferroni): p một phía < 0,05/7 so với rsi_kw và Sharpe cao hơn.
+
 Khớp lệnh: tín hiệu ở giá đóng cửa ngày t, vào giá mở ngày t+1. Phí 0,03% mỗi chiều (gồm spread). Không đòn bẩy.
 Giai đoạn xếp hạng: 2019-01 → hết dữ liệu (mô hình học máy cần các năm trước để học).
 
@@ -140,6 +150,76 @@ def supertrend(h, l, c, n=10, mult=3.0):
 
 def cross_up(a, b):
     return (a > b) & (a.shift() <= b.shift())
+
+
+def rsi_bot(o, h, l, c, rule=D.DailyRule(), allow_l=None, allow_s=None, extra_l=None, extra_s=None, flip_exit=None):
+    """Bản mở rộng của luật RSI ngày: bộ lọc vào lệnh, điểm vào thêm, và kiểu thoát theo chỉ báo đảo chiều.
+
+    Giống daily_backtest: tín hiệu ở giá đóng t, khớp giá mở t+1, dừng lỗ ban đầu sl_atr ATR.
+    flip_exit: chuỗi xu hướng (+1/-1); nếu có thì thoát ở giá mở phiên sau khi xu hướng đảo, không dùng dừng lỗ bám.
+    """
+    r = rsi(c, rule.rsi_period)
+    e = ema(c, rule.ema_period)
+    tr = pd.concat([h - l, (h - c.shift()).abs(), (l - c.shift()).abs()], axis=1).max(axis=1)
+    atr = tr.rolling(rule.atr_period).mean().to_numpy()
+    ov, hv, lv, cv, rv, ev = o.to_numpy(), h.to_numpy(), l.to_numpy(), c.to_numpy(), r.to_numpy(), e.to_numpy()
+    fx = flip_exit.to_numpy() if flip_exit is not None else None
+    n = len(c)
+    pos, ret = np.zeros(n), np.zeros(n)
+    side, stop, best, pending, exit_next = 0, 0.0, 0.0, 0, False
+    for i in range(1, n):
+        day = 0.0
+        ref = cv[i - 1]
+        if exit_next and side:
+            day += side * (ov[i] / ref - 1) - COST
+            side, exit_next = 0, False
+            ref = ov[i]
+        if pending and side == 0:
+            side, best = pending, ov[i]
+            stop = ov[i] - side * rule.sl_atr * atr[i - 1]
+            day -= COST
+            ref = ov[i]
+        pending = 0
+        if side:
+            hit = (side > 0 and lv[i] <= stop) or (side < 0 and hv[i] >= stop)
+            if hit:
+                px = min(ov[i], stop) if side > 0 else max(ov[i], stop)
+                day += side * (px / ref - 1) - COST
+                pos[i] = side
+                side = 0
+            else:
+                day += side * (cv[i] / ref - 1)
+                pos[i] = side
+                if fx is not None:
+                    if fx[i] == -side:
+                        exit_next = True
+                else:
+                    best = max(best, hv[i]) if side > 0 else min(best, lv[i])
+                    trail = best - side * rule.trail_atr * atr[i]
+                    if (side > 0 and trail > stop) or (side < 0 and trail < stop):
+                        stop = trail
+        ret[i] = day
+        if side == 0 and np.isfinite(ev[i]) and np.isfinite(atr[i]):
+            okl = allow_l is None or bool(allow_l[i])
+            oks = allow_s is None or bool(allow_s[i])
+            buy = cv[i] > ev[i] and ((rv[i - 1] < rule.buy_level <= rv[i]) or (extra_l is not None and bool(extra_l[i])))
+            sell = cv[i] < ev[i] and ((rv[i - 1] > rule.sell_level >= rv[i]) or (extra_s is not None and bool(extra_s[i])))
+            if buy and okl:
+                pending = 1
+            elif sell and oks:
+                pending = -1
+    return pd.Series(ret, index=c.index), pd.Series(pos, index=c.index)
+
+
+def adx(h, l, c, n=14):
+    up, dn = h.diff(), -l.diff()
+    pdm = pd.Series(np.where((up > dn) & (up > 0), up, 0.0), index=c.index)
+    ndm = pd.Series(np.where((dn > up) & (dn > 0), dn, 0.0), index=c.index)
+    a = atr_rma(h, l, c, n)
+    pdi = 100 * pdm.ewm(alpha=1 / n, adjust=False, min_periods=n).mean() / a
+    ndi = 100 * ndm.ewm(alpha=1 / n, adjust=False, min_periods=n).mean() / a
+    dx = 100 * (pdi - ndi).abs() / (pdi + ndi).replace(0, np.nan)
+    return dx.ewm(alpha=1 / n, adjust=False, min_periods=n).mean()
 
 
 # ---------- đặc trưng cho mô hình ----------
@@ -369,6 +449,13 @@ BOTS = {
     "mo_hinh_ml": {"name": "Mô hình học máy (RSI là đặc trưng)", "group": "của mình", "src": "Gradient boosting, RSI là một nhóm đặc trưng đầu vào"},
     "rsi_meta_tb": {"name": "trading_rsi + meta-label ba rào", "group": "của mình", "src": "López de Prado (2018): nhãn ba rào, mô hình phụ lọc tín hiệu RSI"},
     "sharpe_net": {"name": "Mô hình học thẳng Sharpe", "group": "của mình", "src": "Lim, Zohren, Roberts (2019): vị thế học bằng mục tiêu Sharpe sau phí"},
+    "rsi_adx": {"name": "RSI + ADX > 20", "group": "chỉ báo", "src": "Chỉ vào khi ADX14 trên 20 (Wilder 1978)"},
+    "rsi_golden": {"name": "RSI + EMA50 trên EMA200", "group": "chỉ báo", "src": "Thêm lọc giao cắt EMA50/EMA200"},
+    "rsi_st_exit": {"name": "RSI, thoát theo Supertrend", "group": "chỉ báo", "src": "Thoát khi Supertrend 10/3 đảo chiều, giữ lệnh thắng lâu hơn"},
+    "rsi_breakout": {"name": "RSI + phá đỉnh 20 phiên", "group": "chỉ báo", "src": "Thêm điểm vào Donchian 20 theo chiều EMA200"},
+    "rsi_macd": {"name": "RSI + MACD xác nhận", "group": "chỉ báo", "src": "Chỉ vào khi histogram MACD 12/26/9 đi cùng chiều"},
+    "rsi_vol": {"name": "RSI + lọc biến động", "group": "chỉ báo", "src": "Không vào khi ATR% trên phân vị 80% của 252 phiên"},
+    "bo_phieu": {"name": "Bỏ phiếu 4 bot", "group": "chỉ báo", "src": "RSI, MA Cross, Supertrend, Donchian: 2 phiếu cùng chiều thì vào"},
     "ma_cross": {"name": "MA Cross 50/200", "group": "TradingView", "src": "Chiến lược mẫu MA Cross của TradingView, chỉ mua"},
     "macd": {"name": "MACD Strategy 12/26/9", "group": "TradingView", "src": "Chiến lược mẫu MACD Strategy của TradingView"},
     "supertrend": {"name": "Supertrend 10/3", "group": "TradingView", "src": "Chiến lược mẫu Supertrend Strategy của TradingView"},
@@ -425,6 +512,24 @@ def main():
     R["rsi2"], Q["rsi2"] = sim(q, o, c), q
     Q["giu_vang"] = pd.Series(1.0, index=c.index)
 
+    # ---- bản chỉ báo của bot RSI ----
+    ax = adx(h, l, c).to_numpy()
+    R["rsi_adx"], Q["rsi_adx"] = rsi_bot(o, h, l, c, allow_l=ax > 20, allow_s=ax > 20)
+    gx = (e50 > e200).to_numpy()
+    R["rsi_golden"], Q["rsi_golden"] = rsi_bot(o, h, l, c, allow_l=gx, allow_s=~gx)
+    R["rsi_st_exit"], Q["rsi_st_exit"] = rsi_bot(o, h, l, c, flip_exit=supertrend(h, l, c))
+    R["rsi_breakout"], Q["rsi_breakout"] = rsi_bot(o, h, l, c, extra_l=(c > hh).to_numpy(), extra_s=(c < ll).to_numpy())
+    hist = macd - sig
+    R["rsi_macd"], Q["rsi_macd"] = rsi_bot(o, h, l, c, allow_l=(hist > hist.shift()).to_numpy(), allow_s=(hist < hist.shift()).to_numpy())
+    atrp = atr_rma(h, l, c, 14) / c
+    calm = (atrp <= atrp.shift().rolling(252, min_periods=120).quantile(0.8)).to_numpy()
+    R["rsi_vol"], Q["rsi_vol"] = rsi_bot(o, h, l, c, allow_l=calm, allow_s=calm)
+    # rsi_kw.pos là vị thế đang giữ trong ngày; các bot kia là vị thế quyết định ở giá đóng. Dùng vị thế quyết định cho cả 4.
+    rsi_dec = Q["rsi_kw"].shift(-1).fillna(0)
+    votes = rsi_dec + Q["ma_cross"] + Q["supertrend"] + Q["donchian"]
+    qv = pd.Series(np.where(votes >= 2, 1.0, np.where(votes <= -2, -1.0, 0.0)), index=c.index)
+    R["bo_phieu"], Q["bo_phieu"] = sim(qv, o, c), qv
+
     df = pd.DataFrame(R)
     df = df[df.index >= START]
     keys = list(BOTS)
@@ -447,6 +552,18 @@ def main():
         passed = bool(t["p"] is not None and t["p"] < ALPHA and (S[k]["sharpe"] or -9) > (S["rsi_kw"]["sharpe"] or -9))
         gates[k] = {"vs": "rsi_kw", **t, "sharpe": S[k]["sharpe"], "sharpe_base": S["rsi_kw"]["sharpe"], "passed": passed,
                     "vs_hold": paired(df[k], df["giu_vang"])}
+    IND = ["rsi_adx", "rsi_golden", "rsi_st_exit", "rsi_breakout", "rsi_macd", "rsi_vol", "bo_phieu"]
+    alpha_ind = ALPHA / len(IND)
+    for k in IND:
+        t = paired(df[k], df["rsi_kw"])
+        passed = bool(t["p"] is not None and t["p"] < alpha_ind and (S[k]["sharpe"] or -9) > (S["rsi_kw"]["sharpe"] or -9))
+        gates[k] = {"vs": "rsi_kw", **t, "sharpe": S[k]["sharpe"], "sharpe_base": S["rsi_kw"]["sharpe"], "passed": passed,
+                    "alpha": round(alpha_ind, 4), "group": "chỉ báo", "vs_hold": paired(df[k], df["giu_vang"])}
+    # kiểm tra thêm trên 2011–2018 (giai đoạn trước Arena, vàng đi ngang và giảm), không đổi cổng
+    full = pd.DataFrame(R)
+    old = full[(full.index >= "2011-01-01") & (full.index < START)]
+    ind_old = {k: {**{kk: v for kk, v in stats(old[k]).items() if kk in ("total_pct", "max_dd_pct", "sharpe")},
+                   "p_vs_rsi": paired(old[k], old["rsi_kw"]).get("p")} for k in IND + ["rsi_kw", "giu_vang"]}
     best = max(keys, key=lambda k: (S[k]["sharpe"] or -9))
     order = sorted(keys, key=lambda k: S[k]["mean_rank"])
     eq = (1 + df).cumprod()
@@ -455,7 +572,7 @@ def main():
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         "period": [str(df.index[0].date()), str(df.index[-1].date())], "months": int(len(M)),
         "cost_pct_side": COST * 100, "bots": {k: {**BOTS[k], **S[k]} for k in keys}, "order": order, "best_sharpe": best,
-        "gates": gates, "alpha": ALPHA, "ml": ml_meta, "meta_tb": meta_tb, "sharpe_net": sn_meta, "horizon": HORIZON,
+        "gates": gates, "alpha": ALPHA, "ind": IND, "ind_old": ind_old, "ind_old_period": ["2011-01", "2018-12"], "ml": ml_meta, "meta_tb": meta_tb, "sharpe_net": sn_meta, "horizon": HORIZON,
         "yearly": [{"year": int(y), **{k: round(float(Y.loc[y, k]) * 100, 1) for k in keys}} for y in Y.index],
         "monthly": [{"month": str(m), **{k: round(float(M.loc[m, k]) * 100, 2) for k in keys}} for m in M.index],
         "equity": {"dates": [d.strftime("%Y-%m-%d") for d in wk.index], **{k: [round(float(v), 4) for v in wk[k]] for k in keys}},

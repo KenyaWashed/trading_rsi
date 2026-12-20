@@ -60,7 +60,7 @@
   }
   fetch(src).then(function (r) { return r.json(); }).then(function (j) {
     data = j;
-    j.order.forEach(function (k) { on[k] = ["giu_vang", "rsi_kw", "ma_cross", "rsi_meta_tb", "sharpe_net"].indexOf(k) >= 0 || follows.indexOf(k) >= 0; });
+    j.order.forEach(function (k) { on[k] = ["giu_vang", "rsi_kw", "ma_cross", "rsi_breakout", "bo_phieu"].indexOf(k) >= 0 || follows.indexOf(k) >= 0; });
     leg.innerHTML = j.order.map(function (k, i) { return '<button type="button" class="lgb" data-k="' + k + '" aria-pressed="' + on[k] + '" style="--c:' + COLORS[i % COLORS.length] + '">' + j.bots[k].name + "</button>"; }).join("");
     leg.querySelectorAll(".lgb").forEach(function (b) { b.addEventListener("click", function () { var k = b.getAttribute("data-k"); on[k] = !on[k]; b.setAttribute("aria-pressed", on[k]); draw(); }); });
     draw();
