@@ -3,6 +3,10 @@
 //   POST /api/live/xauusd  -> from the EA only, with header X-Live-Token equal to the LIVE_TOKEN secret.
 //   GET  /api/quotes       -> live last price and today's candle for the tickers on the site, cached 60 seconds.
 //   GET  /api/xau/h1       -> hourly gold bars for the "Vàng theo giờ" page (Yahoo GC=F, else Binance PAXG/USDT), cached 5 minutes.
+//   /api/auth/*            -> đăng ký, đăng nhập, đăng xuất, xem mình là ai (Durable Object AuthStore, SQLite).
+//   GET/PUT /api/user/follows -> danh sách bot người dùng theo dõi trong Bot Arena.
+// Mật khẩu băm PBKDF2-SHA256 100.000 vòng với muối riêng; phiên là cookie HttpOnly, chỉ lưu bản băm SHA-256 của mã phiên.
+// Không thu email hay thông tin cá nhân nào khác.
 // The EA only reads the MT5 account; nothing here can place or change a trade.
 import { DurableObject } from "cloudflare:workers";
 
@@ -212,12 +216,163 @@ async function quotes(ctx) {
   return resp;
 }
 
+
+// ---------- tài khoản ----------
+const enc = new TextEncoder();
+const b64u = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+const sha256 = async (t) => hex(await crypto.subtle.digest("SHA-256", enc.encode(t)));
+const PBKDF2_ITER = 100000;
+async function pbkdf2(password, saltHex) {
+  const key = await crypto.subtle.importKey("raw", enc.encode(password), "PBKDF2", false, ["deriveBits"]);
+  const salt = new Uint8Array(saltHex.match(/../g).map((h) => parseInt(h, 16)));
+  return hex(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt, iterations: PBKDF2_ITER }, key, 256));
+}
+function eqStr(a, b) {
+  if (typeof a !== "string" || typeof b !== "string" || a.length !== b.length) return false;
+  let d = 0;
+  for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return d === 0;
+}
+const USER_RE = /^[a-z0-9_]{3,24}$/;
+const BOT_RE = /^[a-z0-9_]{2,24}$/;
+const SESSION_DAYS = 30;
+const FAIL_MAX = 8, FAIL_WINDOW = 15 * 60;
+
+export class AuthStore extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx, env);
+    this.sql = ctx.storage.sql;
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT UNIQUE NOT NULL, salt TEXT NOT NULL, hash TEXT NOT NULL, created INTEGER NOT NULL, follows TEXT NOT NULL DEFAULT '[]');
+      CREATE TABLE IF NOT EXISTS sessions (token_hash TEXT PRIMARY KEY, user_id INTEGER NOT NULL, expires INTEGER NOT NULL);
+      CREATE TABLE IF NOT EXISTS fails (k TEXT PRIMARY KEY, n INTEGER NOT NULL, since INTEGER NOT NULL);`);
+  }
+  now() { return Math.floor(Date.now() / 1000); }
+  limited(keys) {
+    const t = this.now();
+    for (const k of keys) {
+      const r = this.sql.exec("SELECT n, since FROM fails WHERE k = ?", k).toArray()[0];
+      if (r && t - r.since < FAIL_WINDOW && r.n >= FAIL_MAX) return true;
+    }
+    return false;
+  }
+  fail(keys) {
+    const t = this.now();
+    for (const k of keys) {
+      const r = this.sql.exec("SELECT n, since FROM fails WHERE k = ?", k).toArray()[0];
+      if (!r || t - r.since >= FAIL_WINDOW) this.sql.exec("INSERT OR REPLACE INTO fails (k, n, since) VALUES (?, 1, ?)", k, t);
+      else this.sql.exec("UPDATE fails SET n = n + 1 WHERE k = ?", k);
+    }
+  }
+  async newSession(userId) {
+    const raw = new Uint8Array(32);
+    crypto.getRandomValues(raw);
+    const token = b64u(raw);
+    this.sql.exec("DELETE FROM sessions WHERE expires < ?", this.now());
+    this.sql.exec("INSERT INTO sessions (token_hash, user_id, expires) VALUES (?, ?, ?)", await sha256(token), userId, this.now() + SESSION_DAYS * 86400);
+    return token;
+  }
+  async register(username, password, ip) {
+    if (this.limited(["reg:" + ip])) return { status: 429, error: "Thử lại sau ít phút." };
+    if (this.sql.exec("SELECT id FROM users WHERE username = ?", username).toArray().length) {
+      this.fail(["reg:" + ip]);
+      return { status: 409, error: "Tên này đã có người dùng." };
+    }
+    const salt = new Uint8Array(16);
+    crypto.getRandomValues(salt);
+    const saltHex = hex(salt);
+    const hash = await pbkdf2(password, saltHex);
+    this.sql.exec("INSERT INTO users (username, salt, hash, created) VALUES (?, ?, ?, ?)", username, saltHex, hash, this.now());
+    const id = this.sql.exec("SELECT id FROM users WHERE username = ?", username).one().id;
+    this.fail(["reg:" + ip]); // đếm cả lần đăng ký thành công để chặn tạo hàng loạt
+    return { status: 200, token: await this.newSession(id), user: { username, follows: [] } };
+  }
+  async login(username, password, ip) {
+    const keys = ["ip:" + ip, "u:" + username];
+    if (this.limited(keys)) return { status: 429, error: "Sai quá nhiều lần, thử lại sau 15 phút." };
+    const u = this.sql.exec("SELECT id, salt, hash, follows FROM users WHERE username = ?", username).toArray()[0];
+    const hash = await pbkdf2(password, u ? u.salt : "00".repeat(16));
+    if (!u || !eqStr(hash, u.hash)) {
+      this.fail(keys);
+      return { status: 401, error: "Sai tên hoặc mật khẩu." };
+    }
+    this.sql.exec("DELETE FROM fails WHERE k = ?", "u:" + username);
+    return { status: 200, token: await this.newSession(u.id), user: { username, follows: JSON.parse(u.follows) } };
+  }
+  async who(token) {
+    if (!token) return null;
+    const r = this.sql.exec("SELECT u.id, u.username, u.follows, s.expires FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ?", await sha256(token)).toArray()[0];
+    if (!r || r.expires < this.now()) return null;
+    return { id: r.id, username: r.username, follows: JSON.parse(r.follows) };
+  }
+  async logout(token) {
+    if (token) this.sql.exec("DELETE FROM sessions WHERE token_hash = ?", await sha256(token));
+    return { status: 200 };
+  }
+  async setFollows(token, follows) {
+    const u = await this.who(token);
+    if (!u) return { status: 401, error: "Chưa đăng nhập." };
+    this.sql.exec("UPDATE users SET follows = ? WHERE id = ?", JSON.stringify(follows), u.id);
+    return { status: 200, follows };
+  }
+}
+
+const cookieOf = (req) => ((req.headers.get("cookie") || "").match(/(?:^|;\s*)sid=([A-Za-z0-9_-]{20,64})/) || [])[1] || null;
+const sidCookie = (token, maxAge) => `sid=${token}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAge}`;
+const jres = (obj, status = 200, extra = {}) => new Response(JSON.stringify(obj), { status, headers: { ...JSON_HEADERS, ...extra } });
+
+async function authApi(request, env, url) {
+  const stub = env.AUTH.get(env.AUTH.idFromName("global"));
+  const method = request.method;
+  if (method !== "GET" && method !== "HEAD") {
+    // chỉ nhận yêu cầu ghi từ chính trang này
+    const origin = request.headers.get("origin");
+    if (origin && origin !== url.origin) return jres({ error: "Sai nguồn gửi." }, 403);
+  }
+  const token = cookieOf(request);
+  if (url.pathname === "/api/auth/me") {
+    const u = await stub.who(token);
+    return jres({ user: u ? { username: u.username, follows: u.follows } : null });
+  }
+  if (url.pathname === "/api/auth/logout" && method === "POST") {
+    await stub.logout(token);
+    return jres({ ok: true }, 200, { "set-cookie": sidCookie("x", 0) });
+  }
+  if (url.pathname === "/api/user/follows") {
+    if (method === "GET") {
+      const u = await stub.who(token);
+      return u ? jres({ follows: u.follows }) : jres({ error: "Chưa đăng nhập." }, 401);
+    }
+    if (method !== "PUT") return new Response(null, { status: 405 });
+    let b;
+    try { b = JSON.parse((await request.text()).slice(0, 4096)); } catch { return jres({ error: "JSON hỏng" }, 400); }
+    const f = Array.isArray(b && b.follows) ? [...new Set(b.follows.filter((x) => typeof x === "string" && BOT_RE.test(x)))].slice(0, 30) : null;
+    if (!f) return jres({ error: "Thiếu danh sách bot." }, 400);
+    const r = await stub.setFollows(token, f);
+    return jres(r.status === 200 ? { follows: r.follows } : { error: r.error }, r.status);
+  }
+  if ((url.pathname === "/api/auth/login" || url.pathname === "/api/auth/register") && method === "POST") {
+    let b;
+    try { b = JSON.parse((await request.text()).slice(0, 2048)); } catch { return jres({ error: "JSON hỏng" }, 400); }
+    const username = typeof b.username === "string" ? b.username.trim().toLowerCase() : "";
+    const password = typeof b.password === "string" ? b.password : "";
+    if (!USER_RE.test(username)) return jres({ error: "Tên gồm 3–24 ký tự: chữ thường không dấu, số hoặc gạch dưới." }, 400);
+    if (password.length < 8 || password.length > 128) return jres({ error: "Mật khẩu từ 8 tới 128 ký tự." }, 400);
+    const ip = request.headers.get("cf-connecting-ip") || "unknown";
+    const r = url.pathname.endsWith("register") ? await stub.register(username, password, ip) : await stub.login(username, password, ip);
+    if (r.status !== 200) return jres({ error: r.error }, r.status);
+    return jres({ user: r.user }, 200, { "set-cookie": sidCookie(r.token, SESSION_DAYS * 86400) });
+  }
+  return jres({ error: "không có" }, 404);
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const get = request.method === "GET" || request.method === "HEAD";
     if (url.pathname === "/api/xau/h1" && get) return xauH1(ctx);
     if (url.pathname === "/api/quotes" && get) return quotes(ctx);
+    if (url.pathname.startsWith("/api/auth/") || url.pathname === "/api/user/follows") return authApi(request, env, url);
     const m = url.pathname.match(/^\/api\/live\/([a-z0-9]+)\/?$/);
     if (!m) return env.ASSETS.fetch(request);
     if (!CHANNELS.has(m[1])) return new Response(JSON.stringify({ error: "không có kênh này" }), { status: 404, headers: JSON_HEADERS });

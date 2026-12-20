@@ -235,3 +235,67 @@ svg.chart.fc .factor { fill: none; stroke: var(--warn); stroke-width: 2; stroke-
 @keyframes liveblink { from { background: color-mix(in srgb, var(--acc) 22%, transparent); } to { background: transparent; } }
 @media (max-width: 720px) { .livestamp { display: none; } }
 @media (prefers-reduced-motion: reduce) { .livestamp i, .blink { animation: none; } }
+
+/* ---------- tài khoản ---------- */
+.ico.acct { width: auto; min-width: 34px; gap: 6px; padding: 0 6px; }
+.ico.acct .acct-name { font: 12px var(--mono); max-width: 110px; overflow: hidden; text-overflow: ellipsis; }
+.ico.acct.in { color: var(--san); }
+.acct-form { display: flex; flex-direction: column; gap: 10px; }
+.acct-form label { display: flex; flex-direction: column; gap: 4px; font: 13px var(--sans); color: var(--muted); }
+.acct-form input { font: 15px var(--body); padding: 9px 11px; border-radius: 8px; border: 1px solid var(--line2); background: var(--bg2); color: var(--fg); }
+.acct-form input:focus { outline: 2px solid var(--acc); outline-offset: 1px; }
+.btn { font: 500 14px var(--sans); padding: 9px 14px; border-radius: 8px; border: 1px solid var(--acc); background: var(--acc-soft); color: var(--fg); cursor: pointer; align-self: flex-start; }
+.btn:hover { background: var(--acc); color: #fff; } .btn:disabled { opacity: .55; cursor: wait; }
+.acct-msg { color: var(--down); font-size: 13.5px; min-height: 1em; margin: 0; }
+
+/* ---------- Bot Arena ---------- */
+.follow { background: none; border: 1px solid var(--line2); color: var(--warn); border-radius: 6px; cursor: pointer; font-size: 15px; width: 30px; height: 28px; }
+.follow[aria-pressed="true"] { border-color: var(--warn); background: color-mix(in srgb, var(--warn) 12%, transparent); }
+tr.followed td:first-child { box-shadow: inset 3px 0 0 var(--warn); }
+#arena-table td .meta { margin: 2px 0 0; font-size: 12px; }
+.arena-legend { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.lgb { font: 12px var(--mono); padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line2); background: var(--bg2); color: var(--dim); cursor: pointer; }
+.lgb::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--c); margin-right: 6px; opacity: .35; }
+.lgb[aria-pressed="true"] { color: var(--fg); border-color: var(--c); } .lgb[aria-pressed="true"]::before { opacity: 1; }
+.arena-chart svg .gl { stroke: var(--line); } .arena-chart svg .ax { fill: var(--dim); font: 11px var(--mono); }
+.heat td.hc { font-size: 12px; padding: 6px 7px; }
+.heat td.hc[data-s="u"] { background: color-mix(in srgb, var(--up) calc(var(--a) * 45%), transparent); }
+.heat td.hc[data-s="d"] { background: color-mix(in srgb, var(--down) calc(var(--a) * 45%), transparent); }
+.heat td.win, .tbl td.win { outline: 1.5px solid var(--san); outline-offset: -2px; }
+.heat td:first-child { white-space: nowrap; font-size: 13px; }
+
+/* ---------- sơ đồ kiến trúc (cyberpunk) ---------- */
+.arch { position: relative; overflow: hidden; background: radial-gradient(1200px 400px at 20% -10%, color-mix(in srgb, var(--acc) 14%, transparent), transparent), radial-gradient(900px 380px at 100% 110%, color-mix(in srgb, var(--tran) 12%, transparent), transparent), var(--panel); }
+.arch::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, transparent 0 3px, color-mix(in srgb, var(--fg) 3%, transparent) 3px 4px); }
+.arch-legend { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; font: 12px var(--mono); color: var(--muted); margin-bottom: 8px; position: relative; z-index: 1; }
+.arch-legend .lg::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; border: 1px solid; }
+.lg.on::before { border-color: var(--san); background: color-mix(in srgb, var(--san) 25%, transparent); }
+.lg.wait::before { border-color: var(--warn); background: color-mix(in srgb, var(--warn) 22%, transparent); }
+.lg.off::before { border-color: var(--tran); border-style: dashed; }
+.lg.mute::before { border-color: var(--dim); }
+.arch-play { margin-left: auto; font: 12px var(--mono); padding: 4px 10px; border-radius: 6px; border: 1px solid var(--line2); background: var(--bg2); color: var(--fg2); cursor: pointer; }
+.arch-scroll { overflow-x: auto; position: relative; z-index: 1; }
+.arch-svg { width: 100%; min-width: 980px; height: auto; display: block; }
+.arch-svg .gridl { stroke: color-mix(in srgb, var(--acc) 10%, transparent); stroke-width: 1; }
+.arch-svg .colh { fill: var(--acc2); font: 500 11px var(--mono); letter-spacing: .12em; }
+.arch-svg .edge { fill: none; stroke: color-mix(in srgb, var(--acc) 45%, transparent); stroke-width: 1.4; stroke-dasharray: 5 7; animation: flow 1.6s linear infinite; animation-delay: var(--d); }
+.arch-svg .edge.lit { stroke: var(--san); stroke-width: 2.2; filter: url(#glow); }
+.arch.still .arch-svg .edge { animation: none; }
+@keyframes flow { to { stroke-dashoffset: -24; } }
+.arch-svg .node { cursor: pointer; transition: opacity .2s; }
+.arch-svg .node rect { fill: color-mix(in srgb, var(--bg) 82%, var(--acc)); stroke: var(--acc); stroke-width: 1.2; }
+.arch-svg .node .corner { fill: none; stroke: var(--san); stroke-width: 2; }
+.arch-svg .node .nt { fill: var(--fg); font: 600 13.5px var(--sans); }
+.arch-svg .node .ns { fill: var(--muted); font: 11px var(--mono); }
+.arch-svg .node .dot { fill: var(--san); }
+.arch-svg .node.on rect { stroke: var(--san); }
+.arch-svg .node.wait rect { stroke: var(--warn); } .arch-svg .node.wait .dot, .arch-svg .node.wait .corner { fill: var(--warn); stroke: var(--warn); }
+.arch-svg .node.off rect { stroke: var(--tran); stroke-dasharray: 4 4; fill: color-mix(in srgb, var(--bg) 90%, var(--tran)); } .arch-svg .node.off .dot { fill: var(--tran); } .arch-svg .node.off .corner { stroke: var(--tran); }
+.arch-svg .node.mute { opacity: .55; } .arch-svg .node.mute rect { stroke: var(--dim); } .arch-svg .node.mute .dot { fill: var(--dim); } .arch-svg .node.mute .corner { stroke: var(--dim); }
+.arch-svg .node:hover rect, .arch-svg .node:focus rect, .arch-svg .node.sel rect { filter: url(#glow); stroke-width: 2; }
+.arch-svg .node:focus { outline: none; }
+.arch-svg .node.dim { opacity: .28; }
+.arch-info { position: relative; z-index: 1; margin-top: 12px; border-top: 1px solid var(--line2); padding-top: 10px; }
+.arch-info .ai-k { font: 12px var(--mono); color: var(--tran); }
+.arch-info .ai-t { font: 600 17px var(--sans); color: var(--fg); margin: 3px 0; }
+.arch-info .ai-d { margin: 0; color: var(--fg2); }

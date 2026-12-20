@@ -91,12 +91,13 @@ const NAV = [
   ["/tin-tuc", "Tin tức", "news"],
   ["/chung-khoan-vn", "Chứng khoán VN", "vn"],
   ["/xauusd", "XAUUSD", "xau"],
+  ["/bot-arena", "Bot Arena", "arena"],
   ["/nghien-cuu", "Nghiên cứu", "research"],
 ];
 const SUB = {
   news: [["/tin-tuc", "Tin tức"], ["/chi-bao-x", "Chỉ báo nổi trên X"]],
   market: [["/", "Tổng quan"], ["/co-phieu-vn", "Cổ phiếu VN"], ["/the-gioi", "Thế giới"], ["/hang-hoa", "Hàng hoá và tiền số"], ["/vi-mo", "Vĩ mô và tỷ giá"], ["/du-bao-vi-mo", "Dự báo vĩ mô 4 tháng"]],
-  research: [["/nghien-cuu", "Ý tưởng kỹ thuật"], ["/tin-hieu-mo-hinh", "Tín hiệu hikyuu, AI-Trader"]],
+  research: [["/kien-truc", "Kiến trúc trading_rsi"], ["/nghien-cuu", "Ý tưởng kỹ thuật"], ["/tin-hieu-mo-hinh", "Tín hiệu hikyuu, AI-Trader"]],
   xau: [["/xauusd", "Tổng quan"], ["/xauusd-yeu-to", "Yếu tố ảnh hưởng"], ["/xauusd-du-bao", "Dự báo"], ["/xauusd-theo-gio", "Theo giờ"], ["/xauusd-backtest", "Backtest"], ["/xauusd-bao-cao", "Báo cáo tuần, tháng"], ["/xauusd-bot", "So sánh bot"], ["/xauusd-mt5", "MT5 chạy thật"]],
 };
 
@@ -126,6 +127,7 @@ function layout({ href, section, title, desc, body, before = "" }) {
   <nav class="topnav" aria-label="Điều hướng chính">${nav}</nav>
   <div class="top-right">
     <span class="livestamp" hidden></span>
+    <a class="ico acct" href="${link("/tai-khoan")}" aria-label="Tài khoản" title="Đăng nhập"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span class="acct-name"></span></a>
     <a class="ico" href="https://kenyawashed.dktr.workers.dev/" rel="noopener" aria-label="Trang kenyawashed" title="kenyawashed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-5.5h-5V20H4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></a>
     <a class="ico" href="https://github.com/KenyaWashed/trading_rsi" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg></a>
     <button class="theme-btn" type="button" aria-label="Đổi chế độ sáng tối" title="Đổi chế độ sáng tối"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button>
@@ -141,7 +143,7 @@ ${body}
 <div><div class="big">kenyawashed · trading</div><div>Mã nguồn: <a href="https://github.com/KenyaWashed/trading_rsi" rel="noopener">github.com/KenyaWashed/trading_rsi</a></div><p class="legend-vn"><span class="tran">Trần</span><span class="tang">Tăng</span><span class="tc">Tham chiếu</span><span class="giam">Giảm</span><span class="san">Sàn</span></p></div>
 <div style="max-width:640px"><p>Trang này để học và nghiên cứu, không phải lời khuyên đầu tư hay lời mời mua bán. Kết quả backtest và dự báo dựa trên dữ liệu quá khứ, có chi phí giả định và không đảm bảo lợi nhuận tương lai. Biểu đồ chỉ số lấy từ TradingView.</p><p class="meta">${SITE} · dựng lúc ${esc(new Date().toISOString().slice(0, 16).replace("T", " "))} UTC</p></div>
 </div></footer>
-<script src="${asset("app.js")}" defer></script>\n<script src="${asset("live.js")}" defer></script>${body.includes('class="card tvbox"') ? `\n<script src="${asset("tv.js")}" defer></script>` : ""}${/class="card (lwbox|livebox|lwtabs|xauh1)/.test(body) ? `\n<script src="${asset("lightweight-charts.js")}" defer></script>\n<script src="${asset(body.includes('class="card xauh1') ? "xauh1.js" : "lwchart.js")}" defer></script>` : ""}
+<script src="${asset("app.js")}" defer></script>\n<script src="${asset("auth.js")}" defer></script>${body.includes('id="arena"') ? `\n<script src="${asset("arena.js")}" defer></script>` : ""}${body.includes('id="arch"') ? `\n<script src="${asset("arch.js")}" defer></script>` : ""}\n<script src="${asset("live.js")}" defer></script>${body.includes('class="card tvbox"') ? `\n<script src="${asset("tv.js")}" defer></script>` : ""}${/class="card (lwbox|livebox|lwtabs|xauh1)/.test(body) ? `\n<script src="${asset("lightweight-charts.js")}" defer></script>\n<script src="${asset(body.includes('class="card xauh1') ? "xauh1.js" : "lwchart.js")}" defer></script>` : ""}
 </body>
 </html>`;
 }
@@ -389,6 +391,7 @@ const scal = readJson(path.join(ROOT, "data/scaling_research.json"));
 const xres = readJson(path.join(ROOT, "data/experts_research.json"));
 const bres = readJson(path.join(ROOT, "data/bot_research.json"));
 const dcy = readJson(path.join(ROOT, "data/daily_cycles.json"));
+const arena = readJson(path.join(ROOT, "data/arena.json"));
 const vres = readJson(path.join(ROOT, "data/vn_rule_research.json"));
 const xau = readJson(path.join(ROOT, "data/xauusd_backtest.json"));
 const bots = readJson(path.join(REPO, "channels/xauusd/reference/bots.json"));
@@ -1107,6 +1110,142 @@ ${vnRuleCard()}
   return layout({ href: "/chung-khoan-vn", section: "vn", title: "Chứng khoán VN", desc: "RSI cho tài khoản 100.000 đồng: luật, chi phí, backtest và bộ lọc cổ phiếu", body });
 }
 
+// ---------- page: Bot Arena ----------
+function pageArena() {
+  if (!arena) return layout({ href: "/bot-arena", section: "arena", title: "Bot Arena", desc: "Các bot vàng đấu trên cùng dữ liệu", body: `<h1>Bot Arena</h1>${missing("web/data/arena.json", "Chạy <code>python scripts/research_arena.py</code>.")}` });
+  const B = arena.bots, order = arena.order, top = order[0], mine = "rsi_kw";
+  const rankOf = (k) => order.indexOf(k) + 1;
+  const grpPill = (g) => `<span class="pill${g === "của mình" ? " ok" : ""}">${esc(g)}</span>`;
+  const rows = order.map((k, i) => { const b = B[k];
+    return `<tr data-bot="${esc(k)}"><td class="n">${i + 1}</td><td><b>${esc(b.name)}</b><div class="meta">${esc(b.src)}</div></td><td>${grpPill(b.group)}</td><td class="n">${nf(b.mean_rank, 2)}</td><td class="n">${nf(b.month_wins)}</td><td class="n">${cpct(b.month_avg_pct, 2)}</td><td class="n">${nf(b.month_pos_pct, 0)}%</td><td class="n">${b.beat_hold_months_pct == null ? "–" : nf(b.beat_hold_months_pct, 0) + "%"}</td><td class="n">${cpct(b.total_pct, 0)}</td><td class="n">${pct(b.max_dd_pct, 0, false)}</td><td class="n">${nf(b.sharpe, 2)}</td><td class="n">${nf(b.in_market_pct, 0)}%</td><td><button type="button" class="follow" data-bot="${esc(k)}" aria-pressed="false" title="Theo dõi bot này">☆</button></td></tr>`; }).join("");
+  const last = arena.monthly.slice(-24);
+  const heat = `<div class="scroll"><table class="tbl heat"><thead><tr><th>Bot</th>${last.map((m) => `<th class="n">${esc(m.month.slice(2).replace("-", "/"))}</th>`).join("")}</tr></thead><tbody>${order.map((k) => `<tr data-bot="${esc(k)}"><td>${esc(B[k].name)}</td>${last.map((m) => { const v = m[k], best = Math.max(...order.map((x) => m[x])); const a = Math.min(Math.abs(v) / 8, 1); return `<td class="n hc${v === best ? " win" : ""}" style="--a:${a.toFixed(2)}" data-s="${v > 0 ? "u" : v < 0 ? "d" : "z"}">${nf(v, 1)}</td>`; }).join("")}</tr>`).join("")}</tbody></table></div>`;
+  const yr = `<div class="scroll"><table class="tbl"><thead><tr><th>Năm</th>${order.map((k) => `<th class="n" title="${esc(B[k].name)}">${esc(B[k].name.split(" (")[0].replace("trading_rsi", "RSI").slice(0, 16))}</th>`).join("")}</tr></thead><tbody>${arena.yearly.map((y) => { const best = Math.max(...order.map((k) => y[k])); return `<tr><td>${y.year}</td>${order.map((k) => `<td class="n${y[k] === best ? " win" : ""}">${cpct(y[k], 1)}</td>`).join("")}</tr>`; }).join("")}</tbody></table></div>`;
+  const G = arena.gates, mlName = { rsi_loc_ml: "RSI + bộ lọc hướng 10 phiên (gradient boosting)", mo_hinh_ml: "Mô hình lớn, RSI là đặc trưng (gradient boosting)", rsi_meta_tb: "RSI + meta-label ba rào (López de Prado)", sharpe_net: "Học thẳng Sharpe sau phí (Lim, Zohren, Roberts)" };
+  const gateRows = Object.entries(G).map(([k, g]) => `<tr><td>${esc(mlName[k] || k)}</td><td class="n">${nf(g.sharpe, 2)}</td><td class="n">${cpct(g.mean_diff_pct, 2)}</td><td class="n">${nf(g.p, 3)}</td><td>${g.passed ? '<span class="pill ok">Qua cổng</span>' : '<span class="pill no">Không qua</span>'}</td></tr>`).join("");
+  const anyPass = Object.values(G).some((g) => g.passed), ml = arena.ml, mt = arena.meta_tb;
+  const body = `
+<h1>Bot Arena</h1>
+<p class="lede">${nf(order.length)} bot vàng đấu trên cùng dữ liệu nến ngày, cùng phí ${nf(arena.cost_pct_side, 2)}% mỗi chiều, cùng cách khớp lệnh, từ ${esc(arena.period[0].slice(0, 7))} tới ${esc(arena.period[1].slice(0, 7))} (${nf(arena.months)} tháng). Mỗi tháng xếp hạng theo lãi tháng đó; bảng dưới xếp theo hạng trung bình.</p>
+<div class="grid g4">
+  <div class="kpi"><div class="label">Hạng trung bình tốt nhất</div><div class="value" style="font-size:20px">${esc(B[top].name)}</div><div class="sub">hạng ${nf(B[top].mean_rank, 2)} · Sharpe ${nf(B[top].sharpe, 2)}</div></div>
+  <div class="kpi"><div class="label">Sharpe cao nhất</div><div class="value" style="font-size:20px">${esc(B[arena.best_sharpe].name)}</div><div class="sub">${nf(B[arena.best_sharpe].sharpe, 2)} · sụt sâu nhất ${pct(B[arena.best_sharpe].max_dd_pct, 0, false)}</div></div>
+  <div class="kpi"><div class="label">Bot của mình</div><div class="value">hạng ${nf(rankOf(mine))}/${nf(order.length)}</div><div class="sub">Sharpe ${nf(B[mine].sharpe, 2)} · sụt ${pct(B[mine].max_dd_pct, 0, false)}</div></div>
+  <div class="kpi"><div class="label">Học máy qua cổng</div><div class="value">${nf(Object.values(G).filter((g) => g.passed).length)}/${nf(Object.keys(G).length)}</div><div class="sub">walk-forward, p &lt; ${nf(arena.alpha, 2)}</div></div>
+</div>
+<div class="note">${anyPass ? "Có cách học máy qua cổng, xem bảng bên dưới." : `Chưa bot nào thắng chắc giữ vàng. Bot RSI của mình sụt ít hơn giữ vàng (${pct(B[mine].max_dd_pct, 0, false)} so với ${pct(B.giu_vang.max_dd_pct, 0, false)}) nhưng lãi ít hơn nhiều. Không cách học máy nào trong 4 cách thử làm bot RSI tốt hơn.`}</div>
+
+<h2>Bảng xếp hạng</h2>
+<div class="card scroll" id="arena"><table class="tbl" id="arena-table"><thead><tr><th class="n">#</th><th>Bot</th><th>Nhóm</th><th class="n">Hạng TB</th><th class="n">Tháng nhất</th><th class="n">Lãi tháng TB</th><th class="n">Tháng lãi</th><th class="n">Hơn giữ vàng</th><th class="n">Tổng</th><th class="n">Sụt sâu nhất</th><th class="n">Sharpe</th><th class="n">Có lệnh</th><th></th></tr></thead><tbody>${rows}</tbody></table>
+<p class="meta arena-acct">Bấm ☆ để theo dõi bot. <a href="${link("/tai-khoan")}">Đăng nhập</a> để lưu danh sách theo dõi vào tài khoản; chưa đăng nhập thì lưu trên trình duyệt này.</p></div>
+
+<h2>Đường tài sản</h2>
+<div class="card"><div class="arena-legend" role="group" aria-label="Chọn bot để vẽ"></div><div class="arena-chart" aria-label="Đường tài sản các bot"></div><p class="meta">Bắt đầu = 1, giá trị cuối tuần. Bấm tên bot để bật, tắt. Thang log.</p></div>
+
+<h2>24 tháng gần nhất</h2>
+<div class="card">${heat}<p class="meta">Lãi mỗi tháng (%). Ô viền sáng là bot đứng nhất tháng đó.</p></div>
+
+<h2>Từng năm</h2>
+<div class="card">${yr}</div>
+
+<h2>Huấn luyện mô hình theo tác vụ trading: kết quả</h2>
+<div class="card"><p>Mình thử 4 cách dùng học máy với RSI, đều huấn luyện lại đầu mỗi năm chỉ bằng dữ liệu trước năm đó, cấu hình cố định không dò. Cổng viết trước khi chạy: chỉ thay bot RSI nếu lãi tháng hơn với p một phía dưới ${nf(arena.alpha, 2)} và Sharpe cao hơn (bot RSI: ${nf(B[mine].sharpe, 2)}).</p>
+<div class="scroll"><table class="tbl"><thead><tr><th>Cách</th><th class="n">Sharpe</th><th class="n">Lãi tháng hơn RSI</th><th class="n">p</th><th>Kết quả</th></tr></thead><tbody>${gateRows}</tbody></table></div>
+<ul class="tight">
+  <li><b>Dự báo hướng 10 phiên</b> từ ${nf(ml.n_features)} đặc trưng (RSI, EMA, ATR, MACD, Bollinger, lợi suất, DXY, VIX, bạc, dầu): AUC ngoài mẫu ${nf(ml.auc, 3)}, đoán đúng ${nf(ml.hit_pct, 1)}%, trong khi chỉ đoán "tăng" đã đúng ${nf(ml.base_up_pct, 1)}%. Gần như không có tín hiệu.</li>
+  <li><b>Meta-label ba rào:</b> ${nf(mt.n_events)} sự kiện RSI, tỷ lệ thắng gốc ${nf(mt.win_base_pct, 1)}%; mô hình phụ chọn ${nf(mt.taken_pct, 1)}% sự kiện và tỷ lệ thắng của nhóm được chọn chỉ lên ${nf(mt.win_taken_pct, 1)}% (AUC ${nf(mt.auc, 3)}). Vì lãi của bot RSI dồn vào vài lệnh lớn, lọc bớt lệnh thì dễ bỏ mất đúng các lệnh đó.</li>
+  <li><b>Học thẳng Sharpe:</b> mô hình tự học cách đứng gần như ngoài thị trường (vị thế trung bình gần 0), sụt ít nhưng gần như không lãi.</li>
+</ul>
+<p class="meta">Cách làm theo López de Prado, "Advances in Financial Machine Learning" (2018, chương 3: nhãn ba rào và meta-labeling); Lim, Zohren, Roberts, "Enhancing Time Series Momentum Strategies Using Deep Neural Networks" (2019); Zhang, Zohren, Roberts, "Deep Learning for Portfolio Optimization" (2020). Tự cài lại bằng scikit-learn và numpy, chạy trên máy miễn phí.</p></div>
+
+<h2>Luật chơi</h2>
+<div class="card"><ul class="tight">
+  <li>Tín hiệu ở giá đóng cửa, vào lệnh giá mở hôm sau; phí ${nf(arena.cost_pct_side, 2)}% mỗi chiều; không đòn bẩy; chưa tính phí qua đêm.</li>
+  <li>Bot TradingView là bản tự viết lại của các chiến lược mẫu có sẵn (MA Cross, MACD Strategy, Supertrend Strategy, Bollinger Bands Strategy) với tham số mặc định. Script trả phí hoặc đóng mã không lấy được.</li>
+  <li>EA M15 (KW RSI PK DCA 1.10) chạy trên khung khác nên ở trang <a href="${link("/xauusd-backtest")}">Backtest</a>, không đưa vào bảng này.</li>
+  <li>${esc(arena.data)}. Mã nguồn <code>scripts/research_arena.py</code>. Cập nhật ${esc(arena.generated_at)}.</li>
+</ul></div>`;
+  return layout({ href: "/bot-arena", section: "arena", title: "Bot Arena", desc: "Các bot vàng đấu trên cùng dữ liệu, xếp hạng theo tháng", body });
+}
+
+// ---------- page: Kiến trúc ----------
+const ARCH = {
+  cols: ["Dữ liệu", "Đặc trưng", "Tín hiệu và bộ lọc", "Quản lý lệnh", "Chạy lệnh", "Kiểm chứng và đầu ra"],
+  nodes: [
+    ["d_oanda", 0, "Nến OANDA", "M15 và ngày, 2010–nay", "dùng", "Giá vàng OANDA 5 phút trên Hugging Face, gộp lên M15 cho EA và lên ngày cho bot ngày."],
+    ["d_tick", 0, "Spread thật", "tick 2021–2026", "dùng", "Bộ tick CarlosSilva1/xauusd-ticks (CC-BY-4.0): spread trung vị 0,38 USD/oz, cao nhất 21–23 giờ UTC."],
+    ["d_macro", 0, "Vĩ mô", "DXY, lợi suất, VIX, bạc, dầu", "dùng", "Dùng cho dự báo vĩ mô và 28 đặc trưng học máy."],
+    ["d_cal", 0, "Lịch tin Mỹ", "CPI, NFP, FOMC", "dùng", "383 khung giờ tin quan trọng từ 2016; EA đọc lịch kinh tế của MT5."],
+    ["f_rsi", 1, "RSI14", "và phân kỳ", "dùng", "Lõi của bot: vào lệnh khi RSI hồi rồi cắt lại 45 (mua) hoặc 55 (bán)."],
+    ["f_trend", 1, "EMA200", "H1, H4, ngày", "dùng", "Lọc xu hướng: chỉ mua trên EMA200, chỉ bán dưới. Chỉ dùng nến đã đóng."],
+    ["f_atr", 1, "ATR14", "đo biến động", "dùng", "Đặt dừng lỗ và khoảng nhồi lệnh theo biến động thật."],
+    ["f_ml", 1, "28 đặc trưng", "cho học máy", "thử, bỏ", "RSI, EMA, MACD, Bollinger, lợi suất, DXY, VIX... đưa vào gradient boosting. AUC ngoài mẫu khoảng 0,5."],
+    ["s_rule", 2, "Luật RSI PK", "tín hiệu vào lệnh", "dùng", "Tham số mặc định của hướng dẫn EA. Dò lại tham số mỗi năm (walk-forward) thua bộ mặc định."],
+    ["flt_news", 2, "Chặn giờ tin", "30 phút trước, 90 phút sau", "dùng", "Sharpe 0,59 lên 0,70, sụt sâu nhất −53% còn −45% (2018–2026)."],
+    ["flt_ml", 2, "Bộ lọc học máy", "meta-label, ba rào", "thử, bỏ", "4 cách thử đều kém RSI gốc, không qua cổng p < 0,05."],
+    ["flt_spread", 2, "Lọc spread", "ngưỡng 0,5 và 0,8", "tắt", "Với spread thật, lọc spread làm kết quả kém đi nên EA để tắt."],
+    ["r_size", 3, "Lot theo rủi ro", "0,25% mỗi lệnh", "dùng", "1 lot cố định như người bán cháy tài khoản trong 10 năm; rủi ro 1% cũng cháy."],
+    ["r_dca", 3, "DCA dương", "tối đa 6 lệnh", "dùng", "Chỉ nhồi khi giá đã đi đúng hướng; mỗi cụm có dừng lỗ chặn."],
+    ["r_exit", 3, "Thoát lệnh", "dừng lỗ ATR, bám 3 ATR", "dùng", "Chặn lỗ khoảng 1 ATR từ điểm vào; khi có lãi, dời dừng lỗ theo 3 ATR."],
+    ["r_cap", 3, "Chặn lỗ ngày", "2% và 3%", "tắt", "Cắt đúng lúc giá hồi nên làm kết quả kém đi; để tắt."],
+    ["x_py", 4, "Engine Python", "backtest M15 và ngày", "dùng", "Khớp giá mở nến sau, ask = bid + spread, có test chống nhìn trước tương lai."],
+    ["x_mt5", 4, "EA MT5 1.10", "KW_RSI_PK_DCA.mq5", "chờ", "Mã đã sẵn, chờ compile (F7) và chạy trên MT5 demo."],
+    ["v_gate", 5, "Cổng kiểm chứng", "walk-forward, kiểm định cặp", "dùng", "Mọi thay đổi phải hơn bản cũ ngoài mẫu với p một phía dưới 0,05, cổng viết trước khi chạy."],
+    ["o_arena", 5, "Bot Arena", "12 bot xếp hạng theo tháng", "dùng", "So bot của mình với giữ vàng, chiến lược mẫu TradingView và luật kinh điển."],
+    ["o_live", 5, "MT5 chạy thật", "tài khoản demo", "chờ", "EA KW_LivePublisher gửi lệnh lên web khi có secret LIVE_PUSH_TOKEN."],
+  ],
+  edges: [["d_oanda", "f_rsi"], ["d_oanda", "f_trend"], ["d_oanda", "f_atr"], ["d_macro", "f_ml"], ["d_oanda", "f_ml"], ["d_cal", "flt_news"], ["d_tick", "flt_spread"], ["d_tick", "x_py"],
+    ["f_rsi", "s_rule"], ["f_trend", "s_rule"], ["f_ml", "flt_ml"], ["f_rsi", "flt_ml"], ["f_atr", "r_exit"], ["f_atr", "r_dca"],
+    ["s_rule", "flt_news"], ["s_rule", "flt_ml"], ["s_rule", "flt_spread"], ["flt_news", "r_size"], ["flt_ml", "r_size"], ["flt_spread", "r_size"], ["r_size", "r_dca"], ["r_dca", "r_exit"], ["r_exit", "r_cap"],
+    ["r_exit", "x_py"], ["r_exit", "x_mt5"], ["r_cap", "x_py"], ["x_py", "v_gate"], ["x_mt5", "o_live"], ["v_gate", "o_arena"], ["v_gate", "s_rule"]],
+};
+function pageArch() {
+  const W = 1240, colW = W / ARCH.cols.length, nw = 168, nh = 56, top = 64, gap = 22;
+  const pos = {};
+  const byCol = ARCH.cols.map((_, c) => ARCH.nodes.filter((n) => n[1] === c));
+  const H = top + Math.max(...byCol.map((l) => l.length)) * (nh + gap) + 20;
+  byCol.forEach((list, c) => { const total = list.length * (nh + gap) - gap, y0 = top + (H - top - 20 - total) / 2; list.forEach((n, i) => { pos[n[0]] = { x: c * colW + (colW - nw) / 2, y: y0 + i * (nh + gap) }; }); });
+  const st = { "dùng": "on", "thử, bỏ": "off", "tắt": "mute", "chờ": "wait" };
+  const edges = ARCH.edges.map(([a, b], i) => { const A = pos[a], Bp = pos[b]; let d;
+    if (a === "v_gate" && b === "s_rule") { const x1 = A.x + nw / 2, y1 = A.y, x2 = Bp.x + nw / 2, y2 = Bp.y; d = `M${x1},${y1} C${x1},${18} ${x2},${18} ${x2},${y2}`; }
+    else { const x1 = A.x + nw, y1 = A.y + nh / 2, x2 = Bp.x, y2 = Bp.y + nh / 2; if (x2 <= x1) { d = `M${A.x + nw / 2},${A.y + nh} L${Bp.x + nw / 2},${Bp.y}`; } else { const mx = (x1 + x2) / 2; d = `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`; } }
+    return `<path class="edge" data-a="${a}" data-b="${b}" d="${d}" style="--d:${(i % 7) * 0.35}s"/>`; }).join("");
+  const nodes = ARCH.nodes.map(([id, , t, sub, s]) => { const p = pos[id]; return `<g class="node ${st[s]}" data-id="${id}" tabindex="0" role="button" aria-label="${esc(t)}: ${esc(sub)}, ${esc(s)}" transform="translate(${p.x.toFixed(1)},${p.y.toFixed(1)})"><rect width="${nw}" height="${nh}" rx="6"/><path class="corner" d="M0,12 V0 H12 M${nw - 12},${nh} H${nw} V${nh - 12}"/><text class="nt" x="12" y="23">${esc(t)}</text><text class="ns" x="12" y="42">${esc(sub)}</text><circle class="dot" cx="${nw - 14}" cy="16" r="4"/></g>`; }).join("");
+  const heads = ARCH.cols.map((c, i) => `<text class="colh" x="${(i * colW + colW / 2).toFixed(1)}" y="40" text-anchor="middle">${String(i + 1).padStart(2, "0")} · ${esc(c.toUpperCase())}</text>`).join("");
+  const data = Object.fromEntries(ARCH.nodes.map(([id, , t, sub, s, d]) => [id, { t, sub, s, d }]));
+  const body = `
+<h1>Kiến trúc trading_rsi</h1>
+<p class="lede">Đường đi của một lệnh, từ dữ liệu tới MT5. Bấm vào từng khối để xem nó làm gì và đã được kiểm chứng ra sao. Khối mờ là thứ đã thử rồi bỏ hoặc đang tắt.</p>
+<div class="card arch" id="arch" data-nodes="${esc(JSON.stringify(data))}">
+<div class="arch-legend"><span class="lg on">đang dùng</span><span class="lg wait">chờ chạy</span><span class="lg off">thử, không qua cổng</span><span class="lg mute">đang tắt</span><button type="button" class="arch-play" aria-pressed="true">Dừng dòng chảy</button></div>
+<div class="arch-scroll"><svg class="arch-svg" viewBox="0 0 ${W} ${H.toFixed(0)}" role="img" aria-label="Sơ đồ kiến trúc trading_rsi">
+<defs><pattern id="archgrid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" class="gridl"/></pattern><filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="${W}" height="${H.toFixed(0)}" fill="url(#archgrid)"/>${heads}<g class="edges">${edges}</g><g class="nodes">${nodes}</g></svg></div>
+<div class="arch-info" aria-live="polite"><div class="ai-k">// chọn một khối</div><div class="ai-t">Luật RSI PK</div><p class="ai-d">${esc(data.s_rule.d)}</p></div>
+</div>
+<h2>Đọc sơ đồ thế nào</h2>
+<div class="grid g2">
+<div class="card"><h3>Luồng chính</h3><p>Nến OANDA cho RSI, EMA200 và ATR. Luật RSI PK sinh tín hiệu; tín hiệu qua bộ chặn giờ tin Mỹ, rồi tới phần quản lý lệnh: lot theo 0,25% rủi ro, nhồi DCA dương, dừng lỗ ATR. Cùng một luật chạy ở engine Python để backtest và ở EA MT5 để chạy thật.</p></div>
+<div class="card"><h3>Vòng kiểm chứng</h3><p>Đường cong trên cùng là vòng lặp: mọi thay đổi (tham số, bộ lọc, mô hình) phải qua cổng walk-forward rồi mới quay lại luật. Đã thử dò tham số mỗi năm, chặn lỗ ngày, lọc spread và 4 cách học máy; chỉ bộ chặn giờ tin qua cổng. Kết quả từng bot ở <a href="${link("/bot-arena")}">Bot Arena</a>.</p></div>
+</div>`;
+  return layout({ href: "/kien-truc", section: "research", title: "Kiến trúc trading_rsi", desc: "Sơ đồ tương tác: dữ liệu, tín hiệu, bộ lọc, quản lý lệnh, MT5", body });
+}
+
+// ---------- page: Tài khoản ----------
+function pageAccount() {
+  const body = `
+<h1>Tài khoản</h1>
+<div class="acct-page" id="acct">
+<div class="card acct-out" hidden><p>Đang đăng nhập với tên <b class="acct-u"></b>.</p><p class="meta">Bot đang theo dõi: <span class="acct-f">chưa có</span>. Chọn bot ở <a href="${link("/bot-arena")}">Bot Arena</a>.</p><button type="button" class="btn acct-logout">Đăng xuất</button></div>
+<div class="grid g2 acct-in">
+<form class="card acct-form" data-mode="login"><h3>Đăng nhập</h3><label>Tên<input name="username" autocomplete="username" required minlength="3" maxlength="24" pattern="[A-Za-z0-9_]{3,24}"></label><label>Mật khẩu<input name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="128"></label><button class="btn" type="submit">Đăng nhập</button><p class="acct-msg" role="alert"></p></form>
+<form class="card acct-form" data-mode="register"><h3>Đăng ký</h3><label>Tên<input name="username" autocomplete="username" required minlength="3" maxlength="24" pattern="[A-Za-z0-9_]{3,24}"></label><label>Mật khẩu (ít nhất 8 ký tự)<input name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="128"></label><button class="btn" type="submit">Tạo tài khoản</button><p class="acct-msg" role="alert"></p></form>
+</div>
+<p class="meta">Chỉ cần tên và mật khẩu, không cần email. Mật khẩu được băm (PBKDF2-SHA256, 100.000 vòng, muối riêng) trước khi lưu, không ai đọc lại được. Vì không có email nên chưa có cách lấy lại mật khẩu: hãy ghi nhớ hoặc dùng trình quản lý mật khẩu. Tài khoản hiện dùng để lưu bot bạn theo dõi trong Bot Arena.</p>
+</div>`;
+  return layout({ href: "/tai-khoan", section: "", title: "Tài khoản", desc: "Đăng nhập, đăng ký", body });
+}
+
 // ---------- page: Nghiên cứu ----------
 function pageResearch() {
   const body = `
@@ -1414,8 +1553,12 @@ const out = {
   "xauusd-mt5.html": pageXauMT5(),
   "xauusd-theo-gio.html": pageXauH1(),
   "nghien-cuu.html": pageResearch(),
+  "kien-truc.html": pageArch(),
+  "bot-arena.html": pageArena(),
+  "tai-khoan.html": pageAccount(),
   "tin-hieu-mo-hinh.html": pageExt(),
   "404.html": page404(),
 };
+if (arena) fs.writeFileSync(path.join(DIST, "assets", "arena.json"), JSON.stringify({ order: arena.order, bots: Object.fromEntries(Object.entries(arena.bots).map(([k, b]) => [k, { name: b.name, group: b.group }])), equity: arena.equity, monthly: arena.monthly }));
 for (const [f, html] of Object.entries(out)) fs.writeFileSync(path.join(DIST, f), html);
 console.log("built", Object.keys(out).map((f) => `${f} ${(out[f].length / 1024).toFixed(0)}KB`).join(", "));

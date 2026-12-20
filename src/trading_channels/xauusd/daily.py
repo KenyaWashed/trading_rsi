@@ -319,10 +319,12 @@ class DailyRule:
     long_only: bool = False  # chứng khoán VN không bán khống được: chỉ lấy tín hiệu mua
 
 
-def daily_backtest(o: pd.Series, h: pd.Series, l: pd.Series, c: pd.Series, rule: DailyRule = DailyRule()) -> dict:
+def daily_backtest(o: pd.Series, h: pd.Series, l: pd.Series, c: pd.Series, rule: DailyRule = DailyRule(),
+                   allow_long: np.ndarray | None = None, allow_short: np.ndarray | None = None) -> dict:
     """Bản khung ngày của RSI PK: theo EMA200 D, vào khi RSI hồi rồi cắt lại, dừng lỗ ATR, trailing ATR.
 
     Tín hiệu ở giá đóng cửa ngày t, khớp giá mở ngày t+1. Vị thế 1 lần vốn (không đòn bẩy), lãi lỗ tính theo %.
+    allow_long/allow_short (tuỳ chọn): mảng bool theo ngày, bộ lọc đầu vào (ví dụ từ mô hình học máy); None = cho phép.
     """
     r = rsi(c, rule.rsi_period)
     e = ema(c, rule.ema_period)
@@ -364,9 +366,11 @@ def daily_backtest(o: pd.Series, h: pd.Series, l: pd.Series, c: pd.Series, rule:
                     stop = trail
         ret[i] = day_ret
         if side == 0 and np.isfinite(e.iloc[i]) and np.isfinite(atr.iloc[i]):
-            if ci > e.iloc[i] and r.iloc[i - 1] < rule.buy_level <= r.iloc[i]:
+            ok_l = allow_long is None or bool(allow_long[i])
+            ok_s = allow_short is None or bool(allow_short[i])
+            if ci > e.iloc[i] and r.iloc[i - 1] < rule.buy_level <= r.iloc[i] and ok_l:
                 pending = 1
-            elif not rule.long_only and ci < e.iloc[i] and r.iloc[i - 1] > rule.sell_level >= r.iloc[i]:
+            elif not rule.long_only and ci < e.iloc[i] and r.iloc[i - 1] > rule.sell_level >= r.iloc[i] and ok_s:
                 pending = -1
     daily = pd.DataFrame({"close": c, "gold_ret": c.pct_change().fillna(0.0), "pos": pos, "ret": ret}, index=c.index)
     daily["equity"] = (1 + daily["ret"]).cumprod()
