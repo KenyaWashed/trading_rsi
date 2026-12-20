@@ -128,8 +128,10 @@ def main() -> None:
     ap.add_argument("--start", default=START)
     ap.add_argument("--end", default=pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%d"))
     ap.add_argument("--workers", type=int, default=os.cpu_count() or 2)
-    ap.add_argument("--mode", choices=["grid", "risk", "rules", "robust"], default="grid")
+    ap.add_argument("--mode", choices=["grid", "risk", "rules", "robust", "spread"], default="grid")
     a = ap.parse_args()
+    if a.mode == "spread":
+        return spread_mode(a.workers)
     warm = (pd.Timestamp(a.start) - pd.Timedelta(days=60)).strftime("%Y-%m-%d")
     raw = xd.load_hf_oanda_5m(warm, a.end, cache_dir=ROOT / "data/xauusd_hf")
     m15 = xd.build_frames(raw).m15
@@ -309,6 +311,95 @@ def robust_mode() -> None:
     d = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
     d["robust"] = {"yearly": yearly, "costs": cost_rows, "losing_years": sum(1 for r in yearly if (r["chuan"] or 0) < 0)}
     d["robust_generated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    OUT.write_text(json.dumps(d, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
+
+
+TICKS_REPO = "CarlosSilva1/xauusd-ticks"  # CC-BY-4.0, giá mua/bán từng tick XAU/USD 2021-05 → 2026-05
+
+
+def tick_spreads(start: str, end: str) -> pd.DataFrame:
+    """Spread thật (ask - bid) gộp theo nến M15: trung vị và phân vị 90 trong nến. Xoá file tick sau khi đọc."""
+    import httpx
+
+    cache = ROOT / "data" / "xauusd_ticks_tmp"
+    cache.mkdir(parents=True, exist_ok=True)
+    out = []
+    with httpx.Client(follow_redirects=True, timeout=300.0) as client:
+        for p in pd.period_range(start, end, freq="M"):
+            path = f"year={p.year}/month={p.month:02d}"
+            r = client.get(f"https://huggingface.co/api/datasets/{TICKS_REPO}/tree/main/{path}")
+            if r.status_code != 200:
+                print("Tick: không có", path)
+                continue
+            for f in [x["path"] for x in r.json() if x["path"].endswith(".parquet")]:
+                local = cache / f.rsplit("/", 1)[-1]
+                with client.stream("GET", f"https://huggingface.co/datasets/{TICKS_REPO}/resolve/main/{f}") as resp:
+                    resp.raise_for_status()
+                    with open(local, "wb") as fh:
+                        for chunk in resp.iter_bytes(1 << 20):
+                            fh.write(chunk)
+                t = pd.read_parquet(local, columns=["timestamp", "bid_price", "ask_price"])
+                local.unlink()
+                sp = (t["ask_price"] - t["bid_price"]).to_numpy()
+                ok = (sp > 0) & (sp < 20)
+                ts = pd.to_datetime(t["timestamp"].to_numpy()[ok], utc=True).floor("15min")
+                g = pd.DataFrame({"t": ts, "sp": sp[ok]}).groupby("t")["sp"]
+                out.append(pd.DataFrame({"med": g.median(), "p90": g.quantile(0.9), "n": g.size()}))
+            print("Tick:", path, "xong")
+    d = pd.concat(out)
+    d = d.groupby(level=0).agg({"med": "median", "p90": "max", "n": "sum"}).sort_index()
+    return d
+
+
+def spread_mode(workers: int) -> None:
+    """Chạy lại EA 1.10 với spread thật theo từng nến M15 (từ dữ liệu tick), rồi thử lọc spread khi vào lệnh.
+    Cổng (khai báo trước): bật ngưỡng lọc khi Sharpe không thấp hơn và sụt sâu nhất không tệ hơn bản spread thật không lọc."""
+    global M15
+    start, end = "2021-06-01", "2026-05-20"
+    sp = tick_spreads(start, end)
+    print(f"Spread: {len(sp)} nến M15 có tick, trung vị {sp['med'].median():.3f} USD/oz")
+    raw = xd.load_hf_oanda_5m("2021-04-01", end, cache_dir=ROOT / "data/xauusd_hf")
+    m15 = xd.build_frames(raw).m15
+    hour_prof = sp["med"].groupby(sp.index.hour).median()
+    real = sp["med"].reindex(m15.index)
+    fill = pd.Series(m15.index.hour, index=m15.index).map(hour_prof)
+    m15["spread_px"] = real.fillna(fill).fillna(float(sp["med"].median()))
+    M15 = m15.loc[pd.Timestamp(start, tz="UTC"):]
+    cover = float(real.loc[M15.index].notna().mean())
+    nw = news_windows()
+    base = dict(lot_mode="risk", risk_pct=0.25, slippage=0.05, news_windows=nw)
+    M15_fixed = M15.drop(columns=["spread_px"])
+    jobs_real = [("that", PRESETS["rsi_pk_dca"], BacktestConfig(**base)),
+                 ("that_loc_0.5", PRESETS["rsi_pk_dca"], BacktestConfig(**base, max_entry_spread=0.5)),
+                 ("that_loc_0.8", PRESETS["rsi_pk_dca"], BacktestConfig(**base, max_entry_spread=0.8))]
+    with ProcessPoolExecutor(max_workers=min(3, workers)) as ex:
+        res = {r["key"]: r for r in ex.map(run_one, jobs_real)}
+    M15 = M15_fixed
+    res["co_dinh_0.25"] = run_one(("co_dinh_0.25", PRESETS["rsi_pk_dca"], BacktestConfig(**base, spread=0.25)))
+    days = res["that"]["eq"].index
+    R = pd.DataFrame({k: rets_of(v["eq"].reindex(days).ffill()) for k, v in res.items()})
+    rows = {k: {**stats(R[k]), "trades": res[k]["trades"], "blown": res[k]["blown"]} for k in res}
+    for k, v in rows.items():
+        print("Spread", k, v)
+    b = rows["that"]
+    adopt = {k: bool(rows[k]["sharpe"] >= b["sharpe"] and rows[k]["max_dd_pct"] >= b["max_dd_pct"]) for k in ("that_loc_0.5", "that_loc_0.8")}
+    nwin = pd.Series(False, index=sp.index)
+    for a_, b_ in nw:
+        nwin[(sp.index >= pd.Timestamp(a_)) & (sp.index <= pd.Timestamp(b_))] = True
+    prof = {
+        "median": round(float(sp["med"].median()), 3), "p90_of_bars": round(float(sp["med"].quantile(0.9)), 3),
+        "share_bars_over_0.5": round(float((sp["med"] > 0.5).mean()) * 100, 1), "share_bars_over_0.8": round(float((sp["med"] > 0.8).mean()) * 100, 1),
+        "news_median": round(float(sp.loc[nwin, "med"].median()), 3) if nwin.any() else None,
+        "normal_median": round(float(sp.loc[~nwin, "med"].median()), 3),
+        "by_hour_utc": [[int(h), round(float(v), 3)] for h, v in hour_prof.items()],
+        "by_year": [[int(y), round(float(v), 3)] for y, v in sp["med"].groupby(sp.index.year).median().items()],
+        "coverage_pct": round(cover * 100, 1),
+    }
+    print("Hồ sơ spread", json.dumps(prof, ensure_ascii=False))
+    d = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
+    d["spread"] = {"period": [start, end], "source": f"huggingface.co/datasets/{TICKS_REPO} (CC-BY-4.0, Silva 2026)",
+                   "rows": rows, "adopt_filter": adopt, "profile": prof}
+    d["spread_generated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     OUT.write_text(json.dumps(d, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
 
 

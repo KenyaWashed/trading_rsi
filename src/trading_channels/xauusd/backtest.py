@@ -47,6 +47,8 @@ class BacktestConfig:
     daily_loss_cap_pct: float = 0.0
     # khung giờ không mở lệnh mới (tin Mỹ): tuple các cặp (bắt đầu, kết thúc) dạng chuỗi giờ UTC
     news_windows: tuple = ()
+    # không mở lệnh mới khi spread của nến lớn hơn mức này (USD/oz), 0 = tắt. Cần cột spread_px theo nến.
+    max_entry_spread: float = 0.0
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -341,7 +343,8 @@ def run_backtest(m15: pd.DataFrame, params: StrategyParams | None = None, config
                         pause_until[-1] = i + p.pause_bars
 
         # 5) Tín hiệu lệnh đầu (khớp ở nến sau)
-        if not day_locked and not news_block[i] and i >= 1 and math.isfinite(r[i]) and math.isfinite(r[i - 1]) and math.isfinite(atr_i) and atr_i > 0:
+        spread_ok = cfg.max_entry_spread <= 0 or float(sp_arr[i]) <= cfg.max_entry_spread
+        if spread_ok and not day_locked and not news_block[i] and i >= 1 and math.isfinite(r[i]) and math.isfinite(r[i - 1]) and math.isfinite(atr_i) and atr_i > 0:
             for side in (1, -1):
                 if open_cl[side] is not None or side in pending_entry:
                     continue
