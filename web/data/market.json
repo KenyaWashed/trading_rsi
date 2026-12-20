@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-19T23:53:37+00:00",
+ "generated_at_utc": "2026-12-20T04:37:46+00:00",
  "vn_index": {
   "series": [
    [
@@ -4179,10 +4179,10 @@
    "symbol": "VIX",
    "name": "VIX",
    "last": 17.39,
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "d1": 0.0,
    "w1": -25.2,
-   "m1": -38.85,
+   "m1": -51.55,
    "ytd": 16.32,
    "y1": 16.63,
    "from_peak": -78.97
@@ -4214,38 +4214,38 @@
   {
    "symbol": "BTC",
    "name": "Bitcoin Spot (BTC/USD)",
-   "last": 47159.99,
-   "date": "2026-12-19",
-   "d1": 3.19,
-   "w1": -0.93,
-   "m1": -23.81,
-   "ytd": -46.11,
-   "y1": -46.47,
-   "from_peak": -62.2
+   "last": 46419.3,
+   "date": "2026-12-20",
+   "d1": 1.57,
+   "w1": -2.45,
+   "m1": -21.05,
+   "ytd": -46.95,
+   "y1": -47.46,
+   "from_peak": -62.79
   },
   {
    "symbol": "ETH",
    "name": "Ethereum Spot (ETH/USD)",
-   "last": 1561.14,
-   "date": "2026-12-19",
-   "d1": 3.06,
-   "w1": 7.1,
-   "m1": -11.06,
-   "ytd": -47.38,
-   "y1": -47.58,
-   "from_peak": -67.69
+   "last": 1545.85,
+   "date": "2026-12-20",
+   "d1": 2.05,
+   "w1": 5.19,
+   "m1": -4.54,
+   "ytd": -47.9,
+   "y1": -48.08,
+   "from_peak": -68.0
   },
   {
    "symbol": "SOL",
    "name": "Solana Spot (SOL/USD)",
-   "last": 60.17,
-   "date": "2026-12-19",
-   "d1": 4.3,
-   "w1": 5.39,
-   "m1": -17.65,
-   "ytd": -51.66,
-   "y1": -52.32,
-   "from_peak": -77.02
+   "last": 59.35,
+   "date": "2026-12-20",
+   "d1": 2.88,
+   "w1": 3.27,
+   "m1": -13.67,
+   "ytd": -52.32,
+   "y1": -52.83,
+   "from_peak": -77.34
   },
   {
    "symbol": "NVDA",
@@ -6312,14 +6312,21 @@
   "from_peak": -32.65
  },
  "news": {
-  "fetched_at_utc": "2026-12-19T17:24:10.014723+00:00",
+  "fetched_at_utc": "2026-12-20T04:36:00.259372+00:00",
   "tone": "NEUTRAL_QUALITY_SCALP",
   "items": [
    {
     "source": "Yahoo_Macro_SPY_MSCI",
-    "title": "S&P 500 On Track For Grim Milestone Last Seen In 1941. 98 Years Of Market History Says Here’s What Happens Next",
-    "published": "Sat, 19 Dec 2026 09:49:56 +0000",
-    "link": "https://247wallst.com/investing/2026/12/19/sp-500-on-track-for-grim-milestone-last-seen-in-1941-98-years-of-market-history-says-heres-what-happens-next/?.tsrc=rss",
+    "title": "Her Late Husband Paid $23,305 for Five Gold Bars in 2005. The 74-Year-Old Widow Found Them in His Safe Deposit Box Worth $184,527, and the Gain From His Lifetime Will Never Be Taxed",
+    "published": "Sun, 20 Dec 2026 04:23:00 +0000",
+    "link": "https://247wallst.com/personal-finance/2026/12/19/her-late-husband-paid-23305-for-five-gold-bars-in-2005-the-74-year-old-widow-found-them-in-his-safe-deposit-box-worth-184527-and-the-gain-from-his-lifetime-will-never-be-taxed/?.tsrc=rss",
+    "sentiment": 0.0
+   },
+   {
+    "source": "Yahoo_Macro_SPY_MSCI",
+    "title": "Gold More Than Tripled Since January 2016. $10,000 in Franco-Nevada, a Gold Company That Never Digs a Mine, Grew to About $60,000",
+    "published": "Sun, 20 Dec 2026 00:13:00 +0000",
+    "link": "https://247wallst.com/personal-finance/2026/12/19/gold-more-than-tripled-since-january-2016-10000-in-franco-nevada-a-gold-company-that-never-digs-a-mine-grew-to-about-60000/?.tsrc=rss",
     "sentiment": 0.0
    },
    {
@@ -6345,44 +6352,37 @@
    },
    {
     "source": "Yahoo_Macro_SPY_MSCI",
-    "title": "The S&P 500 Is 43 Points From Ending a 3-Month Losing Streak",
-    "published": "Sat, 19 Dec 2026 12:17:51 +0000",
-    "link": "https://247wallst.com/investing/2026/12/19/the-sp-500-is-43-points-from-ending-a-3-month-losing-streak/?.tsrc=rss",
+    "title": "Bitcoin Investors Record Worst 30-Day Returns Since 2011 As 1.49M BTC Losses Surpass 2018, 2022 Bear Markets",
+    "published": "Sun, 20 Dec 2026 03:20:16 +0000",
+    "link": "https://stocktwits.com/news-articles/markets/cryptocurrency/bitcoin-investors-record-worst-30-day-returns-since-2011/cNdBnBHRadB?.tsrc=rss",
+    "sentiment": -0.5598
+   },
+   {
+    "source": "Yahoo_Macro_SPY_MSCI",
+    "title": "Jake Paul Reveals Why He Dumped All His Bitcoin at $82,000 Before the Crypto Crash: ‘Rumors Are More True Than the Truth’",
+    "published": "Sun, 20 Dec 2026 00:30:04 +0000",
+    "link": "https://finance.yahoo.com/markets/crypto/articles/jake-paul-reveals-why-dumped-003004406.html?.tsrc=rss",
+    "sentiment": -0.2899
+   },
+   {
+    "source": "Yahoo_Macro_SPY_MSCI",
+    "title": "France Drops Controversial Crypto Tax Plans From Its 2027 Budget",
+    "published": "Sat, 19 Dec 2026 22:38:26 +0000",
+    "link": "https://beincrypto.com/france-2027-budget-crypto-tax-rules/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
     "sentiment": 0.0
    },
    {
     "source": "Yahoo_Macro_SPY_MSCI",
-    "title": "The Magnificent 7 Are Set to Trail the Other 493 Stocks for the First Time Since 2022",
-    "published": "Sat, 19 Dec 2026 12:01:27 +0000",
-    "link": "https://247wallst.com/investing/2026/12/19/the-magnificent-7-are-set-to-trail-the-other-493-stocks-for-the-first-time-since-2022/?.tsrc=rss",
+    "title": "Prediction: Could Stellar (XLM) Reach $10 Before XRP (Ripple)?",
+    "published": "Sat, 19 Dec 2026 21:57:19 +0000",
+    "link": "https://247wallst.com/investing/cryptocurrency/2026/12/19/prediction-could-stellar-xlm-reach-10-before-xrp-ripple/?.tsrc=rss",
     "sentiment": 0.0
    },
    {
     "source": "Yahoo_Macro_SPY_MSCI",
-    "title": "Opinion: “The Entire Market Right Now Is the AI Trade.” Index Fund Holders Own Nvidia’s Risk Either Way",
-    "published": "Sat, 19 Dec 2026 11:06:59 +0000",
-    "link": "https://www.tikr.com/blog/opinion-the-entire-market-right-now-is-the-ai-trade-index-fund-holders-own-nvidias-risk-either-way?ref=yahoofinance&tlnk=yf-261219-7g4x8fjv&.tsrc=rss",
-    "sentiment": 0.0
-   },
-   {
-    "source": "Yahoo_Macro_SPY_MSCI",
-    "title": "An ETF Executive Predicted a BlackRock XRP ETF by Early 2027. What Is BlackRock Saying Now?",
-    "published": "Sat, 19 Dec 2026 17:13:59 +0000",
-    "link": "https://247wallst.com/investing/cryptocurrency/2026/12/19/an-etf-executive-predicted-a-blackrock-xrp-etf-by-early-2027-what-is-blackrock-saying-now/?.tsrc=rss",
-    "sentiment": 0.0
-   },
-   {
-    "source": "Yahoo_Macro_SPY_MSCI",
-    "title": "Bitcoin ETF Forecast: How Much Could Spot Bitcoin ETFs Hold by 2030?",
-    "published": "Sat, 19 Dec 2026 15:30:05 +0000",
-    "link": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-etf-forecast-much-could-153005751.html?.tsrc=rss",
-    "sentiment": 0.0
-   },
-   {
-    "source": "Yahoo_Macro_SPY_MSCI",
-    "title": "Traders Are Shorting 51 Million Shares of BlackRock’s Bitcoin ETF. What’s Driving the Selling?",
-    "published": "Sat, 19 Dec 2026 14:33:50 +0000",
-    "link": "https://247wallst.com/investing/cryptocurrency/2026/12/19/traders-are-shorting-51-million-shares-of-blackrocks-bitcoin-etf-whats-driving-the-selling/?.tsrc=rss",
+    "title": "Strategy Is Down 63% in a Year. What Will It Take to Get MSTR Stock Back to $160?",
+    "published": "Sat, 19 Dec 2026 21:50:32 +0000",
+    "link": "https://www.tikr.com/blog/strategy-is-down-63-in-a-year-what-will-it-take-to-get-mstr-stock-back-to-160?ref=yahoofinance&tlnk=yf-261219-wwqp9w2f&.tsrc=rss",
     "sentiment": 0.0
    },
    {

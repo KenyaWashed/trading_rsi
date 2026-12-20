@@ -318,5 +318,25 @@
       "floor_traps": 21
     },
     "digest_vi": "Chu kỳ tự học cuối tuần (2026-12-18): BÁC BỎ ứng viên `v7_hyb_diff_mla_sphere_gdca` (PBO=0.000, Global PBO=0.000, Passed=False, Obj=0.209 vs Incumbent=0.000). Giữ nguyên kiến trúc an toàn `v7_hyb_diff_mla_sphere_gdca` để bảo vệ tài khoản tuần tới."
+  },
+  {
+    "date": "2026-12-18",
+    "gate_status": "REJECTED_ANTI_OVERFIT",
+    "promoted": false,
+    "active_genome_id": "v7_hyb_diff_mla_sphere_gdca",
+    "candidate_genome_id": "v7_hyb_diff_mla_sphere_gdca",
+    "candidate_pbo": 0.0,
+    "global_pbo": 0.0,
+    "candidate_oos_sharpe": 0.3642,
+    "candidate_nas_objective": 0.2101,
+    "incumbent_nas_objective": 0.0,
+    "post_mortem": {
+      "tp_hits": 10,
+      "sl_hits": 7,
+      "fomo_gaps_avoided": 14,
+      "t25_locks": 0,
+      "floor_traps": 21
+    },
+    "digest_vi": "Chu kỳ tự học cuối tuần (2026-12-18): BÁC BỎ ứng viên `v7_hyb_diff_mla_sphere_gdca` (PBO=0.000, Global PBO=0.000, Passed=False, Obj=0.210 vs Incumbent=0.000). Giữ nguyên kiến trúc an toàn `v7_hyb_diff_mla_sphere_gdca` để bảo vệ tài khoản tuần tới."
   }
 ]

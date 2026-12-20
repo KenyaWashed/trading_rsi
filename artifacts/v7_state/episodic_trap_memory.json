@@ -118,5 +118,13 @@
     "floor_trapped_incidents": 21,
     "recent_sl_count": 7,
     "recent_tp_count": 10
+  },
+  {
+    "date": "2026-12-18",
+    "fomo_gaps_avoided": 14,
+    "t25_locked_incidents": 0,
+    "floor_trapped_incidents": 21,
+    "recent_sl_count": 7,
+    "recent_tp_count": 10
   }
 ]

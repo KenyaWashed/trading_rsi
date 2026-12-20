@@ -1,21 +1,31 @@
 {
-  "fetched_at_utc": "2026-12-19T17:24:10.014723+00:00",
+  "fetched_at_utc": "2026-12-20T04:36:00.259372+00:00",
   "headlines_count": 30,
-  "global_msci_spy_sentiment": -0.0736,
+  "global_msci_spy_sentiment": -0.0734,
   "vietnam_macro_sentiment": 0.0,
-  "safe_haven_demand": 0.0383,
-  "rumor_traps_discounted": 0,
+  "safe_haven_demand": 0.0733,
+  "rumor_traps_discounted": 1,
   "news_regime_tone": "NEUTRAL_QUALITY_SCALP",
   "fetch_warnings": [],
   "top_headlines": [
     {
       "source": "Yahoo_Macro_SPY_MSCI",
       "scope": "GLOBAL",
-      "title": "S&P 500 On Track For Grim Milestone Last Seen In 1941. 98 Years Of Market History Says Here’s What Happens Next",
-      "published": "Sat, 19 Dec 2026 09:49:56 +0000",
-      "link": "https://247wallst.com/investing/2026/12/19/sp-500-on-track-for-grim-milestone-last-seen-in-1941-98-years-of-market-history-says-heres-what-happens-next/?.tsrc=rss",
+      "title": "Her Late Husband Paid $23,305 for Five Gold Bars in 2005. The 74-Year-Old Widow Found Them in His Safe Deposit Box Worth $184,527, and the Gain From His Lifetime Will Never Be Taxed",
+      "published": "Sun, 20 Dec 2026 04:23:00 +0000",
+      "link": "https://247wallst.com/personal-finance/2026/12/19/her-late-husband-paid-23305-for-five-gold-bars-in-2005-the-74-year-old-widow-found-them-in-his-safe-deposit-box-worth-184527-and-the-gain-from-his-lifetime-will-never-be-taxed/?.tsrc=rss",
       "sentiment_score": 0.0,
-      "safe_haven_bias": 0.0,
+      "safe_haven_bias": 0.4,
+      "rumor_discounted": false
+    },
+    {
+      "source": "Yahoo_Macro_SPY_MSCI",
+      "scope": "GLOBAL",
+      "title": "Gold More Than Tripled Since January 2016. $10,000 in Franco-Nevada, a Gold Company That Never Digs a Mine, Grew to About $60,000",
+      "published": "Sun, 20 Dec 2026 00:13:00 +0000",
+      "link": "https://247wallst.com/personal-finance/2026/12/19/gold-more-than-tripled-since-january-2016-10000-in-franco-nevada-a-gold-company-that-never-digs-a-mine-grew-to-about-60000/?.tsrc=rss",
+      "sentiment_score": 0.0,
+      "safe_haven_bias": 0.4,
       "rumor_discounted": false
     },
     {
@@ -51,9 +61,29 @@
     {
       "source": "Yahoo_Macro_SPY_MSCI",
       "scope": "GLOBAL",
-      "title": "The S&P 500 Is 43 Points From Ending a 3-Month Losing Streak",
-      "published": "Sat, 19 Dec 2026 12:17:51 +0000",
-      "link": "https://247wallst.com/investing/2026/12/19/the-sp-500-is-43-points-from-ending-a-3-month-losing-streak/?.tsrc=rss",
+      "title": "Bitcoin Investors Record Worst 30-Day Returns Since 2011 As 1.49M BTC Losses Surpass 2018, 2022 Bear Markets",
+      "published": "Sun, 20 Dec 2026 03:20:16 +0000",
+      "link": "https://stocktwits.com/news-articles/markets/cryptocurrency/bitcoin-investors-record-worst-30-day-returns-since-2011/cNdBnBHRadB?.tsrc=rss",
+      "sentiment_score": -0.5598,
+      "safe_haven_bias": 0.25,
+      "rumor_discounted": false
+    },
+    {
+      "source": "Yahoo_Macro_SPY_MSCI",
+      "scope": "GLOBAL",
+      "title": "Jake Paul Reveals Why He Dumped All His Bitcoin at $82,000 Before the Crypto Crash: ‘Rumors Are More True Than the Truth’",
+      "published": "Sun, 20 Dec 2026 00:30:04 +0000",
+      "link": "https://finance.yahoo.com/markets/crypto/articles/jake-paul-reveals-why-dumped-003004406.html?.tsrc=rss",
+      "sentiment_score": -0.2899,
+      "safe_haven_bias": 0.25,
+      "rumor_discounted": true
+    },
+    {
+      "source": "Yahoo_Macro_SPY_MSCI",
+      "scope": "GLOBAL",
+      "title": "France Drops Controversial Crypto Tax Plans From Its 2027 Budget",
+      "published": "Sat, 19 Dec 2026 22:38:26 +0000",
+      "link": "https://beincrypto.com/france-2027-budget-crypto-tax-rules/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
@@ -61,9 +91,9 @@
     {
       "source": "Yahoo_Macro_SPY_MSCI",
       "scope": "GLOBAL",
-      "title": "The Magnificent 7 Are Set to Trail the Other 493 Stocks for the First Time Since 2022",
-      "published": "Sat, 19 Dec 2026 12:01:27 +0000",
-      "link": "https://247wallst.com/investing/2026/12/19/the-magnificent-7-are-set-to-trail-the-other-493-stocks-for-the-first-time-since-2022/?.tsrc=rss",
+      "title": "Prediction: Could Stellar (XLM) Reach $10 Before XRP (Ripple)?",
+      "published": "Sat, 19 Dec 2026 21:57:19 +0000",
+      "link": "https://247wallst.com/investing/cryptocurrency/2026/12/19/prediction-could-stellar-xlm-reach-10-before-xrp-ripple/?.tsrc=rss",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
@@ -71,39 +101,9 @@
     {
       "source": "Yahoo_Macro_SPY_MSCI",
       "scope": "GLOBAL",
-      "title": "Opinion: “The Entire Market Right Now Is the AI Trade.” Index Fund Holders Own Nvidia’s Risk Either Way",
-      "published": "Sat, 19 Dec 2026 11:06:59 +0000",
-      "link": "https://www.tikr.com/blog/opinion-the-entire-market-right-now-is-the-ai-trade-index-fund-holders-own-nvidias-risk-either-way?ref=yahoofinance&tlnk=yf-261219-7g4x8fjv&.tsrc=rss",
-      "sentiment_score": 0.0,
-      "safe_haven_bias": 0.0,
-      "rumor_discounted": false
-    },
-    {
-      "source": "Yahoo_Macro_SPY_MSCI",
-      "scope": "GLOBAL",
-      "title": "An ETF Executive Predicted a BlackRock XRP ETF by Early 2027. What Is BlackRock Saying Now?",
-      "published": "Sat, 19 Dec 2026 17:13:59 +0000",
-      "link": "https://247wallst.com/investing/cryptocurrency/2026/12/19/an-etf-executive-predicted-a-blackrock-xrp-etf-by-early-2027-what-is-blackrock-saying-now/?.tsrc=rss",
-      "sentiment_score": 0.0,
-      "safe_haven_bias": 0.0,
-      "rumor_discounted": false
-    },
-    {
-      "source": "Yahoo_Macro_SPY_MSCI",
-      "scope": "GLOBAL",
-      "title": "Bitcoin ETF Forecast: How Much Could Spot Bitcoin ETFs Hold by 2030?",
-      "published": "Sat, 19 Dec 2026 15:30:05 +0000",
-      "link": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-etf-forecast-much-could-153005751.html?.tsrc=rss",
-      "sentiment_score": 0.0,
-      "safe_haven_bias": 0.0,
-      "rumor_discounted": false
-    },
-    {
-      "source": "Yahoo_Macro_SPY_MSCI",
-      "scope": "GLOBAL",
-      "title": "Traders Are Shorting 51 Million Shares of BlackRock’s Bitcoin ETF. What’s Driving the Selling?",
-      "published": "Sat, 19 Dec 2026 14:33:50 +0000",
-      "link": "https://247wallst.com/investing/cryptocurrency/2026/12/19/traders-are-shorting-51-million-shares-of-blackrocks-bitcoin-etf-whats-driving-the-selling/?.tsrc=rss",
+      "title": "Strategy Is Down 63% in a Year. What Will It Take to Get MSTR Stock Back to $160?",
+      "published": "Sat, 19 Dec 2026 21:50:32 +0000",
+      "link": "https://www.tikr.com/blog/strategy-is-down-63-in-a-year-what-will-it-take-to-get-mstr-stock-back-to-160?ref=yahoofinance&tlnk=yf-261219-wwqp9w2f&.tsrc=rss",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
@@ -141,6 +141,16 @@
     {
       "source": "Google_MSCI_SPY_News",
       "scope": "GLOBAL",
+      "title": "E-mini S&P 500 Futures - CME Group",
+      "published": "Sat, 12 Dec 2026 18:35:53 GMT",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE4xWEJSUmxNNlg4ZmpIdzM0eUZFVzNWbDJHOU5RQkU4cnR0VkI4TkFZaWZUMGU4a3hDNXJnZ2pMTUpSWHB2RHJSLTNyR25sVzJnLUJVX1V6cTF3aFQzWmJvX3lXcXljZWNvV3NLdA?oc=5",
+      "sentiment_score": 0.0,
+      "safe_haven_bias": 0.0,
+      "rumor_discounted": false
+    },
+    {
+      "source": "Google_MSCI_SPY_News",
+      "scope": "GLOBAL",
       "title": "Stock Market: Will S&P 500 Open Up or Down Today? - Benzinga",
       "published": "Wed, 09 Dec 2026 08:00:00 GMT",
       "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQUnBnd1Q4ZmRiNkJpeXFtVDlibng1V2lLV0NTVE1qYV9fNk10WnpYR0NFT0Zja3R1QmRGczdfZTZhVUdfbjFERjhYei02RmVsdjMzVlJPcE85d1dmUHc1R19TOEczMUVGUTV4T1gwdGJ3VkxRLTVWdDNCOWZNMHdNYXRMZ0F4b1ZNcFBGTy16UXpsdDZTV0hCVlFPLWgyVHk1RndHb1FFc0dmVjU4eHFWNU5ZRnJfVlE?oc=5",
@@ -162,7 +172,7 @@
       "source": "Google_MSCI_SPY_News",
       "scope": "GLOBAL",
       "title": "The S&P 500 Fell 2.9% The Day After A Fed Hike. Here’s What Followed The Last 22 Drops Like It - Trefis",
-      "published": "Fri, 11 Dec 2026 07:50:28 GMT",
+      "published": "Fri, 11 Dec 2026 08:00:00 GMT",
       "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNaklON0VKOHdIQl9JQzVZRFlzNkJEXzk3MmYyU182Qnh1ZFUyYVI0U2VaUzRqYUNzSXp0NU51dWhWYkR2RHpMOVU1QkJ0MnRaWVVsdDJabjZqV2lrYnJhMzNaOTZHZnNIM1FUNFFUanpWaGZLT1l5aU1jWWpEZzg0WUFSM3JMdHptdzVIS0JLa3ZSNHJfRXdFNXZVZENkLTFZLXJlamNEaHExOGkydmdoTERfVUhZbE90RWljWWtlSUxMUHM1QmljbFprWFh2VWVfNVhQVFNNWTl1MDRrd3NtWnF1QQ?oc=5",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
@@ -176,16 +186,6 @@
       "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPNGxNSm1HR2o0eXhPZTQzaHpucXhJRk40ZWpWRjl1WGVvcWd2Q3RzVzdyUjgyeE1FR2RDQ0xPYjZvSmpMcjRHN3F1dnNPR2d0cmpBNTdlRnRoYlllYUdDdHV2b0pwdVpEamJ0RExhbWdMYU1rTHlhcHNWcGxSTk95UE1VaS1Ha2hWMTFqY3lzUWVuZw?oc=5",
       "sentiment_score": -0.5598,
       "safe_haven_bias": 0.25,
-      "rumor_discounted": false
-    },
-    {
-      "source": "Google_MSCI_SPY_News",
-      "scope": "GLOBAL",
-      "title": "S&P 500 (SPX) Looks to Snap 3-Month Losing Streak, but a 95% Chance of a Fed Rate Hike Threatens the Rally - 24/7 Wall St.",
-      "published": "Tue, 01 Dec 2026 08:00:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOd3lBbncwY3ozeDJnRlFSWEhONjlYS1lYc1diWVhsajRKdGQ1cGNEWnJRckllRi14MTJTaVpEdDA1QWVZN29zRFhCSXpYMDQ5WkRSZ3NQZEtFd3llMXRKMk9XbGpIVWVsaUd6cTRqODRydVQwY1NQM0JxcC1lX04zZFJ4WUI2ZE5WTjk0WkNDQXEyc1F4MlVPeS1wRFlpOUNoMm1Lam1VdmpfMVdCd2pXOGhReUQ2X1N3ZThtVFU3SkkyZlFHY3VNb0tGd09iQVlTSlMtR19MNHlMeGpBRGc?oc=5",
-      "sentiment_score": 0.5005,
-      "safe_haven_bias": 0.0,
       "rumor_discounted": false
     }
   ]

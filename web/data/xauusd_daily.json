@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-19T23:53:37+00:00",
+ "generated_at_utc": "2026-12-20T04:37:46+00:00",
  "source": "XAUUSD nến ngày OANDA (Hugging Face bunqi/OANDA_XAUUSD_Gold)",
  "symbol": "XAUUSD",
  "snapshot": {
@@ -7280,10 +7280,10 @@
    "name": "Bitcoin",
    "expect": "yếu, thay đổi",
    "why": "Hay được gọi là 'vàng số' nhưng thực tế đi gần với cổ phiếu công nghệ hơn vàng.",
-   "last": 47159.99,
-   "date": "2026-12-19",
-   "w1": -0.93,
-   "m1": -23.81,
+   "last": 46419.3,
+   "date": "2026-12-20",
+   "w1": -2.45,
+   "m1": -21.05,
    "unit": "%",
    "corr_60d": -0.09,
    "corr_1y": 0.05,
@@ -7697,9 +7697,9 @@
    "expect": "cùng chiều khi hoảng loạn",
    "why": "Lúc thị trường hoảng loạn, tiền tìm nơi trú ẩn; nhưng khi bán tháo mạnh vàng cũng có thể bị bán để lấy tiền mặt.",
    "last": 17.39,
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "w1": -25.2,
-   "m1": -38.85,
+   "m1": -51.55,
    "unit": "%",
    "corr_60d": 0.0,
    "corr_1y": 0.03,
@@ -10471,7 +10471,7 @@
     ],
     [
      "2026-03-02",
-     0.082
+     0.081
     ],
     [
      "2026-03-10",
