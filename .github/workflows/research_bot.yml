@@ -7,7 +7,7 @@ on:
         description: "Ngày bắt đầu dữ liệu"
         default: "2016-01-01"
       mode:
-        description: "grid (lưới tham số), risk (mức rủi ro) hoặc rules (chặn tin, chỉ mua), robust, spread (spread thật từ tick), vote (bỏ phiếu 4 bot ngày lọc chiều EA)"
+        description: "grid (lưới tham số), risk (mức rủi ro) hoặc rules (chặn tin, chỉ mua), robust, spread (spread thật từ tick), vote (bỏ phiếu 4 bot ngày lọc chiều EA), vote_check (kiểm tra thêm 2016-2021 và đối chứng chỉ mua)"
         default: "grid"
 
 permissions:

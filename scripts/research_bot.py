@@ -128,12 +128,14 @@ def main() -> None:
     ap.add_argument("--start", default=START)
     ap.add_argument("--end", default=pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%d"))
     ap.add_argument("--workers", type=int, default=os.cpu_count() or 2)
-    ap.add_argument("--mode", choices=["grid", "risk", "rules", "robust", "spread", "vote"], default="grid")
+    ap.add_argument("--mode", choices=["grid", "risk", "rules", "robust", "spread", "vote", "vote_check"], default="grid")
     a = ap.parse_args()
     if a.mode == "spread":
         return spread_mode(a.workers)
     if a.mode == "vote":
         return vote_mode(a.workers)
+    if a.mode == "vote_check":
+        return vote_check_mode()
     warm = (pd.Timestamp(a.start) - pd.Timedelta(days=60)).strftime("%Y-%m-%d")
     raw = xd.load_hf_oanda_5m(warm, a.end, cache_dir=ROOT / "data/xauusd_hf")
     m15 = xd.build_frames(raw).m15
@@ -462,6 +464,72 @@ def vote_mode(workers: int) -> None:
                  "yearly": [{"year": int(y), **{k: round(float(yearly.loc[y, k]) * 100, 1) for k in R.columns}} for y in yearly.index],
                  "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")}
     OUT.write_text(json.dumps(d, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
+
+
+
+def _vote_dir(m15: pd.DataFrame) -> np.ndarray:
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from research_arena import load as arena_load, vote_series  # noqa: E402
+    g, _ = arena_load()
+    v = vote_series(g)
+    avail = pd.Series(v.to_numpy(), index=(v.index + pd.Timedelta(hours=46)).tz_localize("UTC"))
+    vm = avail.reindex(avail.index.union(m15.index)).ffill().reindex(m15.index).fillna(0.0)
+    return np.where(vm >= 2, 1, np.where(vm <= -2, -1, 0))
+
+
+def vote_check_mode() -> None:
+    """Kiểm tra thêm cho bộ lọc bỏ phiếu chặt sau khi nó qua cổng ở 2021–2026 (khai báo 20/12, trước khi chạy).
+
+    Chỉ đưa vào EA nếu cả hai điều sau đúng:
+    A) 2016-01 → 2021-05 (spread cố định 0,25 + trượt 0,05, giai đoạn vàng đi ngang rồi giảm): Sharpe không thấp hơn
+       EA 1.10 và sụt sâu nhất không tệ hơn.
+    B) 2021-06 → 2026-05 với spread thật: Sharpe cao hơn bản EA chỉ mua (để chắc phần hơn không chỉ là bỏ lệnh bán
+       trong giai đoạn vàng tăng).
+    """
+    global M15
+    nw = news_windows()
+    out = {}
+    # A
+    raw = xd.load_hf_oanda_5m("2015-11-01", "2021-05-31", cache_dir=ROOT / "data/xauusd_hf")
+    m15 = xd.build_frames(raw).m15
+    d = _vote_dir(m15)
+    base = dict(lot_mode="risk", risk_pct=0.25, news_windows=nw, **COST)
+    resA = {}
+    for k, f, p in (("ea_110", m15, PRESETS["rsi_pk_dca"]), ("bo_phieu_loc", m15.assign(dir_ok=d), PRESETS["rsi_pk_dca"]),
+                    ("chi_mua", m15, replace(PRESETS["rsi_pk_dca"], allow_sell=False))):
+        M15 = f.loc[pd.Timestamp("2016-01-01", tz="UTC"):]
+        resA[k] = run_one((k, p, BacktestConfig(**base)))
+    days = resA["ea_110"]["eq"].index
+    RA = pd.DataFrame({k: rets_of(r["eq"].reindex(days).ffill()) for k, r in resA.items()})
+    RA["giu_vang"] = M15["close"].resample("1D").last().dropna().pct_change().reindex(days).fillna(0.0)
+    rowsA = {k: stats(RA[k]) for k in RA.columns}
+    for k, v in rowsA.items():
+        print("Phiếu A", k, v)
+    yA = (1 + RA).groupby(RA.index.year).prod() - 1
+    okA = bool(rowsA["bo_phieu_loc"]["sharpe"] >= rowsA["ea_110"]["sharpe"] and rowsA["bo_phieu_loc"]["max_dd_pct"] >= rowsA["ea_110"]["max_dd_pct"])
+    # B
+    start, end = "2021-06-01", "2026-05-20"
+    sp = tick_spreads(start, end)
+    raw = xd.load_hf_oanda_5m("2021-04-01", end, cache_dir=ROOT / "data/xauusd_hf")
+    m15 = xd.build_frames(raw).m15
+    hour_prof = sp["med"].groupby(sp.index.hour).median()
+    fill = pd.Series(m15.index.hour, index=m15.index).map(hour_prof)
+    m15["spread_px"] = sp["med"].reindex(m15.index).fillna(fill).fillna(float(sp["med"].median()))
+    M15 = m15.loc[pd.Timestamp(start, tz="UTC"):]
+    r = run_one(("chi_mua", replace(PRESETS["rsi_pk_dca"], allow_sell=False), BacktestConfig(lot_mode="risk", risk_pct=0.25, slippage=0.05, news_windows=nw)))
+    rB = stats(rets_of(r["eq"]))
+    print("Phiếu B chi_mua", rB)
+    dj = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
+    vote = dj.get("vote", {})
+    sB = (vote.get("rows", {}).get("bo_phieu_loc") or {}).get("sharpe")
+    okB = bool(sB is not None and sB > rB["sharpe"])
+    print("Phiếu kiểm tra", {"A": okA, "B": okB})
+    vote["check"] = {"A_period": ["2016-01", "2021-05"], "A_rows": rowsA, "A_ok": okA,
+                     "A_yearly": [{"year": int(y), **{k: round(float(yA.loc[y, k]) * 100, 1) for k in RA.columns}} for y in yA.index],
+                     "B_chi_mua": {**rB, "trades": r["trades"]}, "B_ok": okB, "adopt": bool(okA and okB),
+                     "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")}
+    dj["vote"] = vote
+    OUT.write_text(json.dumps(dj, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
 
 
 if __name__ == "__main__":
