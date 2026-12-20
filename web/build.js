@@ -388,6 +388,7 @@ const dres = readJson(path.join(ROOT, "data/direction_research.json"));
 const scal = readJson(path.join(ROOT, "data/scaling_research.json"));
 const xres = readJson(path.join(ROOT, "data/experts_research.json"));
 const bres = readJson(path.join(ROOT, "data/bot_research.json"));
+const dcy = readJson(path.join(ROOT, "data/daily_cycles.json"));
 const vres = readJson(path.join(ROOT, "data/vn_rule_research.json"));
 const xau = readJson(path.join(ROOT, "data/xauusd_backtest.json"));
 const bots = readJson(path.join(REPO, "channels/xauusd/reference/bots.json"));
@@ -896,6 +897,7 @@ ${daily}
   <p class="note warn">${esc(seller ? seller.note : "")} Lãi tập trung vào tháng 1, 3 và 11; 5 tháng âm nhẹ.</p></div>
   ${ours}
 </div>
+${dailyCyclesCard()}
 ${botCard()}
 <h2>Backtest thế nào cho đúng</h2>
 <div class="grid g2">
@@ -916,6 +918,22 @@ ${botCard()}
   return layout({ href: "/xauusd-backtest", section: "xau", title: "Backtest XAUUSD", desc: "Backtest theo ngày và EA M15, so với báo cáo MT5", body });
 }
 
+function dailyCyclesCard() {
+  if (!dcy || !dcy.cycles) return "";
+  const C = dcy.cycles, F = dcy.full, L = dcy.last_12m, ru = dcy.rule;
+  const keys = ["hai_chieu", "chi_mua", "hai_chieu_swap", "chi_mua_swap", "giu_vang"];
+  const nm = { hai_chieu: "Bot ngày, mua và bán", chi_mua: "Bot ngày, chỉ mua", hai_chieu_swap: "Mua và bán, có phí qua đêm", chi_mua_swap: "Chỉ mua, có phí qua đêm", giu_vang: "Giữ vàng" };
+  const yr = dcy.yearly.map((r) => `<tr><td>${r.year}</td><td class="n">${cpct(r.hai_chieu, 1)}</td><td class="n">${cpct(r.chi_mua, 1)}</td><td class="n">${cpct(r.hai_chieu_swap, 1)}</td><td class="n">${cpct(r.giu_vang, 1)}</td><td class="n">${pct(r.hai_chieu_dd, 0, false)}</td><td class="n">${nf(r.days_in_market, 0)}%</td></tr>`).join("");
+  const pos = dcy.yearly.filter((r) => r.hai_chieu > 0).length, beat = dcy.yearly.filter((r) => r.hai_chieu > r.giu_vang).length, n = dcy.yearly.length;
+  const cyc = keys.map((k) => `<tr><td>${esc(nm[k])}</td><td class="n">${nf(C[k].positive_pct, 0)}%</td><td class="n">${cpct(C[k].median_pct, 1)}</td><td class="n">${cpct(C[k].worst_pct, 1)}</td><td class="n">${cpct(C[k].best_pct, 1)}</td><td class="n">${C[k].beat_hold_pct == null ? "–" : nf(C[k].beat_hold_pct, 0) + "%"}</td></tr>`).join("");
+  const full = keys.map((k) => `<tr><td>${esc(nm[k])}</td><td class="n">${cpct(F[k].pct, 0)}</td><td class="n">${pct(F[k].max_dd_pct, 0, false)}</td><td class="n">${nf(F[k].sharpe, 2)}</td><td class="n">${cpct(L[k].pct, 1)}</td><td class="n">${pct(L[k].max_dd_pct, 0, false)}</td></tr>`).join("");
+  return `<h2>Bot đánh theo ngày, xem theo từng chu kỳ 1 năm</h2>
+<div class="card"><p><b>Bot ngày lãi ${nf(pos)}/${nf(n)} năm nhưng chỉ hơn giữ vàng ${nf(beat)}/${nf(n)} năm.</b> Trong ${nf(C.hai_chieu.n)} chu kỳ 1 năm (bắt đầu ở mỗi đầu tháng từ 2011), bot mua và bán có lãi ${nf(C.hai_chieu.positive_pct, 0)}% số lần, trung vị ${pct(C.hai_chieu.median_pct, 1)}, và hơn giữ vàng ${nf(C.hai_chieu.beat_hold_pct, 0)}% số lần. Điểm mạnh là lỗ ít hơn khi vàng giảm: chu kỳ tệ nhất ${pct(C.hai_chieu.worst_pct, 1)} so với giữ vàng ${pct(C.giu_vang.worst_pct, 1)}. Phí qua đêm của sàn ăn gần hết phần lãi.</p>
+<div class="scroll"><table class="tbl"><thead><tr><th>Chu kỳ 1 năm</th><th class="n">Có lãi</th><th class="n">Trung vị</th><th class="n">Tệ nhất</th><th class="n">Tốt nhất</th><th class="n">Hơn giữ vàng</th></tr></thead><tbody>${cyc}</tbody></table></div>
+<h3>Từng năm</h3><div class="scroll"><table class="tbl"><thead><tr><th>Năm</th><th class="n">Mua và bán</th><th class="n">Chỉ mua</th><th class="n">Có phí qua đêm</th><th class="n">Giữ vàng</th><th class="n">Sụt sâu nhất</th><th class="n">Ngày có lệnh</th></tr></thead><tbody>${yr}</tbody></table></div>
+<h3>Cả giai đoạn và 12 tháng gần nhất (từ ${esc(dcy.last_12m_from)})</h3><div class="scroll"><table class="tbl"><thead><tr><th></th><th class="n">Tổng</th><th class="n">Sụt sâu nhất</th><th class="n">Sharpe</th><th class="n">12 tháng</th><th class="n">Sụt 12 tháng</th></tr></thead><tbody>${full}</tbody></table></div>
+<p class="meta">Luật giữ nguyên, không dò tham số: mua khi RSI ${nf(ru.rsi_period)} cắt lên ${nf(ru.buy_level)} và giá trên EMA ${nf(ru.ema_period)}, bán khi RSI cắt xuống ${nf(ru.sell_level)} và giá dưới EMA; dừng lỗ ${nf(ru.sl_atr, 1)} ATR, dời dừng lỗ theo ${nf(ru.trail_atr, 1)} ATR. Tín hiệu ở giá đóng cửa, vào lệnh giá mở hôm sau, phí ${nf(ru.cost_pct, 2)}% mỗi chiều. Phí qua đêm giả định ${nf(dcy.swap.long_pct_yr, 0)}%/năm cho lệnh mua và ${nf(dcy.swap.short_pct_yr, 0)}%/năm cho lệnh bán; sàn thật mỗi nơi một mức. Chu kỳ 1 năm là 365 ngày lịch. ${esc(dcy.data)}. Cập nhật ${esc(dcy.generated_at)}.</p></div>`;
+}
 function botCard() {
   if (!bres || !bres.compare) return "";
   const c = bres.compare, S = (x) => (x ? `${cpct(x.total_pct, 0)}</td><td class="n">${pct(x.cagr_pct, 1)}</td><td class="n">${pct(x.max_dd_pct, 0, false)}</td><td class="n">${nf(x.sharpe, 2)}` : "–");
