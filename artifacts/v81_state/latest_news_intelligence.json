@@ -1,12 +1,14 @@
 {
-  "fetched_at_utc": "2026-12-20T04:37:27.264171+00:00",
-  "headlines_count": 30,
+  "fetched_at_utc": "2026-12-20T04:55:25.655635+00:00",
+  "headlines_count": 20,
   "global_msci_spy_sentiment": -0.0734,
-  "vietnam_macro_sentiment": 0.0,
-  "safe_haven_demand": 0.0733,
+  "vietnam_macro_sentiment": -0.0734,
+  "safe_haven_demand": 0.11,
   "rumor_traps_discounted": 1,
   "news_regime_tone": "NEUTRAL_QUALITY_SCALP",
-  "fetch_warnings": [],
+  "fetch_warnings": [
+    "VnExpress_KinhDoanh: TimeoutError"
+  ],
   "top_headlines": [
     {
       "source": "Yahoo_Macro_SPY_MSCI",
