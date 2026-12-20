@@ -1,9 +1,9 @@
 {
-  "fetched_at_utc": "2026-12-20T05:37:23.384184+00:00",
+  "fetched_at_utc": "2026-12-20T05:50:25.534606+00:00",
   "headlines_count": 30,
   "global_msci_spy_sentiment": -0.0734,
   "vietnam_macro_sentiment": 0.0,
-  "safe_haven_demand": 0.0733,
+  "safe_haven_demand": 0.0867,
   "rumor_traps_discounted": 1,
   "news_regime_tone": "NEUTRAL_QUALITY_SCALP",
   "fetch_warnings": [],
@@ -61,6 +61,16 @@
     {
       "source": "Yahoo_Macro_SPY_MSCI",
       "scope": "GLOBAL",
+      "title": "Gold And Stocks Steal Bitcoin’s Thunder In A Five-Year Performance Showdown: BTC Back Where It Started",
+      "published": "Sun, 20 Dec 2026 05:22:18 +0000",
+      "link": "https://stocktwits.com/news-articles/markets/cryptocurrency/gold-and-stocks-steal-bitcoin-s-thunder-in-a-five-year-performance-showdown-btc-back-where-it-started/cNdBpjoRad9?.tsrc=rss",
+      "sentiment_score": 0.0,
+      "safe_haven_bias": 0.4,
+      "rumor_discounted": false
+    },
+    {
+      "source": "Yahoo_Macro_SPY_MSCI",
+      "scope": "GLOBAL",
       "title": "Bitcoin Investors Record Worst 30-Day Returns Since 2011 As 1.49M BTC Losses Surpass 2018, 2022 Bear Markets",
       "published": "Sun, 20 Dec 2026 03:20:16 +0000",
       "link": "https://stocktwits.com/news-articles/markets/cryptocurrency/bitcoin-investors-record-worst-30-day-returns-since-2011/cNdBnBHRadB?.tsrc=rss",
@@ -94,16 +104,6 @@
       "title": "Prediction: Could Stellar (XLM) Reach $10 Before XRP (Ripple)?",
       "published": "Sat, 19 Dec 2026 21:57:19 +0000",
       "link": "https://247wallst.com/investing/cryptocurrency/2026/12/19/prediction-could-stellar-xlm-reach-10-before-xrp-ripple/?.tsrc=rss",
-      "sentiment_score": 0.0,
-      "safe_haven_bias": 0.0,
-      "rumor_discounted": false
-    },
-    {
-      "source": "Yahoo_Macro_SPY_MSCI",
-      "scope": "GLOBAL",
-      "title": "Strategy Is Down 63% in a Year. What Will It Take to Get MSTR Stock Back to $160?",
-      "published": "Sat, 19 Dec 2026 21:50:32 +0000",
-      "link": "https://www.tikr.com/blog/strategy-is-down-63-in-a-year-what-will-it-take-to-get-mstr-stock-back-to-160?ref=yahoofinance&tlnk=yf-261219-wwqp9w2f&.tsrc=rss",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false

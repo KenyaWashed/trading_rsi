@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-20T05:37:47+00:00",
+ "generated_at_utc": "2026-12-20T05:51:00+00:00",
  "vn_index": {
   "series": [
    [
@@ -4214,38 +4214,38 @@
   {
    "symbol": "BTC",
    "name": "Bitcoin Spot (BTC/USD)",
-   "last": 46338.22,
+   "last": 46390.06,
    "date": "2026-12-20",
-   "d1": 1.39,
-   "w1": -2.62,
-   "m1": -21.19,
-   "ytd": -47.05,
-   "y1": -47.55,
-   "from_peak": -62.86
+   "d1": 1.5,
+   "w1": -2.51,
+   "m1": -21.1,
+   "ytd": -46.99,
+   "y1": -47.49,
+   "from_peak": -62.81
   },
   {
    "symbol": "ETH",
    "name": "Ethereum Spot (ETH/USD)",
-   "last": 1541.0,
+   "last": 1543.43,
    "date": "2026-12-20",
-   "d1": 1.73,
-   "w1": 4.86,
-   "m1": -4.84,
-   "ytd": -48.06,
-   "y1": -48.25,
-   "from_peak": -68.1
+   "d1": 1.89,
+   "w1": 5.03,
+   "m1": -4.69,
+   "ytd": -47.98,
+   "y1": -48.16,
+   "from_peak": -68.05
   },
   {
    "symbol": "SOL",
    "name": "Solana Spot (SOL/USD)",
-   "last": 59.15,
+   "last": 59.22,
    "date": "2026-12-20",
-   "d1": 2.53,
-   "w1": 2.92,
-   "m1": -13.96,
-   "ytd": -52.48,
-   "y1": -52.98,
-   "from_peak": -77.41
+   "d1": 2.65,
+   "w1": 3.05,
+   "m1": -13.86,
+   "ytd": -52.43,
+   "y1": -52.93,
+   "from_peak": -77.39
   },
   {
    "symbol": "NVDA",
@@ -6312,7 +6312,7 @@
   "from_peak": -32.65
  },
  "news": {
-  "fetched_at_utc": "2026-12-20T05:35:31.706262+00:00",
+  "fetched_at_utc": "2026-12-20T05:49:12.382737+00:00",
   "tone": "NEUTRAL_QUALITY_SCALP",
   "items": [
    {
@@ -6352,6 +6352,13 @@
    },
    {
     "source": "Yahoo_Macro_SPY_MSCI",
+    "title": "Gold And Stocks Steal Bitcoin’s Thunder In A Five-Year Performance Showdown: BTC Back Where It Started",
+    "published": "Sun, 20 Dec 2026 05:22:18 +0000",
+    "link": "https://stocktwits.com/news-articles/markets/cryptocurrency/gold-and-stocks-steal-bitcoin-s-thunder-in-a-five-year-performance-showdown-btc-back-where-it-started/cNdBpjoRad9?.tsrc=rss",
+    "sentiment": 0.0
+   },
+   {
+    "source": "Yahoo_Macro_SPY_MSCI",
     "title": "Bitcoin Investors Record Worst 30-Day Returns Since 2011 As 1.49M BTC Losses Surpass 2018, 2022 Bear Markets",
     "published": "Sun, 20 Dec 2026 03:20:16 +0000",
     "link": "https://stocktwits.com/news-articles/markets/cryptocurrency/bitcoin-investors-record-worst-30-day-returns-since-2011/cNdBnBHRadB?.tsrc=rss",
@@ -6376,13 +6383,6 @@
     "title": "Prediction: Could Stellar (XLM) Reach $10 Before XRP (Ripple)?",
     "published": "Sat, 19 Dec 2026 21:57:19 +0000",
     "link": "https://247wallst.com/investing/cryptocurrency/2026/12/19/prediction-could-stellar-xlm-reach-10-before-xrp-ripple/?.tsrc=rss",
-    "sentiment": 0.0
-   },
-   {
-    "source": "Yahoo_Macro_SPY_MSCI",
-    "title": "Strategy Is Down 63% in a Year. What Will It Take to Get MSTR Stock Back to $160?",
-    "published": "Sat, 19 Dec 2026 21:50:32 +0000",
-    "link": "https://www.tikr.com/blog/strategy-is-down-63-in-a-year-what-will-it-take-to-get-mstr-stock-back-to-160?ref=yahoofinance&tlnk=yf-261219-wwqp9w2f&.tsrc=rss",
     "sentiment": 0.0
    },
    {

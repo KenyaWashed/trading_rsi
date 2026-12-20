@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-20T05:37:47+00:00",
+ "generated_at_utc": "2026-12-20T05:51:00+00:00",
  "source": "XAUUSD nến ngày OANDA (Hugging Face bunqi/OANDA_XAUUSD_Gold)",
  "symbol": "XAUUSD",
  "snapshot": {
@@ -7280,10 +7280,10 @@
    "name": "Bitcoin",
    "expect": "yếu, thay đổi",
    "why": "Hay được gọi là 'vàng số' nhưng thực tế đi gần với cổ phiếu công nghệ hơn vàng.",
-   "last": 46338.22,
+   "last": 46390.06,
    "date": "2026-12-20",
-   "w1": -2.62,
-   "m1": -21.19,
+   "w1": -2.51,
+   "m1": -21.1,
    "unit": "%",
    "corr_60d": -0.09,
    "corr_1y": 0.05,
