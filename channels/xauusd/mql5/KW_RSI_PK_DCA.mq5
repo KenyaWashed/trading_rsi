@@ -47,7 +47,7 @@ input int    InpDivLookback        = 60;
 input int    InpSlippagePoints     = 30;
 
 input group "4. An toan"
-input int    InpMaxSpreadPoints    = 80;     // Khong mo/nhoi lenh khi spread lon hon (point), 0 = tat
+input int    InpMaxSpreadPoints    = 0;      // Khong mo/nhoi lenh khi spread lon hon (point), 0 = tat (spread tick that 2021-2026: loc 50 hay 80 point deu lam ket qua kem di)
 input double InpDailyLossPct       = 0;      // Equity tut X% so voi dau ngay thi dong het va nghi het ngay, 0 = tat
 input int    InpNewsBeforeMin      = 30;     // Khong mo lenh moi tu X phut TRUOC tin My quan trong (lich MT5), 0 = tat
 input int    InpNewsAfterMin       = 90;     // ... toi X phut SAU tin (backtest 2018-2026: Sharpe 0,59 -> 0,70, sut sau nhat -53% -> -45%)
