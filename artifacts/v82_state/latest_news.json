@@ -1,12 +1,14 @@
 {
-  "fetched_at_utc": "2026-12-20T06:08:11.489884+00:00",
-  "headlines_count": 30,
-  "global_msci_spy_sentiment": -0.0734,
-  "vietnam_macro_sentiment": 0.0,
-  "safe_haven_demand": 0.0867,
+  "fetched_at_utc": "2026-12-20T07:38:57.688930+00:00",
+  "headlines_count": 20,
+  "global_msci_spy_sentiment": -0.091,
+  "vietnam_macro_sentiment": -0.091,
+  "safe_haven_demand": 0.1425,
   "rumor_traps_discounted": 1,
   "news_regime_tone": "NEUTRAL_QUALITY_SCALP",
-  "fetch_warnings": [],
+  "fetch_warnings": [
+    "VnExpress_KinhDoanh: TimeoutError"
+  ],
   "top_headlines": [
     {
       "source": "Yahoo_Macro_SPY_MSCI",
@@ -61,6 +63,26 @@
     {
       "source": "Yahoo_Macro_SPY_MSCI",
       "scope": "GLOBAL",
+      "title": "Bitcoin is Flashing a Rare Signal That Preceded a 26% Christmas Rally",
+      "published": "Sun, 20 Dec 2026 06:30:29 +0000",
+      "link": "https://beincrypto.com/bitcoin-cycle-pattern-christmas-relief-rally/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
+      "sentiment_score": 0.5005,
+      "safe_haven_bias": 0.0,
+      "rumor_discounted": false
+    },
+    {
+      "source": "Yahoo_Macro_SPY_MSCI",
+      "scope": "GLOBAL",
+      "title": "Bitcoin holds above $46k as ETF outflows and bearish 2027 forecasts weigh",
+      "published": "Sun, 20 Dec 2026 06:18:01 +0000",
+      "link": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-holds-above-46k-etf-061801687.html?.tsrc=rss",
+      "sentiment_score": -0.8524,
+      "safe_haven_bias": 0.25,
+      "rumor_discounted": false
+    },
+    {
+      "source": "Yahoo_Macro_SPY_MSCI",
+      "scope": "GLOBAL",
       "title": "Gold And Stocks Steal Bitcoin’s Thunder In A Five-Year Performance Showdown: BTC Back Where It Started",
       "published": "Sun, 20 Dec 2026 05:22:18 +0000",
       "link": "https://stocktwits.com/news-articles/markets/cryptocurrency/gold-and-stocks-steal-bitcoin-s-thunder-in-a-five-year-performance-showdown-btc-back-where-it-started/cNdBpjoRad9?.tsrc=rss",
@@ -87,26 +109,6 @@
       "sentiment_score": -0.2899,
       "safe_haven_bias": 0.25,
       "rumor_discounted": true
-    },
-    {
-      "source": "Yahoo_Macro_SPY_MSCI",
-      "scope": "GLOBAL",
-      "title": "France Drops Controversial Crypto Tax Plans From Its 2027 Budget",
-      "published": "Sat, 19 Dec 2026 22:38:26 +0000",
-      "link": "https://beincrypto.com/france-2027-budget-crypto-tax-rules/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
-      "sentiment_score": 0.0,
-      "safe_haven_bias": 0.0,
-      "rumor_discounted": false
-    },
-    {
-      "source": "Yahoo_Macro_SPY_MSCI",
-      "scope": "GLOBAL",
-      "title": "Prediction: Could Stellar (XLM) Reach $10 Before XRP (Ripple)?",
-      "published": "Sat, 19 Dec 2026 21:57:19 +0000",
-      "link": "https://247wallst.com/investing/cryptocurrency/2026/12/19/prediction-could-stellar-xlm-reach-10-before-xrp-ripple/?.tsrc=rss",
-      "sentiment_score": 0.0,
-      "safe_haven_bias": 0.0,
-      "rumor_discounted": false
     },
     {
       "source": "Google_MSCI_SPY_News",
@@ -161,9 +163,9 @@
     {
       "source": "Google_MSCI_SPY_News",
       "scope": "GLOBAL",
-      "title": "Stock Market Today, S&P 500 Falls 1.2% to Close Below 7,000 - Gotrade",
-      "published": "Tue, 15 Dec 2026 07:32:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOX1BJQWRNcDZqb0pvc09TMmI2dTFoNDZiYVVCekxmUldvME5aQ3pDQmJXYXlCaEZhN3dBQTRFeWwteEY0Z1NjbU1vYVBhcV9iRHYzQ0JET1FIOGVqdmJZdkpzQ0lKSFlyQTlsMWNKcF9WT3NyT2dkUTVTRWVQSm00TEdLWkI?oc=5",
+      "title": "The S&P 500 Fell 2.9% The Day After A Fed Hike. Here’s What Followed The Last 22 Drops Like It - Trefis",
+      "published": "Fri, 11 Dec 2026 08:00:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNaklON0VKOHdIQl9JQzVZRFlzNkJEXzk3MmYyU182Qnh1ZFUyYVI0U2VaUzRqYUNzSXp0NU51dWhWYkR2RHpMOVU1QkJ0MnRaWVVsdDJabjZqV2lrYnJhMzNaOTZHZnNIM1FUNFFUanpWaGZLT1l5aU1jWWpEZzg0WUFSM3JMdHptdzVIS0JLa3ZSNHJfRXdFNXZVZENkLTFZLXJlamNEaHExOGkydmdoTERfVUhZbE90RWljWWtlSUxMUHM1QmljbFprWFh2VWVfNVhQVFNNWTl1MDRrd3NtWnF1QQ?oc=5",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
@@ -171,9 +173,9 @@
     {
       "source": "Google_MSCI_SPY_News",
       "scope": "GLOBAL",
-      "title": "The S&P 500 Fell 2.9% The Day After A Fed Hike. Here’s What Followed The Last 22 Drops Like It - Trefis",
-      "published": "Fri, 11 Dec 2026 08:00:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNaklON0VKOHdIQl9JQzVZRFlzNkJEXzk3MmYyU182Qnh1ZFUyYVI0U2VaUzRqYUNzSXp0NU51dWhWYkR2RHpMOVU1QkJ0MnRaWVVsdDJabjZqV2lrYnJhMzNaOTZHZnNIM1FUNFFUanpWaGZLT1l5aU1jWWpEZzg0WUFSM3JMdHptdzVIS0JLa3ZSNHJfRXdFNXZVZENkLTFZLXJlamNEaHExOGkydmdoTERfVUhZbE90RWljWWtlSUxMUHM1QmljbFprWFh2VWVfNVhQVFNNWTl1MDRrd3NtWnF1QQ?oc=5",
+      "title": "Stock Market Today, S&P 500 Falls 1.2% to Close Below 7,000 - Gotrade",
+      "published": "Tue, 15 Dec 2026 07:32:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOX1BJQWRNcDZqb0pvc09TMmI2dTFoNDZiYVVCekxmUldvME5aQ3pDQmJXYXlCaEZhN3dBQTRFeWwteEY0Z1NjbU1vYVBhcV9iRHYzQ0JET1FIOGVqdmJZdkpzQ0lKSFlyQTlsMWNKcF9WT3NyT2dkUTVTRWVQSm00TEdLWkI?oc=5",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false

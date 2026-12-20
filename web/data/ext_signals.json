@@ -1,35 +1,31 @@
 {
- "generated_at_utc": "2026-12-20T06:10:30+00:00",
+ "generated_at_utc": "2026-12-20T07:40:37+00:00",
  "regime": {
   "date": "2026-12-20",
   "verdict": "Ưa rủi ro",
   "votes": [
    {
     "name": "BTC 7 ngày",
-    "value": -2.22,
+    "value": -2.4,
     "vote": 0
    },
    {
     "name": "QQQ 20 phiên",
-    "value": 4.13,
+    "value": 3.0,
     "vote": 1
    },
    {
     "name": "QQQ so với nhóm phòng thủ",
-    "value": 7.48,
+    "value": 5.87,
     "vote": 1
    },
    {
     "name": "Tài sản trú ẩn (vàng, đô la)",
-    "value": 2.19,
+    "value": 1.82,
     "vote": 0
    }
   ],
   "history": [
-   [
-    "2026-10-21",
-    "Trung tính"
-   ],
    [
     "2026-10-22",
     "Trung tính"
@@ -260,6 +256,10 @@
    ],
    [
     "2026-12-18",
+    "Ưa rủi ro"
+   ],
+   [
+    "2026-12-19",
     "Ưa rủi ro"
    ],
    [
@@ -3140,7 +3140,7 @@
     ],
     [
      "2025-10",
-     2.3662
+     2.3663
     ],
     [
      "2025-11",

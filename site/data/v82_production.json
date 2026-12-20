@@ -1,6 +1,6 @@
 {
   "version": "MAVE-Q Production v8.2 (Momentum-Rotation Autopilot)",
-  "generated_at_utc": "2026-12-20T06:08:11.698191+00:00",
+  "generated_at_utc": "2026-12-20T07:38:57.829297+00:00",
   "preset_selected": "can_bang",
   "presets": {
     "an_toan": {
@@ -48,9 +48,9 @@
   },
   "news": {
     "news_regime_tone": "NEUTRAL_QUALITY_SCALP",
-    "headlines_count": 30,
-    "global_msci_spy_sentiment": -0.0734,
-    "safe_haven_demand": 0.0867
+    "headlines_count": 20,
+    "global_msci_spy_sentiment": -0.091,
+    "safe_haven_demand": 0.1425
   },
   "plan": {
     "as_of": "2026-12-18",
