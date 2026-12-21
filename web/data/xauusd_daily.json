@@ -1,25 +1,25 @@
 {
- "generated_at_utc": "2026-12-21T04:55:49+00:00",
+ "generated_at_utc": "2026-12-21T10:38:45+00:00",
  "source": "XAUUSD nến ngày OANDA (Hugging Face bunqi/OANDA_XAUUSD_Gold)",
  "symbol": "XAUUSD",
  "snapshot": {
   "date": "2026-12-21",
-  "last": 3670.76,
-  "d1": 0.16,
-  "w1": -0.16,
-  "m1": 3.74,
-  "m3": -15.78,
-  "y1": -17.39,
-  "ytd": -15.08,
-  "atr14": 103.28,
-  "atr14_pct": 2.81,
-  "rsi14": 45.1,
-  "ema50": 3843.16,
-  "ema200": 4118.82,
-  "dist_ema200_pct": -10.88,
+  "last": 3651.33,
+  "d1": -0.37,
+  "w1": -0.69,
+  "m1": 3.19,
+  "m3": -16.23,
+  "y1": -17.83,
+  "ytd": -15.53,
+  "atr14": 103.61,
+  "atr14_pct": 2.84,
+  "rsi14": 44.0,
+  "ema50": 3842.4,
+  "ema200": 4118.63,
+  "dist_ema200_pct": -11.35,
   "high_52w": 5418.51,
   "low_52w": 3538.3,
-  "from_high_pct": -32.26,
+  "from_high_pct": -32.61,
   "trend": "giảm"
  },
  "series": [
@@ -3021,7 +3021,7 @@
   ],
   [
    "2026-12-21",
-   3670.76
+   3651.33
   ]
  ],
  "ema200": [
@@ -6023,7 +6023,7 @@
   ],
   [
    "2026-12-21",
-   4118.82
+   4118.63
   ]
  ],
  "factors": [
@@ -7285,7 +7285,7 @@
    "w1": -0.2,
    "m1": -24.11,
    "unit": "%",
-   "corr_60d": -0.11,
+   "corr_60d": -0.1,
    "corr_1y": 0.05,
    "corr_3y": 0.01,
    "corr_roll": [
@@ -9360,10 +9360,10 @@
    "name": "Dầu WTI",
    "expect": "cùng chiều nhẹ",
    "why": "Dầu tăng đẩy lạm phát kỳ vọng và hay đi cùng căng thẳng địa chính trị.",
-   "last": 81.33,
+   "last": 80.56,
    "date": "2026-12-21",
-   "w1": 4.91,
-   "m1": -3.16,
+   "w1": 3.92,
+   "m1": -4.07,
    "unit": "%",
    "corr_60d": 0.14,
    "corr_1y": -0.02,
@@ -9776,10 +9776,10 @@
    "name": "Chỉ số USD (DXY)",
    "expect": "ngược chiều",
    "why": "Vàng định giá bằng USD; USD mạnh làm vàng đắt hơn với người mua dùng tiền khác.",
-   "last": 106.293,
+   "last": 106.205,
    "date": "2026-12-21",
-   "w1": 0.35,
-   "m1": 2.39,
+   "w1": 0.27,
+   "m1": 2.31,
    "unit": "%",
    "corr_60d": -0.11,
    "corr_1y": -0.01,
@@ -11045,7 +11045,7 @@
  "missing_factors": [],
  "forecast": {
   "horizon": 5,
-  "prob_up": 0.37,
+  "prob_up": 0.382,
   "hit_rate": 0.534,
   "hit_rate_1y": 0.446,
   "base_rate": 0.539,
@@ -12089,17 +12089,17 @@
    ],
    [
     "2026-12-21",
-    0.37
+    0.382
    ]
   ],
   "range_band": {
-   "last": 3670.76,
-   "q10": 3510.33,
-   "q25": 3609.5,
-   "q50": 3703.48,
-   "q75": 3800.29,
-   "q90": 3910.02,
-   "vol_now_pct": 1.85,
+   "last": 3651.33,
+   "q10": 3491.59,
+   "q25": 3590.34,
+   "q50": 3683.91,
+   "q75": 3780.3,
+   "q90": 3889.56,
+   "vol_now_pct": 1.86,
    "vol_3y_pct": 1.39,
    "event_var_ratio": 1.39,
    "event_mult": 1.0,
@@ -12169,7 +12169,7 @@
   "total_pct": 8.26,
   "cagr_pct": 1.34,
   "max_dd_pct": -20.26,
-  "gold_total_pct": 93.36,
+  "gold_total_pct": 92.34,
   "gold_max_dd_pct": -34.7,
   "sharpe": 0.19,
   "trades": 37,
@@ -16030,14 +16030,14 @@
    [
     "2026-12-21",
     1.0826,
-    1.9336
+    1.9234
    ]
   ],
   "last_days": [
    {
     "date": "2026-12-21",
-    "close": 3670.76,
-    "gold_pct": 0.16,
+    "close": 3651.33,
+    "gold_pct": -0.37,
     "pos": "–",
     "strategy_pct": 0.0
    },
@@ -16251,8 +16251,8 @@
     "start": "2026-12-21",
     "end": "2026-12-21",
     "open": 3664.88,
-    "close": 3670.76,
-    "gold_pct": 0.16,
+    "close": 3651.33,
+    "gold_pct": -0.37,
     "strategy_pct": 0.0,
     "days_in_market": 0,
     "days": 1
@@ -16539,8 +16539,8 @@
     "start": "2026-12-01",
     "end": "2026-12-21",
     "open": 3606.14,
-    "close": 3670.76,
-    "gold_pct": 1.79,
+    "close": 3651.33,
+    "gold_pct": 1.25,
     "strategy_pct": 0.0,
     "days_in_market": 0,
     "days": 14
@@ -17730,21 +17730,21 @@
    "start": "2026-12-21",
    "end": "2026-12-21",
    "prev_close": 3664.88,
-   "high": 3694.28,
-   "low": 3648.64,
-   "close": 3670.76,
-   "chg_pct": 0.16,
-   "range": 45.64,
-   "range_vs_atr": 0.44,
+   "high": 3694.88,
+   "low": 3644.55,
+   "close": 3651.33,
+   "chg_pct": -0.37,
+   "range": 50.32,
+   "range_vs_atr": 0.49,
    "best_day": {
     "date": "2026-12-21",
-    "pct": 0.16
+    "pct": -0.37
    },
    "worst_day": {
     "date": "2026-12-21",
-    "pct": 0.16
+    "pct": -0.37
    },
-   "rsi_end": 45.1,
+   "rsi_end": 44.0,
    "factors": [
     {
      "key": "SPY",
@@ -17779,7 +17779,7 @@
     {
      "key": "DXY",
      "name": "Chỉ số USD (DXY)",
-     "chg": 0.0,
+     "chg": -0.08,
      "unit": "%"
     },
     {
@@ -17809,7 +17809,7 @@
     {
      "key": "OIL",
      "name": "Dầu WTI",
-     "chg": 0.1,
+     "chg": -0.85,
      "unit": "%"
     },
     {
@@ -18494,8 +18494,8 @@
    "prev_close": 3606.14,
    "high": 3854.38,
    "low": 3570.99,
-   "close": 3670.76,
-   "chg_pct": 1.79,
+   "close": 3651.33,
+   "chg_pct": 1.25,
    "range": 283.39,
    "range_vs_atr": 2.74,
    "best_day": {
@@ -18506,7 +18506,7 @@
     "date": "2026-12-09",
     "pct": -3.92
    },
-   "rsi_end": 45.1,
+   "rsi_end": 44.0,
    "factors": [
     {
      "key": "SPY",
@@ -18541,7 +18541,7 @@
     {
      "key": "DXY",
      "name": "Chỉ số USD (DXY)",
-     "chg": 1.82,
+     "chg": 1.74,
      "unit": "%"
     },
     {
@@ -18571,7 +18571,7 @@
     {
      "key": "OIL",
      "name": "Dầu WTI",
-     "chg": -1.3,
+     "chg": -2.23,
      "unit": "%"
     },
     {
@@ -19128,7 +19128,7 @@
    },
    {
     "month": 12,
-    "avg_pct": 0.14,
+    "avg_pct": 0.11,
     "up_pct": 52.9,
     "n": 17
    }
@@ -19136,8 +19136,8 @@
   "by_dow": [
    {
     "dow": "Thứ 2",
-    "avg_pct": 0.023,
-    "up_pct": 53.3
+    "avg_pct": 0.022,
+    "up_pct": 53.2
    },
    {
     "dow": "Thứ 3",
@@ -19396,7 +19396,7 @@
     "9": -3.49,
     "10": -7.22,
     "11": -6.95,
-    "12": 1.79
+    "12": 1.25
    }
   }
  }
