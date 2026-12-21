@@ -1,0 +1,42 @@
+name: Lướt sóng vàng nửa ngày, 1 ngày (pipeline RSI)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: "research-swing"
+  cancel-in-progress: true
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - uses: actions/cache@v4
+        with:
+          path: data/xauusd_hf60
+          key: xau-hf-60-${{ github.run_id }}
+          restore-keys: xau-hf-60-
+      - name: Cài thư viện
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .
+      - name: Walk-forward 12 giờ và 24 giờ
+        run: |
+          python scripts/research_swing.py | tee research.log
+          grep -E "Dữ liệu|Lướt sóng" research.log >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Lưu kết quả
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web/data/swing_research.json
+          git diff --cached --quiet || git commit -m "chore(research): kết quả lướt sóng nửa ngày, 1 ngày [skip ci]"
+          for i in 1 2 3; do git pull --rebase --autostash -X theirs -q origin main && git push && break; sleep 5; done
