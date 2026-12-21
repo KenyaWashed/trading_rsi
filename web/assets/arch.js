@@ -1,7 +1,5 @@
 // trading · sơ đồ kiến trúc: bấm khối để xem chi tiết, làm sáng các đường nối; nút dừng/chạy dòng chảy.
-(function () {
-  var root = document.getElementById("arch");
-  if (!root) return;
+document.querySelectorAll(".arch[data-nodes]").forEach(function (root) {
   var info = JSON.parse(root.getAttribute("data-nodes") || "{}");
   var svg = root.querySelector(".arch-svg"), box = root.querySelector(".arch-info");
   var ST = { "dùng": "đang dùng", "thử, bỏ": "đã thử, không qua cổng", "tắt": "đang tắt", "chờ": "chờ chạy" };
@@ -23,5 +21,5 @@
   var play = root.querySelector(".arch-play");
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) { root.classList.add("still"); play.setAttribute("aria-pressed", "false"); play.textContent = "Chạy dòng chảy"; }
   play.addEventListener("click", function () { var still = root.classList.toggle("still"); play.setAttribute("aria-pressed", still ? "false" : "true"); play.textContent = still ? "Chạy dòng chảy" : "Dừng dòng chảy"; });
-  select("s_rule");
-})();
+  select(root.getAttribute("data-first") || "s_rule");
+});

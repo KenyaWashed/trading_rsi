@@ -1226,30 +1226,74 @@ const ARCH = {
     ["s_rule", "flt_news"], ["s_rule", "flt_ml"], ["s_rule", "flt_spread"], ["s_rule", "flt_ind"], ["flt_ind", "r_size"], ["s_rule", "flt_vote"], ["flt_vote", "r_size"], ["d_oanda", "flt_vote"], ["flt_news", "r_size"], ["flt_ml", "r_size"], ["flt_spread", "r_size"], ["r_size", "r_dca"], ["r_dca", "r_exit"], ["r_exit", "r_cap"],
     ["r_exit", "x_py"], ["r_exit", "x_mt5"], ["r_cap", "x_py"], ["x_py", "v_gate"], ["x_mt5", "o_live"], ["v_gate", "o_arena"], ["v_gate", "s_rule"]],
 };
-function pageArch() {
-  const W = 1260, colW = W / ARCH.cols.length, nw = 184, nh = 56, top = 64, gap = 22;
+// ---------- pipeline lướt sóng: RSI làm bộ lọc, mô hình lớn hơn quyết định ----------
+const swr = readJson(path.join(ROOT, "data/swing_research.json"));
+function swingArch() {
+  const T = swr ? Object.fromEntries(swr.tasks.map((t) => [t.h, t])) : {};
+  const t12 = T[12] || {}, t24 = T[24] || {};
+  const ev = (t) => (t.su_kien || {}), cv = (t, c) => (t.su_kien_theo_do_tin || []).find((x) => x.coverage === c) || {};
+  const big = (t) => (t.gbm_lon || []).find((x) => x.coverage === 1) || {};
+  const pc = (x) => (x == null ? "–" : nf(x * 100, 1) + "%");
+  const passed = !!(t12.passed || t24.passed);
+  const SW = {
+    cols: ["Dữ liệu", "Tầng 1: bộ lọc", "Tầng 2: đặc trưng", "Tầng 3: mô hình", "Quyết định", "Kiểm chứng"],
+    nodes: [
+      ["p_h1", 0, "Nến H1", "OANDA 2015–2026", "dùng", "Giá vàng theo giờ, dùng cho RSI, EMA200, ATR và đặc trưng giờ."],
+      ["p_d1", 0, "Nến ngày", "cho 4 bot bỏ phiếu", "dùng", "Nến ngày OANDA cho RSI ngày, EMA50/200, Supertrend, Donchian."],
+      ["p_news", 0, "Tin tức, lịch Mỹ", "văn bản theo giờ", "chờ", "Web mới lưu tin từ 17/12/2026. Chưa có kho tin theo giờ miễn phí cho 2019–2026."],
+      ["p_rsi", 1, "RSI H1 cắt 45/55", "theo EMA200 H1", "dùng", `Sự kiện vào lệnh: khoảng ${nf(ev(t12).per_year, 0)} lần mỗi năm.`],
+      ["p_vote", 1, "Bỏ phiếu 4 bot D1", "từ 2 phiếu cùng chiều", "dùng", `Chỉ giữ tín hiệu cùng chiều phiếu. Một mình phiếu đoán đúng ${pc((t12.bo_phieu || {}).acc)} ở 12 giờ, ${pc((t24.bo_phieu || {}).acc)} ở 24 giờ, trên ${nf((t12.bo_phieu || {}).coverage_pct, 0)}% số giờ.`],
+      ["p_feat", 2, "Đặc trưng giờ", "RSI, ATR, biên 24h, giờ", "dùng", "Lợi nhuận nhiều khung, RSI và độ dốc, khoảng cách EMA50/200, ATR%, vị trí trong biên 24 giờ, giờ trong ngày, thứ, phiếu ngày."],
+      ["p_llm", 2, "LLM chấm tin", "Nemotron qua OpenRouter", "chờ", "Chấm mỗi tin thành điểm -1..1 theo chủ đề (Fed, lạm phát, đô la, địa chính trị). Cần khoá API của Duy. Không backtest được cho quá khứ vì mô hình đã đọc dữ liệu tới ngày cắt; chỉ kiểm tra tới bằng nhật ký."],
+      ["p_meta", 3, "Mô hình phụ", "chấm tín hiệu đúng, sai", passed ? "dùng" : "thử, bỏ", `Gradient boosting học trên sự kiện các năm trước. 12 giờ: nhóm tự tin nhất 10% đúng ${pc(cv(t12, 0.1).acc)} trên ${nf(cv(t12, 0.1).n)} lệnh, nhưng luôn đoán tăng trên cùng các lệnh đó cũng đúng ${pc(cv(t12, 0.1).maj_acc)}.`],
+      ["p_big", 3, "Mô hình giờ", "đoán mọi giờ", "thử, bỏ", `Đúng ${pc(big(t12).acc)} ở 12 giờ và ${pc(big(t24).acc)} ở 24 giờ, so với luôn đoán tăng ${pc((t12.luon_tang || {}).acc)} và ${pc((t24.luon_tang || {}).acc)}.`],
+      ["p_dec", 4, "Vào khi tự tin", "ngưỡng đặt từ năm trước", passed ? "dùng" : "thử, bỏ", "Chỉ vào lệnh khi mô hình phụ tự tin; ngưỡng lấy từ các năm trước, không từ chính năm kiểm tra."],
+      ["p_ea", 4, "EA 1.20", "lọc chiều bỏ phiếu D1", "dùng", "Bản đang dùng: EA M15 chỉ mở lệnh theo chiều phiếu ngày, đã qua cổng ngày 20/12."],
+      ["p_gate", 5, "Cổng walk-forward", "2019–2026, p < 0,05", "dùng", "Hơn luôn đoán tăng trên cùng sự kiện, p một phía dưới 0,05, nhóm có ít nhất 100 sự kiện."],
+      ["p_fwd", 5, "Nhật ký tới", "ghi điểm LLM từ nay", "chờ", "Khi có khoá API: mỗi giờ ghi điểm LLM và dự đoán, sau khoảng 6 tháng chấm lại đúng sai. Đây là cách duy nhất kiểm LLM mà không nhìn trước."],
+    ],
+    edges: [["p_h1", "p_rsi"], ["p_h1", "p_feat"], ["p_d1", "p_vote"], ["p_news", "p_llm"], ["p_rsi", "p_meta"], ["p_vote", "p_meta"], ["p_feat", "p_meta"], ["p_llm", "p_meta"],
+      ["p_feat", "p_big"], ["p_vote", "p_big"], ["p_meta", "p_dec"], ["p_big", "p_dec"], ["p_vote", "p_ea"], ["p_dec", "p_gate"], ["p_ea", "p_gate"], ["p_llm", "p_fwd"], ["p_gate", "p_rsi"]],
+  };
+  const row = (t, label) => { const e = ev(t), a = cv(t, 0.5), b = cv(t, 0.1); return `<tr><td>${label}</td><td class="n">${pc((t.luon_tang || {}).acc)}</td><td class="n">${pc(big(t).acc)}</td><td class="n">${pc((t.bo_phieu || {}).acc)}</td><td class="n">${pc(e.acc)} <span class="meta">(${nf(e.n)})</span></td><td class="n">${pc(a.acc)} <span class="meta">(${nf(a.n)}, tăng ${pc(a.maj_acc)})</span></td><td class="n">${pc(b.acc)} <span class="meta">(${nf(b.n)}, tăng ${pc(b.maj_acc)})</span></td></tr>`; };
+  return `<h2>Pipeline lướt sóng: RSI làm bộ lọc, mô hình lớn quyết định</h2>
+<p class="lede">Thiết kế cho lướt sóng nửa ngày và 1 ngày. RSI và bỏ phiếu khung ngày lọc ra thời điểm đáng xét, mô hình lớn hơn chấm từng tín hiệu, LLM đọc tin để thêm đặc trưng. Phần LLM đang chờ khoá API và chỉ kiểm được từ nay về sau.</p>
+${archBlock(SW, "arch-swing", "p_meta", ["p_gate", "p_rsi"], "Pipeline lướt sóng")}
+${swr ? `<div class="card"><h3>${passed ? "Có tầng qua cổng" : "Kết quả walk-forward 2019–2026: chưa tầng nào qua cổng"}</h3>
+<div class="scroll"><table class="tbl"><thead><tr><th>Chân trời</th><th class="n">Luôn đoán tăng</th><th class="n">Mô hình giờ</th><th class="n">Bỏ phiếu D1</th><th class="n">Pipeline, mọi tín hiệu</th><th class="n">Tự tin 50%</th><th class="n">Tự tin 10%</th></tr></thead><tbody>${row(t12, "12 giờ")}${row(t24, "24 giờ")}</tbody></table></div>
+<p>Trong ngoặc là số lệnh, và tỷ lệ đúng nếu chỉ đoán tăng trên đúng các lệnh đó. Nhóm tự tin đúng nhiều hơn vì nó chọn lúc vàng đang tăng, không phải vì đoán giỏi hơn: so với đoán tăng trên cùng lệnh thì không hơn rõ (p ${nf(cv(t12, 0.5).p_vs_maj, 2)} ở 12 giờ). 90% ở khung nửa ngày tới 1 ngày không thấy ở đâu trong dữ liệu; một kết quả như vậy thường là dấu hiệu rò dữ liệu tương lai.</p>
+<p class="meta">So với trước: theo giờ tốt nhất 55%, theo ngày 63% ở nhóm tự tin nhỏ. Khung ${esc(swr.range[0].slice(0, 10))} → ${esc(swr.range[1].slice(0, 10))}, năm kiểm tra ${esc(swr.test_years[0])}–${esc(swr.test_years[swr.test_years.length - 1])}, ngưỡng tự tin đặt từ các năm trước. Mã nguồn <code>scripts/research_swing.py</code>. Cập nhật ${esc(swr.generated_utc)}.</p></div>` : ""}`;
+}
+
+function archBlock(DEF, domId, first, loop, label) {
+  const W = 1260, colW = W / DEF.cols.length, nw = 184, nh = 56, top = 64, gap = 22;
   const pos = {};
-  const byCol = ARCH.cols.map((_, c) => ARCH.nodes.filter((n) => n[1] === c));
+  const byCol = DEF.cols.map((_, c) => DEF.nodes.filter((n) => n[1] === c));
   const H = top + Math.max(...byCol.map((l) => l.length)) * (nh + gap) + 20;
   byCol.forEach((list, c) => { const total = list.length * (nh + gap) - gap, y0 = top + (H - top - 20 - total) / 2; list.forEach((n, i) => { pos[n[0]] = { x: c * colW + (colW - nw) / 2, y: y0 + i * (nh + gap) }; }); });
   const st = { "dùng": "on", "thử, bỏ": "off", "tắt": "mute", "chờ": "wait" };
-  const edges = ARCH.edges.map(([a, b], i) => { const A = pos[a], Bp = pos[b]; let d;
-    if (a === "v_gate" && b === "s_rule") { const x1 = A.x + nw / 2, y1 = A.y, x2 = Bp.x + nw / 2, y2 = Bp.y; d = `M${x1},${y1} C${x1},${18} ${x2},${18} ${x2},${y2}`; }
+  const edges = DEF.edges.map(([a, b], i) => { const A = pos[a], Bp = pos[b]; let d;
+    if (loop && a === loop[0] && b === loop[1]) { const x1 = A.x + nw / 2, y1 = A.y, x2 = Bp.x + nw / 2, y2 = Bp.y; d = `M${x1},${y1} C${x1},${18} ${x2},${18} ${x2},${y2}`; }
     else { const x1 = A.x + nw, y1 = A.y + nh / 2, x2 = Bp.x, y2 = Bp.y + nh / 2; if (x2 <= x1) { d = `M${A.x + nw / 2},${A.y + nh} L${Bp.x + nw / 2},${Bp.y}`; } else { const mx = (x1 + x2) / 2; d = `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`; } }
     return `<path class="edge" data-a="${a}" data-b="${b}" d="${d}" style="--d:${(i % 7) * 0.35}s"/>`; }).join("");
-  const nodes = ARCH.nodes.map(([id, , t, sub, s]) => { const p = pos[id]; return `<g class="node ${st[s]}" data-id="${id}" tabindex="0" role="button" aria-label="${esc(t)}: ${esc(sub)}, ${esc(s)}" transform="translate(${p.x.toFixed(1)},${p.y.toFixed(1)})"><rect width="${nw}" height="${nh}" rx="6"/><path class="corner" d="M0,12 V0 H12 M${nw - 12},${nh} H${nw} V${nh - 12}"/><text class="nt" x="12" y="23">${esc(t)}</text><text class="ns" x="12" y="42">${esc(sub)}</text><circle class="dot" cx="${nw - 14}" cy="16" r="4"/></g>`; }).join("");
-  const heads = ARCH.cols.map((c, i) => `<text class="colh" x="${(i * colW + colW / 2).toFixed(1)}" y="40" text-anchor="middle">${String(i + 1).padStart(2, "0")} · ${esc(c.toUpperCase())}</text>`).join("");
-  const data = Object.fromEntries(ARCH.nodes.map(([id, , t, sub, s, d]) => [id, { t, sub, s, d }]));
+  const nodes = DEF.nodes.map(([id, , t, sub, s]) => { const p = pos[id]; return `<g class="node ${st[s]}" data-id="${id}" tabindex="0" role="button" aria-label="${esc(t)}: ${esc(sub)}, ${esc(s)}" transform="translate(${p.x.toFixed(1)},${p.y.toFixed(1)})"><rect width="${nw}" height="${nh}" rx="6"/><path class="corner" d="M0,12 V0 H12 M${nw - 12},${nh} H${nw} V${nh - 12}"/><text class="nt" x="12" y="23">${esc(t)}</text><text class="ns" x="12" y="42">${esc(sub)}</text><circle class="dot" cx="${nw - 14}" cy="16" r="4"/></g>`; }).join("");
+  const heads = DEF.cols.map((c, i) => `<text class="colh" x="${(i * colW + colW / 2).toFixed(1)}" y="40" text-anchor="middle">${String(i + 1).padStart(2, "0")} · ${esc(c.toUpperCase())}</text>`).join("");
+  const data = Object.fromEntries(DEF.nodes.map(([id, , t, sub, s, d]) => [id, { t, sub, s, d }]));
+  const f = data[first];
+  return `<div class="card arch" id="${domId}" data-first="${esc(first)}" data-nodes="${esc(JSON.stringify(data))}">
+<div class="arch-legend"><span class="lg on">đang dùng</span><span class="lg wait">chờ chạy</span><span class="lg off">thử, không qua cổng</span><span class="lg mute">đang tắt</span><button type="button" class="arch-play" aria-pressed="true">Dừng dòng chảy</button></div>
+<div class="arch-scroll"><svg class="arch-svg" viewBox="0 0 ${W} ${H.toFixed(0)}" role="img" aria-label="${esc(label)}">
+<defs><pattern id="${domId}-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" class="gridl"/></pattern><filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="${W}" height="${H.toFixed(0)}" fill="url(#${domId}-grid)"/>${heads}<g class="edges">${edges}</g><g class="nodes">${nodes}</g></svg></div>
+<div class="arch-info" aria-live="polite"><div class="ai-k">// chọn một khối</div><div class="ai-t">${esc(f.t)}</div><p class="ai-d">${esc(f.d)}</p></div>
+</div>`;
+}
+function pageArch() {
   const body = `
 <h1>Kiến trúc trading_rsi</h1>
 <p class="lede">Đường đi của một lệnh, từ dữ liệu tới MT5. Bấm vào từng khối để xem nó làm gì và đã được kiểm chứng ra sao. Khối mờ là thứ đã thử rồi bỏ hoặc đang tắt.</p>
-<div class="card arch" id="arch" data-nodes="${esc(JSON.stringify(data))}">
-<div class="arch-legend"><span class="lg on">đang dùng</span><span class="lg wait">chờ chạy</span><span class="lg off">thử, không qua cổng</span><span class="lg mute">đang tắt</span><button type="button" class="arch-play" aria-pressed="true">Dừng dòng chảy</button></div>
-<div class="arch-scroll"><svg class="arch-svg" viewBox="0 0 ${W} ${H.toFixed(0)}" role="img" aria-label="Sơ đồ kiến trúc trading_rsi">
-<defs><pattern id="archgrid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" class="gridl"/></pattern><filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-<rect width="${W}" height="${H.toFixed(0)}" fill="url(#archgrid)"/>${heads}<g class="edges">${edges}</g><g class="nodes">${nodes}</g></svg></div>
-<div class="arch-info" aria-live="polite"><div class="ai-k">// chọn một khối</div><div class="ai-t">Luật RSI PK</div><p class="ai-d">${esc(data.s_rule.d)}</p></div>
-</div>
+${archBlock(ARCH, "arch", "s_rule", ["v_gate", "s_rule"], "Sơ đồ kiến trúc trading_rsi")}
+${swingArch()}
 <h2>Đọc sơ đồ thế nào</h2>
 <div class="grid g2">
 <div class="card"><h3>Luồng chính</h3><p>Nến OANDA cho RSI, EMA200 và ATR. Luật RSI PK sinh tín hiệu; tín hiệu qua bộ chặn giờ tin Mỹ, rồi tới phần quản lý lệnh: lot theo 0,25% rủi ro, nhồi DCA dương, dừng lỗ ATR. Từ bản 1.20, EA chỉ mở lệnh theo chiều bỏ phiếu khung ngày. Cùng một luật chạy ở engine Python để backtest và ở EA MT5 để chạy thật.</p></div>
