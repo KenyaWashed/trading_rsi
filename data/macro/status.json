@@ -1,5 +1,5 @@
 {
- "fetched_at_utc": "2026-12-21T00:24:53+00:00",
+ "fetched_at_utc": "2026-12-21T04:55:04+00:00",
  "ok": [
   "DXY",
   "US10Y",
@@ -17,14 +17,13 @@
   "GVZ",
   "MOVE",
   "REAL10Y",
+  "BREAKEVEN",
   "FEDFUNDS",
   "XAUUSD_D",
   "XAUUSD_H1",
   "COT_GOLD",
   "VNINDEX"
  ],
- "failed": {
-  "BREAKEVEN": "HTTPStatusError: Client error '403 Forbidden' for url 'https://fred.stlouisfed.org/graph/fredgraph.csv?id=T10YIE'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403"
- },
+ "failed": {},
  "XAUUSD_D_extended_from_GC=F": 7
 }

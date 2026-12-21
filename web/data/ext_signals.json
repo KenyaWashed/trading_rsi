@@ -1,12 +1,12 @@
 {
- "generated_at_utc": "2026-12-21T00:25:37+00:00",
+ "generated_at_utc": "2026-12-21T04:55:49+00:00",
  "regime": {
   "date": "2026-12-21",
   "verdict": "Ưa rủi ro",
   "votes": [
    {
     "name": "BTC 7 ngày",
-    "value": 1.16,
+    "value": -0.25,
     "vote": 0
    },
    {
@@ -21,7 +21,7 @@
    },
    {
     "name": "Tài sản trú ẩn (vàng, đô la)",
-    "value": 1.85,
+    "value": 1.82,
     "vote": 0
    }
   ],
@@ -1278,14 +1278,14 @@
    "name": "Vàng XAUUSD",
    "date": "2026-12-21",
    "date_note": "Nến ngày OANDA.",
-   "close": 3678.24,
+   "close": 3670.76,
    "trend": {
     "score": -2.0,
     "label": "Theo dõi",
-    "ma20": 3683.26,
-    "ma60": 3909.27,
-    "r5": 0.05,
-    "r20": 1.2,
+    "ma20": 3682.89,
+    "ma60": 3909.15,
+    "r5": -0.16,
+    "r20": 0.99,
     "support": 3556.36,
     "resistance": 3833.47
    },
@@ -1297,7 +1297,7 @@
    "tests": [
     {
      "name": "Mua và giữ",
-     "total_pct": 93.8,
+     "total_pct": 93.4,
      "cagr_pct": 11.7,
      "max_dd_pct": -34.7,
      "trades": 0,
@@ -1321,7 +1321,7 @@
     },
     {
      "name": "AI-Trader: đứng ngoài khi vĩ mô Phòng thủ",
-     "total_pct": 32.4,
+     "total_pct": 32.1,
      "cagr_pct": 4.8,
      "max_dd_pct": -39.1,
      "trades": 95,
@@ -1632,7 +1632,7 @@
      ],
      [
       "2026-12",
-      1.9375
+      1.9336
      ]
     ],
     "AI-Trader: đứng ngoài khi vĩ mô Phòng thủ": [
@@ -1922,7 +1922,7 @@
      ],
      [
       "2026-12",
-      1.3236
+      1.3209
      ]
     ],
     "hikyuu: SG_Flex + dừng vùng an toàn": [
@@ -2281,7 +2281,7 @@
   }
  ],
  "icir": {
-  "date": "2026-12-18",
+  "date": "2026-12-21",
   "universe": [
    "BID",
    "CTG",
@@ -2313,33 +2313,33 @@
    },
    {
     "symbol": "NLG",
-    "score": 0.61
+    "score": 0.64
    },
    {
     "symbol": "CTG",
-    "score": 0.54
+    "score": 0.6
+   },
+   {
+    "symbol": "SAB",
+    "score": 0.41
    },
    {
     "symbol": "VCB",
-    "score": 0.4
-   },
-   {
-    "symbol": "REE",
-    "score": 0.33
+    "score": 0.39
    }
   ],
   "bottom": [
    {
     "symbol": "GVR",
-    "score": -0.4
+    "score": -0.29
    },
    {
     "symbol": "DGC",
-    "score": -0.9
+    "score": -0.82
    },
    {
     "symbol": "PNJ",
-    "score": -2.41
+    "score": -2.36
    }
   ],
   "weights": [
@@ -2350,53 +2350,53 @@
    },
    {
     "factor": "Động lượng 60 phiên",
-    "icir": 0.09,
+    "icir": 0.07,
     "mean_ic": 0.002
    },
    {
     "factor": "RSI14",
-    "icir": -0.19,
+    "icir": -0.2,
     "mean_ic": -0.001
    },
    {
     "factor": "Cách SMA200",
-    "icir": 0.3,
+    "icir": 0.29,
     "mean_ic": 0.039
    },
    {
     "factor": "Biến động 20 phiên (ngược)",
-    "icir": 0.43,
+    "icir": 0.44,
     "mean_ic": 0.013
    },
    {
     "factor": "Thanh khoản 5 so với 20 phiên",
-    "icir": -0.02,
+    "icir": -0.03,
     "mean_ic": 0.002
    }
   ],
   "tests": [
    {
     "name": "ICIR, 3 mã điểm cao nhất",
-    "total_pct": 51.6,
-    "cagr_pct": 7.9,
+    "total_pct": 47.8,
+    "cagr_pct": 7.4,
     "max_dd_pct": -55.9
    },
    {
     "name": "ICIR, 5 mã điểm cao nhất",
-    "total_pct": 22.5,
-    "cagr_pct": 3.8,
+    "total_pct": 19.1,
+    "cagr_pct": 3.2,
     "max_dd_pct": -45.8
    },
    {
     "name": "Chỉ động lượng 60 phiên, 3 mã",
-    "total_pct": 33.4,
-    "cagr_pct": 5.4,
-    "max_dd_pct": -56.9
+    "total_pct": 34.1,
+    "cagr_pct": 5.5,
+    "max_dd_pct": -56.8
    },
    {
     "name": "Chia đều cả rổ",
-    "total_pct": 27.5,
-    "cagr_pct": 4.5,
+    "total_pct": 26.0,
+    "cagr_pct": 4.3,
     "max_dd_pct": -33.7
    }
   ],
@@ -2664,7 +2664,7 @@
     ],
     [
      "2026-12",
-     1.5157
+     1.4777
     ]
    ],
    "ICIR, 5 mã điểm cao nhất": [
@@ -2930,7 +2930,7 @@
     ],
     [
      "2026-12",
-     1.2247
+     1.1907
     ]
    ],
    "Chỉ động lượng 60 phiên, 3 mã": [
@@ -3196,7 +3196,7 @@
     ],
     [
      "2026-12",
-     1.3339
+     1.3406
     ]
    ],
    "Chia đều cả rổ": [
@@ -3462,7 +3462,7 @@
     ],
     [
      "2026-12",
-     1.2745
+     1.2598
     ]
    ]
   }
