@@ -1208,7 +1208,7 @@ const ARCH = {
     ["s_rule", 2, "Luật RSI PK", "tín hiệu vào lệnh", "dùng", "Tham số mặc định của hướng dẫn EA. Dò lại tham số mỗi năm (walk-forward) thua bộ mặc định."],
     ["flt_news", 2, "Chặn giờ tin", "trước 30, sau 90 phút", "dùng", "Sharpe 0,59 lên 0,70, sụt sâu nhất −53% còn −45% (2018–2026)."],
     ["flt_ml", 2, "Bộ lọc học máy", "meta-label, ba rào", "thử, bỏ", "4 cách thử đều kém RSI gốc, không qua cổng p < 0,05."],
-    ["flt_vote", 2, "Bỏ phiếu D1", "RSI, EMA, Supertrend, Donchian", "dùng", "EA 1.20: từ 2 phiếu cùng chiều mới mở lệnh theo chiều đó. Spread thật 2021–2026: Sharpe 0,53 lên 1,35, sụt sâu nhất −57% còn −22%; qua thêm kiểm tra 2016–2021."],
+    ["flt_vote", 2, "Bỏ phiếu D1", "4 bot, từ 2 phiếu", "dùng", "EA 1.20: từ 2 phiếu cùng chiều mới mở lệnh theo chiều đó. Spread thật 2021–2026: Sharpe 0,53 lên 1,35, sụt sâu nhất −57% còn −22%; qua thêm kiểm tra 2016–2021."],
     ["flt_ind", 2, "6 chỉ báo khác", "ADX, MACD, phá đỉnh…", "thử, bỏ", "Thử thêm ADX, EMA50/200, thoát Supertrend, phá đỉnh 20 phiên, MACD, lọc biến động trên bot ngày; ngưỡng p chia 7, không bản nào qua cổng."],
     ["flt_spread", 2, "Lọc spread", "ngưỡng 0,5 và 0,8", "tắt", "Với spread thật, lọc spread làm kết quả kém đi nên EA để tắt."],
     ["r_size", 3, "Lot theo rủi ro", "0,25% mỗi lệnh", "dùng", "1 lot cố định như người bán cháy tài khoản trong 10 năm; rủi ro 1% cũng cháy."],
