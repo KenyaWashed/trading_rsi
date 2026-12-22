@@ -1,0 +1,1082 @@
+{
+ "generated_at": "2026-12-22 05:00 UTC",
+ "synthetic": false,
+ "n_symbols": 31,
+ "setup": {
+  "capital": 20.0,
+  "leverage": 200,
+  "min_lot": 0.01,
+  "margin_call_pct": 60.0,
+  "stop_out_pct": 0.0,
+  "conf": 0.7,
+  "need": 30,
+  "hit": 0.7,
+  "gate_lb": 0.65,
+  "gate_year": 0.6,
+  "sl_atr": 1.0,
+  "tp_atr": 1.5,
+  "oos_from": 2019
+ },
+ "system": {
+  "days": 2727,
+  "pick_hit_all": 79.6,
+  "random_hit": 61.4,
+  "random_ret_mean": -0.036,
+  "n70": 2312,
+  "pct_days70": 84.8,
+  "hit70": 84.6,
+  "wilson_lb70": 83.1,
+  "always_up70": 54.0,
+  "random70": 63.5,
+  "ret70_mean": -0.053,
+  "ret70_sum": -122.9,
+  "years": [
+   {
+    "year": 2019,
+    "days": 342,
+    "picks70": 276,
+    "hit70": 84.8,
+    "hit_all": 78.9,
+    "random": 68.5,
+    "ret70": -33.0
+   },
+   {
+    "year": 2020,
+    "days": 343,
+    "picks70": 309,
+    "hit70": 81.9,
+    "hit_all": 79.0,
+    "random": 60.4,
+    "ret70": -60.4
+   },
+   {
+    "year": 2021,
+    "days": 341,
+    "picks70": 302,
+    "hit70": 83.4,
+    "hit_all": 80.1,
+    "random": 60.4,
+    "ret70": -28.0
+   },
+   {
+    "year": 2022,
+    "days": 341,
+    "picks70": 297,
+    "hit70": 84.2,
+    "hit_all": 79.5,
+    "random": 60.0,
+    "ret70": 8.6
+   },
+   {
+    "year": 2023,
+    "days": 342,
+    "picks70": 293,
+    "hit70": 83.3,
+    "hit_all": 78.7,
+    "random": 61.1,
+    "ret70": -3.6
+   },
+   {
+    "year": 2024,
+    "days": 344,
+    "picks70": 289,
+    "hit70": 86.9,
+    "hit_all": 81.7,
+    "random": 61.8,
+    "ret70": -10.4
+   },
+   {
+    "year": 2025,
+    "days": 341,
+    "picks70": 278,
+    "hit70": 86.0,
+    "hit_all": 78.9,
+    "random": 59.0,
+    "ret70": 16.6
+   },
+   {
+    "year": 2026,
+    "days": 333,
+    "picks70": 268,
+    "hit70": 87.3,
+    "hit_all": 79.9,
+    "random": 60.2,
+    "ret70": -12.7
+   }
+  ],
+  "year_ok": true,
+  "passed": true,
+  "picked_syms": {
+   "EURJPY": 239,
+   "EURCHF": 204,
+   "GBPUSD": 193,
+   "USDJPY": 187,
+   "EURUSD": 183,
+   "EURGBP": 178,
+   "GBPJPY": 153,
+   "BTCUSD": 148
+  }
+ },
+ "per": {
+  "XAUUSD": {
+   "group": "Kim loại",
+   "oos_days": 1754,
+   "acc_all": 52.5,
+   "always_up": 54.3,
+   "n_conf": 460,
+   "conf_hit": 56.1,
+   "q_days": 150,
+   "last30_hit": 36.7,
+   "today": {
+    "date": "2026-12-21",
+    "next_session": "2026-12-22",
+    "p_up": 0.767,
+    "conf": 0.767,
+    "side": "buy",
+    "news_next": [],
+    "price": 3635.9,
+    "atr": 106.12,
+    "sym_ok": false
+   }
+  },
+  "XAGUSD": {
+   "group": "Kim loại",
+   "oos_days": 1753,
+   "acc_all": 50.5,
+   "always_up": 52.7,
+   "n_conf": 383,
+   "conf_hit": 53.5,
+   "q_days": 103,
+   "last30_hit": 56.7,
+   "today": {
+    "date": "2026-12-21",
+    "next_session": "2026-12-22",
+    "p_up": 0.6,
+    "conf": 0.6,
+    "side": "buy",
+    "news_next": [],
+    "price": 41.925,
+    "atr": 1.664,
+    "sym_ok": false
+   }
+  },
+  "USOIL": {
+   "group": "Năng lượng",
+   "oos_days": 1751,
+   "acc_all": 50.8,
+   "always_up": 52.9,
+   "n_conf": 395,
+   "conf_hit": 50.4,
+   "q_days": 206,
+   "last30_hit": 50.0,
+   "today": {
+    "date": "2026-12-21",
+    "next_session": "2026-12-22",
+    "p_up": 0.666,
+    "conf": 0.666,
+    "side": "buy",
+    "news_next": [],
+    "price": 81.94,
+    "atr": 3.144,
+    "sym_ok": false
+   }
+  },
+  "UKOIL": {
+   "group": "Năng lượng",
+   "oos_days": 1754,
+   "acc_all": 51.7,
+   "always_up": 53.8,
+   "n_conf": 381,
+   "conf_hit": 54.6,
+   "q_days": 131,
+   "last30_hit": 46.7,
+   "today": {
+    "date": "2026-12-21",
+    "next_session": "2026-12-22",
+    "p_up": 0.49,
+    "conf": 0.51,
+    "side": "sell",
+    "news_next": [],
+    "price": 90.61,
+    "atr": 3.348,
+    "sym_ok": false
+   }
+  },
+  "EURUSD": {
+   "group": "Ngoại hối",
+   "oos_days": 2074,
+   "acc_all": 80.0,
+   "always_up": 48.4,
+   "n_conf": 1491,
+   "conf_hit": 85.2,
+   "q_days": 47,
+   "last30_hit": 90.0,
+   "today": {
+    "date": "2026-12-22",
+    "next_session": "2026-12-23",
+    "p_up": 0.977,
+    "conf": 0.977,
+    "side": "buy",
+    "news_next": [],
+    "price": 1.06883,
+    "atr": 0.00697,
+    "sym_ok": true
+   }
+  },
+  "GBPUSD": {
+   "group": "Ngoại hối",
+   "oos_days": 2074,
+   "acc_all": 80.1,
+   "always_up": 49.6,
+   "n_conf": 1475,
+   "conf_hit": 85.8,
+   "q_days": 46,
+   "last30_hit": 86.7,
+   "today": {
+    "date": "2026-12-22",
+    "next_session": "2026-12-23",
+    "p_up": 0.674,
+    "conf": 0.674,
+    "side": "buy",
+    "news_next": [],
+    "price": 1.27603,
+    "atr": 0.00785,
+    "sym_ok": false
+   }
+  },
+  "AUDUSD": {
+   "group": "Ngoại hối",
+   "oos_days": 2074,
+   "acc_all": 78.5,
+   "always_up": 49.9,
+   "n_conf": 1513,
+   "conf_hit": 84.1,
+   "q_days": 42,
+   "last30_hit": 93.3,
+   "today": {
+    "date": "2026-12-22",
+    "next_session": "2026-12-23",
+    "p_up": 0.825,
+    "conf": 0.825,
+    "side": "buy",
+    "news_next": [],
+    "price": 0.64842,
+    "atr": 0.00616,
+    "sym_ok": true
+   }
+  },
+  "NZDUSD": {
+   "group": "Ngoại hối",
+   "oos_days": 2074,
+   "acc_all": 78.7,
+   "always_up": 49.7,
+   "n_conf": 1454,
+   "conf_hit": 85.1,
+   "q_days": 39,
+   "last30_hit": 76.7,
+   "today": {
+    "date": "2026-12-22",
+    "next_session": "2026-12-23",
+    "p_up": 0.641,
+    "conf": 0.641,
+    "side": "buy",
+    "news_next": [],
+    "price": 0.53645,
+    "atr": 0.00457,
+    "sym_ok": false
+   }
+  },
+  "USDJPY": {
+   "group": "Ngoại hối",
+   "oos_days": 2074,
+   "acc_all": 82.3,
+   "always_up": 54.7,
+   "n_conf": 1509,
+   "conf_hit": 85.8,
+   "q_days": 41,
+   "last30_hit": 86.7,
+   "today": {
+    "date": "2026-12-22",
+    "next_session": "2026-12-23",
+    "p_up": 0.926,
+    "conf": 0.926,
+    "side": "buy",
+    "news_next": [],
+    "price": 161.616,
+    "atr": 0.802,
+    "sym_ok": true
+   }
+  },
+  "USDCAD": {
+   "group": "Ngoại hối",
+   "oos_days": 2074,
+   "acc_all": 75.8,
+   "always_up": 51.4,
+   "n_conf": 1384,
+   "conf_hit": 83.7,
+   "q_days": 45,
+   "last30_hit": 86.7,
+   "today": {
+    "date": "2026-12-22",
+    "next_session": "2026-12-23",
+    "p_up": 0.522,
+    "conf": 0.522,
+    "side": "buy",
+    "news_next": [],
+    "price": 1.43633,
+    "atr": 0.00732,
+    "sym_ok": false
+   }
+  },
+  "USDCHF": {
+   "group": "Ngoại hối",
+   "oos_days": 2074,
+   "acc_all": 80.2,
+   "always_up": 52.5,
+   "n_conf": 1510,
+   "conf_hit": 85.0,
+   "q_days": 46,
+   "last30_hit": 93.3,
+   "today": {
+    "date": "2026-12-22",
+    "next_session": "2026-12-23",
+    "p_up": 0.338,
+    "conf": 0.662,
+    "side": "sell",
+    "news_next": [],
+    "price": 0.86619,
+    "atr": 0.00671,
+    "sym_ok": false
+   }
+  },
+  "EURJPY": {
+   "group": "Ngoại hối",
+   "oos_days": 2075,
+   "acc_all": 79.8,
+   "always_up": 51.5,
+   "n_conf": 1509,
+   "conf_hit": 84.9,
+   "q_days": 48,
+   "last30_hit": 83.3,
+   "today": {
+    "date": "2026-12-22",
+    "next_session": "2026-12-23",
+    "p_up": 0.989,
+    "conf": 0.989,
+    "side": "buy",
+    "news_next": [],
+    "price": 172.684,
+    "atr": 1.017,
+    "sym_ok": true
+   }
+  },
+  "GBPJPY": {
+   "group": "Ngoại hối",
+   "oos_days": 2075,
+   "acc_all": 79.8,
+   "always_up": 53.4,
+   "n_conf": 1497,
+   "conf_hit": 85.9,
+   "q_days": 41,
+   "last30_hit": 76.7,
+   "today": {
+    "date": "2026-12-22",
+    "next_session": "2026-12-23",
+    "p_up": 0.943,
+    "conf": 0.943,
+    "side": "buy",
+    "news_next": [],
+    "price": 206.219,
+    "atr": 1.292,
+    "sym_ok": true
+   }
+  },
+  "EURGBP": {
+   "group": "Ngoại hối",
+   "oos_days": 2075,
+   "acc_all": 80.0,
+   "always_up": 49.2,
+   "n_conf": 1472,
+   "conf_hit": 85.5,
+   "q_days": 45,
+   "last30_hit": 80.0,
+   "today": {
+    "date": "2026-12-22",
+    "next_session": "2026-12-23",
+    "p_up": 0.902,
+    "conf": 0.902,
+    "side": "buy",
+    "news_next": [],
+    "price": 0.83733,
+    "atr": 0.00303,
+    "sym_ok": true
+   }
+  },
+  "AUDJPY": {
+   "group": "Ngoại hối",
+   "oos_days": 2075,
+   "acc_all": 78.7,
+   "always_up": 52.5,
+   "n_conf": 1489,
+   "conf_hit": 84.1,
+   "q_days": 44,
+   "last30_hit": 96.7,
+   "today": {
+    "date": "2026-12-22",
+    "next_session": "2026-12-23",
+    "p_up": 0.902,
+    "conf": 0.902,
+    "side": "buy",
+    "news_next": [],
+    "price": 104.755,
+    "atr": 0.998,
+    "sym_ok": true
+   }
+  },
+  "EURCHF": {
+   "group": "Ngoại hối",
+   "oos_days": 2075,
+   "acc_all": 80.5,
+   "always_up": 48.6,
+   "n_conf": 1487,
+   "conf_hit": 86.2,
+   "q_days": 42,
+   "last30_hit": 83.3,
+   "today": {
+    "date": "2026-12-22",
+    "next_session": "2026-12-23",
+    "p_up": 0.77,
+    "conf": 0.77,
+    "side": "buy",
+    "news_next": [],
+    "price": 0.92554,
+    "atr": 0.00457,
+    "sym_ok": true
+   }
+  },
+  "US30": {
+   "group": "Chỉ số",
+   "oos_days": 1751,
+   "acc_all": 49.5,
+   "always_up": 53.6,
+   "n_conf": 351,
+   "conf_hit": 48.7,
+   "q_days": 303,
+   "last30_hit": 26.7,
+   "today": {
+    "date": "2026-12-21",
+    "next_session": "2026-12-22",
+    "p_up": 0.684,
+    "conf": 0.684,
+    "side": "buy",
+    "news_next": [],
+    "price": 49799.83,
+    "atr": 775.89,
+    "sym_ok": false
+   }
+  },
+  "US500": {
+   "group": "Chỉ số",
+   "oos_days": 1751,
+   "acc_all": 49.9,
+   "always_up": 53.9,
+   "n_conf": 384,
+   "conf_hit": 54.2,
+   "q_days": 258,
+   "last30_hit": 50.0,
+   "today": {
+    "date": "2026-12-21",
+    "next_session": "2026-12-22",
+    "p_up": 0.659,
+    "conf": 0.659,
+    "side": "buy",
+    "news_next": [],
+    "price": 7349.16,
+    "atr": 130.4,
+    "sym_ok": false
+   }
+  },
+  "USTEC": {
+   "group": "Chỉ số",
+   "oos_days": 1751,
+   "acc_all": 50.1,
+   "always_up": 55.9,
+   "n_conf": 469,
+   "conf_hit": 48.0,
+   "q_days": 228,
+   "last30_hit": 43.3,
+   "today": {
+    "date": "2026-12-21",
+    "next_session": "2026-12-22",
+    "p_up": 0.659,
+    "conf": 0.659,
+    "side": "buy",
+    "news_next": [],
+    "price": 27897.92,
+    "atr": 696.47,
+    "sym_ok": false
+   }
+  },
+  "DE30": {
+   "group": "Chỉ số",
+   "oos_days": 1776,
+   "acc_all": 54.1,
+   "always_up": 52.8,
+   "n_conf": 422,
+   "conf_hit": 52.6,
+   "q_days": 128,
+   "last30_hit": 43.3,
+   "today": {
+    "date": "2026-12-21",
+    "next_session": "2026-12-22",
+    "p_up": 0.545,
+    "conf": 0.545,
+    "side": "buy",
+    "news_next": [],
+    "price": 25786.97,
+    "atr": 353.63,
+    "sym_ok": false
+   }
+  },
+  "UK100": {
+   "group": "Chỉ số",
+   "oos_days": 1760,
+   "acc_all": 52.1,
+   "always_up": 53.9,
+   "n_conf": 434,
+   "conf_hit": 52.5,
+   "q_days": 196,
+   "last30_hit": 83.3,
+   "today": {
+    "date": "2026-12-21",
+    "next_session": "2026-12-22",
+    "p_up": 0.656,
+    "conf": 0.656,
+    "side": "buy",
+    "news_next": [],
+    "price": 10753.5,
+    "atr": 116.22,
+    "sym_ok": false
+   }
+  },
+  "JP225": {
+   "group": "Chỉ số",
+   "oos_days": 1700,
+   "acc_all": 51.4,
+   "always_up": 53.0,
+   "n_conf": 355,
+   "conf_hit": 54.1,
+   "q_days": 100,
+   "last30_hit": 50.0,
+   "today": {
+    "date": "2026-12-22",
+    "next_session": "2026-12-23",
+    "p_up": 0.658,
+    "conf": 0.658,
+    "side": "buy",
+    "news_next": [],
+    "price": 61114.16,
+    "atr": 1414.75,
+    "sym_ok": false
+   }
+  },
+  "BTCUSD": {
+   "group": "Tiền số",
+   "oos_days": 2911,
+   "acc_all": 51.0,
+   "always_up": 50.7,
+   "n_conf": 634,
+   "conf_hit": 55.0,
+   "q_days": 319,
+   "last30_hit": 63.3,
+   "today": {
+    "date": "2026-12-22",
+    "next_session": "2026-12-23",
+    "p_up": 0.536,
+    "conf": 0.536,
+    "side": "buy",
+    "news_next": [],
+    "price": 45557.27,
+    "atr": 2769.23,
+    "sym_ok": false
+   }
+  },
+  "ETHUSD": {
+   "group": "Tiền số",
+   "oos_days": 2546,
+   "acc_all": 52.7,
+   "always_up": 51.8,
+   "n_conf": 495,
+   "conf_hit": 52.7,
+   "q_days": 356,
+   "last30_hit": 46.7,
+   "today": {
+    "date": "2026-12-22",
+    "next_session": "2026-12-23",
+    "p_up": 0.349,
+    "conf": 0.651,
+    "side": "sell",
+    "news_next": [],
+    "price": 1489.42,
+    "atr": 95.76,
+    "sym_ok": false
+   }
+  },
+  "AAPL": {
+   "group": "Cổ phiếu Mỹ",
+   "oos_days": 1751,
+   "acc_all": 51.6,
+   "always_up": 52.8,
+   "n_conf": 409,
+   "conf_hit": 51.8,
+   "q_days": 200,
+   "last30_hit": 50.0,
+   "today": {
+    "date": "2026-12-21",
+    "next_session": "2026-12-22",
+    "p_up": 0.561,
+    "conf": 0.561,
+    "side": "buy",
+    "news_next": [],
+    "price": 342.01,
+    "atr": 7.374,
+    "sym_ok": false
+   }
+  },
+  "MSFT": {
+   "group": "Cổ phiếu Mỹ",
+   "oos_days": 1751,
+   "acc_all": 52.8,
+   "always_up": 52.3,
+   "n_conf": 503,
+   "conf_hit": 52.5,
+   "q_days": 122,
+   "last30_hit": 53.3,
+   "today": {
+    "date": "2026-12-21",
+    "next_session": "2026-12-22",
+    "p_up": 0.33,
+    "conf": 0.67,
+    "side": "sell",
+    "news_next": [],
+    "price": 458.76,
+    "atr": 15.334,
+    "sym_ok": false
+   }
+  },
+  "NVDA": {
+   "group": "Cổ phiếu Mỹ",
+   "oos_days": 1751,
+   "acc_all": 51.8,
+   "always_up": 53.6,
+   "n_conf": 418,
+   "conf_hit": 52.2,
+   "q_days": 165,
+   "last30_hit": 50.0,
+   "today": {
+    "date": "2026-12-21",
+    "next_session": "2026-12-22",
+    "p_up": 0.596,
+    "conf": 0.596,
+    "side": "buy",
+    "news_next": [],
+    "price": 141.44,
+    "atr": 9.185,
+    "sym_ok": false
+   }
+  },
+  "AMZN": {
+   "group": "Cổ phiếu Mỹ",
+   "oos_days": 1751,
+   "acc_all": 49.4,
+   "always_up": 51.7,
+   "n_conf": 384,
+   "conf_hit": 50.3,
+   "q_days": 289,
+   "last30_hit": 50.0,
+   "today": {
+    "date": "2026-12-21",
+    "next_session": "2026-12-22",
+    "p_up": 0.572,
+    "conf": 0.572,
+    "side": "buy",
+    "news_next": [],
+    "price": 269.62,
+    "atr": 8.221,
+    "sym_ok": false
+   }
+  },
+  "META": {
+   "group": "Cổ phiếu Mỹ",
+   "oos_days": 1751,
+   "acc_all": 49.3,
+   "always_up": 51.7,
+   "n_conf": 456,
+   "conf_hit": 50.2,
+   "q_days": 252,
+   "last30_hit": 43.3,
+   "today": {
+    "date": "2026-12-21",
+    "next_session": "2026-12-22",
+    "p_up": 0.696,
+    "conf": 0.696,
+    "side": "buy",
+    "news_next": [],
+    "price": 722.49,
+    "atr": 25.439,
+    "sym_ok": false
+   }
+  },
+  "GOOGL": {
+   "group": "Cổ phiếu Mỹ",
+   "oos_days": 1751,
+   "acc_all": 52.0,
+   "always_up": 53.6,
+   "n_conf": 457,
+   "conf_hit": 52.3,
+   "q_days": 150,
+   "last30_hit": 53.3,
+   "today": {
+    "date": "2026-12-21",
+    "next_session": "2026-12-22",
+    "p_up": 0.515,
+    "conf": 0.515,
+    "side": "buy",
+    "news_next": [],
+    "price": 290.16,
+    "atr": 10.343,
+    "sym_ok": false
+   }
+  },
+  "TSLA": {
+   "group": "Cổ phiếu Mỹ",
+   "oos_days": 1751,
+   "acc_all": 50.4,
+   "always_up": 52.3,
+   "n_conf": 270,
+   "conf_hit": 54.8,
+   "q_days": 274,
+   "last30_hit": 60.0,
+   "today": {
+    "date": "2026-12-21",
+    "next_session": "2026-12-22",
+    "p_up": 0.665,
+    "conf": 0.665,
+    "side": "buy",
+    "news_next": [],
+    "price": 391.54,
+    "atr": 18.223,
+    "sym_ok": false
+   }
+  }
+ },
+ "buckets": [
+  {
+   "from": 0.5,
+   "to": 0.55,
+   "n": 8667,
+   "hit": 50.7
+  },
+  {
+   "from": 0.55,
+   "to": 0.6,
+   "n": 8348,
+   "hit": 51.3
+  },
+  {
+   "from": 0.6,
+   "to": 0.65,
+   "n": 7565,
+   "hit": 52.5
+  },
+  {
+   "from": 0.65,
+   "to": 0.7,
+   "n": 6724,
+   "hit": 55.1
+  },
+  {
+   "from": 0.7,
+   "to": 0.75,
+   "n": 5554,
+   "hit": 56.9
+  },
+  {
+   "from": 0.75,
+   "to": 0.8,
+   "n": 4561,
+   "hit": 60.8
+  },
+  {
+   "from": 0.8,
+   "to": 1.0,
+   "n": 18689,
+   "hit": 83.3
+  }
+ ],
+ "sizing": {
+  "XAUUSD": {
+   "price": 3635.9,
+   "atr": 106.12,
+   "usd_per_atr_001": 106.12,
+   "risk_pct_sl": 531,
+   "margin_001": 18.18,
+   "fits": true,
+   "move_to_margin_call": 9.09,
+   "move_to_wipe": 20.0,
+   "wipe_in_atr": 0.19
+  },
+  "XAGUSD": {
+   "price": 41.925,
+   "atr": 1.664,
+   "usd_per_atr_001": 83.18,
+   "risk_pct_sl": 416,
+   "margin_001": 10.48,
+   "fits": true,
+   "move_to_margin_call": 0.274,
+   "move_to_wipe": 0.4,
+   "wipe_in_atr": 0.24
+  },
+  "EURUSD": {
+   "price": 1.06883,
+   "atr": 0.00697,
+   "usd_per_atr_001": 6.97,
+   "risk_pct_sl": 35,
+   "margin_001": 5.34,
+   "fits": true,
+   "move_to_margin_call": 0.01679,
+   "move_to_wipe": 0.02,
+   "wipe_in_atr": 2.87
+  },
+  "GBPUSD": {
+   "price": 1.27603,
+   "atr": 0.00785,
+   "usd_per_atr_001": 7.85,
+   "risk_pct_sl": 39,
+   "margin_001": 6.38,
+   "fits": true,
+   "move_to_margin_call": 0.01617,
+   "move_to_wipe": 0.02,
+   "wipe_in_atr": 2.55
+  },
+  "AUDUSD": {
+   "price": 0.64842,
+   "atr": 0.00616,
+   "usd_per_atr_001": 6.16,
+   "risk_pct_sl": 31,
+   "margin_001": 3.24,
+   "fits": true,
+   "move_to_margin_call": 0.01805,
+   "move_to_wipe": 0.02,
+   "wipe_in_atr": 3.24
+  },
+  "NZDUSD": {
+   "price": 0.53645,
+   "atr": 0.00457,
+   "usd_per_atr_001": 4.57,
+   "risk_pct_sl": 23,
+   "margin_001": 2.68,
+   "fits": true,
+   "move_to_margin_call": 0.01839,
+   "move_to_wipe": 0.02,
+   "wipe_in_atr": 4.38
+  },
+  "USDJPY": {
+   "price": 161.616,
+   "atr": 0.802,
+   "usd_per_atr_001": 4.96,
+   "risk_pct_sl": 25,
+   "margin_001": 5.0,
+   "fits": true,
+   "move_to_margin_call": 2.747,
+   "move_to_wipe": 3.232,
+   "wipe_in_atr": 4.03
+  },
+  "USDCAD": {
+   "price": 1.43633,
+   "atr": 0.00732,
+   "usd_per_atr_001": 5.1,
+   "risk_pct_sl": 25,
+   "margin_001": 5.0,
+   "fits": true,
+   "move_to_margin_call": 0.02442,
+   "move_to_wipe": 0.02873,
+   "wipe_in_atr": 3.92
+  },
+  "USDCHF": {
+   "price": 0.86619,
+   "atr": 0.00671,
+   "usd_per_atr_001": 7.75,
+   "risk_pct_sl": 39,
+   "margin_001": 5.0,
+   "fits": true,
+   "move_to_margin_call": 0.01473,
+   "move_to_wipe": 0.01732,
+   "wipe_in_atr": 2.58
+  }
+ },
+ "top": [
+  {
+   "sym": "EURJPY",
+   "group": "Ngoại hối",
+   "side": "buy",
+   "conf": 0.989,
+   "last30_hit": 83.3,
+   "next_session": "2026-12-23",
+   "sym_ok": true
+  },
+  {
+   "sym": "EURUSD",
+   "group": "Ngoại hối",
+   "side": "buy",
+   "conf": 0.977,
+   "last30_hit": 90.0,
+   "next_session": "2026-12-23",
+   "sym_ok": true
+  },
+  {
+   "sym": "GBPJPY",
+   "group": "Ngoại hối",
+   "side": "buy",
+   "conf": 0.943,
+   "last30_hit": 76.7,
+   "next_session": "2026-12-23",
+   "sym_ok": true
+  },
+  {
+   "sym": "USDJPY",
+   "group": "Ngoại hối",
+   "side": "buy",
+   "conf": 0.926,
+   "last30_hit": 86.7,
+   "next_session": "2026-12-23",
+   "sym_ok": true
+  },
+  {
+   "sym": "EURGBP",
+   "group": "Ngoại hối",
+   "side": "buy",
+   "conf": 0.902,
+   "last30_hit": 80.0,
+   "next_session": "2026-12-23",
+   "sym_ok": true
+  }
+ ],
+ "plan": {
+  "sym": "EURJPY",
+  "side": "buy",
+  "next_session": "2026-12-23",
+  "entry_window_utc": "01:00–02:00",
+  "entry_window_vn": "08:00–09:00",
+  "ref": 172.684,
+  "max_entry_gap": 0.305,
+  "sl": 171.667,
+  "tp": 174.209,
+  "close_by_utc": "20:30",
+  "close_by_vn": "03:30 sáng hôm sau",
+  "lot": 0.01
+ },
+ "forward": {
+  "start": "2026-12-21",
+  "calls": 0,
+  "hit": null,
+  "top_calls": 0,
+  "top_hit": null,
+  "passed_trades": 1,
+  "equity_usd": 20.0,
+  "recent": [
+   {
+    "signal_date": "2026-12-22",
+    "trade_date": "2026-12-23",
+    "sym": "EURJPY",
+    "dir": "buy",
+    "p_up": 0.989,
+    "conf": 0.989,
+    "passed": true,
+    "ref": 172.684,
+    "atr": 1.017,
+    "actual_up": "",
+    "correct": "",
+    "pnl_usd": ""
+   },
+   {
+    "signal_date": "2026-12-22",
+    "trade_date": "2026-12-23",
+    "sym": "EURUSD",
+    "dir": "buy",
+    "p_up": 0.977,
+    "conf": 0.977,
+    "passed": false,
+    "ref": 1.06883,
+    "atr": 0.00697,
+    "actual_up": "",
+    "correct": "",
+    "pnl_usd": ""
+   },
+   {
+    "signal_date": "2026-12-22",
+    "trade_date": "2026-12-23",
+    "sym": "GBPJPY",
+    "dir": "buy",
+    "p_up": 0.943,
+    "conf": 0.943,
+    "passed": false,
+    "ref": 206.219,
+    "atr": 1.292,
+    "actual_up": "",
+    "correct": "",
+    "pnl_usd": ""
+   },
+   {
+    "signal_date": "2026-12-21",
+    "trade_date": "2026-12-22",
+    "sym": "XAUUSD",
+    "dir": "buy",
+    "p_up": 0.767,
+    "conf": 0.767,
+    "passed": false,
+    "ref": 3635.9,
+    "atr": 106.12,
+    "actual_up": "",
+    "correct": "",
+    "pnl_usd": ""
+   },
+   {
+    "signal_date": "2026-12-21",
+    "trade_date": "2026-12-22",
+    "sym": "META",
+    "dir": "buy",
+    "p_up": 0.696,
+    "conf": 0.696,
+    "passed": false,
+    "ref": 722.49,
+    "atr": 25.439,
+    "actual_up": "",
+    "correct": "",
+    "pnl_usd": ""
+   },
+   {
+    "signal_date": "2026-12-21",
+    "trade_date": "2026-12-22",
+    "sym": "US30",
+    "dir": "buy",
+    "p_up": 0.684,
+    "conf": 0.684,
+    "passed": false,
+    "ref": 49799.83,
+    "atr": 775.89,
+    "actual_up": "",
+    "correct": "",
+    "pnl_usd": ""
+   }
+  ]
+ },
+ "news": [
+  {
+   "event": "nfp",
+   "utc": "2027-01-08 13:30",
+   "vn": "08/01 20:30",
+   "block_vn": "20:00–22:00"
+  }
+ ]
+}
