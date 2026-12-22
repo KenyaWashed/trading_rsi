@@ -14,6 +14,7 @@ on:
       - "XAUUSD backtest (kênh vàng)"
       - "Chỉ báo nổi bật trên X"
       - "Dữ liệu thị trường (nhẹ, 3 giờ một lần)"
+      - "Lướt sóng MT5 theo ngày (quét tối)"
     types: [completed]
   workflow_dispatch:
 
