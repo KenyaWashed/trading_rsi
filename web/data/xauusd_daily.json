@@ -1,25 +1,25 @@
 {
- "generated_at_utc": "2026-12-22T15:57:16+00:00",
+ "generated_at_utc": "2026-12-22T19:22:11+00:00",
  "source": "XAUUSD nến ngày OANDA (Hugging Face bunqi/OANDA_XAUUSD_Gold)",
  "symbol": "XAUUSD",
  "snapshot": {
   "date": "2026-12-22",
-  "last": 3612.47,
-  "d1": -0.29,
-  "w1": -3.02,
-  "m1": -0.61,
-  "m3": -15.74,
-  "y1": -19.45,
-  "ytd": -16.43,
+  "last": 3598.22,
+  "d1": -0.68,
+  "w1": -3.4,
+  "m1": -1.01,
+  "m3": -16.07,
+  "y1": -19.76,
+  "ytd": -16.76,
   "atr14": 102.32,
-  "atr14_pct": 2.83,
-  "rsi14": 42.0,
-  "ema50": 3832.32,
-  "ema200": 4113.31,
-  "dist_ema200_pct": -12.18,
+  "atr14_pct": 2.84,
+  "rsi14": 41.3,
+  "ema50": 3831.76,
+  "ema200": 4113.17,
+  "dist_ema200_pct": -12.52,
   "high_52w": 5418.51,
   "low_52w": 3538.3,
-  "from_high_pct": -33.33,
+  "from_high_pct": -33.59,
   "trend": "giảm"
  },
  "series": [
@@ -3021,7 +3021,7 @@
   ],
   [
    "2026-12-22",
-   3612.47
+   3598.22
   ]
  ],
  "ema200": [
@@ -6023,7 +6023,7 @@
   ],
   [
    "2026-12-22",
-   4113.31
+   4113.17
   ]
  ],
  "factors": [
@@ -7286,7 +7286,7 @@
    "m1": -25.67,
    "unit": "%",
    "corr_60d": -0.1,
-   "corr_1y": 0.06,
+   "corr_1y": 0.05,
    "corr_3y": 0.01,
    "corr_roll": [
     [
@@ -7701,7 +7701,7 @@
    "w1": -30.98,
    "m1": -51.16,
    "unit": "%",
-   "corr_60d": 0.0,
+   "corr_60d": -0.0,
    "corr_1y": 0.03,
    "corr_3y": -0.01,
    "corr_roll": [
@@ -8117,7 +8117,7 @@
    "w1": 3.01,
    "m1": 6.31,
    "unit": "%",
-   "corr_60d": -0.13,
+   "corr_60d": -0.12,
    "corr_1y": -0.03,
    "corr_3y": -0.01,
    "corr_roll": [
@@ -8528,10 +8528,10 @@
    "name": "Lợi suất trái phiếu Mỹ 10 năm",
    "expect": "ngược chiều",
    "why": "Vàng không trả lãi; lợi suất cao làm chi phí cơ hội giữ vàng tăng.",
-   "last": 5.02,
+   "last": 5.005,
    "date": "2026-12-22",
-   "w1": 0.181,
-   "m1": 0.108,
+   "w1": 0.166,
+   "m1": 0.093,
    "unit": "điểm %",
    "corr_60d": 0.21,
    "corr_1y": 0.03,
@@ -9360,10 +9360,10 @@
    "name": "Dầu WTI",
    "expect": "cùng chiều nhẹ",
    "why": "Dầu tăng đẩy lạm phát kỳ vọng và hay đi cùng căng thẳng địa chính trị.",
-   "last": 84.65,
+   "last": 83.94,
    "date": "2026-12-22",
-   "w1": 11.26,
-   "m1": 0.8,
+   "w1": 10.33,
+   "m1": -0.05,
    "unit": "%",
    "corr_60d": 0.13,
    "corr_1y": -0.02,
@@ -9776,10 +9776,10 @@
    "name": "Chỉ số USD (DXY)",
    "expect": "ngược chiều",
    "why": "Vàng định giá bằng USD; USD mạnh làm vàng đắt hơn với người mua dùng tiền khác.",
-   "last": 106.072,
+   "last": 106.11,
    "date": "2026-12-22",
-   "w1": 0.33,
-   "m1": 2.18,
+   "w1": 0.37,
+   "m1": 2.22,
    "unit": "%",
    "corr_60d": -0.1,
    "corr_1y": -0.01,
@@ -10197,8 +10197,8 @@
    "w1": 5.98,
    "m1": 5.79,
    "unit": "%",
-   "corr_60d": -0.03,
-   "corr_1y": -0.0,
+   "corr_60d": -0.02,
+   "corr_1y": 0.0,
    "corr_3y": 0.04,
    "corr_roll": [
     [
@@ -11045,7 +11045,7 @@
  "missing_factors": [],
  "forecast": {
   "horizon": 5,
-  "prob_up": 0.406,
+  "prob_up": 0.413,
   "hit_rate": 0.533,
   "hit_rate_1y": 0.442,
   "base_rate": 0.543,
@@ -12089,16 +12089,16 @@
    ],
    [
     "2026-12-22",
-    0.406
+    0.413
    ]
   ],
   "range_band": {
-   "last": 3612.47,
-   "q10": 3457.49,
-   "q25": 3552.56,
-   "q50": 3644.06,
-   "q75": 3737.47,
-   "q90": 3843.36,
+   "last": 3598.22,
+   "q10": 3443.32,
+   "q25": 3538.34,
+   "q50": 3629.79,
+   "q75": 3723.16,
+   "q90": 3829.03,
    "vol_now_pct": 1.82,
    "vol_3y_pct": 1.39,
    "event_var_ratio": 1.39,
@@ -12175,7 +12175,7 @@
   "total_pct": 8.26,
   "cagr_pct": 1.34,
   "max_dd_pct": -20.26,
-  "gold_total_pct": 90.29,
+  "gold_total_pct": 89.54,
   "gold_max_dd_pct": -34.7,
   "sharpe": 0.18,
   "trades": 37,
@@ -16042,8 +16042,8 @@
   "last_days": [
    {
     "date": "2026-12-22",
-    "close": 3612.47,
-    "gold_pct": -0.29,
+    "close": 3598.22,
+    "gold_pct": -0.68,
     "pos": "–",
     "strategy_pct": 0.0
    },
@@ -16257,8 +16257,8 @@
     "start": "2026-12-21",
     "end": "2026-12-22",
     "open": 3664.88,
-    "close": 3612.47,
-    "gold_pct": -1.43,
+    "close": 3598.22,
+    "gold_pct": -1.82,
     "strategy_pct": 0.0,
     "days_in_market": 0,
     "days": 2
@@ -16545,8 +16545,8 @@
     "start": "2026-12-01",
     "end": "2026-12-22",
     "open": 3606.14,
-    "close": 3612.47,
-    "gold_pct": 0.18,
+    "close": 3598.22,
+    "gold_pct": -0.22,
     "strategy_pct": 0.0,
     "days_in_market": 0,
     "days": 15
@@ -17738,19 +17738,19 @@
    "prev_close": 3664.88,
    "high": 3694.88,
    "low": 3571.22,
-   "close": 3612.47,
-   "chg_pct": -1.43,
+   "close": 3598.22,
+   "chg_pct": -1.82,
    "range": 123.66,
    "range_vs_atr": 1.21,
    "best_day": {
     "date": "2026-12-22",
-    "pct": -0.29
+    "pct": -0.68
    },
    "worst_day": {
     "date": "2026-12-21",
     "pct": -1.14
    },
-   "rsi_end": 42.0,
+   "rsi_end": 41.3,
    "factors": [
     {
      "key": "SPY",
@@ -17785,13 +17785,13 @@
     {
      "key": "DXY",
      "name": "Chỉ số USD (DXY)",
-     "chg": -0.21,
+     "chg": -0.17,
      "unit": "%"
     },
     {
      "key": "US10Y",
      "name": "Lợi suất trái phiếu Mỹ 10 năm",
-     "chg": 0.041,
+     "chg": 0.026,
      "unit": "điểm %"
     },
     {
@@ -17815,7 +17815,7 @@
     {
      "key": "OIL",
      "name": "Dầu WTI",
-     "chg": 4.18,
+     "chg": 3.31,
      "unit": "%"
     },
     {
@@ -18500,8 +18500,8 @@
    "prev_close": 3606.14,
    "high": 3854.38,
    "low": 3570.99,
-   "close": 3612.47,
-   "chg_pct": 0.18,
+   "close": 3598.22,
+   "chg_pct": -0.22,
    "range": 283.39,
    "range_vs_atr": 2.77,
    "best_day": {
@@ -18512,7 +18512,7 @@
     "date": "2026-12-09",
     "pct": -3.92
    },
-   "rsi_end": 42.0,
+   "rsi_end": 41.3,
    "factors": [
     {
      "key": "SPY",
@@ -18547,13 +18547,13 @@
     {
      "key": "DXY",
      "name": "Chỉ số USD (DXY)",
-     "chg": 1.61,
+     "chg": 1.65,
      "unit": "%"
     },
     {
      "key": "US10Y",
      "name": "Lợi suất trái phiếu Mỹ 10 năm",
-     "chg": 0.097,
+     "chg": 0.082,
      "unit": "điểm %"
     },
     {
@@ -18577,7 +18577,7 @@
     {
      "key": "OIL",
      "name": "Dầu WTI",
-     "chg": 2.73,
+     "chg": 1.87,
      "unit": "%"
     },
     {
@@ -19134,8 +19134,8 @@
    },
    {
     "month": 12,
-    "avg_pct": 0.04,
-    "up_pct": 52.9,
+    "avg_pct": 0.02,
+    "up_pct": 47.1,
     "n": 17
    }
   ],
@@ -19147,7 +19147,7 @@
    },
    {
     "dow": "Thứ 3",
-    "avg_pct": 0.014,
+    "avg_pct": 0.013,
     "up_pct": 52.3
    },
    {
@@ -19402,7 +19402,7 @@
     "9": -3.49,
     "10": -7.22,
     "11": -6.95,
-    "12": 0.18
+    "12": -0.22
    }
   }
  }
