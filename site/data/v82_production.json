@@ -1,6 +1,6 @@
 {
   "version": "MAVE-Q Production v8.2 (Momentum-Rotation Autopilot)",
-  "generated_at_utc": "2026-12-22T05:05:15.820106+00:00",
+  "generated_at_utc": "2026-12-22T15:56:45.253692+00:00",
   "preset_selected": "can_bang",
   "presets": {
     "an_toan": {
@@ -48,12 +48,12 @@
   },
   "news": {
     "news_regime_tone": "NEUTRAL_QUALITY_SCALP",
-    "headlines_count": 20,
-    "global_msci_spy_sentiment": 0.0311,
-    "safe_haven_demand": 0.0775
+    "headlines_count": 30,
+    "global_msci_spy_sentiment": -0.0059,
+    "safe_haven_demand": 0.0433
   },
   "plan": {
-    "as_of": "2026-12-21",
+    "as_of": "2026-12-22",
     "preset": {
       "key": "can_bang",
       "name_vi": "Cân bằng (mặc định)",
@@ -68,202 +68,251 @@
       "rebalance_band": 0.1,
       "description_vi": "2 mã động lượng mạnh nhất + rổ xu hướng, không margin, sàn sụt giảm 25%."
     },
-    "nav_vnd": 96781.0,
+    "nav_vnd": 97416.0,
     "governor": {
-      "date": "2026-12-21",
-      "month_to_date": -0.022,
+      "date": "2026-12-22",
+      "month_to_date": -0.0156,
       "monthly_stop_active": false,
       "rebalance_day": false,
-      "trend_break_exits": [],
+      "trend_break_exits": [
+        "AAPL"
+      ],
       "vol_scale": 1.0,
-      "dd_floor_mult": 0.879,
+      "dd_floor_mult": 0.899,
       "news_throttle": 1.0,
-      "gross_exposure": 0.879,
+      "gross_exposure": 0.899,
       "rolling_peak_nav": 100685.41,
-      "derisk": false
+      "derisk": true
     },
     "target_weights": {
-      "AAPL": 0.0545,
-      "MSCI": 0.3723,
-      "XLV": 0.4521
+      "MSCI": 0.3747,
+      "XLV": 0.4541
     },
     "current_weights": {
-      "AAPL": 0.0548,
-      "MSCI": 0.3739,
-      "XLV": 0.454
+      "AAPL": 0.0546,
+      "MSCI": 0.3747,
+      "XLV": 0.4541
     },
-    "tickets": [],
+    "tickets": [
+      {
+        "symbol": "AAPL",
+        "display_name": "Apple Inc.",
+        "side": "SELL",
+        "units": 0.000595,
+        "ref_price_vnd": 8943164.84,
+        "limit_price_vnd": 8916335.35,
+        "notional_vnd": 5321.0,
+        "current_weight": 0.0546,
+        "target_weight": 0.0,
+        "reason_vi": "Thoát vị thế: xu hướng đa khung đã gãy (vote ≤ 0)."
+      }
+    ],
     "warnings": [],
     "momentum_ranking": [
       {
         "symbol": "MSCI",
         "display_name": "MSCI Inc.",
         "vote": 0.6,
-        "risk_adj_mom": 0.31,
-        "vol_ann": 0.221,
-        "close_vnd": 16590665.0
+        "risk_adj_mom": 0.47,
+        "vol_ann": 0.215,
+        "close_vnd": 16736755.63
       },
       {
         "symbol": "XLV",
         "display_name": "Health Care Select Sector SPDR",
-        "vote": 0.6,
-        "risk_adj_mom": 0.28,
-        "vol_ann": 0.182,
-        "close_vnd": 4637572.64
+        "vote": 0.2,
+        "risk_adj_mom": 0.25,
+        "vol_ann": 0.177,
+        "close_vnd": 4668768.13
       },
       {
         "symbol": "AAPL",
         "display_name": "Apple Inc.",
-        "vote": 0.2,
-        "risk_adj_mom": 0.16,
-        "vol_ann": 0.243,
-        "close_vnd": 8907650.7
+        "vote": -0.2,
+        "risk_adj_mom": 0.06,
+        "vol_ann": 0.231,
+        "close_vnd": 8943164.84
       },
       {
         "symbol": "QQQ",
         "display_name": "Invesco Nasdaq-100 ETF",
         "vote": -0.2,
-        "risk_adj_mom": 0.11,
-        "vol_ann": 0.366,
-        "close_vnd": 17658249.3
+        "risk_adj_mom": 0.02,
+        "vol_ann": 0.359,
+        "close_vnd": 17405306.87
       },
       {
         "symbol": "SPY",
         "display_name": "SPDR S&P 500 ETF",
         "vote": -0.2,
-        "risk_adj_mom": 0.0,
-        "vol_ann": 0.271,
-        "close_vnd": 19051396.09
+        "risk_adj_mom": -0.03,
+        "vol_ann": 0.259,
+        "close_vnd": 18984852.3
       },
       {
         "symbol": "URTH",
         "display_name": "iShares MSCI World ETF",
         "vote": -0.2,
-        "risk_adj_mom": -0.05,
-        "vol_ann": 0.247,
-        "close_vnd": 5137376.25
+        "risk_adj_mom": -0.07,
+        "vol_ann": 0.236,
+        "close_vnd": 5130998.9
       },
       {
         "symbol": "ACWI",
         "display_name": "iShares MSCI ACWI ETF",
         "vote": -0.2,
-        "risk_adj_mom": -0.09,
-        "vol_ann": 0.246,
-        "close_vnd": 3910396.28
+        "risk_adj_mom": -0.12,
+        "vol_ann": 0.235,
+        "close_vnd": 3898556.87
       },
       {
-        "symbol": "EEM",
-        "display_name": "iShares MSCI Emerging Markets",
+        "symbol": "GOOGL",
+        "display_name": "Alphabet Inc.",
         "vote": -0.2,
         "risk_adj_mom": -0.26,
-        "vol_ann": 0.342,
-        "close_vnd": 1498629.32
+        "vol_ann": 0.409,
+        "close_vnd": 7542900.0
+      }
+    ],
+    "paper_fills": [
+      {
+        "date": "2026-12-22",
+        "symbol": "AAPL",
+        "side": "SELL",
+        "units": 0.000595,
+        "price_vnd": 8943164.84,
+        "fee_vnd": 3.46
       }
     ]
   },
   "plans_by_preset": {
     "an_toan": {
-      "as_of": "2026-12-21",
+      "as_of": "2026-12-22",
       "governor": {
-        "date": "2026-12-21",
-        "month_to_date": -0.0129,
+        "date": "2026-12-22",
+        "month_to_date": -0.0068,
         "monthly_stop_active": false,
         "rebalance_day": false,
-        "trend_break_exits": [],
+        "trend_break_exits": [
+          "AAPL"
+        ],
         "vol_scale": 1.0,
-        "dd_floor_mult": 0.844,
+        "dd_floor_mult": 0.87,
         "news_throttle": 1.0,
-        "gross_exposure": 0.844,
+        "gross_exposure": 0.87,
         "rolling_peak_nav": 101879.54,
-        "derisk": false
+        "derisk": true
       },
       "target_weights": {
-        "AAPL": 0.0798,
-        "MSCI": 0.3812,
-        "XLV": 0.3777
+        "MSCI": 0.3821,
+        "XLV": 0.3779
       },
-      "tickets": [],
+      "tickets": [
+        {
+          "symbol": "AAPL",
+          "display_name": "Apple Inc.",
+          "side": "SELL",
+          "units": 0.000878,
+          "ref_price_vnd": 8943164.84,
+          "limit_price_vnd": 8916335.35,
+          "notional_vnd": 7852.0,
+          "current_weight": 0.0796,
+          "target_weight": 0.0,
+          "reason_vi": "Thoát vị thế: xu hướng đa khung đã gãy (vote ≤ 0)."
+        }
+      ],
       "warnings": []
     },
     "can_bang": {
-      "as_of": "2026-12-21",
+      "as_of": "2026-12-22",
       "governor": {
-        "date": "2026-12-21",
-        "month_to_date": -0.022,
+        "date": "2026-12-22",
+        "month_to_date": -0.0156,
         "monthly_stop_active": false,
         "rebalance_day": false,
-        "trend_break_exits": [],
+        "trend_break_exits": [
+          "AAPL"
+        ],
         "vol_scale": 1.0,
-        "dd_floor_mult": 0.879,
+        "dd_floor_mult": 0.899,
         "news_throttle": 1.0,
-        "gross_exposure": 0.879,
+        "gross_exposure": 0.899,
         "rolling_peak_nav": 100685.41,
-        "derisk": false
+        "derisk": true
       },
       "target_weights": {
-        "AAPL": 0.0545,
-        "MSCI": 0.3723,
-        "XLV": 0.4521
+        "MSCI": 0.3747,
+        "XLV": 0.4541
       },
-      "tickets": [],
+      "tickets": [
+        {
+          "symbol": "AAPL",
+          "display_name": "Apple Inc.",
+          "side": "SELL",
+          "units": 0.000595,
+          "ref_price_vnd": 8943164.84,
+          "limit_price_vnd": 8916335.35,
+          "notional_vnd": 5321.0,
+          "current_weight": 0.0546,
+          "target_weight": 0.0,
+          "reason_vi": "Thoát vị thế: xu hướng đa khung đã gãy (vote ≤ 0)."
+        }
+      ],
       "warnings": []
     },
     "manh_tay": {
-      "as_of": "2026-12-21",
+      "as_of": "2026-12-22",
       "governor": {
-        "date": "2026-12-21",
-        "month_to_date": -0.0307,
+        "date": "2026-12-22",
+        "month_to_date": -0.0233,
         "monthly_stop_active": false,
         "rebalance_day": false,
         "trend_break_exits": [],
         "vol_scale": 1.0,
-        "dd_floor_mult": 0.909,
+        "dd_floor_mult": 0.924,
         "news_throttle": 1.0,
-        "gross_exposure": 0.909,
+        "gross_exposure": 0.924,
         "rolling_peak_nav": 100000.0,
         "derisk": false
       },
       "target_weights": {
-        "MSCI": 0.7262,
-        "XLV": 0.1826
+        "MSCI": 0.7274,
+        "XLV": 0.1825
       },
       "tickets": [],
       "warnings": []
     }
   },
   "paper_account": {
-    "nav_vnd": 96781.0,
-    "cash_vnd": 11356.0,
+    "nav_vnd": 97413.0,
+    "cash_vnd": 16673.0,
     "units": {
       "MSCI": 0.002181,
-      "XLV": 0.009475,
-      "AAPL": 0.000595
+      "XLV": 0.009475
     },
     "started_capital_vnd": 100000.0
   },
   "paper_accounts": {
     "an_toan": {
-      "nav_vnd": 98064.0,
-      "cash_vnd": 15829.0,
+      "nav_vnd": 98668.0,
+      "cash_vnd": 23676.0,
       "units": {
         "MSCI": 0.002253,
-        "XLV": 0.007986,
-        "AAPL": 0.000878
+        "XLV": 0.007986
       },
       "started_capital_vnd": 100000.0
     },
     "can_bang": {
-      "nav_vnd": 96781.0,
-      "cash_vnd": 11356.0,
+      "nav_vnd": 97413.0,
+      "cash_vnd": 16673.0,
       "units": {
         "MSCI": 0.002181,
-        "XLV": 0.009475,
-        "AAPL": 0.000595
+        "XLV": 0.009475
       },
       "started_capital_vnd": 100000.0
     },
     "manh_tay": {
-      "nav_vnd": 95318.0,
+      "nav_vnd": 96045.0,
       "cash_vnd": 8654.0,
       "units": {
         "MSCI": 0.004174,
