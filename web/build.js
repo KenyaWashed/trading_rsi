@@ -393,6 +393,7 @@ const bres = readJson(path.join(ROOT, "data/bot_research.json"));
 const dcy = readJson(path.join(ROOT, "data/daily_cycles.json"));
 const arena = readJson(path.join(ROOT, "data/arena.json"));
 const vres = readJson(path.join(ROOT, "data/vn_rule_research.json"));
+const tev = readJson(path.join(ROOT, "data/task_evolution.json"));
 const xau = readJson(path.join(ROOT, "data/xauusd_backtest.json"));
 const bots = readJson(path.join(REPO, "channels/xauusd/reference/bots.json"));
 const seller = (xau && xau.seller_reference) || readJson(path.join(REPO, "channels/xauusd/reference/seller_backtest_2026.json"));
@@ -981,6 +982,18 @@ ${bres.vote ? (() => { const V = bres.vote, R = V.rows, G = V.gates, K = V.check
 <details><summary>Bộ được chọn từng năm</summary><div class="scroll"><table class="tbl"><thead><tr><th>Năm</th><th>Bộ chọn từ các năm trước</th><th class="n">Năm đó</th><th class="n">Mặc định</th><th class="n">Giữ vàng</th></tr></thead><tbody>${picks}</tbody></table></div></details>
 <p class="meta">Vốn 10.000 USD, spread ${nf(bres.setup.spread, 2)} + trượt giá ${nf(bres.setup.slippage, 2)} USD/oz, khớp giá mở nến sau tín hiệu. Cổng viết trước khi chạy: chỉ đổi tham số khi lợi nhuận tháng của cách chọn lại hơn mặc định với p một phía dưới ${nf(bres.setup.alpha, 2)}; kết quả p = ${nf((bres.test_vs_default || {}).p, 2)}. ${esc(bres.data)}. Cập nhật ${esc(bres.generated_at)}.</p></div>`;
 }
+function taskEvoCard() {
+  if (!tev || !tev.holdout) return "";
+  const NAMES = { vong_0: "Agent vòng 0 (gốc)", vong_1: "Agent vòng 1", vong_2: "Agent vòng 2", luat_vn: "Luật RSI VN hiện tại", giu_deu: "Giữ đều 27 mã" };
+  const row = (k) => { const d = tev.dev[k] || {}, h = tev.holdout[k] || {}; return `<tr><td>${NAMES[k]}</td><td class="n">${cpct(d.total_pct, 0)}</td><td class="n">${nf(d.sharpe, 2)}</td><td class="n">${cpct(h.total_pct, 0)}</td><td class="n">${nf(h.sharpe, 2)}</td><td class="n">${pct(h.max_dd_pct, 0, false)}</td></tr>`; };
+  const g = tev.gate.r2_vs_r0_holdout, gd = tev.gate.r2_vs_r0_dev;
+  const yrs = tev.yearly.map((y) => `<tr${y.year >= 2024 ? "" : ' class="dimrow"'}><td>${y.year}</td>${["vong_0", "vong_2", "luat_vn", "giu_deu"].map((k) => `<td class="n">${cpct(y[k], 0)}</td>`).join("")}</tr>`).join("");
+  return `<h2>Task evolution: học lại từ những lần agent lỗ trên VN30</h2>
+<div class="card"><p>${tev.passed ? "Qua cổng." : "Không qua cổng, không dùng."} Lấy những lần agent chọn mua mà lỗ làm kịch bản học mới, hai vòng liên tiếp (ý tưởng Recursive Task Evolution). Ở các tháng giữ riêng từ 2024, agent vòng 2 kém vòng 0 trung bình ${nf(Math.abs(g.mean_diff_pct), 2)}% mỗi tháng (p = ${nf(g.p, 2)}); ở giai đoạn phát triển nó nhỉnh hơn ${nf(gd.mean_diff_pct, 2)}% mỗi tháng nhưng không chắc (p = ${nf(gd.p, 2)}). Nghĩa là nó học thuộc những ngày lỗ cũ chứ không mang sang được tháng mới. Cả ba vòng đều thua luật RSI hiện tại và thua giữ đều rổ.</p>
+<div class="scroll"><table class="tbl"><thead><tr><th>Cách</th><th class="n">2019–2023</th><th class="n">Sharpe</th><th class="n">Từ 2024</th><th class="n">Sharpe</th><th class="n">Sụt tối đa</th></tr></thead><tbody>${["vong_0", "vong_1", "vong_2", "luat_vn", "giu_deu"].map(row).join("")}</tbody></table></div>
+<details><summary>Từng năm (mờ là giai đoạn phát triển)</summary><div class="scroll"><table class="tbl"><thead><tr><th>Năm</th><th class="n">Vòng 0</th><th class="n">Vòng 2</th><th class="n">Luật RSI</th><th class="n">Giữ đều</th></tr></thead><tbody>${yrs}</tbody></table></div></details>
+<p class="meta">Agent ở đây là mô hình gradient boosting nhỏ thay cho Qwen3-4B, vì huấn luyện Qwen3-4B cần GPU. Mỗi 5 phiên mua tối đa 3 mã có xác suất lãi trên 55%, phí 0,4% mỗi vòng mua bán, học lại mỗi quý, chấm từng tháng. Ngày lỗ tìm bằng dự đoán chéo, kịch bản mới gồm ngày đó và ±2 phiên quanh nó. ${tev.n_tickers} mã VN30 hiện tại từ Yahoo, ${esc(tev.period[0])} đến ${esc(tev.period[1])}; chỉ có mã còn trong rổ hôm nay nên luật RSI và giữ đều có thể đẹp hơn thực tế. Bài học về giáo dục, không phải khuyến nghị mua. Cập nhật ${esc(tev.generated_at)}.</p></div>`;
+}
 function vnRuleCard() {
   if (!vres || !vres.compare) return "";
   const c = vres.compare, S = (x) => `${cpct(x.total_pct, 0)}</td><td class="n">${pct(x.max_dd_pct, 0, false)}</td><td class="n">${nf(x.sharpe, 2)}</td><td class="n">${nf(x.time_in_market_pct, 0)}%`;
@@ -1110,6 +1123,7 @@ ${extSummary("vn")}
 <div class="card scroll"><table class="tbl"><thead><tr><th>Mã</th><th class="n">SL</th><th class="n">Ngày mua</th><th class="n">Giá mua</th><th class="n">Ngày bán</th><th class="n">Giá bán</th><th class="n">Số phiên</th><th class="n">Lãi/lỗ (đ)</th></tr></thead><tbody>${trades}</tbody></table></div>
 
 ${vnRuleCard()}
+${taskEvoCard()}
 <h2>Giới hạn của kết quả</h2>
 <ul class="tight">
   <li>Rổ là ${esc((vn.universe || []).length)} mã lớn đang còn niêm yết hôm nay, nên có thiên lệch sống sót: những mã đã huỷ niêm yết không có trong dữ liệu.</li>
