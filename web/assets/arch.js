@@ -2,7 +2,7 @@
 document.querySelectorAll(".arch[data-nodes]").forEach(function (root) {
   var info = JSON.parse(root.getAttribute("data-nodes") || "{}");
   var svg = root.querySelector(".arch-svg"), box = root.querySelector(".arch-info");
-  var ST = { "dùng": "đang dùng", "thử, bỏ": "đã thử, không qua cổng", "tắt": "đang tắt", "chờ": "chờ chạy" };
+  var ST = { "dùng": "đang dùng", "thử, bỏ": "đã thử, không qua cổng", "tắt": "đang tắt", "chờ": "chờ chạy", "ghi": "đang ghi nhật ký, chưa vào lệnh" };
   function select(id) {
     var d = info[id]; if (!d) return;
     svg.querySelectorAll(".node").forEach(function (n) { n.classList.toggle("sel", n.getAttribute("data-id") === id); });

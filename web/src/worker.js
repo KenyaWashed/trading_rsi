@@ -7,6 +7,9 @@
 //   GET/PUT /api/user/follows -> danh sách bot người dùng theo dõi trong Bot Arena.
 // Mật khẩu băm PBKDF2-SHA256 100.000 vòng với muối riêng; phiên là cookie HttpOnly, chỉ lưu bản băm SHA-256 của mã phiên.
 // Không thu email hay thông tin cá nhân nào khác.
+//   GET  /api/llm/news-scores -> nhật ký LLM chấm tin (Workers AI, mô hình miễn phí), chỉ để ghi, chưa dùng cho lệnh nào.
+//   Cron mỗi 3 giờ: chấm tin mới trong /assets/news.json bằng binding AI, giới hạn cứng 3.000 neuron mỗi ngày UTC
+//   (gói miễn phí cho 10.000 neuron mỗi ngày cho cả tài khoản), lưu trong Durable Object NewsScoreStore.
 // The EA only reads the MT5 account; nothing here can place or change a trade.
 import { DurableObject } from "cloudflare:workers";
 
@@ -366,6 +369,131 @@ async function authApi(request, env, url) {
   return jres({ error: "không có" }, 404);
 }
 
+// ---- LLM chấm tin: Workers AI, chỉ ghi nhật ký ----
+const LLM_MODEL = "@cf/openai/gpt-oss-120b"; // mạnh nhất trong các mô hình không cần gói Workers Paid (12/2026)
+const NEURON_CAP = 3000; // mỗi ngày UTC, dưới xa mức miễn phí 10.000 của tài khoản
+const N_IN = 31818 / 1e6, N_OUT = 68182 / 1e6; // neuron mỗi token, theo bảng giá Workers AI
+const BATCH = 25, MAX_NEW = 50;
+const iclamp = (v, lo, hi) => (Number.isFinite(+v) ? Math.max(lo, Math.min(hi, Math.round(+v))) : 0);
+const utcDay = (d = new Date()) => d.toISOString().slice(0, 10);
+
+export class NewsScoreStore extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx, env);
+    this.sql = ctx.storage.sql;
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS scores (h TEXT PRIMARY KEY, scored_at TEXT, day TEXT, published TEXT, title TEXT, source TEXT, topics TEXT, gold INTEGER, vn INTEGER, rel INTEGER, model TEXT)`);
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS usage (day TEXT PRIMARY KEY, neurons REAL, calls INTEGER, errors INTEGER, last_error TEXT)`);
+  }
+  unseen(hs) {
+    const out = [];
+    for (const h of hs) if (!this.sql.exec("SELECT 1 FROM scores WHERE h = ?", h).toArray().length) out.push(h);
+    return out;
+  }
+  usage(day) {
+    return this.sql.exec("SELECT neurons, calls, errors, last_error FROM usage WHERE day = ?", day).toArray()[0] || { neurons: 0, calls: 0, errors: 0, last_error: null };
+  }
+  addUsage(day, neurons, err) {
+    const u = this.usage(day);
+    this.sql.exec("INSERT OR REPLACE INTO usage (day, neurons, calls, errors, last_error) VALUES (?, ?, ?, ?, ?)", day, u.neurons + neurons, u.calls + 1, u.errors + (err ? 1 : 0), err ? String(err).slice(0, 200) : u.last_error);
+  }
+  insert(rows) {
+    for (const r of rows) this.sql.exec("INSERT OR IGNORE INTO scores (h, scored_at, day, published, title, source, topics, gold, vn, rel, model) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+      r.h, r.scored_at, r.day, r.published, r.title, r.source, r.topics, r.gold, r.vn, r.rel, r.model);
+    return rows.length;
+  }
+  read(days, full) {
+    const since = utcDay(new Date(Date.now() - days * 86400000));
+    const daily = this.sql.exec(`SELECT day, COUNT(*) AS n, SUM(rel) AS w, SUM(gold * rel) AS gw, SUM(vn * rel) AS vw FROM scores WHERE day >= ? GROUP BY day ORDER BY day`, since).toArray()
+      .map((d) => ({ day: d.day, n: d.n, gold: d.w ? +(d.gw / d.w).toFixed(3) : 0, vn: d.w ? +(d.vw / d.w).toFixed(3) : 0 }));
+    const items = this.sql.exec(`SELECT h, scored_at, day, published, title, source, topics, gold, vn, rel, model FROM scores WHERE day >= ? ORDER BY scored_at DESC, published DESC LIMIT ?`, since, full ? 5000 : 40).toArray();
+    const usage = this.sql.exec("SELECT day, neurons, calls, errors, last_error FROM usage WHERE day >= ? ORDER BY day", since).toArray();
+    return { daily, items, usage };
+  }
+}
+
+async function sha16(t) {
+  const b = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)));
+  return [...b.slice(0, 8)].map((x) => x.toString(16).padStart(2, "0")).join("");
+}
+
+function llmText(r) {
+  if (!r) return "";
+  if (typeof r === "string") return r;
+  if (typeof r.response === "string") return r.response;
+  if (r.response && typeof r.response === "object") return JSON.stringify(r.response);
+  const c = r.choices && r.choices[0] && r.choices[0].message && r.choices[0].message.content;
+  if (typeof c === "string") return c;
+  if (Array.isArray(r.output)) {
+    for (const o of r.output) if (o && Array.isArray(o.content)) for (const k of o.content) if (k && typeof k.text === "string" && o.type !== "reasoning") return k.text;
+  }
+  return "";
+}
+
+const LLM_SYSTEM = "You score financial news headlines for a research log. For each numbered headline, estimate the likely effect over the next 24 hours on (a) the gold price XAUUSD and (b) Vietnamese stocks (VN-Index), each as an integer from -2 (clearly down) to 2 (clearly up), and relevance to those markets from 0 (none) to 2 (high). Judge only from the headline text; when unclear use 0. Reply with JSON only, no prose: {\"items\":[{\"i\":0,\"gold\":0,\"vn\":0,\"rel\":0}]}";
+
+async function scoreNews(env) {
+  if (!env.AI || !env.NEWSLOG) return { skipped: "no binding" };
+  const stub = env.NEWSLOG.get(env.NEWSLOG.idFromName("news"));
+  const day = utcDay();
+  let u = await stub.usage(day);
+  if (u.neurons >= NEURON_CAP) return { skipped: "cap" };
+  const res = await env.ASSETS.fetch(new Request("https://assets.local/assets/news.json"));
+  if (!res.ok) return { skipped: "no news" };
+  const news = await res.json();
+  const cutoff = Date.now() - 36 * 3600000;
+  const seen = new Set(), cand = [];
+  for (const it of [...(news.notable || []), ...Object.values(news.by_topic || {}).flat()]) {
+    if (!it || typeof it.title !== "string") continue;
+    const title = it.title.replace(/\s+/g, " ").trim().slice(0, 240);
+    const key = title.toLowerCase();
+    if (!title || seen.has(key)) continue;
+    seen.add(key);
+    const t = Date.parse(it.published_utc || "");
+    if (Number.isFinite(t) && t < cutoff) continue;
+    cand.push({ title, source: String(it.source || "").slice(0, 80), published: String(it.published_utc || "").slice(0, 25), topics: (it.topics || []).join("|").slice(0, 120), h: await sha16(key) });
+  }
+  const fresh = new Set(await stub.unseen(cand.map((c) => c.h)));
+  const todo = cand.filter((c) => fresh.has(c.h)).slice(0, MAX_NEW);
+  let saved = 0;
+  for (let k = 0; k < todo.length; k += BATCH) {
+    u = await stub.usage(day);
+    if (u.neurons >= NEURON_CAP) break;
+    const part = todo.slice(k, k + BATCH);
+    const user = part.map((c, i) => `${i}. [${c.source}] ${c.title}`).join("\n");
+    let r, err = null;
+    try {
+      r = await env.AI.run(LLM_MODEL, { messages: [{ role: "system", content: LLM_SYSTEM }, { role: "user", content: user }], max_tokens: 3000 });
+    } catch (e) { err = e && e.message ? e.message : String(e); }
+    const text = llmText(r);
+    const us = (r && r.usage) || {};
+    const pin = us.prompt_tokens || us.input_tokens || Math.ceil((LLM_SYSTEM.length + user.length) / 4);
+    const pout = us.completion_tokens || us.output_tokens || Math.ceil(text.length / 4) + 1500;
+    let parsed = null;
+    if (!err) {
+      try { const a = text.indexOf("{"), b = text.lastIndexOf("}"); parsed = JSON.parse(text.slice(a, b + 1)); } catch { err = "không đọc được JSON"; }
+    }
+    await stub.addUsage(day, err && !r ? 0 : pin * N_IN + pout * N_OUT, err);
+    if (!parsed || !Array.isArray(parsed.items)) continue;
+    const now = new Date().toISOString();
+    const rows = [];
+    for (const x of parsed.items) {
+      const c = part[iclamp(x && x.i, -1, part.length)];
+      if (!c) continue;
+      rows.push({ ...c, scored_at: now, day, gold: iclamp(x.gold, -2, 2), vn: iclamp(x.vn, -2, 2), rel: iclamp(x.rel, 0, 2), model: LLM_MODEL });
+    }
+    saved += await stub.insert(rows);
+  }
+  return { saved, candidates: cand.length, new: todo.length };
+}
+
+async function llmApi(env, url) {
+  if (!env.NEWSLOG) return jres({ error: "chưa bật" }, 503);
+  const stub = env.NEWSLOG.get(env.NEWSLOG.idFromName("news"));
+  const days = Math.max(1, Math.min(60, +(url.searchParams.get("days") || 7) || 7));
+  const data = await stub.read(days, url.searchParams.get("full") === "1");
+  return jres({ model: LLM_MODEL, neuron_cap_per_day: NEURON_CAP, used_in_trading: false, ...data });
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -373,6 +501,7 @@ export default {
     if (url.pathname === "/api/xau/h1" && get) return xauH1(ctx);
     if (url.pathname === "/api/quotes" && get) return quotes(ctx);
     if (url.pathname.startsWith("/api/auth/") || url.pathname === "/api/user/follows") return authApi(request, env, url);
+    if (url.pathname === "/api/llm/news-scores" && get) return llmApi(env, url);
     const m = url.pathname.match(/^\/api\/live\/([a-z0-9]+)\/?$/);
     if (!m) return env.ASSETS.fetch(request);
     if (!CHANNELS.has(m[1])) return new Response(JSON.stringify({ error: "không có kênh này" }), { status: 404, headers: JSON_HEADERS });
@@ -392,5 +521,8 @@ export default {
     const snap = clean(body);
     if (!snap) return new Response(JSON.stringify({ error: "thiếu dữ liệu" }), { status: 400, headers: JSON_HEADERS });
     return new Response(JSON.stringify(await stub.write(snap)), { headers: JSON_HEADERS });
+  },
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(scoreNews(env).then((r) => console.log("news-score", JSON.stringify(r))).catch((e) => console.log("news-score error", String(e))));
   },
 };

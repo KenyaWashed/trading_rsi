@@ -1,0 +1,35 @@
+name: Chép nhật ký LLM chấm tin về repo
+
+on:
+  schedule:
+    - cron: "40 23 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: "llm-news-log"
+  cancel-in-progress: false
+
+jobs:
+  log:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Lấy nhật ký từ Worker
+        run: |
+          pip install httpx
+          python scripts/export_llm_scores.py | tee log.txt
+          cat log.txt >> "$GITHUB_STEP_SUMMARY"
+      - name: Lưu
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/news/llm_scores.csv
+          git diff --cached --quiet || git commit -m "chore(news): nhật ký LLM chấm tin [skip ci]"
+          for i in 1 2 3; do git pull --rebase --autostash -X theirs -q origin main && git push && break; sleep 5; done

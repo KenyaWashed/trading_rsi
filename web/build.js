@@ -143,7 +143,7 @@ ${body}
 <div><div class="big">kenyawashed · trading</div><div>Mã nguồn: <a href="https://github.com/KenyaWashed/trading_rsi" rel="noopener">github.com/KenyaWashed/trading_rsi</a></div><p class="legend-vn"><span class="tran">Trần</span><span class="tang">Tăng</span><span class="tc">Tham chiếu</span><span class="giam">Giảm</span><span class="san">Sàn</span></p></div>
 <div style="max-width:640px"><p>Trang này để học và nghiên cứu, không phải lời khuyên đầu tư hay lời mời mua bán. Kết quả backtest và dự báo dựa trên dữ liệu quá khứ, có chi phí giả định và không đảm bảo lợi nhuận tương lai. Biểu đồ chỉ số lấy từ TradingView.</p><p class="meta">${SITE} · dựng lúc ${esc(new Date().toISOString().slice(0, 16).replace("T", " "))} UTC</p></div>
 </div></footer>
-<script src="${asset("app.js")}" defer></script>\n<script src="${asset("auth.js")}" defer></script>${body.includes('id="arena"') ? `\n<script src="${asset("arena.js")}" defer></script>` : ""}${body.includes('id="arch"') ? `\n<script src="${asset("arch.js")}" defer></script>` : ""}\n<script src="${asset("live.js")}" defer></script>${body.includes('class="card tvbox"') ? `\n<script src="${asset("tv.js")}" defer></script>` : ""}${/class="card (lwbox|livebox|lwtabs|xauh1)/.test(body) ? `\n<script src="${asset("lightweight-charts.js")}" defer></script>\n<script src="${asset(body.includes('class="card xauh1') ? "xauh1.js" : "lwchart.js")}" defer></script>` : ""}
+<script src="${asset("app.js")}" defer></script>\n<script src="${asset("auth.js")}" defer></script>${body.includes('id="arena"') ? `\n<script src="${asset("arena.js")}" defer></script>` : ""}${body.includes('id="arch"') ? `\n<script src="${asset("arch.js")}" defer></script>` : ""}${body.includes('id="llmnews"') ? `\n<script src="${asset("llm-news.js")}" defer></script>` : ""}\n<script src="${asset("live.js")}" defer></script>${body.includes('class="card tvbox"') ? `\n<script src="${asset("tv.js")}" defer></script>` : ""}${/class="card (lwbox|livebox|lwtabs|xauh1)/.test(body) ? `\n<script src="${asset("lightweight-charts.js")}" defer></script>\n<script src="${asset(body.includes('class="card xauh1') ? "xauh1.js" : "lwchart.js")}" defer></script>` : ""}
 </body>
 </html>`;
 }
@@ -690,6 +690,11 @@ function pageNews() {
 <div class="card"><ol class="news big">${(news.notable || []).map((n) => newsItem(n)).join("")}</ol></div>
 <h2>Theo chủ đề</h2>
 <div class="grid g2">${topics.map(([t, v]) => `<div class="card"><h3>${esc(t)} <span class="dim">(${v.length})</span></h3><ul class="news">${v.slice(0, 8).map((n) => newsItem(n, { topics: false })).join("")}</ul></div>`).join("")}</div>
+<h2>LLM chấm tin (nhật ký, chưa dùng cho lệnh)</h2>
+<div class="card" id="llmnews"><p>Mỗi 3 giờ, mô hình gpt-oss-120b trên Cloudflare Workers AI đọc các tiêu đề mới và chấm ảnh hưởng 24 giờ tới vàng và chứng khoán VN từ -2 (giảm rõ) tới 2 (tăng rõ), kèm mức liên quan 0..2. Chỉ dùng phần miễn phí: tự dừng khi chạm 3.000 neuron mỗi ngày.</p>
+<div class="llm-sum meta">Đang tải nhật ký...</div>
+<div class="scroll"><table class="tbl llm-tbl"><thead><tr><th>Tin</th><th class="n">Vàng</th><th class="n">CK VN</th><th class="n">Liên quan</th></tr></thead><tbody></tbody></table></div>
+<p class="meta">Điểm này không vào quyết định mua bán nào. Cổng viết trước (22/12): sau khoảng 120 phiên, điểm vàng trung bình của ngày (trọng số theo mức liên quan) phải đoán đúng chiều vàng phiên sau nhiều hơn đoán luôn tăng và hơn điểm từ khoá, p một phía dưới 0,05, thì mới được thử làm bộ lọc. Mô hình đã đọc dữ liệu tới ngày cắt của nó nên không backtest ngược được.</p></div>
 <p class="note">Tiêu đề và đường dẫn là của nguồn gốc; điểm quan trọng và nhãn tích cực, tiêu cực là ước lượng tự động theo từ khoá, chỉ để sắp xếp.</p>`;
   return layout({ href: "/tin-tuc", section: "news", title: "Tin tức", desc: "Tin đáng chú ý về vàng, chứng khoán Việt Nam, Fed và vĩ mô", body });
 }
@@ -1258,20 +1263,20 @@ function swingArch() {
       ["p_rsi", 1, "RSI H1 cắt 45/55", "theo EMA200 H1", "dùng", `Sự kiện vào lệnh: khoảng ${nf(ev(t12).per_year, 0)} lần mỗi năm.`],
       ["p_vote", 1, "Bỏ phiếu 4 bot D1", "từ 2 phiếu cùng chiều", "dùng", `Chỉ giữ tín hiệu cùng chiều phiếu. Một mình phiếu đoán đúng ${pc((t12.bo_phieu || {}).acc)} ở 12 giờ, ${pc((t24.bo_phieu || {}).acc)} ở 24 giờ, trên ${nf((t12.bo_phieu || {}).coverage_pct, 0)}% số giờ.`],
       ["p_feat", 2, "Đặc trưng giờ", "RSI, ATR, biên 24h, giờ", "dùng", "Lợi nhuận nhiều khung, RSI và độ dốc, khoảng cách EMA50/200, ATR%, vị trí trong biên 24 giờ, giờ trong ngày, thứ, phiếu ngày."],
-      ["p_llm", 2, "LLM chấm tin", "Nemotron qua OpenRouter", "chờ", "Chấm mỗi tin thành điểm -1..1 theo chủ đề (Fed, lạm phát, đô la, địa chính trị). Cần khoá API của Duy. Không backtest được cho quá khứ vì mô hình đã đọc dữ liệu tới ngày cắt; chỉ kiểm tra tới bằng nhật ký."],
+      ["p_llm", 2, "LLM chấm tin", "gpt-oss-120b, Workers AI", "ghi", "Mỗi 3 giờ chấm tin mới thành điểm -2..2 cho vàng và chứng khoán VN, kèm mức liên quan. Chạy trên Workers AI bằng mô hình miễn phí, tự giới hạn 3.000 neuron mỗi ngày. Không backtest được cho quá khứ vì mô hình đã đọc dữ liệu tới ngày cắt; chỉ kiểm tra tới bằng nhật ký."],
       ["p_meta", 3, "Mô hình phụ", "chấm tín hiệu đúng, sai", passed ? "dùng" : "thử, bỏ", `Gradient boosting học trên sự kiện các năm trước. 12 giờ: nhóm tự tin nhất 10% đúng ${pc(cv(t12, 0.1).acc)} trên ${nf(cv(t12, 0.1).n)} lệnh, nhưng luôn đoán tăng trên cùng các lệnh đó cũng đúng ${pc(cv(t12, 0.1).maj_acc)}.`],
       ["p_big", 3, "Mô hình giờ", "đoán mọi giờ", "thử, bỏ", `Đúng ${pc(big(t12).acc)} ở 12 giờ và ${pc(big(t24).acc)} ở 24 giờ, so với luôn đoán tăng ${pc((t12.luon_tang || {}).acc)} và ${pc((t24.luon_tang || {}).acc)}.`],
       ["p_dec", 4, "Vào khi tự tin", "ngưỡng đặt từ năm trước", passed ? "dùng" : "thử, bỏ", "Chỉ vào lệnh khi mô hình phụ tự tin; ngưỡng lấy từ các năm trước, không từ chính năm kiểm tra."],
       ["p_ea", 4, "EA 1.20", "lọc chiều bỏ phiếu D1", "dùng", "Bản đang dùng: EA M15 chỉ mở lệnh theo chiều phiếu ngày, đã qua cổng ngày 20/12."],
       ["p_gate", 5, "Cổng walk-forward", "2019–2026, p < 0,05", "dùng", "Hơn luôn đoán tăng trên cùng sự kiện, p một phía dưới 0,05, nhóm có ít nhất 100 sự kiện."],
-      ["p_fwd", 5, "Nhật ký tới", "ghi điểm LLM từ nay", "chờ", "Khi có khoá API: mỗi giờ ghi điểm LLM và dự đoán, sau khoảng 6 tháng chấm lại đúng sai. Đây là cách duy nhất kiểm LLM mà không nhìn trước."],
+      ["p_fwd", 5, "Nhật ký tới", "ghi điểm LLM từ 22/12", "ghi", "Điểm LLM được lưu mỗi 3 giờ và chép về repo mỗi ngày. Sau khoảng 120 phiên chấm lại: điểm vàng của ngày có đoán đúng chiều vàng phiên sau hơn đoán luôn tăng và hơn điểm từ khoá hay không. Chưa qua thì không vào lệnh. Đây là cách duy nhất kiểm LLM mà không nhìn trước."],
     ],
     edges: [["p_h1", "p_rsi"], ["p_h1", "p_feat"], ["p_d1", "p_vote"], ["p_news", "p_llm"], ["p_rsi", "p_meta"], ["p_vote", "p_meta"], ["p_feat", "p_meta"], ["p_llm", "p_meta"],
       ["p_feat", "p_big"], ["p_vote", "p_big"], ["p_meta", "p_dec"], ["p_big", "p_dec"], ["p_vote", "p_ea"], ["p_dec", "p_gate"], ["p_ea", "p_gate"], ["p_llm", "p_fwd"], ["p_gate", "p_rsi"]],
   };
   const row = (t, label) => { const e = ev(t), a = cv(t, 0.5), b = cv(t, 0.1); return `<tr><td>${label}</td><td class="n">${pc((t.luon_tang || {}).acc)}</td><td class="n">${pc(big(t).acc)}</td><td class="n">${pc((t.bo_phieu || {}).acc)}</td><td class="n">${pc(e.acc)} <span class="meta">(${nf(e.n)})</span></td><td class="n">${pc(a.acc)} <span class="meta">(${nf(a.n)}, tăng ${pc(a.maj_acc)})</span></td><td class="n">${pc(b.acc)} <span class="meta">(${nf(b.n)}, tăng ${pc(b.maj_acc)})</span></td></tr>`; };
   return `<h2>Pipeline lướt sóng: RSI làm bộ lọc, mô hình lớn quyết định</h2>
-<p class="lede">Thiết kế cho lướt sóng nửa ngày và 1 ngày. RSI và bỏ phiếu khung ngày lọc ra thời điểm đáng xét, mô hình lớn hơn chấm từng tín hiệu, LLM đọc tin để thêm đặc trưng. Phần LLM đang chờ khoá API và chỉ kiểm được từ nay về sau.</p>
+<p class="lede">Thiết kế cho lướt sóng nửa ngày và 1 ngày. RSI và bỏ phiếu khung ngày lọc ra thời điểm đáng xét, mô hình lớn hơn chấm từng tín hiệu, LLM đọc tin để thêm đặc trưng. Phần LLM đã bắt đầu ghi nhật ký trên Workers AI từ 22/12 và chỉ kiểm được từ nay về sau.</p>
 ${archBlock(SW, "arch-swing", "p_meta", ["p_gate", "p_rsi"], "Pipeline lướt sóng")}
 ${swr ? `<div class="card"><h3>${passed ? "Có tầng qua cổng" : "Kết quả walk-forward 2019–2026: chưa tầng nào qua cổng"}</h3>
 <div class="scroll"><table class="tbl"><thead><tr><th>Chân trời</th><th class="n">Luôn đoán tăng</th><th class="n">Mô hình giờ</th><th class="n">Bỏ phiếu D1</th><th class="n">Pipeline, mọi tín hiệu</th><th class="n">Tự tin 50%</th><th class="n">Tự tin 10%</th></tr></thead><tbody>${row(t12, "12 giờ")}${row(t24, "24 giờ")}</tbody></table></div>
@@ -1285,7 +1290,7 @@ function archBlock(DEF, domId, first, loop, label) {
   const byCol = DEF.cols.map((_, c) => DEF.nodes.filter((n) => n[1] === c));
   const H = top + Math.max(...byCol.map((l) => l.length)) * (nh + gap) + 20;
   byCol.forEach((list, c) => { const total = list.length * (nh + gap) - gap, y0 = top + (H - top - 20 - total) / 2; list.forEach((n, i) => { pos[n[0]] = { x: c * colW + (colW - nw) / 2, y: y0 + i * (nh + gap) }; }); });
-  const st = { "dùng": "on", "thử, bỏ": "off", "tắt": "mute", "chờ": "wait" };
+  const st = { "dùng": "on", "thử, bỏ": "off", "tắt": "mute", "chờ": "wait", "ghi": "wait" };
   const edges = DEF.edges.map(([a, b], i) => { const A = pos[a], Bp = pos[b]; let d;
     if (loop && a === loop[0] && b === loop[1]) { const x1 = A.x + nw / 2, y1 = A.y, x2 = Bp.x + nw / 2, y2 = Bp.y; d = `M${x1},${y1} C${x1},${18} ${x2},${18} ${x2},${y2}`; }
     else { const x1 = A.x + nw, y1 = A.y + nh / 2, x2 = Bp.x, y2 = Bp.y + nh / 2; if (x2 <= x1) { d = `M${A.x + nw / 2},${A.y + nh} L${Bp.x + nw / 2},${Bp.y}`; } else { const mx = (x1 + x2) / 2; d = `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`; } }
@@ -1295,7 +1300,7 @@ function archBlock(DEF, domId, first, loop, label) {
   const data = Object.fromEntries(DEF.nodes.map(([id, , t, sub, s, d]) => [id, { t, sub, s, d }]));
   const f = data[first];
   return `<div class="card arch" id="${domId}" data-first="${esc(first)}" data-nodes="${esc(JSON.stringify(data))}">
-<div class="arch-legend"><span class="lg on">đang dùng</span><span class="lg wait">chờ chạy</span><span class="lg off">thử, không qua cổng</span><span class="lg mute">đang tắt</span><button type="button" class="arch-play" aria-pressed="true">Dừng dòng chảy</button></div>
+<div class="arch-legend"><span class="lg on">đang dùng</span><span class="lg wait">chờ chạy hoặc đang ghi nhật ký</span><span class="lg off">thử, không qua cổng</span><span class="lg mute">đang tắt</span><button type="button" class="arch-play" aria-pressed="true">Dừng dòng chảy</button></div>
 <div class="arch-scroll"><svg class="arch-svg" viewBox="0 0 ${W} ${H.toFixed(0)}" role="img" aria-label="${esc(label)}">
 <defs><pattern id="${domId}-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" class="gridl"/></pattern><filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
 <rect width="${W}" height="${H.toFixed(0)}" fill="url(#${domId}-grid)"/>${heads}<g class="edges">${edges}</g><g class="nodes">${nodes}</g></svg></div>
@@ -1644,6 +1649,7 @@ const out = {
   "tin-hieu-mo-hinh.html": pageExt(),
   "404.html": page404(),
 };
+if (news) fs.writeFileSync(path.join(DIST, "assets", "news.json"), JSON.stringify({ generated_at_utc: news.generated_at_utc, notable: (news.notable || []).map((n) => ({ title: n.title, source: n.source, published_utc: n.published_utc, topics: n.topics })), by_topic: Object.fromEntries(Object.entries(news.by_topic || {}).map(([k, v]) => [k, (v || []).map((n) => ({ title: n.title, source: n.source, published_utc: n.published_utc, topics: n.topics }))])) }));
 if (arena) fs.writeFileSync(path.join(DIST, "assets", "arena.json"), JSON.stringify({ order: arena.order, bots: Object.fromEntries(Object.entries(arena.bots).map(([k, b]) => [k, { name: b.name, group: b.group }])), equity: arena.equity, monthly: arena.monthly }));
 for (const [f, html] of Object.entries(out)) fs.writeFileSync(path.join(DIST, f), html);
 console.log("built", Object.keys(out).map((f) => `${f} ${(out[f].length / 1024).toFixed(0)}KB`).join(", "));
