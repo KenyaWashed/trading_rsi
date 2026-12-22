@@ -1,35 +1,31 @@
 {
- "generated_at_utc": "2026-12-21T21:05:39+00:00",
+ "generated_at_utc": "2026-12-22T02:42:20+00:00",
  "regime": {
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "verdict": "Trung tính",
   "votes": [
    {
     "name": "BTC 7 ngày",
-    "value": -2.01,
+    "value": 2.95,
     "vote": 0
    },
    {
     "name": "QQQ 20 phiên",
-    "value": 0.91,
+    "value": 1.48,
     "vote": 0
    },
    {
     "name": "QQQ so với nhóm phòng thủ",
-    "value": 2.57,
+    "value": 4.77,
     "vote": 1
    },
    {
     "name": "Tài sản trú ẩn (vàng, đô la)",
-    "value": 1.39,
+    "value": 1.33,
     "vote": 0
    }
   ],
   "history": [
-   [
-    "2026-10-23",
-    "Trung tính"
-   ],
    [
     "2026-10-24",
     "Trung tính"
@@ -264,6 +260,10 @@
    ],
    [
     "2026-12-21",
+    "Trung tính"
+   ],
+   [
+    "2026-12-22",
     "Trung tính"
    ]
   ]
@@ -1276,16 +1276,16 @@
   },
   {
    "name": "Vàng XAUUSD",
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "date_note": "Nến ngày OANDA.",
-   "close": 3622.03,
+   "close": 3621.84,
    "trend": {
     "score": -1.5,
     "label": "Theo dõi",
-    "ma20": 3680.45,
-    "ma60": 3908.34,
-    "r5": -1.48,
-    "r20": -0.35,
+    "ma20": 3680.44,
+    "ma60": 3908.33,
+    "r5": -1.49,
+    "r20": -0.36,
     "support": 3556.36,
     "resistance": 3833.47
    },
@@ -1632,7 +1632,7 @@
      ],
      [
       "2026-12",
-      1.9079
+      1.9078
      ]
     ],
     "AI-Trader: đứng ngoài khi vĩ mô Phòng thủ": [
