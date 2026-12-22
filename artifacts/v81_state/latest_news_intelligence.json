@@ -1,5 +1,5 @@
 {
-  "fetched_at_utc": "2026-12-22T03:09:00.590891+00:00",
+  "fetched_at_utc": "2026-12-22T03:21:30.188605+00:00",
   "headlines_count": 30,
   "global_msci_spy_sentiment": 0.0311,
   "vietnam_macro_sentiment": 0.0,
@@ -24,16 +24,6 @@
       "title": "JEPI's Lean Year: $20,000 Of Income Took About $270,000",
       "published": "Mon, 21 Dec 2026 20:10:16 +0000",
       "link": "https://www.trefis.com/stock/jepi/articles/636992/want-20-000-a-year-from-jepi-plan-on-272-000-not-178-000/2026-12-21?.tsrc=rss",
-      "sentiment_score": 0.0,
-      "safe_haven_bias": 0.0,
-      "rumor_discounted": false
-    },
-    {
-      "source": "Yahoo_Macro_SPY_MSCI",
-      "scope": "GLOBAL",
-      "title": "VOO vs. SPY: One Pulled In About $200 Billion in 2026. The Other Got Just $422 Million",
-      "published": "Mon, 21 Dec 2026 20:02:14 +0000",
-      "link": "https://247wallst.com/investing/2026/12/21/voo-vs-spy-one-pulled-in-about-200-billion-in-2026-the-other-got-just-422-million/?.tsrc=rss",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
@@ -104,6 +94,16 @@
       "title": "Anthropic, Inflation And Santa: 3 Things To Watch",
       "published": "Mon, 21 Dec 2026 20:30:04 +0000",
       "link": "https://www.trefis.com/stock/ant/articles/636985/3-things-to-watch-this-week-anthropic-s-155-inflation-s-0-3-and-santa-s-3-year-miss/2026-12-21?.tsrc=rss",
+      "sentiment_score": 0.0,
+      "safe_haven_bias": 0.0,
+      "rumor_discounted": false
+    },
+    {
+      "source": "Yahoo_Macro_SPY_MSCI",
+      "scope": "GLOBAL",
+      "title": "A Services Economy Didn't Spare The S&P 500",
+      "published": "Mon, 21 Dec 2026 20:10:16 +0000",
+      "link": "https://www.trefis.com/stock/spy/articles/636902/services-held-in-5-of-6-recessions-your-s-p-500-fund-fell-up-to-54/2026-12-21?.tsrc=rss",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
