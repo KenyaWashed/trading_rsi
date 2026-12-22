@@ -1,0 +1,459 @@
+{
+ "generated_at": "2026-12-22 03:09 UTC",
+ "n_tickers": 27,
+ "period": [
+  "2019-01-01",
+  "2026-12-22"
+ ],
+ "holdout_from": "2024-01-01",
+ "full": {
+  "vong_0": {
+   "total_pct": -27.4,
+   "cagr_pct": -3.9,
+   "max_dd_pct": -60.1,
+   "sharpe": -0.01
+  },
+  "vong_1": {
+   "total_pct": -51.4,
+   "cagr_pct": -8.7,
+   "max_dd_pct": -65.7,
+   "sharpe": -0.27
+  },
+  "vong_2": {
+   "total_pct": -18.0,
+   "cagr_pct": -2.5,
+   "max_dd_pct": -48.9,
+   "sharpe": -0.01
+  },
+  "luat_vn": {
+   "total_pct": 196.1,
+   "cagr_pct": 14.6,
+   "max_dd_pct": -27.4,
+   "sharpe": 0.71
+  },
+  "giu_deu": {
+   "total_pct": 155.3,
+   "cagr_pct": 12.5,
+   "max_dd_pct": -38.3,
+   "sharpe": 0.65
+  }
+ },
+ "dev": {
+  "vong_0": {
+   "total_pct": -38.4,
+   "cagr_pct": -9.3,
+   "max_dd_pct": -60.1,
+   "sharpe": -0.22
+  },
+  "vong_1": {
+   "total_pct": -56.2,
+   "cagr_pct": -15.2,
+   "max_dd_pct": -65.7,
+   "sharpe": -0.51
+  },
+  "vong_2": {
+   "total_pct": -20.9,
+   "cagr_pct": -4.6,
+   "max_dd_pct": -48.9,
+   "sharpe": -0.07
+  },
+  "luat_vn": {
+   "total_pct": 65.3,
+   "cagr_pct": 10.6,
+   "max_dd_pct": -26.4,
+   "sharpe": 0.56
+  },
+  "giu_deu": {
+   "total_pct": 70.0,
+   "cagr_pct": 11.2,
+   "max_dd_pct": -38.3,
+   "sharpe": 0.58
+  }
+ },
+ "holdout": {
+  "vong_0": {
+   "total_pct": 17.9,
+   "cagr_pct": 5.7,
+   "max_dd_pct": -46.5,
+   "sharpe": 0.33
+  },
+  "vong_1": {
+   "total_pct": 10.9,
+   "cagr_pct": 3.5,
+   "max_dd_pct": -21.3,
+   "sharpe": 0.27
+  },
+  "vong_2": {
+   "total_pct": 3.6,
+   "cagr_pct": 1.2,
+   "max_dd_pct": -15.3,
+   "sharpe": 0.15
+  },
+  "luat_vn": {
+   "total_pct": 79.2,
+   "cagr_pct": 21.7,
+   "max_dd_pct": -27.4,
+   "sharpe": 0.94
+  },
+  "giu_deu": {
+   "total_pct": 50.1,
+   "cagr_pct": 14.6,
+   "max_dd_pct": -18.8,
+   "sharpe": 0.8
+  }
+ },
+ "gate": {
+  "r2_vs_r0_holdout": {
+   "n": 36,
+   "mean_diff_pct": -0.54,
+   "p": 0.655
+  },
+  "r1_vs_r0_holdout": {
+   "n": 36,
+   "mean_diff_pct": -0.31,
+   "p": 0.6042
+  },
+  "r2_vs_r0_dev": {
+   "n": 60,
+   "mean_diff_pct": 0.45,
+   "p": 0.299
+  },
+  "r2_vs_rule_holdout": {
+   "n": 36,
+   "mean_diff_pct": -1.86,
+   "p": 0.9055
+  },
+  "r2_vs_hold_holdout": {
+   "n": 36,
+   "mean_diff_pct": -1.11,
+   "p": 0.8561
+  }
+ },
+ "rounds": [
+  {
+   "from": "2019-01-01",
+   "train": 5518,
+   "loss_days_r0": 1009,
+   "loss_days_r1": 1652,
+   "added_r1": 2221,
+   "added_r2": 1909
+  },
+  {
+   "from": "2019-04-01",
+   "train": 6872,
+   "loss_days_r0": 1308,
+   "loss_days_r1": 2090,
+   "added_r1": 2752,
+   "added_r2": 2324
+  },
+  {
+   "from": "2019-07-01",
+   "train": 8367,
+   "loss_days_r0": 862,
+   "loss_days_r1": 1191,
+   "added_r1": 2515,
+   "added_r2": 1897
+  },
+  {
+   "from": "2019-10-01",
+   "train": 9885,
+   "loss_days_r0": 1702,
+   "loss_days_r1": 1868,
+   "added_r1": 4093,
+   "added_r2": 2609
+  },
+  {
+   "from": "2020-01-01",
+   "train": 11354,
+   "loss_days_r0": 1740,
+   "loss_days_r1": 1577,
+   "added_r1": 4381,
+   "added_r2": 2421
+  },
+  {
+   "from": "2020-04-01",
+   "train": 12890,
+   "loss_days_r0": 1317,
+   "loss_days_r1": 1706,
+   "added_r1": 3426,
+   "added_r2": 2424
+  },
+  {
+   "from": "2020-07-01",
+   "train": 14450,
+   "loss_days_r0": 1627,
+   "loss_days_r1": 1853,
+   "added_r1": 4363,
+   "added_r2": 2699
+  },
+  {
+   "from": "2020-10-01",
+   "train": 16010,
+   "loss_days_r0": 1843,
+   "loss_days_r1": 1980,
+   "added_r1": 4996,
+   "added_r2": 2916
+  },
+  {
+   "from": "2021-01-01",
+   "train": 17595,
+   "loss_days_r0": 2642,
+   "loss_days_r1": 2860,
+   "added_r1": 6790,
+   "added_r2": 4107
+  },
+  {
+   "from": "2021-04-01",
+   "train": 19195,
+   "loss_days_r0": 2619,
+   "loss_days_r1": 2468,
+   "added_r1": 6833,
+   "added_r2": 3677
+  },
+  {
+   "from": "2021-07-01",
+   "train": 20820,
+   "loss_days_r0": 2897,
+   "loss_days_r1": 2532,
+   "added_r1": 7292,
+   "added_r2": 3626
+  },
+  {
+   "from": "2021-10-01",
+   "train": 22501,
+   "loss_days_r0": 2860,
+   "loss_days_r1": 2218,
+   "added_r1": 7300,
+   "added_r2": 3205
+  },
+  {
+   "from": "2022-01-01",
+   "train": 24283,
+   "loss_days_r0": 3041,
+   "loss_days_r1": 2712,
+   "added_r1": 7734,
+   "added_r2": 4068
+  },
+  {
+   "from": "2022-04-01",
+   "train": 26011,
+   "loss_days_r0": 2904,
+   "loss_days_r1": 2564,
+   "added_r1": 7902,
+   "added_r2": 3826
+  },
+  {
+   "from": "2022-07-01",
+   "train": 27766,
+   "loss_days_r0": 2715,
+   "loss_days_r1": 1986,
+   "added_r1": 7652,
+   "added_r2": 3142
+  },
+  {
+   "from": "2022-10-01",
+   "train": 29548,
+   "loss_days_r0": 2905,
+   "loss_days_r1": 2263,
+   "added_r1": 7897,
+   "added_r2": 3657
+  },
+  {
+   "from": "2023-01-01",
+   "train": 31330,
+   "loss_days_r0": 3154,
+   "loss_days_r1": 2763,
+   "added_r1": 8151,
+   "added_r2": 3952
+  },
+  {
+   "from": "2023-04-01",
+   "train": 33058,
+   "loss_days_r0": 3052,
+   "loss_days_r1": 2763,
+   "added_r1": 8324,
+   "added_r2": 4299
+  },
+  {
+   "from": "2023-07-01",
+   "train": 34813,
+   "loss_days_r0": 3080,
+   "loss_days_r1": 2647,
+   "added_r1": 8325,
+   "added_r2": 4188
+  },
+  {
+   "from": "2023-10-01",
+   "train": 36595,
+   "loss_days_r0": 3207,
+   "loss_days_r1": 2574,
+   "added_r1": 8563,
+   "added_r2": 3774
+  },
+  {
+   "from": "2024-01-01",
+   "train": 38377,
+   "loss_days_r0": 3128,
+   "loss_days_r1": 2303,
+   "added_r1": 8758,
+   "added_r2": 3585
+  },
+  {
+   "from": "2024-04-01",
+   "train": 40132,
+   "loss_days_r0": 3628,
+   "loss_days_r1": 2364,
+   "added_r1": 9929,
+   "added_r2": 3731
+  },
+  {
+   "from": "2024-07-01",
+   "train": 41887,
+   "loss_days_r0": 3396,
+   "loss_days_r1": 2301,
+   "added_r1": 9493,
+   "added_r2": 3596
+  },
+  {
+   "from": "2024-10-01",
+   "train": 43669,
+   "loss_days_r0": 3203,
+   "loss_days_r1": 1911,
+   "added_r1": 8982,
+   "added_r2": 2892
+  },
+  {
+   "from": "2025-01-01",
+   "train": 45424,
+   "loss_days_r0": 3096,
+   "loss_days_r1": 2204,
+   "added_r1": 8825,
+   "added_r2": 3405
+  },
+  {
+   "from": "2025-04-01",
+   "train": 47179,
+   "loss_days_r0": 3429,
+   "loss_days_r1": 2500,
+   "added_r1": 9183,
+   "added_r2": 3725
+  },
+  {
+   "from": "2025-07-01",
+   "train": 48934,
+   "loss_days_r0": 3428,
+   "loss_days_r1": 2826,
+   "added_r1": 9196,
+   "added_r2": 4032
+  },
+  {
+   "from": "2025-10-01",
+   "train": 50689,
+   "loss_days_r0": 3788,
+   "loss_days_r1": 2907,
+   "added_r1": 10508,
+   "added_r2": 4429
+  },
+  {
+   "from": "2026-01-01",
+   "train": 52444,
+   "loss_days_r0": 3851,
+   "loss_days_r1": 2558,
+   "added_r1": 10824,
+   "added_r2": 4017
+  },
+  {
+   "from": "2026-04-01",
+   "train": 54199,
+   "loss_days_r0": 4141,
+   "loss_days_r1": 2226,
+   "added_r1": 12097,
+   "added_r2": 3602
+  },
+  {
+   "from": "2026-07-01",
+   "train": 55954,
+   "loss_days_r0": 4115,
+   "loss_days_r1": 2614,
+   "added_r1": 11468,
+   "added_r2": 3750
+  },
+  {
+   "from": "2026-10-01",
+   "train": 57709,
+   "loss_days_r0": 4064,
+   "loss_days_r1": 2793,
+   "added_r1": 11402,
+   "added_r2": 4476
+  }
+ ],
+ "yearly": [
+  {
+   "year": 2019,
+   "vong_0": -23.1,
+   "vong_1": -13.0,
+   "vong_2": -21.0,
+   "luat_vn": 13.7,
+   "giu_deu": 6.2
+  },
+  {
+   "year": 2020,
+   "vong_0": -5.3,
+   "vong_1": -0.4,
+   "vong_2": 4.2,
+   "luat_vn": 6.3,
+   "giu_deu": 32.4
+  },
+  {
+   "year": 2021,
+   "vong_0": -17.1,
+   "vong_1": -34.4,
+   "vong_2": -30.9,
+   "luat_vn": 33.3,
+   "giu_deu": 41.1
+  },
+  {
+   "year": 2022,
+   "vong_0": -5.0,
+   "vong_1": -25.6,
+   "vong_2": 38.9,
+   "luat_vn": 10.4,
+   "giu_deu": -26.2
+  },
+  {
+   "year": 2023,
+   "vong_0": 7.3,
+   "vong_1": 3.6,
+   "vong_2": 0.0,
+   "luat_vn": -7.1,
+   "giu_deu": 16.2
+  },
+  {
+   "year": 2024,
+   "vong_0": 4.5,
+   "vong_1": 5.5,
+   "vong_2": -3.3,
+   "luat_vn": 20.1,
+   "giu_deu": 18.4
+  },
+  {
+   "year": 2025,
+   "vong_0": 54.1,
+   "vong_1": 16.9,
+   "vong_2": 18.6,
+   "luat_vn": 35.9,
+   "giu_deu": 39.8
+  },
+  {
+   "year": 2026,
+   "vong_0": -26.8,
+   "vong_1": -10.0,
+   "vong_2": -9.6,
+   "luat_vn": 9.8,
+   "giu_deu": -9.3
+  }
+ ],
+ "synthetic": false,
+ "passed": false,
+ "synthetic_noise_check": "Trên giá ngẫu nhiên, cổng một điều kiện qua do may (p 0,027); điều kiện giai đoạn phát triển chặn được."
+}
