@@ -10,7 +10,7 @@
   Mỗi tối bot chọn 1 mã tự tin nhất trong các mã mở cửa phiên tới. Vì chọn mã tốt nhất trong nhiều mã dễ trúng do may, cả quy trình
   chọn được walk-forward từ đầu tới cuối và so với hai mốc: đoán luôn tăng trên chính mã được chọn, và chọn ngẫu nhiên một mã.
   Cổng hệ thống: trên các ngày mã được chọn có độ tự tin từ 70%, tỷ lệ đúng từ 70%, cận dưới Wilson 95% từ 65%, và năm nào có từ
-  20 lần chọn cũng đúng từ 60%. Mã chỉ được báo để vào lệnh khi cổng hệ thống qua, tối nay độ tự tin từ 70%, 30 lần tự tin gần nhất
+  20 lần chọn cũng đúng từ 60%, và lệnh mô phỏng trên những phiên đó phải lãi trung bình (đúng chiều nhiều mà lỗ là dữ liệu lệch). Mã chỉ được báo để vào lệnh khi cổng hệ thống qua, tối nay độ tự tin từ 70%, 30 lần tự tin gần nhất
   của mã đó đúng từ 70%, và phiên tới không có CPI, NFP, FOMC. Không hạ ngưỡng để có tín hiệu.
 - Kế hoạch lệnh: vào trong khung 01:00–02:00 UTC (08:00–09:00 giờ Việt Nam), sau giờ nghỉ và giãn spread đầu ngày, xa tin Mỹ; dừng lỗ
   1 ATR14 ngày, chốt lời 1,5 ATR, đóng trước 20:30 UTC nếu chưa chạm. Backtest xấp xỉ bằng giá mở, cao, thấp, đóng của phiên sau;
@@ -157,7 +157,10 @@ def load_events() -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-FEATS = ["r1", "r5", "r20", "rsi14", "rsi2", "d20", "d50", "d200", "atrp", "pos", "don", "st", "trend", "vote", "dow", "ev_next"]
+# Chỉ dùng đặc trưng tính từ giá đóng cửa. Lần chạy đầu (22/12) dùng thêm cao, thấp (vị trí trong nến, Donchian, Supertrend) và
+# ngoại hối đúng chiều tới 80% nhưng lệnh mô phỏng vẫn lỗ: nến ngày ngoại hối của Yahoo chốt giá đóng và khoảng cao thấp ở hai mốc
+# giờ khác nhau, nên cao thấp lộ trước giá phiên sau. Cao thấp giờ chỉ dùng để đặt dừng lỗ theo ATR.
+FEATS = ["r1", "r5", "r20", "rsi14", "rsi2", "d20", "d50", "d200", "vol20", "trend", "vote", "dow", "ev_next"]
 
 
 def features(df: pd.DataFrame, ev_days: set) -> pd.DataFrame:
@@ -171,12 +174,13 @@ def features(df: pd.DataFrame, ev_days: set) -> pd.DataFrame:
     a = atr(df, 14)
     f["atr"] = a
     f["atrp"] = a / c
+    f["vol20"] = c.pct_change().rolling(20).std()
     f["pos"] = (c - df["low"]) / (df["high"] - df["low"]).replace(0, np.nan)
     hi, lo = df["high"].rolling(20).max(), df["low"].rolling(20).min()
     f["don"] = (c - lo) / (hi - lo).replace(0, np.nan)
     f["st"] = supertrend_dir(df)
     f["trend"] = np.where(e50 > e200, 1.0, -1.0)
-    f["vote"] = np.sign(f["rsi14"] - 50).fillna(0) + f["trend"] + f["st"] + np.sign(f["don"] - 0.5).fillna(0)
+    f["vote"] = np.sign(f["rsi14"] - 50).fillna(0) + f["trend"] + np.sign(f["r20"]).fillna(0) + np.sign(f["d20"]).fillna(0)
     f["dow"] = df.index.dayofweek.astype(float)
     nxt = pd.Series(df.index, index=df.index).shift(-1)
     f["next_date"] = nxt
@@ -348,7 +352,9 @@ def main() -> None:
                       "hit_all": round(float(g["ok"].mean()) * 100, 1), "random": round(float(rnd.loc[g.index].mean()) * 100, 1),
                       "ret70": round(float(gq["ret"].sum()), 1) if len(gq) else 0.0})
     year_ok = all(y["hit70"] >= GATE_YEAR * 100 for y in years if y["picks70"] >= GATE_YEAR_MIN and y["hit70"] is not None)
-    system_pass = bool(hit_q is not None and hit_q >= HIT and lb_q is not None and lb_q >= GATE_LB and year_ok and n_q >= 100)
+    # Kiểm tra chéo: đoán đúng chiều từ 70% thì lệnh mô phỏng phải lãi; nếu đúng nhiều mà vẫn lỗ là dấu hiệu dữ liệu lệch giờ.
+    consistent = bool(n_q == 0 or hit_q < HIT or qual["ret"].mean() > 0)
+    system_pass = bool(hit_q is not None and hit_q >= HIT and lb_q is not None and lb_q >= GATE_LB and year_ok and n_q >= 100 and consistent)
     edges = [0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 1.01]
     buckets = []
     for lo, hi in zip(edges[:-1], edges[1:]):
@@ -360,7 +366,7 @@ def main() -> None:
               "hit70": round(hit_q * 100, 1) if hit_q is not None else None, "wilson_lb70": round(lb_q * 100, 1) if lb_q is not None else None,
               "always_up70": round(up_base * 100, 1) if up_base is not None else None, "random70": round(float(rnd.loc[qual.index].mean()) * 100, 1) if n_q else None,
               "ret70_mean": round(float(qual["ret"].mean()), 3) if n_q else None, "ret70_sum": round(float(qual["ret"].sum()), 1) if n_q else None,
-              "years": years, "year_ok": bool(year_ok), "passed": system_pass, "picked_syms": {k: int(v) for k, v in picked_syms.items()}}
+              "years": years, "year_ok": bool(year_ok), "consistent": consistent, "passed": system_pass, "picked_syms": {k: int(v) for k, v in picked_syms.items()}}
     print("Hệ thống", json.dumps({k: v for k, v in system.items() if k != "years"}, ensure_ascii=False))
     for y in years:
         print("Năm", y)

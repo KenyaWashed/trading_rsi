@@ -98,7 +98,7 @@ const SUB = {
   news: [["/tin-tuc", "Tin tức"], ["/chi-bao-x", "Chỉ báo nổi trên X"]],
   market: [["/", "Tổng quan"], ["/co-phieu-vn", "Cổ phiếu VN"], ["/the-gioi", "Thế giới"], ["/hang-hoa", "Hàng hoá và tiền số"], ["/vi-mo", "Vĩ mô và tỷ giá"], ["/du-bao-vi-mo", "Dự báo vĩ mô 4 tháng"]],
   research: [["/kien-truc", "Kiến trúc trading_rsi"], ["/nghien-cuu", "Ý tưởng kỹ thuật"], ["/tin-hieu-mo-hinh", "Tín hiệu hikyuu, AI-Trader"]],
-  xau: [["/xauusd", "Tổng quan"], ["/xauusd-yeu-to", "Yếu tố ảnh hưởng"], ["/xauusd-du-bao", "Dự báo"], ["/xauusd-theo-gio", "Theo giờ"], ["/xauusd-backtest", "Backtest"], ["/xauusd-bao-cao", "Báo cáo tuần, tháng"], ["/xauusd-bot", "So sánh bot"], ["/xauusd-mt5", "MT5 chạy thật"]],
+  xau: [["/xauusd", "Tổng quan"], ["/xauusd-yeu-to", "Yếu tố ảnh hưởng"], ["/xauusd-du-bao", "Dự báo"], ["/xauusd-theo-gio", "Theo giờ"], ["/xauusd-luot-song", "Lướt sóng ngày"], ["/xauusd-backtest", "Backtest"], ["/xauusd-bao-cao", "Báo cáo tuần, tháng"], ["/xauusd-bot", "So sánh bot"], ["/xauusd-mt5", "MT5 chạy thật"]],
 };
 
 function layout({ href, section, title, desc, body, before = "" }) {
@@ -394,6 +394,7 @@ const dcy = readJson(path.join(ROOT, "data/daily_cycles.json"));
 const arena = readJson(path.join(ROOT, "data/arena.json"));
 const vres = readJson(path.join(ROOT, "data/vn_rule_research.json"));
 const tev = readJson(path.join(ROOT, "data/task_evolution.json"));
+const swd = readJson(path.join(ROOT, "data/swing_daily.json"));
 const xau = readJson(path.join(ROOT, "data/xauusd_backtest.json"));
 const bots = readJson(path.join(REPO, "channels/xauusd/reference/bots.json"));
 const seller = (xau && xau.seller_reference) || readJson(path.join(REPO, "channels/xauusd/reference/seller_backtest_2026.json"));
@@ -1569,6 +1570,73 @@ function page404() {
 }
 
 const GH = "https://github.com/KenyaWashed/trading_rsi/blob/main/";
+const EVN = { cpi: "CPI (lạm phát Mỹ)", nfp: "Bảng lương phi nông nghiệp (NFP)", fomc: "Quyết định lãi suất Fed (FOMC)" };
+function pageSwingDay() {
+  const H = { href: "/xauusd-luot-song", section: "xau", title: "Lướt sóng MT5 theo ngày", desc: "Mô phỏng lướt sóng theo ngày với vốn 20 USD, đòn bẩy 1:200: bot chọn mã tự tin nhất mỗi tối, kiểm chứng walk-forward" };
+  if (!swd || !swd.system) return layout({ ...H, body: `<h1>Lướt sóng MT5 theo ngày</h1>${missing("web/data/swing_daily.json", "Chạy job <code>swing_daily.yml</code>.")}` });
+  const S = swd.system, st = swd.setup, P = swd.plan, F = swd.forward || {};
+  const warn = `<div class="note warn">Đây là mô phỏng để học, không phải khuyến nghị mua bán. Web không đặt lệnh và không đăng nhập sàn nào. Sàn ngoại hối nước ngoài như Exness không được cấp phép hoạt động ở Việt Nam, nên tiền nạp vào đó không được pháp luật Việt Nam bảo vệ. Với vốn 20 USD và đòn bẩy 1:200, một phiên xấu có thể làm mất hết tài khoản.</div>`;
+  const pp = (x) => (x == null ? "–" : nf(x * 100, 0) + "%");
+  const planCard = P ? `<div class="card"><h3>Lệnh đề xuất cho phiên ${esc(P.next_session)}: ${esc(P.side === "buy" ? "MUA" : "BÁN")} ${esc(P.sym)}</h3>
+<div class="scroll"><table class="tbl"><tbody>
+<tr><td>Vào lệnh</td><td>${esc(P.entry_window_vn)} giờ Việt Nam (${esc(P.entry_window_utc)} UTC), chỉ khi giá còn cách mốc ${nf(P.ref, 5)} không quá ${nf(P.max_entry_gap, 5)}</td></tr>
+<tr><td>Dừng lỗ</td><td>${nf(P.sl, 5)}</td></tr><tr><td>Chốt lời</td><td>${nf(P.tp, 5)}</td></tr>
+<tr><td>Khối lượng</td><td>${nf(P.lot, 2)} lot${P.risk_usd != null ? `, lỗ khoảng ${nf(P.risk_usd, 2)} USD nếu chạm dừng lỗ, ký quỹ ${nf(P.margin_usd, 2)} USD` : ", hợp đồng của mã này cần kiểm trong MT5 trước"}</td></tr>
+${P.wipe_price != null ? `<tr><td>Giá cháy tài khoản</td><td>${nf(P.wipe_price, 5)}</td></tr>` : ""}
+<tr><td>Đóng lệnh</td><td>trước ${esc(P.close_by_vn)} (${esc(P.close_by_utc)} UTC) nếu chưa chạm dừng lỗ hay chốt lời</td></tr></tbody></table></div></div>`
+    : `<div class="card"><h3>Tối nay không có lệnh nào đạt ngưỡng</h3><p>${S.passed ? "Quy trình chọn mã đã qua kiểm chứng, nhưng mã tự tin nhất tối nay chưa đủ điều kiện riêng (độ tự tin từ 70% và 30 lần gần nhất đúng từ 70%)." : `Quy trình chọn mã chưa qua kiểm chứng: những ngày bot tự tin từ 70%, nó chỉ đúng ${nf(S.hit70, 1)}%, không ổn định ở 70%. Vì vậy bot không đề xuất lệnh, kể cả khi một mã báo tự tin cao.`}</p>
+<div class="scroll"><table class="tbl"><thead><tr><th>Mã tự tin nhất tối nay</th><th>Nhóm</th><th>Chiều</th><th class="n">Độ tự tin</th><th class="n">30 lần gần nhất đúng</th><th>Phiên</th></tr></thead><tbody>${(swd.top || []).map((t) => `<tr><td>${esc(t.sym)}</td><td>${esc(t.group)}</td><td>${t.side === "buy" ? '<span class="up">mua</span>' : '<span class="down">bán</span>'}</td><td class="n">${pp(t.conf)}</td><td class="n">${t.last30_hit == null ? "chưa đủ 30 lần" : nf(t.last30_hit, 0) + "%"}</td><td>${esc(t.next_session)}</td></tr>`).join("")}</tbody></table></div>
+<p class="meta">Bảng này chỉ để theo dõi, không phải lệnh.</p></div>`;
+  const yrs = (S.years || []).map((y) => `<tr><td>${y.year}</td><td class="n">${nf(y.picks70)}/${nf(y.days)}</td><td class="n">${y.hit70 == null ? "–" : nf(y.hit70, 1) + "%"}</td><td class="n">${nf(y.random, 1)}%</td><td class="n">${cpct(y.ret70, 0)}</td></tr>`).join("");
+  const bk = (swd.buckets || []).map((b) => `<tr><td>${nf(b.from * 100, 0)}–${nf(b.to * 100, 0)}%</td><td class="n">${nf(b.n)}</td><td class="n">${b.hit == null ? "–" : nf(b.hit, 1) + "%"}</td></tr>`).join("");
+  const per = Object.entries(swd.per || {}).sort((a, b) => (b[1].conf_hit || 0) - (a[1].conf_hit || 0)).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v.group)}</td><td class="n">${nf(v.acc_all, 1)}%</td><td class="n">${nf(v.always_up, 1)}%</td><td class="n">${nf(v.n_conf)}</td><td class="n">${v.conf_hit == null ? "–" : nf(v.conf_hit, 1) + "%"}</td><td class="n">${v.q_days ? nf(v.q_days) : "–"}</td><td class="n">${v.last30_hit == null ? "–" : nf(v.last30_hit, 0) + "%"}</td></tr>`).join("");
+  const sz = Object.entries(swd.sizing || {}).map(([k, v]) => `<tr><td>${esc(k)}</td><td class="n">${nf(v.margin_001, 2)}${v.fits ? "" : ' <span class="down">vượt vốn</span>'}</td><td class="n">${nf(v.usd_per_atr_001, 2)}</td><td class="n"><span class="${v.risk_pct_sl >= 20 ? "down" : ""}">${nf(v.risk_pct_sl)}%</span></td><td class="n">${nf(v.move_to_wipe, 5)}</td><td class="n">${nf(v.wipe_in_atr, 2)}</td></tr>`).join("");
+  const news = (swd.news || []).map((n) => `<tr><td>${esc(EVN[n.event] || n.event)}</td><td>${esc(n.vn)}</td><td>${esc(n.block_vn)}</td></tr>`).join("");
+  const rec = (F.recent || []).map((r) => `<tr><td>${esc(r.trade_date)}</td><td>${esc(r.sym)}</td><td>${r.dir === "buy" ? "mua" : "bán"}</td><td class="n">${pp(+r.conf)}</td><td>${r.correct === "" ? "chờ" : +r.correct === 1 ? '<span class="up">đúng</span>' : '<span class="down">sai</span>'}</td><td>${String(r.passed) === "True" ? "có" : "không"}</td></tr>`).join("");
+  const body = `
+<h1>Lướt sóng MT5 theo ngày: vốn 20 USD, đòn bẩy 1:200</h1>
+<p class="lede">Mỗi sáng 05:20 giờ Việt Nam (22:20 UTC, sau khi phiên hôm trước đóng), bot quét ${nf(swd.n_symbols)} mã: ngoại hối, vàng, bạc, dầu, chỉ số, tiền số và cổ phiếu Mỹ. Nó chọn mã tự tin nhất cho phiên tới và chỉ đề xuất lệnh khi đủ chắc. Lệnh được đăng trước giờ vào ít nhất khoảng 2 tiếng 40 phút để bạn xem xu hướng rồi tự quyết.</p>
+${warn}
+<h2>Tối nay</h2>
+${planCard}
+<h2>Bot có giữ được 70% không: kiểm chứng cả quy trình chọn mã</h2>
+<div class="card"><p>${S.passed ? "Qua cổng." : "Chưa qua cổng."} Từ ${st.oos_from} tới nay có ${nf(S.days)} phiên. Bot chọn mã tự tin nhất mỗi phiên; ${nf(S.n70)} phiên (${nf(S.pct_days70, 0)}%) mã đó tự tin từ 70%. Những phiên ấy bot đoán đúng chiều ${nf(S.hit70, 1)}% (cận dưới chắc chắn 95%: ${nf(S.wilson_lb70, 1)}%). Cùng những phiên đó, đoán luôn tăng đúng ${nf(S.always_up70, 1)}%, chọn ngẫu nhiên một mã đúng ${nf(S.random70, 1)}%.</p>
+<div class="grid g4" style="gap:10px">
+<div class="kpi"><div class="label">Phiên tự tin từ 70%</div><div class="value">${nf(S.n70)}</div><div class="sub">trên ${nf(S.days)} phiên</div></div>
+<div class="kpi"><div class="label">Đúng chiều</div><div class="value">${nf(S.hit70, 1)}%</div><div class="sub">cần từ 70%</div></div>
+<div class="kpi"><div class="label">Đoán luôn tăng</div><div class="value">${nf(S.always_up70, 1)}%</div><div class="sub">cùng phiên</div></div>
+<div class="kpi"><div class="label">Lãi TB mỗi lệnh</div><div class="value">${cpct(S.ret70_mean, 2)}</div><div class="sub">sau phí, theo % giá</div></div></div>
+<details><summary>Từng năm</summary><div class="scroll"><table class="tbl"><thead><tr><th>Năm</th><th class="n">Phiên tự tin từ 70%</th><th class="n">Đúng</th><th class="n">Chọn ngẫu nhiên</th><th class="n">Cộng lãi các lệnh</th></tr></thead><tbody>${yrs}</tbody></table></div></details>
+<details><summary>Độ tự tin của mô hình có khớp thực tế không</summary><div class="scroll"><table class="tbl"><thead><tr><th>Độ tự tin</th><th class="n">Số lần</th><th class="n">Đúng thật</th></tr></thead><tbody>${bk}</tbody></table></div><p class="meta">Nếu mô hình tự tin đúng, dòng 70–75% phải đúng khoảng 70–75%.</p></details>
+<details><summary>Từng mã: T+? và tỷ lệ đúng khi tự tin</summary><div class="scroll"><table class="tbl"><thead><tr><th>Mã</th><th>Nhóm</th><th class="n">Đúng mọi phiên</th><th class="n">Đoán luôn tăng</th><th class="n">Lần tự tin ≥70%</th><th class="n">Đúng khi tự tin</th><th class="n">T+? (phiên)</th><th class="n">30 lần gần nhất</th></tr></thead><tbody>${per}</tbody></table></div><p class="meta">T+? là số phiên bot cần nhìn lùi để gom đủ 30 lần tự tin từ 70% của mã đó; mã chưa gom đủ thì chưa được chấm.</p></details>
+${S.consistent === false ? `<div class="note warn">Đúng chiều nhiều nhưng lệnh mô phỏng vẫn lỗ: dấu hiệu dữ liệu lệch giờ, nên không tin con số đúng chiều này.</div>` : ""}
+<p class="meta">Bản đầu (22/12) dùng thêm giá cao, thấp trong ngày và ngoại hối đúng chiều tới 80% mà lệnh vẫn lỗ: nến ngày ngoại hối của Yahoo chốt giá đóng và khoảng cao thấp ở hai mốc giờ khác nhau, làm lộ giá phiên sau. Bản này bỏ hết đặc trưng cao thấp và thêm kiểm tra chéo với lãi lỗ mô phỏng.</p>
+<p class="meta">Cổng viết trước khi chạy: những phiên mã được chọn tự tin từ 70% phải đúng từ 70%, cận dưới chắc chắn 95% từ ${nf(st.gate_lb * 100, 0)}%, năm nào có từ 20 lần chọn cũng đúng từ ${nf(st.gate_year * 100, 0)}%, và lệnh mô phỏng trên những phiên đó phải lãi trung bình. Ngưỡng không được hạ để có tín hiệu.</p></div>
+<h2>Vốn 20 USD chịu được bao nhiêu</h2>
+<div class="card"><p>Lot nhỏ nhất là 0,01. Với dừng lỗ 1 ATR ngày, một lệnh 0,01 lot đã có thể mất phần lớn tài khoản; vàng 0,01 lot gần như dùng hết ký quỹ.</p>
+<div class="scroll"><table class="tbl"><thead><tr><th>Mã (0,01 lot)</th><th class="n">Ký quỹ USD</th><th class="n">USD mỗi 1 ATR</th><th class="n">Lỗ khi chạm dừng lỗ</th><th class="n">Giá đi ngược bao nhiêu thì cháy</th><th class="n">Bằng mấy ATR ngày</th></tr></thead><tbody>${sz}</tbody></table></div>
+<p class="meta">Tài khoản Standard của Exness (trang chính thức, 12/2026): lot nhỏ nhất 0,01, gọi ký quỹ ở mức 60%, đóng lệnh bắt buộc ở 0%. Ký quỹ tính theo 1:200; sàn có thể đòi ký quỹ cao hơn quanh tin lớn và cuối tuần. Các mã khác cần kiểm hợp đồng trong MT5 (Đặc tả mã) trước.</p></div>
+<h2>Giờ giao dịch và cách khớp lệnh</h2>
+<div class="grid g2">
+<div class="card"><h3>Giờ vào và giờ tránh</h3><ul>
+<li>Vào lệnh 08:00–09:00 giờ Việt Nam: sau giờ nghỉ đầu ngày, spread đã bình thường, xa tin Mỹ (19:30–20:30 với CPI, NFP; 2:00 sáng với Fed).</li>
+<li>Vàng nghỉ mỗi ngày khoảng 1 tiếng quanh lúc sàn chuyển ngày. Theo giờ nghỉ của sàn COMEX là 05:00–06:00 giờ Việt Nam vào mùa đông, 04:00–05:00 vào mùa hè. Giờ của từng sàn khác nhau, nên xem đúng giờ ở tab Phiên trong Đặc tả mã của MT5.</li>
+<li>Vàng, ngoại hối, chỉ số đóng cửa cuối tuần (khoảng sáng thứ Bảy tới sáng thứ Hai giờ Việt Nam). Cổ phiếu và chỉ số chỉ giao dịch trong giờ sàn của chúng. Tiền số giao dịch cả tuần.</li>
+<li>Phiên có CPI, NFP hay FOMC: bot đứng ngoài cả ngày.</li></ul></div>
+<div class="card"><h3>Khớp lệnh ngoài đời</h3><ul>
+<li>Độ trễ 20–200 ms không bao giờ bằng 0. Ở khung ngày, mô phỏng quy nó và spread thành chi phí mỗi chiều (vàng 0,008%, ngoại hối 0,007–0,015%, tiền số 0,05–0,07%); chạm dừng lỗ tính trượt gấp đôi.</li>
+<li>Quanh tin lớn và lúc chuyển ngày, thanh khoản mỏng: khớp chậm, trượt giá với Market Execution, báo giá lại với Instant Execution.</li>
+<li>Khi giá chạy quá mạnh, sàn có thể chỉ cho đóng lệnh (Close Only) hoặc tạm dừng mã.</li>
+<li>Ngày chạm cả dừng lỗ lẫn chốt lời, mô phỏng tính là lỗ.</li></ul></div></div>
+<h2>Lịch tin lớn của Mỹ 3 tuần tới</h2>
+<div class="card scroll"><table class="tbl"><thead><tr><th>Tin</th><th>Giờ Việt Nam</th><th>Tránh vào lệnh</th></tr></thead><tbody>${news || '<tr><td colspan="3">Không có tin lớn trong 3 tuần tới.</td></tr>'}</tbody></table><p class="meta">Lịch BLS cho CPI, NFP và lịch họp của Fed. Bot đứng ngoài cả phiên có tin.</p></div>
+<h2>Tài khoản demo mô phỏng (chạy tới từ ${esc(F.start || "hôm nay")})</h2>
+<div class="card"><p>Mỗi tối bot ghi dự đoán của mọi mã, sáng sau chấm đúng sai. Tài khoản 20 USD chỉ vào lệnh khi có lệnh đề xuất. Đã chấm ${nf(F.calls)} dự đoán${F.hit != null ? `, đúng ${nf(F.hit, 1)}%` : ""}; mã tự tin nhất mỗi ngày đúng ${F.top_hit != null ? nf(F.top_hit, 1) + "%" : "–"} trên ${nf(F.top_calls)} ngày. Số lệnh đã vào: ${nf(F.passed_trades)}. Vốn hiện tại ${nf(F.equity_usd, 2)} USD.</p>
+<div class="scroll"><table class="tbl"><thead><tr><th>Phiên</th><th>Mã</th><th>Chiều</th><th class="n">Tự tin</th><th>Kết quả</th><th>Vào lệnh</th></tr></thead><tbody>${rec}</tbody></table></div>
+<p class="meta">Cập nhật ${esc(swd.generated_at)}. Nến ngày Yahoo (vàng và bạc là hợp đồng tương lai COMEX), nên giá trên MT5 sẽ lệch một chút.</p></div>`;
+  return layout({ ...H, body });
+}
+
 function pageXauMT5() {
   if (xh1) fs.writeFileSync(path.join(DIST, "assets", "xau_h1.json"), JSON.stringify(xh1));
   for (const t of fcTabsAll()) fs.writeFileSync(path.join(DIST, "assets", t.file), JSON.stringify(t.data));
@@ -1641,6 +1709,7 @@ const out = {
   "xauusd-bao-cao.html": pageXauReports(),
   "xauusd-bot.html": pageXauBots(),
   "xauusd-mt5.html": pageXauMT5(),
+  "xauusd-luot-song.html": pageSwingDay(),
   "xauusd-theo-gio.html": pageXauH1(),
   "nghien-cuu.html": pageResearch(),
   "kien-truc.html": pageArch(),
