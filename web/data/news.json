@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-22T05:01:17+00:00",
+ "generated_at_utc": "2026-12-22T05:05:46+00:00",
  "count": 120,
  "notable": [
   {
@@ -12,7 +12,7 @@
     "Vàng",
     "Fed và vĩ mô"
    ],
-   "score": 4.648,
+   "score": 4.641,
    "tone": 0
   },
   {
@@ -25,7 +25,7 @@
     "Vàng",
     "Fed và vĩ mô"
    ],
-   "score": 4.608,
+   "score": 4.601,
    "tone": 0
   },
   {
@@ -38,7 +38,7 @@
     "Vàng",
     "Fed và vĩ mô"
    ],
-   "score": 3.699,
+   "score": 3.693,
    "tone": 0
   },
   {
@@ -50,7 +50,7 @@
    "topics": [
     "Fed và vĩ mô"
    ],
-   "score": 3.573,
+   "score": 3.567,
    "tone": 0
   },
   {
@@ -62,7 +62,19 @@
    "topics": [
     "Địa chính trị"
    ],
-   "score": 3.48,
+   "score": 3.474,
+   "tone": -1
+  },
+  {
+   "title": "Giá vàng hôm nay 22/12: Vàng miếng SJC và vàng nhẫn đồng loạt lao dốc - Báo VietNamNet",
+   "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPU0pEYVFxYVpkT3VCemwyN05lWHEyazNGNHdKRnZWVVBDb3FNdHBXdTgwdkpDdkgtbnZqNi1fSjBiQ19IdlRKbXpOM0hfa012VlRaVTdiWVZHMDBGSHJoeHBNN1JscEZWQU1GdzQzNWxSaFpxRW9mb29TY2FXVVlxaGFjTkFmTVNaYWpZQzV2Q3lkS1k?oc=5",
+   "source": "Báo VietNamNet",
+   "feed": "Google News: giá vàng",
+   "published_utc": "2026-12-22T01:49+00:00",
+   "topics": [
+    "Vàng"
+   ],
+   "score": 3.269,
    "tone": -1
   },
   {
@@ -75,7 +87,7 @@
     "Vàng",
     "Fed và vĩ mô"
    ],
-   "score": 2.871,
+   "score": 2.867,
    "tone": 0
   },
   {
@@ -88,7 +100,7 @@
     "Vàng",
     "Fed và vĩ mô"
    ],
-   "score": 2.837,
+   "score": 2.832,
    "tone": 0
   },
   {
@@ -101,7 +113,7 @@
     "Vàng",
     "Fed và vĩ mô"
    ],
-   "score": 2.584,
+   "score": 2.58,
    "tone": 0
   },
   {
@@ -114,20 +126,8 @@
     "Vàng",
     "Địa chính trị"
    ],
-   "score": 2.546,
+   "score": 2.542,
    "tone": 0
-  },
-  {
-   "title": "Giá vàng quay đầu lao dốc sau 6 phiên trồi sụt - VnEconomy",
-   "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9NaUk4bVEtYXkwaXJqNWUyYVpxRWloMGR6MDlmNEVlbE9yQ2gyNlh2TDNnYjdXLVVLRnk5QzVuVS1oRnUwZHk1cHNCTTV0TWlUWWdzQkxWRUxvcER0QlRzNFlNd2xDQkZUYm51cWFFSlZHeThxbkE2MHNlZw?oc=5",
-   "source": "VnEconomy",
-   "feed": "Google News: giá vàng",
-   "published_utc": "2026-12-22T04:09+00:00",
-   "topics": [
-    "Vàng"
-   ],
-   "score": 2.455,
-   "tone": -1
   }
  ],
  "by_topic": {
@@ -141,7 +141,7 @@
     "topics": [
      "Vàng"
     ],
-    "score": 0.998,
+    "score": 0.996,
     "tone": 0
    },
    {
@@ -153,7 +153,7 @@
     "topics": [
      "Vàng"
     ],
-    "score": 0.987,
+    "score": 0.986,
     "tone": 0
    },
    {
@@ -165,7 +165,7 @@
     "topics": [
      "Vàng"
     ],
-    "score": 2.455,
+    "score": 2.451,
     "tone": -1
    },
    {
@@ -177,7 +177,7 @@
     "topics": [
      "Vàng"
     ],
-    "score": 0.98,
+    "score": 0.979,
     "tone": 0
    },
    {
@@ -189,7 +189,7 @@
     "topics": [
      "Vàng"
     ],
-    "score": 0.974,
+    "score": 0.973,
     "tone": 0
    },
    {
@@ -201,7 +201,7 @@
     "topics": [
      "Vàng"
     ],
-    "score": 1.931,
+    "score": 1.928,
     "tone": -1
    },
    {
@@ -213,7 +213,7 @@
     "topics": [
      "Vàng"
     ],
-    "score": 1.926,
+    "score": 1.923,
     "tone": -1
    },
    {
@@ -225,7 +225,7 @@
     "topics": [
      "Vàng"
     ],
-    "score": 0.96,
+    "score": 0.959,
     "tone": -1
    },
    {
@@ -238,7 +238,7 @@
      "Vàng",
      "Fed và vĩ mô"
     ],
-    "score": 2.871,
+    "score": 2.867,
     "tone": 0
    },
    {
@@ -251,7 +251,7 @@
      "Vàng",
      "Fed và vĩ mô"
     ],
-    "score": 0.956,
+    "score": 0.955,
     "tone": 0
    },
    {
@@ -263,7 +263,7 @@
     "topics": [
      "Vàng"
     ],
-    "score": 2.372,
+    "score": 2.368,
     "tone": 0
    },
    {
@@ -276,7 +276,7 @@
      "Vàng",
      "Fed và vĩ mô"
     ],
-    "score": 2.837,
+    "score": 2.832,
     "tone": 0
    },
    {
@@ -288,7 +288,7 @@
     "topics": [
      "Vàng"
     ],
-    "score": 0.942,
+    "score": 0.94,
     "tone": -1
    },
    {
@@ -301,7 +301,7 @@
      "Vàng",
      "Fed và vĩ mô"
     ],
-    "score": 0.941,
+    "score": 0.939,
     "tone": 1
    },
    {
@@ -313,7 +313,7 @@
     "topics": [
      "Vàng"
     ],
-    "score": 1.876,
+    "score": 1.873,
     "tone": -1
    }
   ],
@@ -340,7 +340,7 @@
      "Chứng khoán VN",
      "Fed và vĩ mô"
     ],
-    "score": 0.988,
+    "score": 0.986,
     "tone": 0
    },
    {
@@ -364,20 +364,8 @@
     "topics": [
      "Chứng khoán VN"
     ],
-    "score": 0.968,
+    "score": 0.967,
     "tone": 1
-   },
-   {
-    "title": "AseanSC: Ưu tiên nhóm tiêu dùng - bán lẻ, khuyến nghị đầu tư 6 cổ phiếu - Tin nhanh chứng khoán",
-    "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNNVNCWHUzLWdKZzZxN21UQXJHTzNwckE3MFNzUXJBUTU3cWhsZjhjaXJLRXJVRW9UR19wTExKX3k3dFhHUmx5OTRKR1RJWWJHVURxT2ktVWt6Q2hlVlZBaGZ4ejV0TkFseGpoMGNqWTMzM2JkQ0l3QUl4bDdDUzdxWkZvVDBGVjdtU2U5MUlCaGNaU3UwOThPLUl5a3FpUDBWNVlsNlFjcEZ3SXFPMnFoMkZCU3dwUHdY0gG0AUFVX3lxTE9COUQyQnRiMm9YNkFFNEhaVFlHYldoaFpZeGlCR2t0RzhEeGphU29sTWpJQzVCeFdpYjNaX2UzSTlYdU9fVGxKQndUeHloRzNVazEzcUVUX3R3MmxmZ2x2OEJ0QnNfTTNBSnUwNWREdUlCaFhvX2JFNW00TjlVUmdIUEowUkE4TERwZjRZQUNWWnNNVEs3dWZ0eTNiNVUyZHJhc010TkV4WHN5eEpwYXlUUWxndQ?oc=5",
-    "source": "Tin nhanh chứng khoán",
-    "feed": "Google News: chứng khoán VN",
-    "published_utc": "2026-12-22T01:42+00:00",
-    "topics": [
-     "Chứng khoán VN"
-    ],
-    "score": 0.0,
-    "tone": 0
    },
    {
     "title": "Chứng khoán hôm nay 22/12: VN-Index bốc hơi 25 điểm sau 5 phiên liên tiếp, lo áp lực bán giải chấp - Báo Dân Việt",
@@ -388,7 +376,7 @@
     "topics": [
      "Chứng khoán VN"
     ],
-    "score": 0.93,
+    "score": 0.929,
     "tone": 0
    },
    {
@@ -400,7 +388,7 @@
     "topics": [
      "Chứng khoán VN"
     ],
-    "score": 0.929,
+    "score": 0.927,
     "tone": 0
    },
    {
@@ -424,7 +412,7 @@
     "topics": [
      "Chứng khoán VN"
     ],
-    "score": 0.919,
+    "score": 0.917,
     "tone": 1
    },
    {
@@ -472,7 +460,7 @@
     "topics": [
      "Chứng khoán VN"
     ],
-    "score": 0.891,
+    "score": 0.89,
     "tone": 1
    },
    {
@@ -496,7 +484,19 @@
     "topics": [
      "Chứng khoán VN"
     ],
-    "score": 0.88,
+    "score": 0.879,
+    "tone": 0
+   },
+   {
+    "title": "Chứng khoán năm 2027 hướng tới vùng 1.900 điểm trong kịch bản cơ sở - Thời báo Tài chính Việt Nam",
+    "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPdi1pN1pScTh0VUlqaE5rVWlxcjA4UXI3TzlyRDNzdnhwUUhHXy1nZHBENnNPVWJxcEVseXFMVVF4aWZjQUFkeW9LaG03X2RlVVA0eTZtc1Y5a25Fd0g2Y3BBOTdkUkNRay15QnEzczdqblh0V0tIbjBsUE1WR1NSVzRyaFcwb2ZJanJNRGk4NGNMemJyeDFqbWVubGtYZ19qSXNIcjFjT0ZDczB4X09YOE5GMA?oc=5",
+    "source": "Thời báo Tài chính Việt Nam",
+    "feed": "Google News: chứng khoán VN",
+    "published_utc": "2026-12-21T21:53+00:00",
+    "topics": [
+     "Chứng khoán VN"
+    ],
+    "score": 0.0,
     "tone": 0
    }
   ],
@@ -511,7 +511,7 @@
      "Chứng khoán VN",
      "Fed và vĩ mô"
     ],
-    "score": 0.988,
+    "score": 0.986,
     "tone": 0
    },
    {
@@ -524,7 +524,7 @@
      "Vàng",
      "Fed và vĩ mô"
     ],
-    "score": 2.871,
+    "score": 2.867,
     "tone": 0
    },
    {
@@ -537,7 +537,7 @@
      "Vàng",
      "Fed và vĩ mô"
     ],
-    "score": 0.956,
+    "score": 0.955,
     "tone": 0
    },
    {
@@ -550,7 +550,7 @@
      "Vàng",
      "Fed và vĩ mô"
     ],
-    "score": 2.837,
+    "score": 2.832,
     "tone": 0
    },
    {
@@ -563,7 +563,7 @@
      "Vàng",
      "Fed và vĩ mô"
     ],
-    "score": 0.941,
+    "score": 0.939,
     "tone": 1
    },
    {
@@ -576,7 +576,7 @@
      "Vàng",
      "Fed và vĩ mô"
     ],
-    "score": 4.648,
+    "score": 4.641,
     "tone": 0
    },
    {
@@ -589,7 +589,7 @@
      "Vàng",
      "Fed và vĩ mô"
     ],
-    "score": 4.608,
+    "score": 4.601,
     "tone": 0
    },
    {
@@ -602,7 +602,7 @@
      "Vàng",
      "Fed và vĩ mô"
     ],
-    "score": 0.912,
+    "score": 0.911,
     "tone": -1
    },
    {
@@ -614,7 +614,7 @@
     "topics": [
      "Fed và vĩ mô"
     ],
-    "score": 3.573,
+    "score": 3.567,
     "tone": 0
    },
    {
@@ -627,7 +627,7 @@
      "Vàng",
      "Fed và vĩ mô"
     ],
-    "score": 2.584,
+    "score": 2.58,
     "tone": 0
    },
    {
@@ -640,7 +640,7 @@
      "Fed và vĩ mô",
      "Tiền số"
     ],
-    "score": 1.71,
+    "score": 1.707,
     "tone": 0
    },
    {
@@ -653,7 +653,7 @@
      "Vàng",
      "Fed và vĩ mô"
     ],
-    "score": 0.852,
+    "score": 0.851,
     "tone": -1
    },
    {
@@ -665,7 +665,7 @@
     "topics": [
      "Fed và vĩ mô"
     ],
-    "score": 1.675,
+    "score": 1.672,
     "tone": 0
    },
    {
@@ -677,7 +677,7 @@
     "topics": [
      "Fed và vĩ mô"
     ],
-    "score": 1.675,
+    "score": 1.672,
     "tone": 0
    },
    {
@@ -690,7 +690,7 @@
      "Vàng",
      "Fed và vĩ mô"
     ],
-    "score": 0.817,
+    "score": 0.815,
     "tone": 0
    }
   ],
@@ -765,7 +765,7 @@
      "Fed và vĩ mô",
      "Tiền số"
     ],
-    "score": 1.71,
+    "score": 1.707,
     "tone": 0
    },
    {
@@ -825,20 +825,8 @@
     "topics": [
      "Tiền số"
     ],
-    "score": 1.58,
+    "score": 1.577,
     "tone": -1
-   },
-   {
-    "title": "Current price of Bitcoin for December 21, 2026 - Fortune",
-    "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE0wWDNybnk5SlJxVHUySWhfNTNfQWUzTGZOc3lvT1B0SXJMQzhVd29RcXk0X2owWU81R3JhTTRvMTZiZzBPdDh2OTN3Z0ZaYzBHNWdsaDlUSTU2M196bHZfSnE1SEVmTDA?oc=5",
-    "source": "Fortune",
-    "feed": "Google News: bitcoin",
-    "published_utc": "2026-12-21T17:33+00:00",
-    "topics": [
-     "Tiền số"
-    ],
-    "score": 0.0,
-    "tone": 0
    },
    {
     "title": "AI-fueled encryption threats dominate bitcoin’s 2027 outlook. Here’s what pros see ahead for the top crypto. - Business Insider",
@@ -877,6 +865,18 @@
     ],
     "score": 0.0,
     "tone": 0
+   },
+   {
+    "title": "Strive (ASST) Buys 40 Bitcoin for $1.8 Million, Lifting Holdings to 44,350 BTC - Bitcoin Magazine",
+    "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5oQ1VseThNcExjQktrMVYxQkRYdlpKbHUtVV80NXQzMGVwTUR3ckJrTXlnS3dhS0lMdFo1OGtVaW9kYUdvZUNUbGRlRWtuMndxdHFyZUVPSDJxNjJEblFzM1NqS29iLWdmS0RCTktOMVFzUG5pOGlQdGhRaHo?oc=5",
+    "source": "Bitcoin Magazine",
+    "feed": "Google News: bitcoin",
+    "published_utc": "2026-12-21T14:55+00:00",
+    "topics": [
+     "Tiền số"
+    ],
+    "score": 0.0,
+    "tone": 0
    }
   ],
   "Địa chính trị": [
@@ -889,7 +889,7 @@
     "topics": [
      "Địa chính trị"
     ],
-    "score": 3.48,
+    "score": 3.474,
     "tone": -1
    },
    {
@@ -902,7 +902,7 @@
      "Vàng",
      "Địa chính trị"
     ],
-    "score": 2.546,
+    "score": 2.542,
     "tone": 0
    },
    {
@@ -915,7 +915,7 @@
      "Vàng",
      "Địa chính trị"
     ],
-    "score": 2.279,
+    "score": 2.276,
     "tone": 0
    }
   ],
@@ -1085,7 +1085,7 @@
     "topics": [
      "Khác"
     ],
-    "score": 1.728,
+    "score": 1.726,
     "tone": -1
    },
    {
