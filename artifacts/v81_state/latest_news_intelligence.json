@@ -1,9 +1,9 @@
 {
-  "fetched_at_utc": "2026-12-22T03:21:30.188605+00:00",
+  "fetched_at_utc": "2026-12-22T05:00:59.045255+00:00",
   "headlines_count": 30,
   "global_msci_spy_sentiment": 0.0311,
   "vietnam_macro_sentiment": 0.0,
-  "safe_haven_demand": 0.0383,
+  "safe_haven_demand": 0.0517,
   "rumor_traps_discounted": 0,
   "news_regime_tone": "NEUTRAL_QUALITY_SCALP",
   "fetch_warnings": [],
@@ -16,16 +16,6 @@
       "link": "https://247wallst.com/personal-finance/2026/12/21/a-44-year-old-bought-10000-of-gold-the-day-it-became-as-easy-to-buy-as-a-stock-in-2004-now-66-she-has-about-76400-and-saw-it-rise-in-2008-as-stocks-sank/?.tsrc=rss",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.4,
-      "rumor_discounted": false
-    },
-    {
-      "source": "Yahoo_Macro_SPY_MSCI",
-      "scope": "GLOBAL",
-      "title": "JEPI's Lean Year: $20,000 Of Income Took About $270,000",
-      "published": "Mon, 21 Dec 2026 20:10:16 +0000",
-      "link": "https://www.trefis.com/stock/jepi/articles/636992/want-20-000-a-year-from-jepi-plan-on-272-000-not-178-000/2026-12-21?.tsrc=rss",
-      "sentiment_score": 0.0,
-      "safe_haven_bias": 0.0,
       "rumor_discounted": false
     },
     {
@@ -46,6 +36,16 @@
       "link": "https://stocktwits.com/news-articles/markets/equity/morgan-stanley-s-wilson-is-very-bullish-on-s-and-p-500-thinks-bull-market-has-resumed-in-earnest/cNdQVrVRaEj?.tsrc=rss",
       "sentiment_score": 0.5005,
       "safe_haven_bias": 0.0,
+      "rumor_discounted": false
+    },
+    {
+      "source": "Yahoo_Macro_SPY_MSCI",
+      "scope": "GLOBAL",
+      "title": "Every Christmas Since 2015, a Grandmother Gave Each of Her 3 Grandchildren a 1-Ounce Gold Coin. Now 76, the 33 Coins She Paid About $61,800 For Are Worth About $121,800",
+      "published": "Tue, 22 Dec 2026 04:24:00 +0000",
+      "link": "https://247wallst.com/personal-finance/2026/12/21/every-christmas-since-2015-a-grandmother-gave-each-of-her-3-grandchildren-a-1-ounce-gold-coin-now-76-the-33-coins-she-paid-about-61800-for-are-worth-about-121800/?.tsrc=rss",
+      "sentiment_score": 0.0,
+      "safe_haven_bias": 0.4,
       "rumor_discounted": false
     },
     {
@@ -101,19 +101,9 @@
     {
       "source": "Yahoo_Macro_SPY_MSCI",
       "scope": "GLOBAL",
-      "title": "A Services Economy Didn't Spare The S&P 500",
-      "published": "Mon, 21 Dec 2026 20:10:16 +0000",
-      "link": "https://www.trefis.com/stock/spy/articles/636902/services-held-in-5-of-6-recessions-your-s-p-500-fund-fell-up-to-54/2026-12-21?.tsrc=rss",
-      "sentiment_score": 0.0,
-      "safe_haven_bias": 0.0,
-      "rumor_discounted": false
-    },
-    {
-      "source": "Google_MSCI_SPY_News",
-      "scope": "GLOBAL",
-      "title": "E-mini S&P 500 Futures - CME Group",
-      "published": "Fri, 18 Dec 2026 08:00:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE4xWEJSUmxNNlg4ZmpIdzM0eUZFVzNWbDJHOU5RQkU4cnR0VkI4TkFZaWZUMGU4a3hDNXJnZ2pMTUpSWHB2RHJSLTNyR25sVzJnLUJVX1V6cTF3aFQzWmJvX3lXcXljZWNvV3NLdA?oc=5",
+      "title": "Coinbase CEO Says ‘Post-Quantum Migration Is Well Underway’ – Exchange’s Bitcoin Security Overhaul Reaches 92%",
+      "published": "Tue, 22 Dec 2026 04:16:36 +0000",
+      "link": "https://stocktwits.com/news-articles/markets/cryptocurrency/coinbase-ceo-bitcoin-quantum-attack-protection-openai-cryptography/cNdhcccRaED?.tsrc=rss",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
@@ -145,6 +135,16 @@
       "published": "Tue, 01 Dec 2026 08:00:00 GMT",
       "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOd3lBbncwY3ozeDJnRlFSWEhONjlYS1lYc1diWVhsajRKdGQ1cGNEWnJRckllRi14MTJTaVpEdDA1QWVZN29zRFhCSXpYMDQ5WkRSZ3NQZEtFd3llMXRKMk9XbGpIVWVsaUd6cTRqODRydVQwY1NQM0JxcC1lX04zZFJ4WUI2ZE5WTjk0WkNDQXEyc1F4MlVPeS1wRFlpOUNoMm1Lam1VdmpfMVdCd2pXOGhReUQ2X1N3ZThtVFU3SkkyZlFHY3VNb0tGd09iQVlTSlMtR19MNHlMeGpBRGc?oc=5",
       "sentiment_score": 0.5005,
+      "safe_haven_bias": 0.0,
+      "rumor_discounted": false
+    },
+    {
+      "source": "Google_MSCI_SPY_News",
+      "scope": "GLOBAL",
+      "title": "E-mini S&P 500 Futures - CME Group",
+      "published": "Sat, 12 Dec 2026 18:35:53 GMT",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE4xWEJSUmxNNlg4ZmpIdzM0eUZFVzNWbDJHOU5RQkU4cnR0VkI4TkFZaWZUMGU4a3hDNXJnZ2pMTUpSWHB2RHJSLTNyR25sVzJnLUJVX1V6cTF3aFQzWmJvX3lXcXljZWNvV3NLdA?oc=5",
+      "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
     },
