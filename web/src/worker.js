@@ -492,6 +492,7 @@ const HX_MODELS = ["@cf/google/gemma-4-26b-a4b-it", "@cf/openai/gpt-oss-20b", "@
 const HX_PRICE = { "@cf/google/gemma-4-26b-a4b-it": [9091, 27273], "@cf/openai/gpt-oss-20b": [18182, 27273], "@cf/openai/gpt-oss-120b": [31818, 68182] };
 const HX_CAP = 5000; // neuron mỗi ngày UTC cho thí nghiệm; cộng nhật ký tin 3.000 vẫn dưới mức miễn phí 10.000
 const HX_EVERY = 4, HX_GAP_MS = 90000;
+const HX_VERSION = "2"; // đổi số này thì thí nghiệm chạy lại từ đầu (để hai nhánh luôn cùng một cấu hình)
 const HX_FIELDS = ["r5", "r20", "r60", "rsi14", "rsi2", "d50", "d200", "vol20", "vratio"];
 const HX_DEC_SYS = "You are a trading agent for a long-only portfolio of Vietnamese large-cap stocks. Each decision covers the next 5 trading sessions. Choose at most 3 stocks (equal weight) or choose none to stay in cash. Every week holding stocks costs 0.4% in fees. Stocks are anonymized and get new labels each week; you only see indicators at decision time. Fields: r5, r20, r60 = % return over the last 5, 20, 60 sessions; rsi14, rsi2 = RSI; d50, d200 = % distance from the 50 and 200 session average; vol20 = daily volatility in %; vratio = volume divided by its 20 session average. Reply with JSON only: {\"picks\":[\"S1\"],\"reason\":\"under 25 words\"}";
 const HX_RUB_SYS = "You improve the decision harness of a weekly stock-picking agent without changing its model. From the evidence of its own past picks, write behavioral rubrics. Each rubric states a desired behavior, the context where it applies, and a boundary where it must not be applied. Keep rubrics the evidence still supports, revise or drop rubrics it contradicts, and add a new rubric only when several trades support it. At most 6 rubrics, each field under 25 words, using only these indicator fields: r5, r20, r60, rsi14, rsi2, d50, d200, vol20, vratio, and the market fields. Reply with JSON only: {\"rubrics\":[{\"behavior\":\"\",\"context\":\"\",\"boundary\":\"\"}]}";
@@ -513,6 +514,12 @@ export class HarnessExp extends DurableObject {
     this.sql.exec("CREATE TABLE IF NOT EXISTS decisions (arm TEXT, week INTEGER, picks TEXT, reason TEXT, model TEXT, at TEXT, PRIMARY KEY (arm, week))");
     this.sql.exec("CREATE TABLE IF NOT EXISTS rubrics (version INTEGER PRIMARY KEY, week INTEGER, rubrics TEXT, evidence TEXT, at TEXT)");
     this.sql.exec("CREATE TABLE IF NOT EXISTS usage (day TEXT PRIMARY KEY, neurons REAL, calls INTEGER, errors INTEGER, last_error TEXT)");
+    if (this.kv("version") !== HX_VERSION) {
+      for (const t of ["decisions", "rubrics"]) this.sql.exec(`DELETE FROM ${t}`);
+      for (const k of ["model", "done", "reasoning"]) this.sql.exec("DELETE FROM kv WHERE k = ?", k);
+      this.sql.exec("DELETE FROM kv WHERE k LIKE 'fail_%'");
+      this.kv("version", HX_VERSION);
+    }
   }
   kv(k, v) {
     if (v === undefined) { const r = this.sql.exec("SELECT v FROM kv WHERE k = ?", k).toArray()[0]; return r ? r.v : null; }
@@ -541,18 +548,27 @@ export class HarnessExp extends DurableObject {
     const tried = model ? [model] : HX_MODELS;
     let lastErr = null;
     for (const m of tried) {
-      try {
-        const r = await this.env.AI.run(m, { messages, max_tokens: maxTokens });
-        const text = llmText(r);
-        const us = (r && r.usage) || {};
-        const [pi, po] = HX_PRICE[m];
-        const nin = us.prompt_tokens || us.input_tokens || Math.ceil(messages.map((x) => x.content).join(" ").length / 4);
-        const nout = us.completion_tokens || us.output_tokens || Math.ceil(text.length / 4) + 500;
-        this.addUsage((nin * pi + nout * po) / 1e6, null);
-        if (!text) throw new Error("trả lời rỗng");
-        if (!model) { this.kv("model", m); model = m; }
-        return text;
-      } catch (e) { lastErr = e; if (model) break; }
+      // Thử suy luận mức thấp cho cả hai nhánh (rẻ hơn); nếu mô hình không nhận tham số này thì gọi bình thường.
+      const variants = this.kv("reasoning") === "0" ? [false] : this.kv("reasoning") === "1" ? [true] : [true, false];
+      for (const low of variants) {
+        try {
+          const r = await this.env.AI.run(m, low ? { messages, max_tokens: maxTokens, reasoning: { effort: "low" } } : { messages, max_tokens: maxTokens });
+          const text = llmText(r);
+          const us = (r && r.usage) || {};
+          const [pi, po] = HX_PRICE[m];
+          const nin = us.prompt_tokens || us.input_tokens || Math.ceil(messages.map((x) => x.content).join(" ").length / 4);
+          const nout = us.completion_tokens || us.output_tokens || Math.ceil(text.length / 4) + 500;
+          this.addUsage((nin * pi + nout * po) / 1e6, null);
+          if (!text) throw new Error("trả lời rỗng");
+          if (!model) { this.kv("model", m); model = m; }
+          if (this.kv("reasoning") == null) this.kv("reasoning", low ? "1" : "0");
+          return text;
+        } catch (e) {
+          lastErr = e;
+          this.kv(`err_${m}_${low ? "low" : "def"}`, (e && e.message ? e.message : String(e)).slice(0, 200));
+        }
+      }
+      if (model) break;
     }
     throw lastErr || new Error("không gọi được mô hình");
   }
@@ -624,7 +640,8 @@ export class HarnessExp extends DurableObject {
     const decisions = this.sql.exec("SELECT arm, week, picks, reason, model, at FROM decisions ORDER BY week, arm").toArray().map((d) => ({ ...d, picks: JSON.parse(d.picks) }));
     const rubrics = this.sql.exec("SELECT version, week, rubrics, evidence, at FROM rubrics ORDER BY version").toArray().map((r) => ({ ...r, rubrics: JSON.parse(r.rubrics), evidence: JSON.parse(r.evidence) }));
     const usage = this.sql.exec("SELECT day, neurons, calls, errors, last_error FROM usage ORDER BY day").toArray();
-    return { model: this.kv("model"), done: this.kv("done") === "1", neuron_cap_per_day: HX_CAP,
+    const errs = this.sql.exec("SELECT k, v FROM kv WHERE k LIKE 'err_%'").toArray();
+    return { model: this.kv("model"), reasoning_low: this.kv("reasoning") === "1", version: HX_VERSION, model_errors: errs, done: this.kv("done") === "1", neuron_cap_per_day: HX_CAP,
       progress: { a_done: decisions.filter((d) => d.arm === "A").length, b_done: decisions.filter((d) => d.arm === "B").length, rubric_versions: rubrics.length },
       decisions, rubrics, usage, used_in_trading: false };
   }
