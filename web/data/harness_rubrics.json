@@ -1,0 +1,102 @@
+{
+ "generated_at": "2026-12-23 03:44 UTC",
+ "model": "@cf/openai/gpt-oss-20b",
+ "progress": {
+  "a_done": 3,
+  "b_done": 3,
+  "rubric_versions": 0
+ },
+ "n_weeks_total": 129,
+ "holdout_from": "2025-01-01",
+ "period": [
+  "2024-07-01",
+  "2026-12-14"
+ ],
+ "rubrics": [],
+ "usage": [
+  {
+   "day": "2026-12-23",
+   "neurons": 1910.8808410000004,
+   "calls": 20,
+   "errors": 2,
+   "last_error": "trả lời rỗng"
+  }
+ ],
+ "weeks_done": 3,
+ "warmup": {
+  "arm_a": {
+   "weeks": 3,
+   "total_pct": -4.7,
+   "sharpe": null,
+   "max_dd_pct": -5.9,
+   "hit_pct": 33.3
+  },
+  "arm_b": {
+   "weeks": 3,
+   "total_pct": -4.3,
+   "sharpe": null,
+   "max_dd_pct": -5.3,
+   "hit_pct": 66.7
+  },
+  "te_r0": {
+   "weeks": 3,
+   "total_pct": 3.9,
+   "sharpe": null,
+   "max_dd_pct": 0.0,
+   "hit_pct": 66.7
+  },
+  "te_r2": {
+   "weeks": 3,
+   "total_pct": 0.0,
+   "sharpe": null,
+   "max_dd_pct": 0.0,
+   "hit_pct": 0.0
+  },
+  "rule": {
+   "weeks": 3,
+   "total_pct": 8.7,
+   "sharpe": null,
+   "max_dd_pct": -1.0,
+   "hit_pct": 66.7
+  },
+  "hold": {
+   "weeks": 3,
+   "total_pct": 1.4,
+   "sharpe": null,
+   "max_dd_pct": -0.7,
+   "hit_pct": 33.3
+  }
+ },
+ "holdout": {
+  "arm_a": {},
+  "arm_b": {},
+  "te_r0": {},
+  "te_r2": {},
+  "rule": {},
+  "hold": {}
+ },
+ "gate": {
+  "b_vs_a": {
+   "n": 0,
+   "p": null
+  },
+  "b_vs_te_r0": {
+   "n": 0,
+   "p": null
+  },
+  "b_vs_rule": {
+   "n": 0,
+   "p": null
+  },
+  "b_vs_hold": {
+   "n": 0,
+   "p": null
+  }
+ },
+ "cash_weeks": {
+  "arm_a": 0,
+  "arm_b": 0
+ },
+ "complete": false,
+ "passed": false
+}
