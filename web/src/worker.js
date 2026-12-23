@@ -492,7 +492,7 @@ const HX_MODELS = ["@cf/google/gemma-4-26b-a4b-it", "@cf/openai/gpt-oss-20b", "@
 const HX_PRICE = { "@cf/google/gemma-4-26b-a4b-it": [9091, 27273], "@cf/openai/gpt-oss-20b": [18182, 27273], "@cf/openai/gpt-oss-120b": [31818, 68182] };
 const HX_CAP = 5000; // neuron mỗi ngày UTC cho thí nghiệm; cộng nhật ký tin 3.000 vẫn dưới mức miễn phí 10.000
 const HX_EVERY = 4, HX_GAP_MS = 90000;
-const HX_VERSION = "2"; // đổi số này thì thí nghiệm chạy lại từ đầu (để hai nhánh luôn cùng một cấu hình)
+const HX_VERSION = "3"; // đổi số này thì thí nghiệm chạy lại từ đầu (để hai nhánh luôn cùng một cấu hình)
 const HX_FIELDS = ["r5", "r20", "r60", "rsi14", "rsi2", "d50", "d200", "vol20", "vratio"];
 const HX_DEC_SYS = "You are a trading agent for a long-only portfolio of Vietnamese large-cap stocks. Each decision covers the next 5 trading sessions. Choose at most 3 stocks (equal weight) or choose none to stay in cash. Every week holding stocks costs 0.4% in fees. Stocks are anonymized and get new labels each week; you only see indicators at decision time. Fields: r5, r20, r60 = % return over the last 5, 20, 60 sessions; rsi14, rsi2 = RSI; d50, d200 = % distance from the 50 and 200 session average; vol20 = daily volatility in %; vratio = volume divided by its 20 session average. Reply with JSON only: {\"picks\":[\"S1\"],\"reason\":\"under 25 words\"}";
 const HX_RUB_SYS = "You improve the decision harness of a weekly stock-picking agent without changing its model. From the evidence of its own past picks, write behavioral rubrics. Each rubric states a desired behavior, the context where it applies, and a boundary where it must not be applied. Keep rubrics the evidence still supports, revise or drop rubrics it contradicts, and add a new rubric only when several trades support it. At most 6 rubrics, each field under 25 words, using only these indicator fields: r5, r20, r60, rsi14, rsi2, d50, d200, vol20, vratio, and the market fields. Reply with JSON only: {\"rubrics\":[{\"behavior\":\"\",\"context\":\"\",\"boundary\":\"\"}]}";
@@ -540,7 +540,7 @@ export class HarnessExp extends DurableObject {
   }
   async alarm() {
     let next = HX_GAP_MS;
-    try { next = await this.step(); } catch (e) { this.addUsage(0, e && e.message ? e.message : String(e)); next = 10 * 60000; }
+    try { next = await this.step(); } catch (e) { this.addUsage(0, e && e.message ? e.message : String(e)); next = (this.kv("model") ? 10 : 360) * 60000; }
     if (next != null) await this.ctx.storage.setAlarm(Date.now() + next);
   }
   async llm(messages, maxTokens) {
@@ -559,7 +559,7 @@ export class HarnessExp extends DurableObject {
           const nin = us.prompt_tokens || us.input_tokens || Math.ceil(messages.map((x) => x.content).join(" ").length / 4);
           const nout = us.completion_tokens || us.output_tokens || Math.ceil(text.length / 4) + 500;
           this.addUsage((nin * pi + nout * po) / 1e6, null);
-          if (!text) throw new Error("trả lời rỗng");
+          if (!text) throw new Error("trả lời rỗng: " + JSON.stringify(r).slice(0, 300));
           if (!model) { this.kv("model", m); model = m; }
           if (this.kv("reasoning") == null) this.kv("reasoning", low ? "1" : "0");
           return text;
@@ -599,7 +599,7 @@ export class HarnessExp extends DurableObject {
     const key = `fail_${arm}_${w}`;
     let picks = [], reason = "";
     try {
-      const out = hxJson(await this.llm([{ role: "system", content: sys }, { role: "user", content: user }], 1500));
+      const out = hxJson(await this.llm([{ role: "system", content: sys }, { role: "user", content: user }], 4000));
       const valid = new Set(doc.stocks.map((s) => s.id));
       picks = [...new Set((Array.isArray(out.picks) ? out.picks : []).map(String).filter((p) => valid.has(p)))].slice(0, 3);
       reason = String(out.reason || "").slice(0, 200);
@@ -629,7 +629,7 @@ export class HarnessExp extends DurableObject {
     let rubrics = cur.rubrics;
     if (lose.length + win.length >= 3) {
       const user = `Current rubrics:\n${cur.rubrics.length ? hxRubText(cur.rubrics) : "(none)"}\n\nLosing picks (5-session return after fees):\n${lose.map((e) => `- ${e.line} -> ${e.ret}%`).join("\n") || "(none)"}\n\nWinning picks:\n${win.map((e) => `- ${e.line} -> +${e.ret}%`).join("\n") || "(none)"}`;
-      const out = hxJson(await this.llm([{ role: "system", content: HX_RUB_SYS }, { role: "user", content: user }], 2000));
+      const out = hxJson(await this.llm([{ role: "system", content: HX_RUB_SYS }, { role: "user", content: user }], 4000));
       rubrics = (Array.isArray(out.rubrics) ? out.rubrics : []).slice(0, 6).map((r) => ({ behavior: String(r.behavior || "").slice(0, 200), context: String(r.context || "").slice(0, 200), boundary: String(r.boundary || "").slice(0, 200) })).filter((r) => r.behavior);
     }
     this.sql.exec("INSERT INTO rubrics (version, week, rubrics, evidence, at) VALUES (?, ?, ?, ?, ?)", cur.version + 1, w, JSON.stringify(rubrics),
