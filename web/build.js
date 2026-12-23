@@ -395,6 +395,8 @@ const arena = readJson(path.join(ROOT, "data/arena.json"));
 const vres = readJson(path.join(ROOT, "data/vn_rule_research.json"));
 const tev = readJson(path.join(ROOT, "data/task_evolution.json"));
 const swd = readJson(path.join(ROOT, "data/swing_daily.json"));
+const hxr = readJson(path.join(ROOT, "data/harness_rubrics.json"));
+const hxm = readJson(path.join(ROOT, "data/harness/meta.json"));
 const xau = readJson(path.join(ROOT, "data/xauusd_backtest.json"));
 const bots = readJson(path.join(REPO, "channels/xauusd/reference/bots.json"));
 const seller = (xau && xau.seller_reference) || readJson(path.join(REPO, "channels/xauusd/reference/seller_backtest_2026.json"));
@@ -1000,6 +1002,23 @@ function taskEvoCard() {
 <details><summary>Từng năm (mờ là giai đoạn phát triển)</summary><div class="scroll"><table class="tbl"><thead><tr><th>Năm</th><th class="n">Vòng 0</th><th class="n">Vòng 2</th><th class="n">Luật RSI</th><th class="n">Giữ đều</th></tr></thead><tbody>${yrs}</tbody></table></div></details>
 <p class="meta">Agent ở đây là mô hình gradient boosting nhỏ thay cho Qwen3-4B, vì huấn luyện Qwen3-4B cần GPU. Mỗi 5 phiên mua tối đa 3 mã có xác suất lãi trên 55%, phí 0,4% mỗi vòng mua bán, học lại mỗi quý, chấm từng tháng. Ngày lỗ tìm bằng dự đoán chéo, kịch bản mới gồm ngày đó và ±2 phiên quanh nó. ${tev.n_tickers} mã VN30 hiện tại từ Yahoo, ${esc(tev.period[0])} đến ${esc(tev.period[1])}; chỉ có mã còn trong rổ hôm nay nên luật RSI và giữ đều có thể đẹp hơn thực tế. Bài học về giáo dục, không phải khuyến nghị mua. Cập nhật ${esc(tev.generated_at)}.</p></div>`;
 }
+function harnessCard() {
+  if (!hxm) return "";
+  const r = hxr || {};
+  const done = r.weeks_done || 0, total = hxm.n_weeks;
+  const NAMES = { arm_a: "LLM, bộ khung cố định", arm_b: "LLM, bộ khung tiến hoá theo quy tắc", te_r0: "Task evolution vòng 0", te_r2: "Task evolution vòng 2", rule: "Luật RSI VN hiện tại", hold: "Giữ đều 27 mã" };
+  const rows = r.holdout ? Object.keys(NAMES).map((k) => { const h = r.holdout[k] || {}; return `<tr><td>${NAMES[k]}</td><td class="n">${cpct(h.total_pct, 1)}</td><td class="n">${nf(h.sharpe, 2)}</td><td class="n">${pct(h.max_dd_pct, 1, false)}</td><td class="n">${nf(h.weeks)}</td></tr>`; }).join("") : "";
+  const last = (r.rubrics || []).slice(-1)[0];
+  const rub = last && last.rubrics.length ? `<details><summary>Quy tắc hành vi mới nhất (phiên bản ${nf(last.version)}, từ tuần ${nf(last.week)})</summary><ol>${last.rubrics.map((x) => `<li>${esc(x.behavior)} <span class="dim">Khi: ${esc(x.context)}. Không áp dụng: ${esc(x.boundary)}.</span></li>`).join("")}</ol><p class="meta">Quy tắc do mô hình viết bằng tiếng Anh từ những lần nó chọn mã lỗ; giữ nguyên văn để không làm sai nghĩa.</p></details>` : "";
+  const g = (r.gate || {}).b_vs_a || {};
+  const verdict = !r.complete ? `Đang chạy: ${nf(done)}/${nf(total)} tuần đã có quyết định của cả hai nhánh. Mỗi ngày thí nghiệm dùng tối đa 5.000 neuron miễn phí của Workers AI, nên cần vài ngày để chạy hết.` : r.passed ? "Qua cổng." : `Không qua cổng. Ở các tuần giữ riêng từ 2025, bộ khung tiến hoá ${g.mean_diff_pct > 0 ? "hơn" : "kém"} bộ khung cố định trung bình ${nf(Math.abs(g.mean_diff_pct || 0), 2)}% mỗi tuần (p = ${nf(g.p, 2)}), chưa đủ chắc.`;
+  return `<h2>Behavioral Rubrics: agent LLM tự sửa bộ khung từ những lần lỗ</h2>
+<div class="card"><p>${verdict}</p>
+<p>Mô hình giữ nguyên trọng số. Mỗi tuần (5 phiên) nó chọn tối đa 3 mã VN30 hoặc để tiền. Nhánh tiến hoá cứ 4 tuần đọc lại những lần chọn lỗ và lãi của chính nó, rồi viết lại tối đa 6 quy tắc hành vi (làm gì, khi nào, khi nào không) để thêm vào prompt. Nhánh cố định không đổi gì.</p>
+${rows ? `<div class="scroll"><table class="tbl"><thead><tr><th>Từ 2025 (giữ riêng)</th><th class="n">Tổng</th><th class="n">Sharpe</th><th class="n">Sụt tối đa</th><th class="n">Số tuần</th></tr></thead><tbody>${rows}</tbody></table></div>` : ""}
+${rub}
+<p class="meta">Ý tưởng từ bài "From Failures to Evolution: Behavioral Rubrics for Self-Evolving Agent Harnesses" (arXiv 2612.33053). Mô hình: ${esc(r.model || "chưa chọn")} trên Cloudflare Workers AI, phần miễn phí. Tên mã bị thay bằng nhãn ngẫu nhiên mỗi tuần và không có ngày, để mô hình khó nhớ giá cũ; dù vậy mô hình có thể đã đọc dữ liệu tới ngày cắt của nó. Phí 0,4% mỗi tuần có mã. Cổng viết trước: nhánh tiến hoá phải hơn nhánh cố định trên các tuần từ 2025 với p một phía dưới 0,05 và Sharpe cao hơn. ${hxm.first} → ${hxm.last}, ${nf(total)} tuần. Không phải khuyến nghị mua.${r.generated_at ? ` Cập nhật ${esc(r.generated_at)}.` : ""}</p></div>`;
+}
 function vnRuleCard() {
   if (!vres || !vres.compare) return "";
   const c = vres.compare, S = (x) => `${cpct(x.total_pct, 0)}</td><td class="n">${pct(x.max_dd_pct, 0, false)}</td><td class="n">${nf(x.sharpe, 2)}</td><td class="n">${nf(x.time_in_market_pct, 0)}%`;
@@ -1130,6 +1149,7 @@ ${extSummary("vn")}
 
 ${vnRuleCard()}
 ${taskEvoCard()}
+${harnessCard()}
 <h2>Giới hạn của kết quả</h2>
 <ul class="tight">
   <li>Rổ là ${esc((vn.universe || []).length)} mã lớn đang còn niêm yết hôm nay, nên có thiên lệch sống sót: những mã đã huỷ niêm yết không có trong dữ liệu.</li>
@@ -1719,6 +1739,13 @@ const out = {
   "tin-hieu-mo-hinh.html": pageExt(),
   "404.html": page404(),
 };
+{
+  const hd = path.join(ROOT, "data", "harness");
+  if (fs.existsSync(hd)) {
+    fs.mkdirSync(path.join(DIST, "assets", "harness"), { recursive: true });
+    for (const f of fs.readdirSync(hd)) if (f.endsWith(".json")) fs.copyFileSync(path.join(hd, f), path.join(DIST, "assets", "harness", f));
+  }
+}
 if (news) fs.writeFileSync(path.join(DIST, "assets", "news.json"), JSON.stringify({ generated_at_utc: news.generated_at_utc, notable: (news.notable || []).map((n) => ({ title: n.title, source: n.source, published_utc: n.published_utc, topics: n.topics })), by_topic: Object.fromEntries(Object.entries(news.by_topic || {}).map(([k, v]) => [k, (v || []).map((n) => ({ title: n.title, source: n.source, published_utc: n.published_utc, topics: n.topics }))])) }));
 if (arena) fs.writeFileSync(path.join(DIST, "assets", "arena.json"), JSON.stringify({ order: arena.order, bots: Object.fromEntries(Object.entries(arena.bots).map(([k, b]) => [k, { name: b.name, group: b.group }])), equity: arena.equity, monthly: arena.monthly }));
 for (const [f, html] of Object.entries(out)) fs.writeFileSync(path.join(DIST, f), html);

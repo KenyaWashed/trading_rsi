@@ -15,6 +15,7 @@ on:
       - "Chỉ báo nổi bật trên X"
       - "Dữ liệu thị trường (nhẹ, 3 giờ một lần)"
       - "Lướt sóng MT5 theo ngày (quét tối)"
+      - "Behavioral Rubrics VN30"
     types: [completed]
   workflow_dispatch:
 

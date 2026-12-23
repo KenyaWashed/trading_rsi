@@ -1,0 +1,45 @@
+name: Behavioral Rubrics VN30
+
+# prep: dựng ảnh chụp chỉ báo mỗi tuần (ẩn tên mã, có kết quả 5 phiên sau để chấm) cho thí nghiệm chạy trong Worker.
+# eval: lấy quyết định từ /api/harness/state và chấm walk-forward. Chạy tự động mỗi ngày tới khi thí nghiệm xong.
+on:
+  schedule:
+    - cron: "50 23 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "prep hoặc eval"
+        default: "eval"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: "research-harness"
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - name: Cài thư viện
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .
+      - name: Chạy
+        run: |
+          python scripts/research_harness.py "${{ github.event.inputs.mode || 'eval' }}" | tee research.log
+          grep -E "Mã có|Đã ghi|Kết quả|Cổng|Chưa có" research.log >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Lưu kết quả
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f web/data/harness web/data/harness_rubrics.json 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "chore(research): Behavioral Rubrics VN30 [skip ci]"
+          for i in 1 2 3; do git pull --rebase --autostash -X theirs -q origin main && git push && break; sleep 5; done

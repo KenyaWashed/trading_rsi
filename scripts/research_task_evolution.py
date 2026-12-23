@@ -248,13 +248,8 @@ def paired(a: pd.Series, b: pd.Series) -> dict:
     return {"n": n, "mean_diff_pct": round(float(d.mean()) * 100, 2), "p": round(0.5 * math.erfc(t / math.sqrt(2)), 4)}
 
 
-def main() -> None:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--synthetic", action="store_true")
-    a = ap.parse_args()
-    px = load(a.synthetic)
-    print(f"Mã có dữ liệu: {len(px)}/{len(TICKERS)}")
-    P, C = panel(px)
+def walk_probs(P: pd.DataFrame, C: pd.DataFrame) -> tuple[dict, list]:
+    """Xác suất walk-forward của agent vòng 0, 1, 2 (học lại mỗi quý)."""
     months = pd.period_range(START, C.index[-1], freq="M")
     refits = [m for i, m in enumerate(months) if i % 3 == 0]
     probs = {0: [], 1: [], 2: []}
@@ -276,10 +271,20 @@ def main() -> None:
             probs[rnd].append(pd.Series(mdl.predict_proba(te[FEATS])[:, 1], index=pd.MultiIndex.from_arrays([te.index, te["sym"]])))
         log.append({"from": str(start.date()), "train": int(len(tr)), "loss_days_r0": int(n0), "loss_days_r1": int(n1), "added_r1": int(len(tr1) - len(tr)), "added_r2": int(len(tr2) - len(tr1))})
         print("Vòng học", log[-1], flush=True)
+    return {k: pd.concat(v) for k, v in probs.items()}, log
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--synthetic", action="store_true")
+    a = ap.parse_args()
+    px = load(a.synthetic)
+    print(f"Mã có dữ liệu: {len(px)}/{len(TICKERS)}")
+    P, C = panel(px)
+    probs_s, log = walk_probs(P, C)
     R = {}
     for rnd in (0, 1, 2):
-        pr = pd.concat(probs[rnd])
-        R[f"vong_{rnd}"] = portfolio(P, pr, C)
+        R[f"vong_{rnd}"] = portfolio(P, probs_s[rnd], C)
     R["luat_vn"] = vn_rule(C)
     dates = R["vong_0"].index
     R["giu_deu"] = C.pct_change().reindex(dates).mean(axis=1).fillna(0.0)

@@ -14,9 +14,9 @@
     "run_worker_first": true
   },
   "durable_objects": {
-    "bindings": [{ "name": "LIVE", "class_name": "LiveStore" }, { "name": "AUTH", "class_name": "AuthStore" }, { "name": "NEWSLOG", "class_name": "NewsScoreStore" }]
+    "bindings": [{ "name": "LIVE", "class_name": "LiveStore" }, { "name": "AUTH", "class_name": "AuthStore" }, { "name": "NEWSLOG", "class_name": "NewsScoreStore" }, { "name": "HARNESS", "class_name": "HarnessExp" }]
   },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["LiveStore"] }, { "tag": "v2", "new_sqlite_classes": ["AuthStore"] }, { "tag": "v3", "new_sqlite_classes": ["NewsScoreStore"] }],
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["LiveStore"] }, { "tag": "v2", "new_sqlite_classes": ["AuthStore"] }, { "tag": "v3", "new_sqlite_classes": ["NewsScoreStore"] }, { "tag": "v4", "new_sqlite_classes": ["HarnessExp"] }],
   // Workers AI: chỉ dùng mô hình miễn phí, code tự giới hạn 3.000 neuron mỗi ngày
   "ai": { "binding": "AI" },
   // chấm tin mới mỗi 3 giờ, sau job dữ liệu (17 phút) và lần deploy theo sau

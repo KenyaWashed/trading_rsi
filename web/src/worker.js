@@ -7,6 +7,7 @@
 //   GET/PUT /api/user/follows -> danh sách bot người dùng theo dõi trong Bot Arena.
 // Mật khẩu băm PBKDF2-SHA256 100.000 vòng với muối riêng; phiên là cookie HttpOnly, chỉ lưu bản băm SHA-256 của mã phiên.
 // Không thu email hay thông tin cá nhân nào khác.
+//   GET  /api/harness/state   -> thí nghiệm Behavioral Rubrics trên VN30 (Durable Object HarnessExp, Workers AI miễn phí, tối đa 5.000 neuron/ngày).
 //   GET  /api/llm/news-scores -> nhật ký LLM chấm tin (Workers AI, mô hình miễn phí), chỉ để ghi, chưa dùng cho lệnh nào.
 //   Cron mỗi 3 giờ: chấm tin mới trong /assets/news.json bằng binding AI, giới hạn cứng 3.000 neuron mỗi ngày UTC
 //   (gói miễn phí cho 10.000 neuron mỗi ngày cho cả tài khoản), lưu trong Durable Object NewsScoreStore.
@@ -486,6 +487,149 @@ async function scoreNews(env) {
   return { saved, candidates: cand.length, new: todo.length };
 }
 
+// ---- Behavioral Rubrics cho agent VN30 (thí nghiệm, chỉ mô phỏng, xem scripts/research_harness.py) ----
+const HX_MODELS = ["@cf/google/gemma-4-26b-a4b-it", "@cf/openai/gpt-oss-20b", "@cf/openai/gpt-oss-120b"];
+const HX_PRICE = { "@cf/google/gemma-4-26b-a4b-it": [9091, 27273], "@cf/openai/gpt-oss-20b": [18182, 27273], "@cf/openai/gpt-oss-120b": [31818, 68182] };
+const HX_CAP = 5000; // neuron mỗi ngày UTC cho thí nghiệm; cộng nhật ký tin 3.000 vẫn dưới mức miễn phí 10.000
+const HX_EVERY = 4, HX_GAP_MS = 90000;
+const HX_FIELDS = ["r5", "r20", "r60", "rsi14", "rsi2", "d50", "d200", "vol20", "vratio"];
+const HX_DEC_SYS = "You are a trading agent for a long-only portfolio of Vietnamese large-cap stocks. Each decision covers the next 5 trading sessions. Choose at most 3 stocks (equal weight) or choose none to stay in cash. Every week holding stocks costs 0.4% in fees. Stocks are anonymized and get new labels each week; you only see indicators at decision time. Fields: r5, r20, r60 = % return over the last 5, 20, 60 sessions; rsi14, rsi2 = RSI; d50, d200 = % distance from the 50 and 200 session average; vol20 = daily volatility in %; vratio = volume divided by its 20 session average. Reply with JSON only: {\"picks\":[\"S1\"],\"reason\":\"under 25 words\"}";
+const HX_RUB_SYS = "You improve the decision harness of a weekly stock-picking agent without changing its model. From the evidence of its own past picks, write behavioral rubrics. Each rubric states a desired behavior, the context where it applies, and a boundary where it must not be applied. Keep rubrics the evidence still supports, revise or drop rubrics it contradicts, and add a new rubric only when several trades support it. At most 6 rubrics, each field under 25 words, using only these indicator fields: r5, r20, r60, rsi14, rsi2, d50, d200, vol20, vratio, and the market fields. Reply with JSON only: {\"rubrics\":[{\"behavior\":\"\",\"context\":\"\",\"boundary\":\"\"}]}";
+
+function hxJson(text) {
+  const a = text.indexOf("{"), b = text.lastIndexOf("}");
+  if (a < 0 || b <= a) throw new Error("không có JSON");
+  return JSON.parse(text.slice(a, b + 1));
+}
+const hxLine = (s) => `${s.id} ` + HX_FIELDS.map((k) => `${k}=${s[k]}`).join(" ");
+const hxMkt = (m) => `market r5=${m.r5}% r20=${m.r20}% above_200avg=${m.above_sma200 ? "yes" : "no"}`;
+const hxRubText = (rs) => rs.map((r, i) => `${i + 1}. Behavior: ${r.behavior} | Context: ${r.context} | Boundary: ${r.boundary}`).join("\n");
+
+export class HarnessExp extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx, env);
+    this.sql = ctx.storage.sql;
+    this.sql.exec("CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT)");
+    this.sql.exec("CREATE TABLE IF NOT EXISTS decisions (arm TEXT, week INTEGER, picks TEXT, reason TEXT, model TEXT, at TEXT, PRIMARY KEY (arm, week))");
+    this.sql.exec("CREATE TABLE IF NOT EXISTS rubrics (version INTEGER PRIMARY KEY, week INTEGER, rubrics TEXT, evidence TEXT, at TEXT)");
+    this.sql.exec("CREATE TABLE IF NOT EXISTS usage (day TEXT PRIMARY KEY, neurons REAL, calls INTEGER, errors INTEGER, last_error TEXT)");
+  }
+  kv(k, v) {
+    if (v === undefined) { const r = this.sql.exec("SELECT v FROM kv WHERE k = ?", k).toArray()[0]; return r ? r.v : null; }
+    this.sql.exec("INSERT OR REPLACE INTO kv (k, v) VALUES (?, ?)", k, String(v));
+  }
+  usage(day) { return this.sql.exec("SELECT neurons, calls, errors, last_error FROM usage WHERE day = ?", day).toArray()[0] || { neurons: 0, calls: 0, errors: 0, last_error: null }; }
+  addUsage(neurons, err) {
+    const day = utcDay(), u = this.usage(day);
+    this.sql.exec("INSERT OR REPLACE INTO usage (day, neurons, calls, errors, last_error) VALUES (?, ?, ?, ?, ?)", day, u.neurons + neurons, u.calls + 1, u.errors + (err ? 1 : 0), err ? String(err).slice(0, 200) : u.last_error);
+  }
+  async asset(name) {
+    const r = await this.env.ASSETS.fetch(new Request(`https://assets.local/assets/harness/${name}`));
+    if (!r.ok) throw new Error(`thiếu ${name}`);
+    return r.json();
+  }
+  async ensure() {
+    if (this.kv("done") !== "1" && !(await this.ctx.storage.getAlarm())) await this.ctx.storage.setAlarm(Date.now() + 5000);
+  }
+  async alarm() {
+    let next = HX_GAP_MS;
+    try { next = await this.step(); } catch (e) { this.addUsage(0, e && e.message ? e.message : String(e)); next = 10 * 60000; }
+    if (next != null) await this.ctx.storage.setAlarm(Date.now() + next);
+  }
+  async llm(messages, maxTokens) {
+    let model = this.kv("model");
+    const tried = model ? [model] : HX_MODELS;
+    let lastErr = null;
+    for (const m of tried) {
+      try {
+        const r = await this.env.AI.run(m, { messages, max_tokens: maxTokens });
+        const text = llmText(r);
+        const us = (r && r.usage) || {};
+        const [pi, po] = HX_PRICE[m];
+        const nin = us.prompt_tokens || us.input_tokens || Math.ceil(messages.map((x) => x.content).join(" ").length / 4);
+        const nout = us.completion_tokens || us.output_tokens || Math.ceil(text.length / 4) + 500;
+        this.addUsage((nin * pi + nout * po) / 1e6, null);
+        if (!text) throw new Error("trả lời rỗng");
+        if (!model) { this.kv("model", m); model = m; }
+        return text;
+      } catch (e) { lastErr = e; if (model) break; }
+    }
+    throw lastErr || new Error("không gọi được mô hình");
+  }
+  latestRubrics() {
+    const r = this.sql.exec("SELECT version, week, rubrics FROM rubrics ORDER BY version DESC LIMIT 1").toArray()[0];
+    return r ? { version: r.version, week: r.week, rubrics: JSON.parse(r.rubrics) } : { version: 0, week: -1, rubrics: [] };
+  }
+  has(arm, w) { return this.sql.exec("SELECT 1 FROM decisions WHERE arm = ? AND week = ?", arm, w).toArray().length > 0; }
+  async step() {
+    const meta = await this.asset("meta.json");
+    const day = utcDay(), u = this.usage(day);
+    if (u.neurons >= HX_CAP || u.errors >= 25) {
+      const t = new Date(); t.setUTCHours(24, 5, 0, 0);
+      return t.getTime() - Date.now();
+    }
+    let w = 0;
+    while (w < meta.n_weeks && this.has("A", w) && this.has("B", w)) w++;
+    if (w >= meta.n_weeks) { this.kv("done", "1"); return null; }
+    if (w >= HX_EVERY && w % HX_EVERY === 0 && this.latestRubrics().week < w) { await this.updateRubrics(w); return HX_GAP_MS; }
+    await this.decide(this.has("A", w) ? "B" : "A", w);
+    return HX_GAP_MS;
+  }
+  async decide(arm, w) {
+    const doc = await this.asset(`w${String(w).padStart(3, "0")}.json`);
+    const rub = arm === "B" ? this.latestRubrics().rubrics : [];
+    const sys = HX_DEC_SYS + (rub.length ? `\nBehavioral rubrics learned from your own past trades. Follow each rubric when its context applies and respect its boundary:\n${hxRubText(rub)}` : "");
+    const user = `${hxMkt(doc.market)}\nStocks:\n${doc.stocks.map(hxLine).join("\n")}`; // không bao giờ đưa doc.fwd vào prompt
+    const key = `fail_${arm}_${w}`;
+    let picks = [], reason = "";
+    try {
+      const out = hxJson(await this.llm([{ role: "system", content: sys }, { role: "user", content: user }], 1500));
+      const valid = new Set(doc.stocks.map((s) => s.id));
+      picks = [...new Set((Array.isArray(out.picks) ? out.picks : []).map(String).filter((p) => valid.has(p)))].slice(0, 3);
+      reason = String(out.reason || "").slice(0, 200);
+    } catch (e) {
+      const n = +(this.kv(key) || 0) + 1;
+      this.kv(key, n);
+      if (n < 3) throw e;
+      reason = "không đọc được trả lời sau 3 lần, để tiền";
+    }
+    this.sql.exec("INSERT OR REPLACE INTO decisions (arm, week, picks, reason, model, at) VALUES (?, ?, ?, ?, ?, ?)", arm, w, JSON.stringify(picks), reason, this.kv("model") || "", new Date().toISOString());
+  }
+  async updateRubrics(w) {
+    const rows = this.sql.exec("SELECT week, picks FROM decisions WHERE arm = 'B' AND week < ? AND week >= ? ORDER BY week", w, Math.max(0, w - 12)).toArray();
+    const ev = [];
+    for (const r of rows) {
+      const picks = JSON.parse(r.picks);
+      if (!picks.length) continue;
+      const doc = await this.asset(`w${String(r.week).padStart(3, "0")}.json`);
+      for (const p of picks) {
+        const s = doc.stocks.find((x) => x.id === p);
+        if (s && doc.fwd[p] != null) ev.push({ week: r.week, line: `${hxMkt(doc.market)} | ${hxLine(s).replace(/^S\d+ /, "")}`, ret: +(doc.fwd[p] * 100 - 0.4).toFixed(2) });
+      }
+    }
+    const lose = ev.filter((e) => e.ret < 0).sort((a, b) => a.ret - b.ret).slice(0, 16);
+    const win = ev.filter((e) => e.ret >= 0).sort((a, b) => b.ret - a.ret).slice(0, 8);
+    const cur = this.latestRubrics();
+    let rubrics = cur.rubrics;
+    if (lose.length + win.length >= 3) {
+      const user = `Current rubrics:\n${cur.rubrics.length ? hxRubText(cur.rubrics) : "(none)"}\n\nLosing picks (5-session return after fees):\n${lose.map((e) => `- ${e.line} -> ${e.ret}%`).join("\n") || "(none)"}\n\nWinning picks:\n${win.map((e) => `- ${e.line} -> +${e.ret}%`).join("\n") || "(none)"}`;
+      const out = hxJson(await this.llm([{ role: "system", content: HX_RUB_SYS }, { role: "user", content: user }], 2000));
+      rubrics = (Array.isArray(out.rubrics) ? out.rubrics : []).slice(0, 6).map((r) => ({ behavior: String(r.behavior || "").slice(0, 200), context: String(r.context || "").slice(0, 200), boundary: String(r.boundary || "").slice(0, 200) })).filter((r) => r.behavior);
+    }
+    this.sql.exec("INSERT INTO rubrics (version, week, rubrics, evidence, at) VALUES (?, ?, ?, ?, ?)", cur.version + 1, w, JSON.stringify(rubrics),
+      JSON.stringify({ weeks: rows.map((r) => r.week), losing: lose.length, winning: win.length }), new Date().toISOString());
+  }
+  async state() {
+    await this.ensure();
+    const decisions = this.sql.exec("SELECT arm, week, picks, reason, model, at FROM decisions ORDER BY week, arm").toArray().map((d) => ({ ...d, picks: JSON.parse(d.picks) }));
+    const rubrics = this.sql.exec("SELECT version, week, rubrics, evidence, at FROM rubrics ORDER BY version").toArray().map((r) => ({ ...r, rubrics: JSON.parse(r.rubrics), evidence: JSON.parse(r.evidence) }));
+    const usage = this.sql.exec("SELECT day, neurons, calls, errors, last_error FROM usage ORDER BY day").toArray();
+    return { model: this.kv("model"), done: this.kv("done") === "1", neuron_cap_per_day: HX_CAP,
+      progress: { a_done: decisions.filter((d) => d.arm === "A").length, b_done: decisions.filter((d) => d.arm === "B").length, rubric_versions: rubrics.length },
+      decisions, rubrics, usage, used_in_trading: false };
+  }
+}
+
 async function llmApi(env, url) {
   if (!env.NEWSLOG) return jres({ error: "chưa bật" }, 503);
   const stub = env.NEWSLOG.get(env.NEWSLOG.idFromName("news"));
@@ -502,6 +646,10 @@ export default {
     if (url.pathname === "/api/quotes" && get) return quotes(ctx);
     if (url.pathname.startsWith("/api/auth/") || url.pathname === "/api/user/follows") return authApi(request, env, url);
     if (url.pathname === "/api/llm/news-scores" && get) return llmApi(env, url);
+    if (url.pathname === "/api/harness/state" && get) {
+      if (!env.HARNESS) return jres({ error: "chưa bật" }, 503);
+      return jres(await env.HARNESS.get(env.HARNESS.idFromName("vn30")).state());
+    }
     const m = url.pathname.match(/^\/api\/live\/([a-z0-9]+)\/?$/);
     if (!m) return env.ASSETS.fetch(request);
     if (!CHANNELS.has(m[1])) return new Response(JSON.stringify({ error: "không có kênh này" }), { status: 404, headers: JSON_HEADERS });
@@ -524,5 +672,6 @@ export default {
   },
   async scheduled(event, env, ctx) {
     ctx.waitUntil(scoreNews(env).then((r) => console.log("news-score", JSON.stringify(r))).catch((e) => console.log("news-score error", String(e))));
+    if (env.HARNESS) ctx.waitUntil(env.HARNESS.get(env.HARNESS.idFromName("vn30")).ensure().catch((e) => console.log("harness error", String(e))));
   },
 };
