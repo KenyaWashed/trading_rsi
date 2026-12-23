@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-23T03:00:19.021468+00:00",
+  "updated_at_utc": "2026-12-23T15:51:59.106899+00:00",
   "production_version": "v8.1",
   "research_version": "v9.0",
   "is_synthetic": false,
@@ -9,8 +9,8 @@
   "symbols_count": 48,
   "vn_symbols_count": 30,
   "multimarket_symbols_count": 26,
-  "total_bars": 114594,
+  "total_bars": 114610,
   "qa_passed": true,
-  "ledger_entries_count": 31,
+  "ledger_entries_count": 32,
   "disclaimer": "Research Topic / Production Paper-Trading Prototype (100% Virtual VND Account — Zero Live Brokerage Connection — Not Investment Advice)."
 }
