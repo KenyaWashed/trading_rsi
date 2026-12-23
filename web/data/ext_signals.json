@@ -1,12 +1,12 @@
 {
- "generated_at_utc": "2026-12-23T15:52:14+00:00",
+ "generated_at_utc": "2026-12-23T19:00:51+00:00",
  "regime": {
   "date": "2026-12-23",
   "verdict": "Trung tính",
   "votes": [
    {
     "name": "BTC 7 ngày",
-    "value": 5.62,
+    "value": 6.51,
     "vote": 1
    },
    {
@@ -21,7 +21,7 @@
    },
    {
     "name": "Tài sản trú ẩn (vàng, đô la)",
-    "value": 1.32,
+    "value": 1.25,
     "vote": 0
    }
   ],
@@ -1278,27 +1278,27 @@
    "name": "Vàng XAUUSD",
    "date": "2026-12-23",
    "date_note": "Nến ngày OANDA.",
-   "close": 3580.98,
+   "close": 3608.68,
    "trend": {
     "score": -2.5,
     "label": "Theo dõi",
-    "ma20": 3681.99,
-    "ma60": 3888.96,
-    "r5": -1.24,
-    "r20": -0.24,
+    "ma20": 3683.37,
+    "ma60": 3889.42,
+    "r5": -0.48,
+    "r20": 0.54,
     "support": 3566.3,
     "resistance": 3833.47
    },
    "flex": {
     "in_market": false,
     "ema_up": false,
-    "stop": 3483.23
+    "stop": 3496.8
    },
    "tests": [
     {
      "name": "Mua và giữ",
-     "total_pct": 88.6,
-     "cagr_pct": 11.2,
+     "total_pct": 90.1,
+     "cagr_pct": 11.4,
      "max_dd_pct": -34.7,
      "trades": 0,
      "time_in_pct": 100.0
@@ -1321,8 +1321,8 @@
     },
     {
      "name": "AI-Trader: đứng ngoài khi vĩ mô Phòng thủ",
-     "total_pct": 28.9,
-     "cagr_pct": 4.3,
+     "total_pct": 29.9,
+     "cagr_pct": 4.5,
      "max_dd_pct": -39.1,
      "trades": 95,
      "time_in_pct": 78.0
@@ -1632,7 +1632,7 @@
      ],
      [
       "2026-12",
-      1.8863
+      1.9009
      ]
     ],
     "AI-Trader: đứng ngoài khi vĩ mô Phòng thủ": [
@@ -1922,7 +1922,7 @@
      ],
      [
       "2026-12",
-      1.2886
+      1.2985
      ]
     ],
     "hikyuu: SG_Flex + dừng vùng an toàn": [
@@ -2221,13 +2221,13 @@
      "label": "Mọi ngày (mốc)",
      "n": 1523,
      "avg": 1.01,
-     "win": 57.6
+     "win": 57.7
     },
     {
      "label": "Bán",
      "n": 213,
-     "avg": 0.68,
-     "win": 59.2
+     "avg": 0.69,
+     "win": 59.6
     },
     {
      "label": "Giữ",
@@ -2253,13 +2253,13 @@
      "label": "Mọi ngày (mốc)",
      "n": 1523,
      "avg": 1.01,
-     "win": 57.6
+     "win": 57.7
     },
     {
      "label": "Phòng thủ",
      "n": 331,
      "avg": 1.32,
-     "win": 60.7
+     "win": 61.0
     },
     {
      "label": "Trung tính",
