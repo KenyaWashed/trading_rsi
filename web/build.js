@@ -1007,7 +1007,7 @@ function harnessCard() {
   const r = hxr || {};
   const done = r.weeks_done || 0, total = hxm.n_weeks;
   const NAMES = { arm_a: "LLM, bộ khung cố định", arm_b: "LLM, bộ khung tiến hoá theo quy tắc", te_r0: "Task evolution vòng 0", te_r2: "Task evolution vòng 2", rule: "Luật RSI VN hiện tại", hold: "Giữ đều 27 mã" };
-  const rows = r.holdout ? Object.keys(NAMES).map((k) => { const h = r.holdout[k] || {}; return `<tr><td>${NAMES[k]}</td><td class="n">${cpct(h.total_pct, 1)}</td><td class="n">${nf(h.sharpe, 2)}</td><td class="n">${pct(h.max_dd_pct, 1, false)}</td><td class="n">${nf(h.weeks)}</td></tr>`; }).join("") : "";
+  const rows = r.holdout && r.holdout.arm_b && r.holdout.arm_b.weeks ? Object.keys(NAMES).map((k) => { const h = r.holdout[k] || {}; return `<tr><td>${NAMES[k]}</td><td class="n">${cpct(h.total_pct, 1)}</td><td class="n">${nf(h.sharpe, 2)}</td><td class="n">${pct(h.max_dd_pct, 1, false)}</td><td class="n">${nf(h.weeks)}</td></tr>`; }).join("") : "";
   const last = (r.rubrics || []).slice(-1)[0];
   const rub = last && last.rubrics.length ? `<details><summary>Quy tắc hành vi mới nhất (phiên bản ${nf(last.version)}, từ tuần ${nf(last.week)})</summary><ol>${last.rubrics.map((x) => `<li>${esc(x.behavior)} <span class="dim">Khi: ${esc(x.context)}. Không áp dụng: ${esc(x.boundary)}.</span></li>`).join("")}</ol><p class="meta">Quy tắc do mô hình viết bằng tiếng Anh từ những lần nó chọn mã lỗ; giữ nguyên văn để không làm sai nghĩa.</p></details>` : "";
   const g = (r.gate || {}).b_vs_a || {};
