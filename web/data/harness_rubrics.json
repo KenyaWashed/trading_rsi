@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-23 03:44 UTC",
+ "generated_at": "2026-12-24 03:46 UTC",
  "model": "@cf/openai/gpt-oss-20b",
  "progress": {
-  "a_done": 3,
-  "b_done": 3,
-  "rubric_versions": 0
+  "a_done": 18,
+  "b_done": 18,
+  "rubric_versions": 4
  },
  "n_weeks_total": 129,
  "holdout_from": "2025-01-01",
@@ -12,59 +12,184 @@
   "2024-07-01",
   "2026-12-14"
  ],
- "rubrics": [],
+ "rubrics": [
+  {
+   "version": 1,
+   "week": 4,
+   "rubrics": [],
+   "evidence": {
+    "weeks": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "losing": 8,
+    "winning": 4
+   },
+   "at": "2026-12-23T04:48:35.778Z"
+  },
+  {
+   "version": 2,
+   "week": 8,
+   "rubrics": [
+    {
+     "behavior": "Select stocks when market r5 >0 and market r20 <0",
+     "context": "Market short‑term gain and medium‑term decline",
+     "boundary": "Do not apply when market r5 <=0 or market r20 >=0"
+    },
+    {
+     "behavior": "Avoid stocks when market r5 <=0 and market r20 >=0",
+     "context": "Market short‑term loss and medium‑term gain",
+     "boundary": "Do not apply when market r5 >0 or market r20 <0"
+    }
+   ],
+   "evidence": {
+    "weeks": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "losing": 13,
+    "winning": 8
+   },
+   "at": "2026-12-24T00:36:14.122Z"
+  },
+  {
+   "version": 3,
+   "week": 12,
+   "rubrics": [
+    {
+     "behavior": "Select stocks when market r5>0 and market r20<0",
+     "context": "Market short‑term gain, medium‑term decline",
+     "boundary": "Do not apply when market r5 <=0 or market r20 >=0"
+    },
+    {
+     "behavior": "Select stocks when market r5<0 and market r20<0",
+     "context": "Market short‑term loss, medium‑term decline",
+     "boundary": "Do not apply when market r5 >=0 or market r20 >=0"
+    }
+   ],
+   "evidence": {
+    "weeks": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "losing": 16,
+    "winning": 8
+   },
+   "at": "2026-12-24T01:11:28.033Z"
+  },
+  {
+   "version": 4,
+   "week": 16,
+   "rubrics": [
+    {
+     "behavior": "Select stocks when market r5>0 and market r20<0 and stock rsi14>50",
+     "context": "Market short‑term gain, medium‑term decline, bullish stock RSI",
+     "boundary": "Do not apply when market r5<=0 or market r20>=0 or rsi14<=50"
+    },
+    {
+     "behavior": "Select stocks when market r5<0 and market r20<0 and stock rsi14>50",
+     "context": "Market short‑term loss, medium‑term decline, bullish stock RSI",
+     "boundary": "Do not apply when market r5>=0 or market r20>=0 or rsi14<=50"
+    }
+   ],
+   "evidence": {
+    "weeks": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "losing": 10,
+    "winning": 8
+   },
+   "at": "2026-12-24T02:07:29.164Z"
+  }
+ ],
  "usage": [
   {
    "day": "2026-12-23",
-   "neurons": 1910.8808410000004,
-   "calls": 20,
-   "errors": 2,
-   "last_error": "trả lời rỗng"
+   "neurons": 5030.030213999999,
+   "calls": 59,
+   "errors": 16,
+   "last_error": "trả lời rỗng: {\"id\":\"chatcmpl-e22f2fcc-a151-41df-849c-4186d6104ae8\",\"object\":\"chat.completion\",\"created\":1798006526,\"model\":\"@cf/openai/gpt-oss-20b\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\""
+  },
+  {
+   "day": "2026-12-24",
+   "neurons": 2995.002676999999,
+   "calls": 47,
+   "errors": 18,
+   "last_error": "4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage."
   }
  ],
- "weeks_done": 3,
+ "weeks_done": 18,
  "warmup": {
   "arm_a": {
-   "weeks": 3,
-   "total_pct": -4.7,
-   "sharpe": null,
-   "max_dd_pct": -5.9,
-   "hit_pct": 33.3
+   "weeks": 18,
+   "total_pct": -9.7,
+   "sharpe": -1.66,
+   "max_dd_pct": -12.5,
+   "hit_pct": 38.9
   },
   "arm_b": {
-   "weeks": 3,
-   "total_pct": -4.3,
-   "sharpe": null,
-   "max_dd_pct": -5.3,
-   "hit_pct": 66.7
+   "weeks": 18,
+   "total_pct": -7.3,
+   "sharpe": -1.16,
+   "max_dd_pct": -12.3,
+   "hit_pct": 27.8
   },
   "te_r0": {
-   "weeks": 3,
-   "total_pct": 3.9,
-   "sharpe": null,
-   "max_dd_pct": 0.0,
-   "hit_pct": 66.7
+   "weeks": 18,
+   "total_pct": 2.5,
+   "sharpe": 0.63,
+   "max_dd_pct": -5.6,
+   "hit_pct": 27.8
   },
   "te_r2": {
-   "weeks": 3,
-   "total_pct": 0.0,
-   "sharpe": null,
-   "max_dd_pct": 0.0,
-   "hit_pct": 0.0
+   "weeks": 18,
+   "total_pct": 2.8,
+   "sharpe": 0.91,
+   "max_dd_pct": -2.6,
+   "hit_pct": 11.1
   },
   "rule": {
-   "weeks": 3,
-   "total_pct": 8.7,
-   "sharpe": null,
-   "max_dd_pct": -1.0,
-   "hit_pct": 66.7
+   "weeks": 18,
+   "total_pct": 13.7,
+   "sharpe": 1.78,
+   "max_dd_pct": -5.8,
+   "hit_pct": 50.0
   },
   "hold": {
-   "weeks": 3,
-   "total_pct": 1.4,
-   "sharpe": null,
-   "max_dd_pct": -0.7,
-   "hit_pct": 33.3
+   "weeks": 18,
+   "total_pct": 2.0,
+   "sharpe": 0.43,
+   "max_dd_pct": -6.1,
+   "hit_pct": 44.4
   }
  },
  "holdout": {
@@ -94,8 +219,8 @@
   }
  },
  "cash_weeks": {
-  "arm_a": 0,
-  "arm_b": 0
+  "arm_a": 2,
+  "arm_b": 7
  },
  "complete": false,
  "passed": false
