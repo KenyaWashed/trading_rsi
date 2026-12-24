@@ -1,9 +1,9 @@
 {
-  "fetched_at_utc": "2026-12-23T15:51:43.104190+00:00",
+  "fetched_at_utc": "2026-12-24T15:45:33.307648+00:00",
   "headlines_count": 30,
-  "global_msci_spy_sentiment": -0.0339,
+  "global_msci_spy_sentiment": 0.0132,
   "vietnam_macro_sentiment": 0.0,
-  "safe_haven_demand": 0.0383,
+  "safe_haven_demand": 0.0333,
   "rumor_traps_discounted": 0,
   "news_regime_tone": "NEUTRAL_QUALITY_SCALP",
   "fetch_warnings": [],
@@ -11,9 +11,9 @@
     {
       "source": "Yahoo_Macro_SPY_MSCI",
       "scope": "GLOBAL",
-      "title": "Is RSP's Cushion Worth A Longer Wait Than SPY?",
-      "published": "Wed, 23 Dec 2026 14:40:04 +0000",
-      "link": "https://www.trefis.com/stock/rsp/articles/637941/is-rsp-s-cushion-worth-a-longer-wait-than-spy/2026-12-23?.tsrc=rss",
+      "title": "Every $1,000 Put Into Williams-Sonoma a Decade Ago Is Worth More Than $8,000, and That’s After a 30% Drop in Seven Weeks",
+      "published": "Thu, 24 Dec 2026 14:38:11 +0000",
+      "link": "https://247wallst.com/investing/2026/12/24/every-1000-put-into-williams-sonoma-a-decade-ago-is-worth-more-than-8000-and-thats-after-a-30-drop-in-seven-weeks/?.tsrc=rss",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
@@ -21,9 +21,29 @@
     {
       "source": "Yahoo_Macro_SPY_MSCI",
       "scope": "GLOBAL",
-      "title": "How Much Could You Lose In Synopsys Stock?",
-      "published": "Wed, 23 Dec 2026 14:21:01 +0000",
-      "link": "https://www.trefis.com/stock/snps/articles/637881/how-much-could-you-lose-in-synopsys-stock/2026-12-23?.tsrc=rss",
+      "title": "Stock Market Today: A Holiday-Shortened Day Starts the ‘Santa Claus Rally’ Period",
+      "published": "Thu, 24 Dec 2026 14:15:11 +0000",
+      "link": "https://247wallst.com/investing/2026/12/24/stock-market-today-a-holiday-shortened-day-starts-the-santa-claus-rally-period/?.tsrc=rss",
+      "sentiment_score": 0.5005,
+      "safe_haven_bias": 0.0,
+      "rumor_discounted": false
+    },
+    {
+      "source": "Yahoo_Macro_SPY_MSCI",
+      "scope": "GLOBAL",
+      "title": "Will The Santa Claus Rally Save 2027?",
+      "published": "Thu, 24 Dec 2026 13:36:04 +0000",
+      "link": "https://www.trefis.com/stock/spy/articles/638239/will-the-santa-claus-rally-save-2027/2026-12-24?.tsrc=rss",
+      "sentiment_score": 0.5005,
+      "safe_haven_bias": 0.0,
+      "rumor_discounted": false
+    },
+    {
+      "source": "Yahoo_Macro_SPY_MSCI",
+      "scope": "GLOBAL",
+      "title": "Exchange-Traded Funds, Equity Futures Edge Higher Pre-Bell Thursday Amid Holiday-Shortened Week",
+      "published": "Thu, 24 Dec 2026 13:26:45 +0000",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/exchange-traded-funds-equity-futures-132645997.html?.tsrc=rss",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
@@ -31,9 +51,9 @@
     {
       "source": "Yahoo_Macro_SPY_MSCI",
       "scope": "GLOBAL",
-      "title": "Exchange-Traded Funds, Equity Futures Higher Pre-Bell Wednesday Amid New Inflation Data Release",
-      "published": "Wed, 23 Dec 2026 14:06:53 +0000",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/exchange-traded-funds-equity-futures-140653432.html?.tsrc=rss",
+      "title": "Trump Says the Fed’s Rate Hikes Are a Bigger Problem Than China",
+      "published": "Thu, 24 Dec 2026 12:13:47 +0000",
+      "link": "https://247wallst.com/investing/2026/12/24/trump-says-the-feds-rate-hikes-are-a-bigger-problem-than-china/?.tsrc=rss",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
@@ -41,9 +61,9 @@
     {
       "source": "Yahoo_Macro_SPY_MSCI",
       "scope": "GLOBAL",
-      "title": "Is Santa Coming to Silicon Valley? Tech ETF Gems Beyond Chips",
-      "published": "Wed, 23 Dec 2026 13:36:00 +0000",
-      "link": "https://finance.yahoo.com/technology/articles/santa-coming-silicon-valley-tech-133600808.html?.tsrc=rss",
+      "title": "A “Zombie” Crypto Fund Is Holding $200,000 of His 401(k) at 58. He Plans to Ride Out the Slump, but the Fund Has Its Own Expiration Date",
+      "published": "Thu, 24 Dec 2026 15:03:02 +0000",
+      "link": "https://247wallst.com/personal-finance/2026/12/24/a-zombie-crypto-fund-is-holding-200000-of-his-401k-at-58-he-plans-to-ride-out-the-slump-but-a-closure-sells-him-out-before-the-rebound/?.tsrc=rss",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
@@ -51,9 +71,9 @@
     {
       "source": "Yahoo_Macro_SPY_MSCI",
       "scope": "GLOBAL",
-      "title": "VIX Today: What Wall Street’s Fear Gauge Is Telling Investors Today",
-      "published": "Wed, 23 Dec 2026 15:07:42 +0000",
-      "link": "https://247wallst.com/investing/2026/12/23/vix-today-what-wall-streets-fear-gauge-is-telling-investors-today/?.tsrc=rss",
+      "title": "XRP Ledger targets 2027 vote on quantum protection",
+      "published": "Thu, 24 Dec 2026 14:50:00 +0000",
+      "link": "https://www.thestreet.com/crypto/policy/xrp-ledger-targets-2027-vote-on-quantum-protection?.tsrc=rss",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
@@ -61,9 +81,9 @@
     {
       "source": "Yahoo_Macro_SPY_MSCI",
       "scope": "GLOBAL",
-      "title": "S&P 500 Today: What Investors Need to Know as Rate Hike Fears Grow",
-      "published": "Wed, 23 Dec 2026 14:59:22 +0000",
-      "link": "https://247wallst.com/investing/2026/12/23/sp-500-today-what-investors-need-to-know-as-rate-hike-fears-grow/?.tsrc=rss",
+      "title": "Large Bitcoin Holders Are Buying Again. Will Wall Street Follow?",
+      "published": "Thu, 24 Dec 2026 14:41:46 +0000",
+      "link": "https://beincrypto.com/bitcoin-price-whales-buying-etf-demand/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
@@ -71,40 +91,20 @@
     {
       "source": "Yahoo_Macro_SPY_MSCI",
       "scope": "GLOBAL",
-      "title": "Big Morning for Economic Data, Pre-Markets Mixed",
-      "published": "Wed, 23 Dec 2026 14:43:00 +0000",
-      "link": "https://finance.yahoo.com/economy/articles/big-morning-economic-data-pre-144300633.html?.tsrc=rss",
-      "sentiment_score": 0.0,
-      "safe_haven_bias": 0.0,
+      "title": "The NSA Warned About Elliptic Curves. What Does That Mean for Bitcoin?",
+      "published": "Thu, 24 Dec 2026 14:15:00 +0000",
+      "link": "https://unchainedcrypto.com/the-nsa-warned-about-elliptic-curves-what-does-that-mean-for-bitcoin/?.tsrc=rss",
+      "sentiment_score": -0.5598,
+      "safe_haven_bias": 0.25,
       "rumor_discounted": false
     },
     {
       "source": "Yahoo_Macro_SPY_MSCI",
       "scope": "GLOBAL",
-      "title": "Gold Investors Face an Unexpected Inflation Twist",
-      "published": "Wed, 23 Dec 2026 14:21:34 +0000",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/gold-investors-face-unexpected-inflation-142134600.html?.tsrc=rss",
-      "sentiment_score": 0.0,
-      "safe_haven_bias": 0.4,
-      "rumor_discounted": false
-    },
-    {
-      "source": "Yahoo_Macro_SPY_MSCI",
-      "scope": "GLOBAL",
-      "title": "What FDLO Investors Need to Watch Heading Into 2027 and the February Rebalance",
-      "published": "Wed, 23 Dec 2026 14:09:33 +0000",
-      "link": "https://247wallst.com/investing/etf/2026/12/23/what-fdlo-investors-need-to-watch-heading-into-2027-and-the-february-rebalance/?.tsrc=rss",
-      "sentiment_score": 0.0,
-      "safe_haven_bias": 0.0,
-      "rumor_discounted": false
-    },
-    {
-      "source": "Yahoo_Macro_SPY_MSCI",
-      "scope": "GLOBAL",
-      "title": "Bitcoin 2027 outlook: 5 forces that could shape the year",
-      "published": "Wed, 23 Dec 2026 15:43:54 +0000",
-      "link": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-2027-outlook-5-forces-154354675.html?.tsrc=rss",
-      "sentiment_score": 0.0,
+      "title": "Bitcoin rally lifts Coinbase, Strategy and Robinhood shares",
+      "published": "Thu, 24 Dec 2026 14:14:05 +0000",
+      "link": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-rally-lifts-coinbase-strategy-141405246.html?.tsrc=rss",
+      "sentiment_score": 0.5005,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
     },
@@ -112,7 +112,7 @@
       "source": "Google_MSCI_SPY_News",
       "scope": "GLOBAL",
       "title": "E-mini S&P 500 Futures - CME Group",
-      "published": "Mon, 21 Dec 2026 08:00:00 GMT",
+      "published": "Tue, 22 Dec 2026 08:00:00 GMT",
       "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE4xWEJSUmxNNlg4ZmpIdzM0eUZFVzNWbDJHOU5RQkU4cnR0VkI4TkFZaWZUMGU4a3hDNXJnZ2pMTUpSWHB2RHJSLTNyR25sVzJnLUJVX1V6cTF3aFQzWmJvX3lXcXljZWNvV3NLdA?oc=5",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
@@ -131,10 +131,10 @@
     {
       "source": "Google_MSCI_SPY_News",
       "scope": "GLOBAL",
-      "title": "S&P 500 (SPX) Looks to Snap 3-Month Losing Streak, but a 95% Chance of a Fed Rate Hike Threatens the Rally - 24/7 Wall St.",
-      "published": "Tue, 01 Dec 2026 08:00:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOd3lBbncwY3ozeDJnRlFSWEhONjlYS1lYc1diWVhsajRKdGQ1cGNEWnJRckllRi14MTJTaVpEdDA1QWVZN29zRFhCSXpYMDQ5WkRSZ3NQZEtFd3llMXRKMk9XbGpIVWVsaUd6cTRqODRydVQwY1NQM0JxcC1lX04zZFJ4WUI2ZE5WTjk0WkNDQXEyc1F4MlVPeS1wRFlpOUNoMm1Lam1VdmpfMVdCd2pXOGhReUQ2X1N3ZThtVFU3SkkyZlFHY3VNb0tGd09iQVlTSlMtR19MNHlMeGpBRGc?oc=5",
-      "sentiment_score": 0.5005,
+      "title": "S&P 500 Today: What Investors Need to Know as Rate Hike Fears Grow - 24/7 Wall St.",
+      "published": "Wed, 23 Dec 2026 14:59:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPb1BtYVNYMkhndWlYNGxYV250RTFDT25rVnBzMTdySmpKclpsazRLWG5wSFpYVWNZRS1xUWJlR05vRjNyWUtYTTMzbFlCXzdwVzlGY3FvWmFsVDZVQWhPcUMtQkJFU2Exa3JERWM4bWJuQVZvSTl4UmdQeVZuaXYxQUxjZ2xQak84MVBpb3lxN29yS0VOVmZNeEpITm94ZkxvNFRMNGpBV0tkMHNr?oc=5",
+      "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
     },
@@ -161,16 +161,6 @@
     {
       "source": "Google_MSCI_SPY_News",
       "scope": "GLOBAL",
-      "title": "The S&P 500 Fell 2.9% The Day After A Fed Hike. Here’s What Followed The Last 22 Drops Like It - Trefis",
-      "published": "Fri, 11 Dec 2026 08:00:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNaklON0VKOHdIQl9JQzVZRFlzNkJEXzk3MmYyU182Qnh1ZFUyYVI0U2VaUzRqYUNzSXp0NU51dWhWYkR2RHpMOVU1QkJ0MnRaWVVsdDJabjZqV2lrYnJhMzNaOTZHZnNIM1FUNFFUanpWaGZLT1l5aU1jWWpEZzg0WUFSM3JMdHptdzVIS0JLa3ZSNHJfRXdFNXZVZENkLTFZLXJlamNEaHExOGkydmdoTERfVUhZbE90RWljWWtlSUxMUHM1QmljbFprWFh2VWVfNVhQVFNNWTl1MDRrd3NtWnF1QQ?oc=5",
-      "sentiment_score": 0.0,
-      "safe_haven_bias": 0.0,
-      "rumor_discounted": false
-    },
-    {
-      "source": "Google_MSCI_SPY_News",
-      "scope": "GLOBAL",
       "title": "S&P 500: The Last Rally Before The Fed Breaks The Market (Technical Analysis) - Seeking Alpha",
       "published": "Sun, 20 Dec 2026 21:00:00 GMT",
       "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxORWpQcEFyMnlsRHU0NWhpVzBiYVEwb1R5blM5dDlyT0p5Mjk4ODBjU0VzLV8tR0VPcl9nOVZlRUZTVHViZW43dmxPb1Jyc0NXeS1wSUZvV29PeTRkMzN3cTdsZE9xVlplVWZna05XeF9ILU9sY1VKMU1VbUFuOEd0eW9HdlFEajBFaDN2TkZZbFZrVi1qUDBnYXYyMG5TTzlv?oc=5",
@@ -181,9 +171,19 @@
     {
       "source": "Google_MSCI_SPY_News",
       "scope": "GLOBAL",
+      "title": "S&P 500 (SPX) Looks to Snap 3-Month Losing Streak, but a 95% Chance of a Fed Rate Hike Threatens the Rally - 24/7 Wall St.",
+      "published": "Tue, 01 Dec 2026 08:00:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOd3lBbncwY3ozeDJnRlFSWEhONjlYS1lYc1diWVhsajRKdGQ1cGNEWnJRckllRi14MTJTaVpEdDA1QWVZN29zRFhCSXpYMDQ5WkRSZ3NQZEtFd3llMXRKMk9XbGpIVWVsaUd6cTRqODRydVQwY1NQM0JxcC1lX04zZFJ4WUI2ZE5WTjk0WkNDQXEyc1F4MlVPeS1wRFlpOUNoMm1Lam1VdmpfMVdCd2pXOGhReUQ2X1N3ZThtVFU3SkkyZlFHY3VNb0tGd09iQVlTSlMtR19MNHlMeGpBRGc?oc=5",
+      "sentiment_score": 0.5005,
+      "safe_haven_bias": 0.0,
+      "rumor_discounted": false
+    },
+    {
+      "source": "Google_MSCI_SPY_News",
+      "scope": "GLOBAL",
       "title": "Stock Market: Will S&P 500 Open Up or Down Today? - State Street SPDR S&P 500 ETF Trust (ARCA:SPY) - Benzinga",
-      "published": "Thu, 10 Dec 2026 08:00:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNMHg3SzJ4S1pKY1dkYURKaUxZR1d2MXM0NFVBdjdxN2F3MjB2ZGVfY1JZXzdYckJfRThvVFR5Q3ZEM1RrdXZ6elZwM2NPLUJGb0FEbkZ0R2ZqWXpQTkJ6QXBrU2duT1ZYSW1CdXZvMDFpVVppV2hEZWh3UzU0bmNlTWpTTy1pS1NEMDVIU19KS2VEZ1FsdVhGWjUtTWJLbURhN1FfN0Q2M21Ldw?oc=5",
+      "published": "Mon, 07 Dec 2026 08:00:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOQVgxaXNieHdXN1lxNHBWdWxLMVE3TEJfV0VnUDRYc1VlUXRqaDVab3ZPZ09MaXNYSTByZllWcU9WRVJ5bDY5dm1DeTVOMjlveEE2elExSXpkUmI4V1l1UjF2QjZtR0dGemdCYmk4a0Z6MHRZbVlxWWpjb1p3eFRFaUdtckM2cC0zNHozdGktZllETk5YdmpNNTlzUy01Z2EzcVpWNnZjYV90RW1LQUFjckZ5Q2Ywbm8?oc=5",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
