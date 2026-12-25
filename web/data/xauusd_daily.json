@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-25T01:22:17+00:00",
+ "generated_at_utc": "2026-12-25T10:36:41+00:00",
  "source": "XAUUSD nến ngày OANDA (Hugging Face bunqi/OANDA_XAUUSD_Gold)",
  "symbol": "XAUUSD",
  "snapshot": {
@@ -10192,7 +10192,7 @@
    "name": "Chỉ số USD (DXY)",
    "expect": "ngược chiều",
    "why": "Vàng định giá bằng USD; USD mạnh làm vàng đắt hơn với người mua dùng tiền khác.",
-   "last": 106.064,
+   "last": 106.06,
    "date": "2026-12-24",
    "w1": 0.01,
    "m1": 2.17,
@@ -17796,7 +17796,7 @@
     {
      "key": "DXY",
      "name": "Chỉ số USD (DXY)",
-     "chg": -0.21,
+     "chg": -0.22,
      "unit": "%"
     },
     {
