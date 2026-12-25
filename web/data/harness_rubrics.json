@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-24 03:46 UTC",
+ "generated_at": "2026-12-25 03:30 UTC",
  "model": "@cf/openai/gpt-oss-20b",
  "progress": {
-  "a_done": 18,
-  "b_done": 18,
-  "rubric_versions": 4
+  "a_done": 32,
+  "b_done": 32,
+  "rubric_versions": 7
  },
  "n_weeks_total": 129,
  "holdout_from": "2025-01-01",
@@ -129,6 +129,106 @@
     "winning": 8
    },
    "at": "2026-12-24T02:07:29.164Z"
+  },
+  {
+   "version": 5,
+   "week": 20,
+   "rubrics": [
+    {
+     "behavior": "Select stocks with bullish RSI when market short-term gains and medium-term declines.",
+     "context": "Market r5>0, market r20<0, stock rsi14>50.",
+     "boundary": "Do not apply if market r5<=0, market r20>=0, or rsi14<=50."
+    },
+    {
+     "behavior": "Select stocks with high RSI and strong volume when market short-term and medium-term gains.",
+     "context": "Market r5>0, market r20>0, stock rsi14>60, vol20>1.5, vratio>1.0.",
+     "boundary": "Do not apply if any condition not met."
+    }
+   ],
+   "evidence": {
+    "weeks": [
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "losing": 10,
+    "winning": 5
+   },
+   "at": "2026-12-24T04:02:11.783Z"
+  },
+  {
+   "version": 6,
+   "week": 24,
+   "rubrics": [
+    {
+     "behavior": "Select stocks with bullish RSI when market short-term gains and medium-term declines, vratio>0.5, market above 200 avg.",
+     "context": "market r5>0, market r20<0, stock rsi14>50.",
+     "boundary": "Do not apply if any condition not met."
+    },
+    {
+     "behavior": "Select stocks with high RSI and strong volume when market short-term and medium-term gains, vratio>1.0, market above 200 avg.",
+     "context": "market r5>0, market r20>0, stock rsi14>60, vol20>1.5.",
+     "boundary": "Do not apply if any condition not met."
+    }
+   ],
+   "evidence": {
+    "weeks": [
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23
+    ],
+    "losing": 8,
+    "winning": 8
+   },
+   "at": "2026-12-24T04:47:45.214Z"
+  },
+  {
+   "version": 7,
+   "week": 28,
+   "rubrics": [
+    {
+     "behavior": "Select stocks with bullish RSI when market short-term gains and medium-term declines, vratio>0.5, market above 200 avg.",
+     "context": "market r5>0, market r20<0, stock rsi14>50",
+     "boundary": "Do not apply if any condition not met"
+    }
+   ],
+   "evidence": {
+    "weeks": [
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27
+    ],
+    "losing": 9,
+    "winning": 6
+   },
+   "at": "2026-12-25T01:05:06.151Z"
   }
  ],
  "usage": [
@@ -141,86 +241,129 @@
   },
   {
    "day": "2026-12-24",
-   "neurons": 2995.002676999999,
-   "calls": 47,
+   "neurons": 5044.441353,
+   "calls": 74,
+   "errors": 23,
+   "last_error": "trả lời rỗng: {\"id\":\"chatcmpl-b5401ebd-ca70-412e-b13e-01f4f088a56a\",\"object\":\"chat.completion\",\"created\":1798087755,\"model\":\"@cf/openai/gpt-oss-20b\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\""
+  },
+  {
+   "day": "2026-12-25",
+   "neurons": 3554.0446310000016,
+   "calls": 50,
    "errors": 18,
-   "last_error": "4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage."
+   "last_error": "trả lời rỗng: {\"id\":\"chatcmpl-e2ae03bc-4be9-40ca-9fab-15c195ed88ed\",\"object\":\"chat.completion\",\"created\":1798168982,\"model\":\"@cf/openai/gpt-oss-20b\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\""
   }
  ],
- "weeks_done": 18,
+ "weeks_done": 32,
  "warmup": {
   "arm_a": {
-   "weeks": 18,
-   "total_pct": -9.7,
-   "sharpe": -1.66,
-   "max_dd_pct": -12.5,
-   "hit_pct": 38.9
+   "weeks": 27,
+   "total_pct": -13.7,
+   "sharpe": -1.31,
+   "max_dd_pct": -17.7,
+   "hit_pct": 44.4
   },
   "arm_b": {
-   "weeks": 18,
-   "total_pct": -7.3,
-   "sharpe": -1.16,
-   "max_dd_pct": -12.3,
-   "hit_pct": 27.8
+   "weeks": 27,
+   "total_pct": -14.8,
+   "sharpe": -1.51,
+   "max_dd_pct": -15.7,
+   "hit_pct": 25.9
   },
   "te_r0": {
-   "weeks": 18,
-   "total_pct": 2.5,
-   "sharpe": 0.63,
-   "max_dd_pct": -5.6,
-   "hit_pct": 27.8
+   "weeks": 27,
+   "total_pct": -1.3,
+   "sharpe": -0.06,
+   "max_dd_pct": -10.6,
+   "hit_pct": 25.9
   },
   "te_r2": {
-   "weeks": 18,
-   "total_pct": 2.8,
-   "sharpe": 0.91,
-   "max_dd_pct": -2.6,
-   "hit_pct": 11.1
+   "weeks": 27,
+   "total_pct": -4.0,
+   "sharpe": -1.44,
+   "max_dd_pct": -4.0,
+   "hit_pct": 3.7
   },
   "rule": {
-   "weeks": 18,
-   "total_pct": 13.7,
-   "sharpe": 1.78,
-   "max_dd_pct": -5.8,
-   "hit_pct": 50.0
+   "weeks": 27,
+   "total_pct": 11.0,
+   "sharpe": 1.08,
+   "max_dd_pct": -12.1,
+   "hit_pct": 51.9
   },
   "hold": {
-   "weeks": 18,
-   "total_pct": 2.0,
-   "sharpe": 0.43,
-   "max_dd_pct": -6.1,
+   "weeks": 27,
+   "total_pct": 1.6,
+   "sharpe": 0.27,
+   "max_dd_pct": -7.2,
    "hit_pct": 44.4
   }
  },
  "holdout": {
-  "arm_a": {},
-  "arm_b": {},
-  "te_r0": {},
-  "te_r2": {},
-  "rule": {},
-  "hold": {}
+  "arm_a": {
+   "weeks": 5,
+   "total_pct": -2.1,
+   "sharpe": null,
+   "max_dd_pct": -3.5,
+   "hit_pct": 60.0
+  },
+  "arm_b": {
+   "weeks": 5,
+   "total_pct": -1.0,
+   "sharpe": null,
+   "max_dd_pct": -1.4,
+   "hit_pct": 40.0
+  },
+  "te_r0": {
+   "weeks": 5,
+   "total_pct": -1.1,
+   "sharpe": null,
+   "max_dd_pct": -1.9,
+   "hit_pct": 40.0
+  },
+  "te_r2": {
+   "weeks": 5,
+   "total_pct": -0.0,
+   "sharpe": null,
+   "max_dd_pct": -1.7,
+   "hit_pct": 40.0
+  },
+  "rule": {
+   "weeks": 5,
+   "total_pct": 0.0,
+   "sharpe": null,
+   "max_dd_pct": 0.0,
+   "hit_pct": 0.0
+  },
+  "hold": {
+   "weeks": 5,
+   "total_pct": 1.3,
+   "sharpe": null,
+   "max_dd_pct": -1.2,
+   "hit_pct": 60.0
+  }
  },
  "gate": {
   "b_vs_a": {
-   "n": 0,
+   "n": 5,
    "p": null
   },
   "b_vs_te_r0": {
-   "n": 0,
+   "n": 5,
    "p": null
   },
   "b_vs_rule": {
-   "n": 0,
+   "n": 5,
    "p": null
   },
   "b_vs_hold": {
-   "n": 0,
+   "n": 5,
    "p": null
   }
  },
  "cash_weeks": {
   "arm_a": 2,
-  "arm_b": 7
+  "arm_b": 12
  },
  "complete": false,
  "passed": false
