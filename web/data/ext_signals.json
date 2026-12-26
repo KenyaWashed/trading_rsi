@@ -1,13 +1,13 @@
 {
- "generated_at_utc": "2026-12-26T10:02:42+00:00",
+ "generated_at_utc": "2026-12-26T17:42:11+00:00",
  "regime": {
   "date": "2026-12-26",
   "verdict": "Ưa rủi ro",
   "votes": [
    {
     "name": "BTC 7 ngày",
-    "value": 3.73,
-    "vote": 0
+    "value": 4.89,
+    "vote": 1
    },
    {
     "name": "QQQ 20 phiên",
