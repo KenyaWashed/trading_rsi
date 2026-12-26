@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-19T17:18:37+00:00",
+ "generated_at_utc": "2026-12-26T09:33:51+00:00",
  "data_source": "Hugging Face bunqi/OANDA_XAUUSD_Gold (nến 5 phút OANDA, gộp lên M15)",
  "bars_m15": 22376,
  "period": [
@@ -52,7 +52,8 @@
     "swap_long_pct_yr": 0.0,
     "swap_short_pct_yr": 0.0,
     "daily_loss_cap_pct": 0.0,
-    "news_windows": []
+    "news_windows": [],
+    "max_entry_spread": 0.0
    },
    "metrics": {
     "period_start": "2026-01-01 23:00:00+00:00",
@@ -1469,7 +1470,8 @@
     "swap_long_pct_yr": 0.0,
     "swap_short_pct_yr": 0.0,
     "daily_loss_cap_pct": 0.0,
-    "news_windows": []
+    "news_windows": [],
+    "max_entry_spread": 0.0
    },
    "metrics": {
     "period_start": "2026-01-01 23:00:00+00:00",
@@ -5766,7 +5768,8 @@
     "swap_long_pct_yr": 0.0,
     "swap_short_pct_yr": 0.0,
     "daily_loss_cap_pct": 0.0,
-    "news_windows": []
+    "news_windows": [],
+    "max_entry_spread": 0.0
    },
    "metrics": {
     "period_start": "2026-01-01 23:00:00+00:00",
@@ -7603,7 +7606,8 @@
     "swap_long_pct_yr": 0.0,
     "swap_short_pct_yr": 0.0,
     "daily_loss_cap_pct": 0.0,
-    "news_windows": []
+    "news_windows": [],
+    "max_entry_spread": 0.0
    },
    "metrics": {
     "period_start": "2026-01-01 23:00:00+00:00",
@@ -9188,7 +9192,8 @@
     "swap_long_pct_yr": 0.0,
     "swap_short_pct_yr": 0.0,
     "daily_loss_cap_pct": 0.0,
-    "news_windows": 383
+    "news_windows": 395,
+    "max_entry_spread": 0.0
    },
    "metrics": {
     "period_start": "2026-01-01 23:00:00+00:00",
