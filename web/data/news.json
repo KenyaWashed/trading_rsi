@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-25T18:45:19+00:00",
+ "generated_at_utc": "2026-12-26T01:13:16+00:00",
  "count": 120,
  "notable": [
   {
@@ -12,19 +12,7 @@
     "Vàng",
     "Fed và vĩ mô"
    ],
-   "score": 4.077,
-   "tone": 0
-  },
-  {
-   "title": "Trump drags Fed into affordability debate, argues rate hikes are another form of inflation - Washington Times",
-   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxONTVSLV9WYXU4UHRqYTh2c1lwTFpJeFZLWUMtemR1QlN0UVp1RmpGRmJyanFkZHFjT1lHY2tMUnFSeUwxVE56em5BUXYxNUNnUFNkSXRRQ2RycWpnLVh4SnFzeGtSNVhfb2ppbGg2dVcyNFZEd0lDQndQd3FmdWhVMmt2YWxxSE8ycHF5QW9qWnhpRVRnVXMxNHhxcHV4VlBNNFlEVHRZOEgxZzIwcURxaklBa3g3UTlZ?oc=5",
-   "source": "Washington Times",
-   "feed": "Google News: Fed",
-   "published_utc": "2026-12-25T18:21+00:00",
-   "topics": [
-    "Fed và vĩ mô"
-   ],
-   "score": 3.966,
+   "score": 3.563,
    "tone": 0
   },
   {
@@ -36,7 +24,19 @@
    "topics": [
     "Fed và vĩ mô"
    ],
-   "score": 3.294,
+   "score": 2.879,
+   "tone": 0
+  },
+  {
+   "title": "Atlanta Fed Cuts GDP Growth Estimate Nearly in Half as Higher Interest Rates Take Their Toll - TipRanks",
+   "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNN0F3ek9SVi1JVlNGSWFyaTJJOWpUTVlqUjI0TzRWZ1Y5Snc1VVpBWEZHOWdreTNRNXFGVTliN0JoWXl4NWh0OW9iRE1BV2ZaNl92VlFvY0tGcG1rUDZFWTVTRkpIVkRhN0VnSHVEWm1ZZTU0ZW5KMHVxTDlEWnBSel82b0ZDUWdJaW81YmE3NEd0cjEzNjdHclZ0TmVwSUJpSDcwYmxqOFItVlRLNk5fZ1haRHFfOWNXQzZPWGExRQ?oc=5",
+   "source": "TipRanks",
+   "feed": "Google News: Fed",
+   "published_utc": "2026-12-24T20:09+00:00",
+   "topics": [
+    "Fed và vĩ mô"
+   ],
+   "score": 2.183,
    "tone": 0
   },
   {
@@ -49,7 +49,7 @@
     "Vàng",
     "Fed và vĩ mô"
    ],
-   "score": 2.414,
+   "score": 2.109,
    "tone": 0
   },
   {
@@ -61,7 +61,7 @@
    "topics": [
     "Chứng khoán VN"
    ],
-   "score": 2.412,
+   "score": 2.108,
    "tone": 0
   },
   {
@@ -73,60 +73,192 @@
    "topics": [
     "Vàng"
    ],
-   "score": 2.309,
+   "score": 2.018,
    "tone": -1
   },
   {
-   "title": "Chứng khoán phiên 25/12: VN-Index hồi phục nhẹ sau phiên giảm sâu, khối ngoại bán ròng gần 500 tỷ đồng - Tạp chí Thương trường",
-   "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOT1Naem1nM2RxbUVPVGxBYjVqOUdrc2J4SUgzZW1VUTI0eEFaX0I4T3JmQ0lHaHlLQ3p2SnlkdUFOY0VqN0EzbGlvM1k5VWtRcmdkd3dZTVBrMThodHRPMDFYb0txZWhGcC00cElGMWVlMHI0eU4xSWRxWUdkOU9UdlVMd1JsMkdST0V3MW13d1hDNE5BbTZ6QVJSVW96ZkZGX3A4RjdsVVdkRnpfRDlJdHpoSGJ4MFIybmhRbmlmaVZiNEhKa1JwUEQwbVZMalpIRFRJU2FZTVFyaVYz?oc=5",
-   "source": "Tạp chí Thương trường",
-   "feed": "Google News: chứng khoán VN",
-   "published_utc": "2026-12-25T09:54+00:00",
-   "topics": [
-    "Chứng khoán VN"
-   ],
-   "score": 2.079,
-   "tone": 0
-  },
-  {
-   "title": "VN-Index hồi phục nhẹ, VIC bị khối ngoại bán ròng mạnh nhất - Mekong ASEAN",
-   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNbUpxRzE5UElUYnZUajlOWlNETkdSYm9iMjRVaWpkNFlfOXBMcXVtWjZqeE9sck85X0FlekU0Nkt3M0xMbVMwVDJDUWFZV3IybnNXMnRRM1l6QjVIYUxwbG50WW53Rk1heW9XRU1lSExVcUpLS2RVZk4xSjF0LURmcW5RbEs2NkhKS0REUXltVTlhTXAteDNr?oc=5",
-   "source": "Mekong ASEAN",
-   "feed": "Google News: chứng khoán VN",
-   "published_utc": "2026-12-25T08:58+00:00",
-   "topics": [
-    "Chứng khoán VN"
-   ],
-   "score": 2.039,
-   "tone": 1
-  },
-  {
-   "title": "Giá vàng hôm nay trưa 25/12: Vàng miếng SJC giữ giá, Mi Hồng có mức mua cao nhất - Thể Thao 247",
-   "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOdmNQcHRETUZXZVh4cEt2SWZDbEJqN2lHMnFtVnF2ZTc4cUNUeWZjaC1tRno2eXhCOEpSMGphTW1JUlJxWUpVSzZPN3RlZHRCMVJmUkZTMEp5ZDU3UXMyQVRiMU1ld3U1NkZETFB5UFF6SEtTMU1SZFpZdDQtN2ExUGFYUEJqTHJTZGVSS2dhUmkwRWQ1VzRWbUlraHVaVVptclBuTWtpSGdYbHNrMXNOMVVhLVpQaHpCX1pLVlExUQ?oc=5",
-   "source": "Thể Thao 247",
+   "title": "Giá vàng hôm nay 26/12: Vàng SJC giữ giá, triển vọng vàng năm 2027 ra sao? - Báo Thanh tra",
+   "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPWjhEX2FUZTdSaGpHU29IcTVOMXNkOGdpdFV1Vml4OXVfbzRDSHlLWmdISVVQSUNfZFBIakg4RWtSVnRHNDZCenZmX0hoZE4tc3lvZ0loOEc1YkY4cjk1MW9IVDJRa3VzN0dRSFU2aWdodU5TREk4RTYxcm1paWJmTU02SzhuUG1tQVVvelF4dUFFVER0SGJTakUyck1lOWZPcllSNUJtU3RXdkM1OEdfN3Uwc2xVaGprNEd6NGZ5ZG04eHJ6dVBmeg?oc=5",
+   "source": "Báo Thanh tra",
    "feed": "Google News: giá vàng",
-   "published_utc": "2026-12-25T17:37+00:00",
+   "published_utc": "2026-12-26T00:30+00:00",
    "topics": [
     "Vàng"
    ],
-   "score": 1.953,
+   "score": 1.97,
    "tone": 0
   },
   {
-   "title": "Sau cú lao dốc, giá vàng đứng trước hai kịch bản trái chiều năm 2027 - Báo VietNamNet",
-   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOVGVUT1ZfUEhNTExLajktSTNFSjFadUNVdzBjNDJLWW1BdFBMSUZvME9sb0V2UEh3bkpTY25UaUR5U1lPbTFXUE0yUU81Wl9pUkhYREVnRnh0akNZMEVxRlpPUXdmbWx2ZjZQSnVvU2JCNndnU3E5SEl6MTlGeUxCaEszaHUtSWRnRjY3cmllM0hIY2RoRHdjX1phTy1pU3JmQ0JsSQ?oc=5",
-   "source": "Báo VietNamNet",
+   "title": "Giá vàng hôm nay 26/12/2026: Vàng SJC giữ mốc 135,5 triệu đồng/lượng, giá vàng nhẫn chênh lệch gần 5 triệu giữa các thương hiệu - Ngôi Sao VN – Chuyển động cùng Sao",
+   "link": "https://news.google.com/rss/articles/CBMinwJBVV95cUxPbWFFZU1zajVRY0VLMEVMX3c0Tmh0U25ydnJsZF9vLTVoYUxtRkhRaVJIMjNrY1kwY3ViQzNwZ1A2dXh6ZUwxeENFRGdUNUtvYlp6M29VZFhZTnFTZlJrcVB6ckhOQ1FsM0RkeGNpeGhMdHhKX0JKNTBRQnBubEJWVkptNTdhT1dWck1zdE9TRXg1QzRVZnB3WWhGSy1EcFFFTEktX1g0a3kwY1ZQY2tFNW85TUhwLU9SRThOekVBb0gwRkZ5dERqSWtYNlEtZXhsU0NJWEltSS1zUmZhX1Q4Vko5VGs2Z1dzRHJGb09XcGZZOV84Yk8zZnA5bHJfRkc2ZUVHLVhvVlkwdW5YQzVMTmhzWlBMOEFYUTlVN1MyOA?oc=5",
+   "source": "Ngôi Sao VN – Chuyển động cùng Sao",
    "feed": "Google News: giá vàng",
-   "published_utc": "2026-12-25T05:31+00:00",
+   "published_utc": "2026-12-25T23:41+00:00",
    "topics": [
     "Vàng"
    ],
-   "score": 1.897,
-   "tone": -1
+   "score": 1.937,
+   "tone": 0
+  },
+  {
+   "title": "Giá vàng hôm nay 26/12: Vàng SJC neo ở 135,5 triệu đồng/lượng - thuonghieucongluan.com.vn",
+   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPMVJQS3BzYjFmWGxZZTdmWHV6RUcyOUoxWjZQQzdVN2tqYWw5WWdHeUtUMlRneGlwNEloQ09NUFM0OHA4SGkwODFHWkQ4a3N4N2liTlZPY3BoVWhvczdxZFBfWXpyZDhXRVdjWmZYTWFGUHpzWlo0YkxPOU1zUU4yMUdFT3VnRUJKbnRkcXB3RWxuSnA4b2MxcnA2aDE4QVp1S1A3RUpVZDNwOHc?oc=5",
+   "source": "thuonghieucongluan.com.vn",
+   "feed": "Google News: giá vàng",
+   "published_utc": "2026-12-25T22:57+00:00",
+   "topics": [
+    "Vàng"
+   ],
+   "score": 1.908,
+   "tone": 0
+  },
+  {
+   "title": "Giá vàng hôm nay 26/12/2026: Giá vàng SJC BTMC BTMH PNJ DOJI, giá nhẫn 9999 và vàng quốc tế - Báo Nghệ An",
+   "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOcEZTcjJNdU0tU1BwU2ZiV093azJXckF4LVY2eGNOR3E0OGswaTNoUGY0aWM4RlRWRzNLWVd2TWJvTzByeTNFbzFIZjU2eUg2eWgwRUlUXzByUlZvY3ptZVBDMnYzRU5xRktnRjJlUnQxQUF3eTFrRm9TOHU5MHpHNXFvaWdVUVpxWDhjLWVrOTBFRGFYS1JTZVJfelFsb3VUTzk0Mmd4VXotWmpOUl9VXzd5MmoyNl9BS2x2WnhtOFdtZw?oc=5",
+   "source": "Báo Nghệ An",
+   "feed": "Google News: giá vàng",
+   "published_utc": "2026-12-25T22:00+00:00",
+   "topics": [
+    "Vàng"
+   ],
+   "score": 1.87,
+   "tone": 0
   }
  ],
  "by_topic": {
   "Vàng": [
+   {
+    "title": "Giá vàng hôm nay 26/12: Nằm yên dưới đáy - Tin tức 24h",
+    "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNWllxbXJzMDVQcnkyR3ZfZG1PSmtodGtob3VneW9sUTJxYk4wNmdUMGtCVXE5QzZHSFQ1dUhCVFM2ckpJNXlwU1IyWWg3dk1xZXR4SUtiaExPcW1PNkdDWkNrUDJXLV9JQ29jQXpfOFhITTRZUlMwMlcycjAxSGQ1SG1TWHVoYllHQXRia3hseVlaendvNGc?oc=5",
+    "source": "Tin tức 24h",
+    "feed": "Google News: giá vàng",
+    "published_utc": "2026-12-26T01:06+00:00",
+    "topics": [
+     "Vàng"
+    ],
+    "score": 0.997,
+    "tone": 0
+   },
+   {
+    "title": "Giá vàng hôm nay 26/12: Vàng SJC giữ giá, triển vọng vàng năm 2027 ra sao? - Báo Thanh tra",
+    "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPWjhEX2FUZTdSaGpHU29IcTVOMXNkOGdpdFV1Vml4OXVfbzRDSHlLWmdISVVQSUNfZFBIakg4RWtSVnRHNDZCenZmX0hoZE4tc3lvZ0loOEc1YkY4cjk1MW9IVDJRa3VzN0dRSFU2aWdodU5TREk4RTYxcm1paWJmTU02SzhuUG1tQVVvelF4dUFFVER0SGJTakUyck1lOWZPcllSNUJtU3RXdkM1OEdfN3Uwc2xVaGprNEd6NGZ5ZG04eHJ6dVBmeg?oc=5",
+    "source": "Báo Thanh tra",
+    "feed": "Google News: giá vàng",
+    "published_utc": "2026-12-26T00:30+00:00",
+    "topics": [
+     "Vàng"
+    ],
+    "score": 1.97,
+    "tone": 0
+   },
+   {
+    "title": "Giá vàng hôm nay 26/12: Vàng thế giới giảm tuần thứ 3 liên tiếp - VIETTIMES",
+    "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNU1BSWTV4aEJoWkdSRU82ZFUwVm93T2NCWGd3X0ozYndWSHdpNWl4akdxSjFHeHR0R0R6NjFCREwyWDYtNnl0aFR5azMwUVFHcTFkMnNxeDExaUI3akppN1FqQzRzMktyTzVZOTQ5MVBDbWVGUFEzb08xUzdQODIzcW5hRWtVNjBidlNRRDJjZGt5UUtGM3h1R2NCN2ZIYTQ?oc=5",
+    "source": "VIETTIMES",
+    "feed": "Google News: giá vàng",
+    "published_utc": "2026-12-26T00:18+00:00",
+    "topics": [
+     "Vàng"
+    ],
+    "score": 0.981,
+    "tone": -1
+   },
+   {
+    "title": "Giá vàng hôm nay 26.12.2026: Vàng miếng và vàng nhẫn chênh nhau ra sao? - Báo Văn Hóa",
+    "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNOTY2dzNraXNvNFIyaXdUUjFTRjVmSjJPQk1JTHk5TU5Ob1lnUHJJeldGV3NPOUJrTXpTbUdBMDJoWVRVejNOMnA4dVVhNHdJYWQtV2g4aENadG1jQThaaHFmV3lCWlBYR3h0TlBDSUVUNHVucHFUcTNDOHp1Q3RWbzdCUnhTU2ZRLXNKc3Y5XzBqS3VzZHFQTzFSbw?oc=5",
+    "source": "Báo Văn Hóa",
+    "feed": "Google News: giá vàng",
+    "published_utc": "2026-12-25T23:51+00:00",
+    "topics": [
+     "Vàng"
+    ],
+    "score": 0.972,
+    "tone": 0
+   },
+   {
+    "title": "Giá vàng hôm nay 26/12/2026: Vàng SJC giữ mốc 135,5 triệu đồng/lượng, giá vàng nhẫn chênh lệch gần 5 triệu giữa các thương hiệu - Ngôi Sao VN – Chuyển động cùng Sao",
+    "link": "https://news.google.com/rss/articles/CBMinwJBVV95cUxPbWFFZU1zajVRY0VLMEVMX3c0Tmh0U25ydnJsZF9vLTVoYUxtRkhRaVJIMjNrY1kwY3ViQzNwZ1A2dXh6ZUwxeENFRGdUNUtvYlp6M29VZFhZTnFTZlJrcVB6ckhOQ1FsM0RkeGNpeGhMdHhKX0JKNTBRQnBubEJWVkptNTdhT1dWck1zdE9TRXg1QzRVZnB3WWhGSy1EcFFFTEktX1g0a3kwY1ZQY2tFNW85TUhwLU9SRThOekVBb0gwRkZ5dERqSWtYNlEtZXhsU0NJWEltSS1zUmZhX1Q4Vko5VGs2Z1dzRHJGb09XcGZZOV84Yk8zZnA5bHJfRkc2ZUVHLVhvVlkwdW5YQzVMTmhzWlBMOEFYUTlVN1MyOA?oc=5",
+    "source": "Ngôi Sao VN – Chuyển động cùng Sao",
+    "feed": "Google News: giá vàng",
+    "published_utc": "2026-12-25T23:41+00:00",
+    "topics": [
+     "Vàng"
+    ],
+    "score": 1.937,
+    "tone": 0
+   },
+   {
+    "title": "A 30-Year-Old Put $10,000 Into the New American Gold Eagle Coins in October 1986, When Gold Was $425 an Ounce. Now 70, That Gold Is Worth About $86,000",
+    "link": "https://247wallst.com/personal-finance/2026/12/25/a-30-year-old-put-10000-into-the-new-american-gold-eagle-coins-in-october-1986-when-gold-was-425-an-ounce-now-70-that-gold-is-worth-about-86000/?.tsrc=rss",
+    "source": "Yahoo Finance: vàng",
+    "feed": "Yahoo Finance: vàng",
+    "published_utc": "2026-12-25T23:38+00:00",
+    "topics": [
+     "Vàng"
+    ],
+    "score": 0.967,
+    "tone": 0
+   },
+   {
+    "title": "Cập nhật giá vàng sáng 26.12: Tiếp đà tăng, chuyên gia dự báo bất ngờ về năm 2027 - Laodong.vn",
+    "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQRWJBNlg0eGlTME9oX2Nmb3BzSDE1Mmc4MXRnT2dDSEVBQjAweV9mNlJOMXN4Y2l4azRDMmhKWVpwc1JpdTNnRTdaTmJid3ZoUVgwQjYxcDF3MHc3T2wxczEzMHB6WG12Q2VKX0k3cXF5UjZYUmJ6bmZiNzZ3NHVUSXBoVDk5YXhwdThrNTdibkdkUDMwcU5wa3NEUlZqZXdpdkRxTDhUQ3FjTVlua04tTThKV0IzeXBBTjBDdg?oc=5",
+    "source": "Laodong.vn",
+    "feed": "Google News: giá vàng",
+    "published_utc": "2026-12-25T23:16+00:00",
+    "topics": [
+     "Vàng"
+    ],
+    "score": 0.96,
+    "tone": 1
+   },
+   {
+    "title": "Giá vàng hôm nay 26/12: Vàng SJC neo ở 135,5 triệu đồng/lượng - thuonghieucongluan.com.vn",
+    "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPMVJQS3BzYjFmWGxZZTdmWHV6RUcyOUoxWjZQQzdVN2tqYWw5WWdHeUtUMlRneGlwNEloQ09NUFM0OHA4SGkwODFHWkQ4a3N4N2liTlZPY3BoVWhvczdxZFBfWXpyZDhXRVdjWmZYTWFGUHpzWlo0YkxPOU1zUU4yMUdFT3VnRUJKbnRkcXB3RWxuSnA4b2MxcnA2aDE4QVp1S1A3RUpVZDNwOHc?oc=5",
+    "source": "thuonghieucongluan.com.vn",
+    "feed": "Google News: giá vàng",
+    "published_utc": "2026-12-25T22:57+00:00",
+    "topics": [
+     "Vàng"
+    ],
+    "score": 1.908,
+    "tone": 0
+   },
+   {
+    "title": "Giá vàng hôm nay (26-12): Tạm lắng sau kỳ nghỉ Giáng sinh - Báo Quân đội nhân dân",
+    "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQTlQyYW1jckF4WTNrTksxTld4d01XYjVSUFRaLVpWc1BuTE9jZjlxdE03V2RFVk1QWkRzdFBKLUNMSDROQ21KclJ6NlBHR0EwU3RhVmRfVEtlZ1BsVlAtWmJ2dGVENVNjb1ZObUROQU15bnlkbERHeHdOOEQzQ3lWSzZWa29YTjktczYwX3NFUlZEMm1SbW5zemxmbnlQbjQ?oc=5",
+    "source": "Báo Quân đội nhân dân",
+    "feed": "Google News: giá vàng",
+    "published_utc": "2026-12-25T22:39+00:00",
+    "topics": [
+     "Vàng"
+    ],
+    "score": 0.948,
+    "tone": 0
+   },
+   {
+    "title": "Giá vàng hôm nay 26/12/2026: Giá vàng SJC BTMC BTMH PNJ DOJI, giá nhẫn 9999 và vàng quốc tế - Báo Nghệ An",
+    "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOcEZTcjJNdU0tU1BwU2ZiV093azJXckF4LVY2eGNOR3E0OGswaTNoUGY0aWM4RlRWRzNLWVd2TWJvTzByeTNFbzFIZjU2eUg2eWgwRUlUXzByUlZvY3ptZVBDMnYzRU5xRktnRjJlUnQxQUF3eTFrRm9TOHU5MHpHNXFvaWdVUVpxWDhjLWVrOTBFRGFYS1JTZVJfelFsb3VUTzk0Mmd4VXotWmpOUl9VXzd5MmoyNl9BS2x2WnhtOFdtZw?oc=5",
+    "source": "Báo Nghệ An",
+    "feed": "Google News: giá vàng",
+    "published_utc": "2026-12-25T22:00+00:00",
+    "topics": [
+     "Vàng"
+    ],
+    "score": 1.87,
+    "tone": 0
+   },
+   {
+    "title": "Giá vàng miếng, vàng nhẫn trơn ngày 26/12 tại SJC, DOJI, PNJ, Phú Quý, Bảo Tín Mạnh Hải và Bảo Tín Minh Châu - CafeF",
+    "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPa1Y0NFRRUFh0aWh6OWpNYUZ6bWZaaWNFOG5rVEpIWXppbVBvc2ZhNHdIekZCTkN0M1E5UURYWEVvZGZYTDczMHBPRVJDM0FhM3dfbGhMVXcyeFhtWklKa2xWNjNkZDZJd09iVmFLaVdmUzIzczZnaDRQc0M5RjBvLXU3NVJ4SWNPZjY2VmZwdElkOGJWMk5vQzY5Ui1yVERXRkhxVHpXQjkyTndrWGg2c2lXTXh5QlJQMk4xZTdIV0k1U0hxbUhyakdUUDVzZy10TmlTakVodDBsWHc?oc=5",
+    "source": "CafeF",
+    "feed": "Google News: giá vàng",
+    "published_utc": "2026-12-25T18:25+00:00",
+    "topics": [
+     "Vàng"
+    ],
+    "score": 1.736,
+    "tone": 0
+   },
    {
     "title": "Giá vàng hôm nay trưa 25/12: Vàng miếng SJC giữ giá, Mi Hồng có mức mua cao nhất - Thể Thao 247",
     "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOdmNQcHRETUZXZVh4cEt2SWZDbEJqN2lHMnFtVnF2ZTc4cUNUeWZjaC1tRno2eXhCOEpSMGphTW1JUlJxWUpVSzZPN3RlZHRCMVJmUkZTMEp5ZDU3UXMyQVRiMU1ld3U1NkZETFB5UFF6SEtTMU1SZFpZdDQtN2ExUGFYUEJqTHJTZGVSS2dhUmkwRWQ1VzRWbUlraHVaVVptclBuTWtpSGdYbHNrMXNOMVVhLVpQaHpCX1pLVlExUQ?oc=5",
@@ -136,20 +268,8 @@
     "topics": [
      "Vàng"
     ],
-    "score": 1.953,
+    "score": 1.707,
     "tone": 0
-   },
-   {
-    "title": "Giá vàng hôm nay 25/12 chốt phiên: SJC và vàng 9999 giảm phút chót, vàng thế giới sát đáy 15 tháng! - Techz.vn",
-    "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQNW1ZMl9vVTdvUjBSUUNqdnpMV0VGUEprX3VFcnlIajFhcTQxLThOYVFFcWtyeGRENmhRSkpvLUtuTFFCWExNdVkzTzF4R1ZFcTJDYkRPNTh4alI4bUk5TFZDS2tmM0FOMG9YZHJFUU41QllMNDdDSTd0dWg2bm1GS0x4OGNaZk9ISVl5YzFwVF8tN0V1dEpncTVPZlE5RV9sNmFhUl9UOUN1QUNWX2M3djJaUzFuQVNjSVlRQUZqc2lOWUN4MElrT1NSZFJGWGRVV083Y3dKQWFrTmc?oc=5",
-    "source": "Techz.vn",
-    "feed": "Google News: giá vàng",
-    "published_utc": "2026-12-25T15:50+00:00",
-    "topics": [
-     "Vàng"
-    ],
-    "score": 1.882,
-    "tone": -1
    },
    {
     "title": "Chốt giá vàng hôm nay ngày 25/12 lại nằm yên nghe ngóng - Tin tức 24h",
@@ -160,7 +280,7 @@
     "topics": [
      "Vàng"
     ],
-    "score": 0.932,
+    "score": 0.815,
     "tone": 0
    },
    {
@@ -172,7 +292,7 @@
     "topics": [
      "Vàng"
     ],
-    "score": 0.931,
+    "score": 0.814,
     "tone": 0
    },
    {
@@ -184,135 +304,23 @@
     "topics": [
      "Vàng"
     ],
-    "score": 0.925,
+    "score": 0.808,
     "tone": 0
-   },
-   {
-    "title": "Banks see gold recovering in 2027 after a 35% fall from its January record - Startup Fortune",
-    "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPeWdCbnllamNnekVfVDd0dEJtX1h5TmJCazVVandIcWJBVjlSaVRBOWx0NGJFaGxEX3lBS19aR3lsb0FWZ2txaWNvd3Qwd0U5MF9IYlFHVFhCX3FNRnlGM204Q1hnM3hFcUs1R0R6Snd4SmdwcGRDYlhtakpfYkU0TUItNWlWM04tV0tlODVpU0ZLX3NzcDdJV2stdDNnS2ZLX2xJ?oc=5",
-    "source": "Startup Fortune",
-    "feed": "Google News: gold price",
-    "published_utc": "2026-12-25T14:56+00:00",
-    "topics": [
-     "Vàng"
-    ],
-    "score": 2.309,
-    "tone": -1
-   },
-   {
-    "title": "Gold trades 33% below its 2026 record as Fed rate hikes weigh - PrimeXBT",
-    "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOSk1IbUJTczZua0pSdjhweV9HVTZ6SDRLcG82bXZQOWtkVHJQWFJLVWlDRmh1d0dNM3NBbzh6b0RHZXVtZFRZMlRiRGxoZmcxMEVHRnNVNHpyb3hCQUZLRlNLUWgxZFdYUUdSblc5UDFKcFItTTVEcnBUMVJNWnVCNEpxVkU2UGx2SmNrR2JlUjI?oc=5",
-    "source": "PrimeXBT",
-    "feed": "Google News: gold price",
-    "published_utc": "2026-12-25T14:01+00:00",
-    "topics": [
-     "Vàng",
-     "Fed và vĩ mô"
-    ],
-    "score": 4.077,
-    "tone": 0
-   },
-   {
-    "title": "Gold Is Below $4,000 per Ounce Heading Into 2027. Should You Buy the SPDR Gold ETF Right Now?",
-    "link": "https://www.fool.com/investing/2026/12/25/gold-below-usd4-000-per-ounce-heading-2027-should-you-buy-spdr-gold-etf-now/?.tsrc=rss",
-    "source": "Yahoo Finance: vàng",
-    "feed": "Yahoo Finance: vàng",
-    "published_utc": "2026-12-25T13:51+00:00",
-    "topics": [
-     "Vàng"
-    ],
-    "score": 0.903,
-    "tone": 0
-   },
-   {
-    "title": "If you invested $1,000 in Bitcoin, gold last Christmas, here’s what it’s worth today",
-    "link": "https://www.thestreet.com/crypto/investing/if-you-invested-1000-in-bitcoin-gold-last-christmas-heres-what-its-worth-today?.tsrc=rss",
-    "source": "Yahoo Finance: vàng",
-    "feed": "Yahoo Finance: vàng",
-    "published_utc": "2026-12-25T13:37+00:00",
-    "topics": [
-     "Vàng",
-     "Tiền số"
-    ],
-    "score": 0.898,
-    "tone": 0
-   },
-   {
-    "title": "Gold And A Softer Dollar Make These 3 Funds A Stranger Match Than You Think",
-    "link": "https://finance.yahoo.com/markets/commodities/articles/gold-softer-dollar-3-funds-120912193.html?.tsrc=rss",
-    "source": "Yahoo Finance: vàng",
-    "feed": "Yahoo Finance: vàng",
-    "published_utc": "2026-12-25T12:09+00:00",
-    "topics": [
-     "Vàng",
-     "Fed và vĩ mô"
-    ],
-    "score": 0.871,
-    "tone": 0
-   },
-   {
-    "title": "$10,000 In A Savings Account Earned Just $37 In 2026. It Still Beat Bitcoin, Gold And Several Big Tech Stocks.",
-    "link": "https://www.ibtimes.com/savings-account-outperformed-bitcoin-gold-nvidia-2026-3811217?.tsrc=rss",
-    "source": "Yahoo Finance: vàng",
-    "feed": "Yahoo Finance: vàng",
-    "published_utc": "2026-12-25T11:11+00:00",
-    "topics": [
-     "Vàng",
-     "Tiền số"
-    ],
-    "score": 0.854,
-    "tone": 0
-   },
-   {
-    "title": "Giá vàng chiều nay 25/12/2026: Vàng miếng SJC, nhẫn trơn 9999 BTMC và vàng thế giới - Báo Đà Nẵng",
-    "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNZWxOYV9ORnl1d0syZUhrQ09qbHp2c3E5QTZUQ0hjT3RYSFFLSlV5bE9hOURzeHg5LUJLa21vTFhOVXZLcHlpM2lfaU51OW5TOEVCbjhSNjlvTG1kbGV3emhERHVaQlZYekQ5LUZJbXEwckdSdnRwM0YzMU1pd2lLdF9HV2UxTi1pYTllY1RrbEtOc1pmdTFuZnUyNUJld2NsVnVzWWpwWTA4Q0FYUnZfR1JPZ3hSZw?oc=5",
-    "source": "Báo Đà Nẵng",
-    "feed": "Google News: giá vàng",
-    "published_utc": "2026-12-25T10:30+00:00",
-    "topics": [
-     "Vàng"
-    ],
-    "score": 1.684,
-    "tone": 0
-   },
-   {
-    "title": "Giá vàng thế giới tìm lại sắc xanh, nhà đầu tư vẫn dè dặt - Laodong.vn",
-    "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPV1J5Yl94MzRuQzlEQUJOdTdDRk1zbUpzT2djRVowam5yZWVJbGVFZF9id21GTnlzR1RlMWc0U0dnVF9EUWVHNGdOZnoxY1hYV3NGZlpTU05qaWdKOTJOMkNtUG1tOGZUSFFkeVAyMWFzVXhIRjRieDRWeGs2aU1EcGZGcXFVT0dCOENRUXo0d1kzSFlEWjItYmFzcWFVdnNrWUhJSg?oc=5",
-    "source": "Laodong.vn",
-    "feed": "Google News: giá vàng",
-    "published_utc": "2026-12-25T09:45+00:00",
-    "topics": [
-     "Vàng"
-    ],
-    "score": 0.829,
-    "tone": 0
-   },
-   {
-    "title": "Giá vàng ngày 25/12: Vàng thế giới phục hồi, trong nước đi ngang - Báo Điện Biên Phủ",
-    "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOV0J1alo3YXAxQ1JsNE9XZXVZZUZ6Q0p6Rmk1SDE3T2xnV1RSelNZUklBblhGMXRCZmwzU1Q5T0U4cWNiSF85MG9GMnFqaXV5cTJGRjZSaW5iNzhaSm1COUkteUlQZ0hzaU1fUkxsc1dCTTJhdE5PNVhxd0pNMUgxSmtJbGdfQ0U0YzR4WXRTamp0cG8ydWUzM2hySmZKZWJ0dFhaS2xMUQ?oc=5",
-    "source": "Báo Điện Biên Phủ",
-    "feed": "Google News: giá vàng",
-    "published_utc": "2026-12-25T08:47+00:00",
-    "topics": [
-     "Vàng"
-    ],
-    "score": 0.812,
-    "tone": 0
-   },
-   {
-    "title": "Dự báo giá vàng 26/12: Giá vàng nhẫn, vàng miếng tiếp đà tăng - Tạp chí Doanh nghiệp và Hội nhập",
-    "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOTXVXeFhKdzZtZUljZGRlNU1HZ3EyX3BQNS11YTZkUVpPanNHR1VJWllQQjBfdEFIdUZWZmxVSnU4MExubmRtQmtnaUppUDVpbmZPbTNFZmNraG8yeFN2VzlJYVM5RzhYelZMdGk3NC15NmFsZERKdXlxYVZINjRKcGZaN09sanZfNmFWdDVRZ0lybG9sVWdPbHZrczBONEtKSkE?oc=5",
-    "source": "Tạp chí Doanh nghiệp và Hội nhập",
-    "feed": "Google News: giá vàng",
-    "published_utc": "2026-12-25T08:44+00:00",
-    "topics": [
-     "Vàng"
-    ],
-    "score": 0.812,
-    "tone": 1
    }
   ],
   "Chứng khoán VN": [
+   {
+    "title": "Chứng khoán ngày 25/12: Lực cầu vùng giá thấp đưa VN-Index trở lại sắc xanh - Thời báo Tài chính Việt Nam",
+    "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOUFJVSVNQRlppdDlkZXdOTWd1OThCT0k1WGcyX2RnZ3RoN2xPeEJBRmdsXzd4R04yTUNfanhBTW1fbGhHRlN1NmdteWR6TFBlMGJ0eHR0a1k4M1RXWUR6RElmekg3bE8yckdLSlpBNkt3LXNoeWtBQkJxTkh0MEZIVmJLSlcwLUJzbzFybkR0ZGhFcWdQUXhXdUlFWE9nVnlLMU4ycThOeUhJbWN1RW1NalFhQnJFUGlMQ1hlTQ?oc=5",
+    "source": "Thời báo Tài chính Việt Nam",
+    "feed": "Google News: chứng khoán VN",
+    "published_utc": "2026-12-25T22:54+00:00",
+    "topics": [
+     "Chứng khoán VN"
+    ],
+    "score": 0.953,
+    "tone": 0
+   },
    {
     "title": "Giám đốc AFC Vietnam Fund kể về lần mua cổ phiếu ngân hàng lỗ tới 90%, phải mất 11 năm giá mới trở lại điểm mua",
     "link": "https://cafef.vn/giam-doc-afc-vietnam-fund-ke-ve-lan-mua-co-phieu-ngan-hang-lo-toi-90-phai-mat-11-nam-gia-moi-tro-lai-diem-mua-188261225221159516.chn",
@@ -334,7 +342,7 @@
     "topics": [
      "Chứng khoán VN"
     ],
-    "score": 2.412,
+    "score": 2.108,
     "tone": 0
    },
    {
@@ -360,30 +368,6 @@
     ],
     "score": 0.0,
     "tone": 0
-   },
-   {
-    "title": "Chứng khoán ngày 25/12: Lực cầu vùng giá thấp đưa VN-Index trở lại sắc xanh - Thời báo Tài chính Việt Nam",
-    "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOUFJVSVNQRlppdDlkZXdOTWd1OThCT0k1WGcyX2RnZ3RoN2xPeEJBRmdsXzd4R04yTUNfanhBTW1fbGhHRlN1NmdteWR6TFBlMGJ0eHR0a1k4M1RXWUR6RElmekg3bE8yckdLSlpBNkt3LXNoeWtBQkJxTkh0MEZIVmJLSlcwLUJzbzFybkR0ZGhFcWdQUXhXdUlFWE9nVnlLMU4ycThOeUhJbWN1RW1NalFhQnJFUGlMQ1hlTQ?oc=5",
-    "source": "Thời báo Tài chính Việt Nam",
-    "feed": "Google News: chứng khoán VN",
-    "published_utc": "2026-12-25T10:51+00:00",
-    "topics": [
-     "Chứng khoán VN"
-    ],
-    "score": 0.848,
-    "tone": 0
-   },
-   {
-    "title": "Chứng khoán Tuần 21-25/12/2026: Giảm sâu, hồi yếu - Fili.vn",
-    "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOeXdRMXlEcGZWb1QyWTlyVUNiU1dUdTlYTE4yODdmZnZyWExCNXFOTTZ2RDY0d295NngtYjU4VXBGNnRkVHNCSzRLOC1kWnZiSVRUNnpwTU04cE5NZkFlUWpWZk1BczlMcElXMVIzT0M5T3JjX0VJampZdzhyOHpuQ1lZZ1dkcW8tWVZTWjVldw?oc=5",
-    "source": "Fili.vn",
-    "feed": "Google News: chứng khoán VN",
-    "published_utc": "2026-12-25T10:15+00:00",
-    "topics": [
-     "Chứng khoán VN"
-    ],
-    "score": 0.0,
-    "tone": -1
    },
    {
     "title": "Tin nhanh chứng khoán ngày 25/12: Cổ phiếu trụ giúp thị trường thoát hiểm - PetroTimes",
@@ -418,7 +402,7 @@
     "topics": [
      "Chứng khoán VN"
     ],
-    "score": 2.079,
+    "score": 1.817,
     "tone": 0
    },
    {
@@ -430,7 +414,7 @@
     "topics": [
      "Chứng khoán VN"
     ],
-    "score": 0.826,
+    "score": 0.722,
     "tone": -1
    },
    {
@@ -442,7 +426,7 @@
     "topics": [
      "Chứng khoán VN"
     ],
-    "score": 0.822,
+    "score": 0.718,
     "tone": 1
    },
    {
@@ -454,7 +438,7 @@
     "topics": [
      "Chứng khoán VN"
     ],
-    "score": 0.821,
+    "score": 0.717,
     "tone": 1
    },
    {
@@ -466,7 +450,7 @@
     "topics": [
      "Chứng khoán VN"
     ],
-    "score": 0.818,
+    "score": 0.715,
     "tone": 0
    },
    {
@@ -478,7 +462,7 @@
     "topics": [
      "Chứng khoán VN"
     ],
-    "score": 2.039,
+    "score": 1.782,
     "tone": 1
    },
    {
@@ -490,23 +474,23 @@
     "topics": [
      "Chứng khoán VN"
     ],
-    "score": 0.814,
+    "score": 0.711,
     "tone": 1
+   },
+   {
+    "title": "Dòng tiền tìm đến cổ phiếu thép",
+    "link": "https://vnexpress.net/dong-tien-tim-den-co-phieu-thep-5160223.html",
+    "source": "VnExpress Kinh doanh",
+    "feed": "VnExpress Kinh doanh",
+    "published_utc": "2026-12-25T08:45+00:00",
+    "topics": [
+     "Chứng khoán VN"
+    ],
+    "score": 0.0,
+    "tone": 0
    }
   ],
   "Fed và vĩ mô": [
-   {
-    "title": "Trump drags Fed into affordability debate, argues rate hikes are another form of inflation - Washington Times",
-    "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxONTVSLV9WYXU4UHRqYTh2c1lwTFpJeFZLWUMtemR1QlN0UVp1RmpGRmJyanFkZHFjT1lHY2tMUnFSeUwxVE56em5BUXYxNUNnUFNkSXRRQ2RycWpnLVh4SnFzeGtSNVhfb2ppbGg2dVcyNFZEd0lDQndQd3FmdWhVMmt2YWxxSE8ycHF5QW9qWnhpRVRnVXMxNHhxcHV4VlBNNFlEVHRZOEgxZzIwcURxaklBa3g3UTlZ?oc=5",
-    "source": "Washington Times",
-    "feed": "Google News: Fed",
-    "published_utc": "2026-12-25T18:21+00:00",
-    "topics": [
-     "Fed và vĩ mô"
-    ],
-    "score": 3.966,
-    "tone": 0
-   },
    {
     "title": "Gold trades 33% below its 2026 record as Fed rate hikes weigh - PrimeXBT",
     "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOSk1IbUJTczZua0pSdjhweV9HVTZ6SDRLcG82bXZQOWtkVHJQWFJLVWlDRmh1d0dNM3NBbzh6b0RHZXVtZFRZMlRiRGxoZmcxMEVHRnNVNHpyb3hCQUZLRlNLUWgxZFdYUUdSblc5UDFKcFItTTVEcnBUMVJNWnVCNEpxVkU2UGx2SmNrR2JlUjI?oc=5",
@@ -517,7 +501,7 @@
      "Vàng",
      "Fed và vĩ mô"
     ],
-    "score": 4.077,
+    "score": 3.563,
     "tone": 0
    },
    {
@@ -530,7 +514,7 @@
      "Vàng",
      "Fed và vĩ mô"
     ],
-    "score": 0.871,
+    "score": 0.762,
     "tone": 0
    },
    {
@@ -542,7 +526,7 @@
     "topics": [
      "Fed và vĩ mô"
     ],
-    "score": 3.294,
+    "score": 2.879,
     "tone": 0
    },
    {
@@ -555,7 +539,7 @@
      "Vàng",
      "Fed và vĩ mô"
     ],
-    "score": 2.414,
+    "score": 2.109,
     "tone": 0
    },
    {
@@ -567,7 +551,7 @@
     "topics": [
      "Fed và vĩ mô"
     ],
-    "score": 1.516,
+    "score": 1.325,
     "tone": 0
    },
    {
@@ -581,9 +565,82 @@
     ],
     "score": 0.0,
     "tone": -1
+   },
+   {
+    "title": "Gold looks to Fed minutes, jobless claims for direction in holiday-shortened week - Kitco",
+    "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPTUpqX05ZVmFkZ3YyUE5BbWRhbkxPMVRJaHFxVW1hbEt0Zk1lbTk4ZGMxeUlac2IteFo4SlZHei12S2dZREw5SVpBTDVPQ3JnXzVRWWYwTmVpZ0g1d3dSdWhsaTEtWkp1YThacWJldXFfaGVGSnh5QjNCbUtIVmozTnZ1UGZPXzJIY3ROSm85QnVuM01CdGZBcmxYc2RSU1VWeUYwRE9ISklFYW56TF9Ra29nejhRamM?oc=5",
+    "source": "Kitco",
+    "feed": "Google News: gold price",
+    "published_utc": "2026-12-24T20:09+00:00",
+    "topics": [
+     "Vàng",
+     "Fed và vĩ mô"
+    ],
+    "score": 1.637,
+    "tone": 0
+   },
+   {
+    "title": "Atlanta Fed Cuts GDP Growth Estimate Nearly in Half as Higher Interest Rates Take Their Toll - TipRanks",
+    "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNN0F3ek9SVi1JVlNGSWFyaTJJOWpUTVlqUjI0TzRWZ1Y5Snc1VVpBWEZHOWdreTNRNXFGVTliN0JoWXl4NWh0OW9iRE1BV2ZaNl92VlFvY0tGcG1rUDZFWTVTRkpIVkRhN0VnSHVEWm1ZZTU0ZW5KMHVxTDlEWnBSel82b0ZDUWdJaW81YmE3NEd0cjEzNjdHclZ0TmVwSUJpSDcwYmxqOFItVlRLNk5fZ1haRHFfOWNXQzZPWGExRQ?oc=5",
+    "source": "TipRanks",
+    "feed": "Google News: Fed",
+    "published_utc": "2026-12-24T20:09+00:00",
+    "topics": [
+     "Fed và vĩ mô"
+    ],
+    "score": 2.183,
+    "tone": 0
    }
   ],
   "Tiền số": [
+   {
+    "title": "BTC price at 9 PM EST on Dec 25, 2026 - Robinhood",
+    "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQcDJPRjJFMENkeFdZaTJCSDU1YUZuNWd6bUxmZXJEUjIzZ3B1WkF1VVZ1aFphV21NejNyRi1kM0NBTUtPTUF5ZkJJU1hMbjdUaTA3eHh4YkxjN1ViX1BtSDh5aTVBM2FiWjZkaVBEQzBEQ2NZYmxFZ29SU091TTBOUlV6MjJJRlJVV3h5VUItVjZlNXVlMmRtTk1weVF0dUZ4UDY3bTBpeFQxZHhqbnE4?oc=5",
+    "source": "Robinhood",
+    "feed": "Google News: bitcoin",
+    "published_utc": "2026-12-26T01:05+00:00",
+    "topics": [
+     "Tiền số"
+    ],
+    "score": 0.0,
+    "tone": 0
+   },
+   {
+    "title": "BTC price range on Dec 25, 2026 at 9pm EST Crypto Prediction Market - Robinhood",
+    "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOa0dZdVJya25LZGJqOVhjMkVzU2RUV0lOUDZYOWV4cTNocWpjcWYxVnFGalFPakpIRm5sQ1lMYTlxcjQzanRtZi1ndXdxUUtQSlViNDMtNDJEVDcxUEl4NVpENTdoNEpidXgzbjFTNksxSUkyT1Nia0xwMW92aEtDa0t2Mkpwa25uZURzTUVKcm5EMHNGMjNiV2ZFV3FtcEpsM3dmV1l0T1pVVnYzaEdlZk8xZnJFUQ?oc=5",
+    "source": "Robinhood",
+    "feed": "Google News: bitcoin",
+    "published_utc": "2026-12-26T01:03+00:00",
+    "topics": [
+     "Tiền số"
+    ],
+    "score": 0.0,
+    "tone": 0
+   },
+   {
+    "title": "Satoshi Nakamoto Mystery Suddenly Deepens As Bitcoin Price Braces For Massive 2027 ‘Shock’ - Forbes",
+    "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNUk9hVjFocW9UbkNLTU1yVFBMVk5LQmdlNV81QWlfQTF1ZVBFejJxZkhkRzVjUUNDUGJWQjJXUVZUNlVmQi1ZZVhCLWN3RG1WbUEzMUNuenlvOWY5WEFkTGxud2d3eThKaDdRekxPem5yLTk1TUZacjZLdDR4WVRUNEdhYVdNTnFuMHdibThBMEFrMEJVMERVck9hRWhXM0IzT19ONnJ4eFhIUXluc0tFV0NhQzc3SXpZYXVSaHVHYTA5b2h6VXdIV1JzVnZnTmtOQ3E1Yi1tZTNEY2FV?oc=5",
+    "source": "Forbes",
+    "feed": "Google News: bitcoin",
+    "published_utc": "2026-12-25T20:07+00:00",
+    "topics": [
+     "Tiền số"
+    ],
+    "score": 0.0,
+    "tone": 0
+   },
+   {
+    "title": "Bitcoin Price Prediction: Can BTC Extend Its Christmas Rally Despite Persistent Outflows? - Cryptonews.net",
+    "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE42Z2lpX0pBdGF5aFBTMGJMSWVuMUdpa3ppUFVTOVlqMEk1QkEtN0RZVDBwd3FPOUdzTlJ5WVM5QUkzblB6ckdaakhvbDdzNUxONmdUNUxNRWo?oc=5",
+    "source": "Cryptonews.net",
+    "feed": "Google News: bitcoin",
+    "published_utc": "2026-12-25T20:05+00:00",
+    "topics": [
+     "Tiền số"
+    ],
+    "score": 0.0,
+    "tone": 1
+   },
    {
     "title": "BTC price at 2 PM EST on Dec 25, 2026 - Robinhood",
     "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQMVBBV3JuaUpCMEx5ckgzeER0UlI4VEpXX3dUVDROeEpEa2tLU0tHYlJJRnpBSDdSNU05bjFENnNDMXJ3MFZoVUYtVkdYSDA5SDVoYS1sQmt6emh4WHlRWVQ2ejJnazdXNE5VTGxxanV0WDdVVWpNSEJWeC1CZWgyNElJT3p6dmNlWUNzd3I5V200YXNhcTJkMlJsWm5vbFJtQnJYNHhSNlFZZDNkTVdB?oc=5",
@@ -621,43 +678,6 @@
     "tone": 0
    },
    {
-    "title": "BTC price range on Dec 25, 2026 at 1pm EST Prediction Market - Robinhood",
-    "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQYnk2V3Q0NDQteE1VbzFIbVBJOWpLVVFwYXpPaUYtMWtFSHBNQ0hSc1NpUmJPUTU2em1RVVZhR0s1azZEVzNZRV82T0hEYlJ4VHhiWnhPa21XUmhYN1BqektoaTVmVnNTMmw0cmxuTk00RW81SHVWSkJMQVhJM3Y4ejViNl8zSXZHbVJ6X1V2dVBhVXRCWjFsVzZXQzNRMEg1dXhXTDdWeUFlMFpKMnhmLWFwM1dwQQ?oc=5",
-    "source": "Robinhood",
-    "feed": "Google News: bitcoin",
-    "published_utc": "2026-12-25T17:04+00:00",
-    "topics": [
-     "Tiền số"
-    ],
-    "score": 0.0,
-    "tone": 0
-   },
-   {
-    "title": "Fidelity’s Jurrien Timmer Says Bitcoin Is Missing Two Tailwinds. What Are They? - 24/7 Wall St.",
-    "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQR0xEWFNOVmxxY3pHOTBMSS1LTUltdlUzZDFyTFNITk9YdDk4eUpQbk5lVWh3cWtMWGs5S2FUMUV6Ni02Z3ZWMkJEYWVQZjB5LXNBM084WGpnMWZXTjByNXhlMjdDRFppa3RuOGlUTnRfcno5NUpxOE5PbDlEbnRQTWpOcHJCMnVjQTBUMEY1Q0V0VWJwSVoyYkQ3S3NON2Y2Z3ViVjN6QjhhS196cDlVNG5LcDd1WkVodnE3N1RPaU1kNzZmRThNcWJKSkFoNE5B?oc=5",
-    "source": "24/7 Wall St.",
-    "feed": "Google News: bitcoin",
-    "published_utc": "2026-12-25T16:11+00:00",
-    "topics": [
-     "Tiền số"
-    ],
-    "score": 0.0,
-    "tone": 0
-   },
-   {
-    "title": "Bitcoin taps $50K, but Glassnode warns the market bottom may not be in - TradingView",
-    "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOUGtEOFNnQmdIcFRHN056bDhHVGp4ZnV4ZjRsLVZfZ0JJMjhFUzhxQjZHXzE5VHVLSHM3OGNBSzVydGNrQVA0UXF2czh6ajctN2F6U3cxTVNIYzNpTlZjWW52eHEzRUJqRzhtcnQzWnc4X3RBQU5ITDFtcFhLTERSb25YTmN2Yk9zeTFwMnhmSzRHcTFWOVVYWElSaTI5TVlRUEZEOEF4OVR1NWNZdFpyUW9nNVRPYWc5OUJwdlBMeFVLYWpMWkNCOThOd0s?oc=5",
-    "source": "TradingView",
-    "feed": "Google News: bitcoin",
-    "published_utc": "2026-12-25T16:04+00:00",
-    "topics": [
-     "Tiền số",
-     "Địa chính trị"
-    ],
-    "score": 1.891,
-    "tone": 0
-   },
-   {
     "title": "BTC price range on Dec 25, 2026 at 12pm EST Crypto Prediction Market - Robinhood",
     "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPNW5tVlFITTBxNjVEMjAxZ1ZoMXdjUnRmbHNlaEgtY05YQkhLU3FLUmJEY1N5ZnVTd1B6eHJRVlgxdXVvcFFpOFA5N1JzUk9CSVREemE0Y05URHZJQWRqUTV6VFRaNURuVG1lbWF3Wkl1X1B1Z2pra0V2c2Fpc1JMZE5wWEQwdjlFcHN2NXQ0RXAyYXd0cXRJLVBkb0gxNnd4YTJDaWJNVi0yS2FtcU5lUnI2UU5VdlE?oc=5",
     "source": "Robinhood",
@@ -675,30 +695,6 @@
     "source": "Yahoo_Macro_SPY_MSCI",
     "feed": "pipeline v8.2",
     "published_utc": "2026-12-25T15:13+00:00",
-    "topics": [
-     "Tiền số"
-    ],
-    "score": 0.0,
-    "tone": 0
-   },
-   {
-    "title": "What Has Bitcoin Historically Done in the 30 Days After Christmas? - 24/7 Wall St.",
-    "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQcTRKZV93NG95VXdsR2xXN3pRLURIOGZiRGs4cTQ0YjF1WkRmZWp1NVc0QzBNaHpMb2U2eVdFaVZRZWs0UUF6SVY3QXprQi1ydEcyTnlIUTM5SDFwLXZzeEh6aFI1WWtqT1hFWlg3dTBEWWZIV1hGcmNNN09zN0xlb2ZwNmVTN0JRZ3poeER2dFdILVZVRWhteHpaZ3hsdUd3RjVvSS1rbXBvb3VfOVNhdS1kZHpIY1RLX0tHZF9vc2d2dw?oc=5",
-    "source": "24/7 Wall St.",
-    "feed": "Google News: bitcoin",
-    "published_utc": "2026-12-25T14:25+00:00",
-    "topics": [
-     "Tiền số"
-    ],
-    "score": 0.0,
-    "tone": 0
-   },
-   {
-    "title": "What Has Bitcoin Historically Done in the 30 Days After Christmas? - Yahoo Finance",
-    "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNUjItRUJ0clJ1c21oYjV3Y3g4VXpnRndRZDluOU41TUVEaUZId3VyRVdlbno1NU11bXBqTXBhMGN6UjAtMHdDMkVxUGVBV2lHYXV5LW04V05FbndOakxyTTA1YWIwb1NmV1BpMWJJc05RM3ZHNXhfTHdOZjQ0M0VPZUwwODNXWnB5QkhHeVl3ZmhQcUdjZkNSQWZjM3RwS00?oc=5",
-    "source": "Yahoo Finance",
-    "feed": "Google News: bitcoin",
-    "published_utc": "2026-12-25T14:25+00:00",
     "topics": [
      "Tiền số"
     ],
@@ -738,20 +734,8 @@
     "topics": [
      "Tiền số"
     ],
-    "score": 1.816,
+    "score": 1.587,
     "tone": -1
-   },
-   {
-    "title": "Bitcoin Price Forecast: BTC Reclaims $50,000 As Selling Pressure Wanes - TalkMarkets - Howl.link",
-    "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE5fRVRzTTM5RXpidDA4ZE16ZnlrdE5qN0VrenJXSlVYTXozYmtDWlFjai1PbFJoS3J5dGtR?oc=5",
-    "source": "Howl.link",
-    "feed": "Google News: bitcoin",
-    "published_utc": "2026-12-25T14:00+00:00",
-    "topics": [
-     "Tiền số"
-    ],
-    "score": 0.0,
-    "tone": 0
    },
    {
     "title": "If you invested $1,000 in Bitcoin, gold last Christmas, here’s what it’s worth today",
@@ -763,24 +747,35 @@
      "Vàng",
      "Tiền số"
     ],
-    "score": 0.898,
+    "score": 0.785,
+    "tone": 0
+   },
+   {
+    "title": "Bitcoin Is Down for 2026. Is It a Buy for 2027?",
+    "link": "https://www.fool.com/investing/2026/12/25/bitcoin-is-down-for-2026-is-it-a-buy-for-2027/?.tsrc=rss",
+    "source": "Yahoo_Macro_SPY_MSCI",
+    "feed": "pipeline v8.2",
+    "published_utc": "2026-12-25T13:28+00:00",
+    "topics": [
+     "Tiền số"
+    ],
+    "score": 0.0,
+    "tone": 0
+   },
+   {
+    "title": "Crypto’s Christmas Wishlist: What the Industry Needs to Make a Comeback in 2027",
+    "link": "https://www.ccn.com/news/crypto/crypto-christmas-wishlist-2027-market-recovery/?.tsrc=rss",
+    "source": "Yahoo_Macro_SPY_MSCI",
+    "feed": "pipeline v8.2",
+    "published_utc": "2026-12-25T13:07+00:00",
+    "topics": [
+     "Tiền số"
+    ],
+    "score": 0.0,
     "tone": 0
    }
   ],
   "Địa chính trị": [
-   {
-    "title": "Bitcoin taps $50K, but Glassnode warns the market bottom may not be in - TradingView",
-    "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOUGtEOFNnQmdIcFRHN056bDhHVGp4ZnV4ZjRsLVZfZ0JJMjhFUzhxQjZHXzE5VHVLSHM3OGNBSzVydGNrQVA0UXF2czh6ajctN2F6U3cxTVNIYzNpTlZjWW52eHEzRUJqRzhtcnQzWnc4X3RBQU5ITDFtcFhLTERSb25YTmN2Yk9zeTFwMnhmSzRHcTFWOVVYWElSaTI5TVlRUEZEOEF4OVR1NWNZdFpyUW9nNVRPYWc5OUJwdlBMeFVLYWpMWkNCOThOd0s?oc=5",
-    "source": "TradingView",
-    "feed": "Google News: bitcoin",
-    "published_utc": "2026-12-25T16:04+00:00",
-    "topics": [
-     "Tiền số",
-     "Địa chính trị"
-    ],
-    "score": 1.891,
-    "tone": 0
-   },
    {
     "title": "Buy the Dip? Lam Research Is 59% Off Its High at 15 Times Forward Earnings",
     "link": "https://247wallst.com/investing/2026/12/25/buy-the-dip-lam-research-is-59-off-its-high-at-15-times-forward-earnings/?.tsrc=rss",
@@ -790,11 +785,23 @@
     "topics": [
      "Địa chính trị"
     ],
-    "score": 1.796,
+    "score": 1.57,
     "tone": 0
    }
   ],
   "Khác": [
+   {
+    "title": "Giá ớt lao dốc, nông dân lo thua lỗ nặng",
+    "link": "https://vnexpress.net/gia-ot-lao-doc-nong-dan-lo-thua-lo-nang-5160095.html",
+    "source": "VnExpress Kinh doanh",
+    "feed": "VnExpress Kinh doanh",
+    "published_utc": "2026-12-26T00:23+00:00",
+    "topics": [
+     "Khác"
+    ],
+    "score": 1.474,
+    "tone": -1
+   },
    {
     "title": "Dự luật siết bán chip Mỹ sang Trung Quốc quy định những gì?",
     "link": "https://vnexpress.net/du-luat-siet-ban-chip-my-sang-trung-quoc-quy-dinh-nhung-gi-5160268.html",
@@ -957,18 +964,6 @@
     "source": "CafeF Chứng khoán",
     "feed": "CafeF Chứng khoán",
     "published_utc": "2026-12-25T07:36+00:00",
-    "topics": [
-     "Khác"
-    ],
-    "score": 0.0,
-    "tone": 0
-   },
-   {
-    "title": "Ông Lê Hoàng Khánh Nhựt bị khởi tố, doanh nghiệp công bố thông tin quan trọng",
-    "link": "https://cafef.vn/ong-le-hoang-khanh-nhut-bi-khoi-to-doanh-nghiep-cong-bo-thong-tin-quan-trong-188261225143337895.chn",
-    "source": "CafeF Chứng khoán",
-    "feed": "CafeF Chứng khoán",
-    "published_utc": "2026-12-25T07:33+00:00",
     "topics": [
      "Khác"
     ],
