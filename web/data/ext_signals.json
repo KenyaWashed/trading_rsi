@@ -1,12 +1,12 @@
 {
- "generated_at_utc": "2026-12-27T13:21:07+00:00",
+ "generated_at_utc": "2026-12-27T19:50:06+00:00",
  "regime": {
   "date": "2026-12-27",
   "verdict": "Ưa rủi ro",
   "votes": [
    {
     "name": "BTC 7 ngày",
-    "value": 7.29,
+    "value": 8.11,
     "vote": 1
    },
    {

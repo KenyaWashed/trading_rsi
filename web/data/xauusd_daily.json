@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-27T13:21:07+00:00",
+ "generated_at_utc": "2026-12-27T19:50:06+00:00",
  "source": "XAUUSD nến ngày OANDA (Hugging Face bunqi/OANDA_XAUUSD_Gold)",
  "symbol": "XAUUSD",
  "snapshot": {
@@ -6449,7 +6449,7 @@
    "expect": "cùng chiều với giá vàng trong nước",
    "why": "Giá vàng quy đổi ra đồng tăng khi USD/VND tăng, kể cả khi vàng thế giới đứng yên.",
    "last": 25990.0,
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "w1": -0.48,
    "m1": 0.64,
    "unit": "%",
