@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-26T21:52:17+00:00",
+ "generated_at_utc": "2026-12-27T05:48:05+00:00",
  "source": "XAUUSD nến ngày OANDA (Hugging Face bunqi/OANDA_XAUUSD_Gold)",
  "symbol": "XAUUSD",
  "snapshot": {
@@ -9360,10 +9360,10 @@
    "name": "Dầu WTI",
    "expect": "cùng chiều nhẹ",
    "why": "Dầu tăng đẩy lạm phát kỳ vọng và hay đi cùng căng thẳng địa chính trị.",
-   "last": 80.93,
+   "last": 80.63,
    "date": "2026-12-24",
-   "w1": -0.71,
-   "m1": -1.37,
+   "w1": -1.08,
+   "m1": -1.73,
    "unit": "%",
    "corr_60d": 0.11,
    "corr_1y": -0.02,
@@ -17826,7 +17826,7 @@
     {
      "key": "OIL",
      "name": "Dầu WTI",
-     "chg": -0.39,
+     "chg": -0.76,
      "unit": "%"
     },
     {
@@ -18588,7 +18588,7 @@
     {
      "key": "OIL",
      "name": "Dầu WTI",
-     "chg": -1.78,
+     "chg": -2.15,
      "unit": "%"
     },
     {
