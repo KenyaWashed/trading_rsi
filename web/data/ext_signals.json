@@ -1,35 +1,31 @@
 {
- "generated_at_utc": "2026-12-28T01:08:07+00:00",
+ "generated_at_utc": "2026-12-28T11:34:25+00:00",
  "regime": {
   "date": "2026-12-28",
   "verdict": "Ưa rủi ro",
   "votes": [
    {
     "name": "BTC 7 ngày",
-    "value": 9.58,
+    "value": 7.41,
     "vote": 1
    },
    {
     "name": "QQQ 20 phiên",
-    "value": 5.88,
+    "value": 4.97,
     "vote": 1
    },
    {
     "name": "QQQ so với nhóm phòng thủ",
-    "value": 7.57,
+    "value": 6.53,
     "vote": 1
    },
    {
     "name": "Tài sản trú ẩn (vàng, đô la)",
-    "value": 1.38,
+    "value": 1.58,
     "vote": 0
    }
   ],
   "history": [
-   [
-    "2026-10-29",
-    "Phòng thủ"
-   ],
    [
     "2026-10-30",
     "Phòng thủ"
@@ -263,6 +259,10 @@
     "Ưa rủi ro"
    ],
    [
+    "2026-12-27",
+    "Ưa rủi ro"
+   ],
+   [
     "2026-12-28",
     "Ưa rủi ro"
    ]
@@ -271,29 +271,29 @@
  "series": [
   {
    "name": "VN-Index",
-   "date": "2026-12-25",
+   "date": "2026-12-28",
    "date_note": "Phiếu vĩ mô lùi 1 ngày vì phiên Mỹ đóng cửa sau phiên Việt Nam.",
-   "close": 1573.14,
+   "close": 1556.94,
    "trend": {
-    "score": -3.5,
+    "score": -4.5,
     "label": "Bán",
-    "ma20": 1643.57,
-    "ma60": 1697.33,
-    "r5": -4.27,
-    "r20": -4.88,
-    "support": 1571.11,
+    "ma20": 1638.79,
+    "ma60": 1694.31,
+    "r5": -3.81,
+    "r20": -5.79,
+    "support": 1556.94,
     "resistance": 1676.07
    },
    "flex": {
     "in_market": false,
     "ema_up": false,
-    "stop": 1585.79
+    "stop": 1546.9
    },
    "tests": [
     {
      "name": "Mua và giữ",
-     "total_pct": 42.5,
-     "cagr_pct": 6.1,
+     "total_pct": 41.0,
+     "cagr_pct": 5.9,
      "max_dd_pct": -40.3,
      "trades": 0,
      "time_in_pct": 100.0
@@ -309,16 +309,16 @@
     {
      "name": "AI-Trader: chỉ giữ khi điểm ≥ 3 (Mua)",
      "total_pct": -17.9,
-     "cagr_pct": -3.3,
+     "cagr_pct": -3.2,
      "max_dd_pct": -37.3,
      "trades": 85,
      "time_in_pct": 26.0
     },
     {
      "name": "AI-Trader: đứng ngoài khi vĩ mô Phòng thủ",
-     "total_pct": 41.7,
-     "cagr_pct": 6.0,
-     "max_dd_pct": -25.9,
+     "total_pct": 40.2,
+     "cagr_pct": 5.8,
+     "max_dd_pct": -26.6,
      "trades": 94,
      "time_in_pct": 79.0
     },
@@ -627,7 +627,7 @@
      ],
      [
       "2026-12",
-      1.4251
+      1.4104
      ]
     ],
     "AI-Trader: đứng ngoài khi vĩ mô Phòng thủ": [
@@ -917,7 +917,7 @@
      ],
      [
       "2026-12",
-      1.4169
+      1.4023
      ]
     ],
     "hikyuu: SG_Flex + dừng vùng an toàn": [
@@ -1214,15 +1214,15 @@
    "by_trend_label": [
     {
      "label": "Mọi ngày (mốc)",
-     "n": 1453,
-     "avg": 0.64,
-     "win": 58.6
+     "n": 1454,
+     "avg": 0.63,
+     "win": 58.5
     },
     {
      "label": "Bán",
-     "n": 251,
-     "avg": 1.19,
-     "win": 63.3
+     "n": 252,
+     "avg": 1.16,
+     "win": 63.1
     },
     {
      "label": "Giữ",
@@ -1246,9 +1246,9 @@
    "by_regime": [
     {
      "label": "Mọi ngày (mốc)",
-     "n": 1453,
-     "avg": 0.64,
-     "win": 58.6
+     "n": 1454,
+     "avg": 0.63,
+     "win": 58.5
     },
     {
      "label": "Phòng thủ",
@@ -1258,9 +1258,9 @@
     },
     {
      "label": "Trung tính",
-     "n": 811,
-     "avg": 0.99,
-     "win": 59.8
+     "n": 812,
+     "avg": 0.98,
+     "win": 59.7
     },
     {
      "label": "Ưa rủi ro",
@@ -1278,27 +1278,27 @@
    "name": "Vàng XAUUSD",
    "date": "2026-12-28",
    "date_note": "Nến ngày OANDA.",
-   "close": 3631.7,
+   "close": 3597.52,
    "trend": {
     "score": -2.5,
     "label": "Theo dõi",
-    "ma20": 3685.57,
-    "ma60": 3871.83,
-    "r5": -0.91,
-    "r20": -0.56,
+    "ma20": 3683.86,
+    "ma60": 3871.26,
+    "r5": -1.84,
+    "r20": -1.5,
     "support": 3594.53,
     "resistance": 3833.47
    },
    "flex": {
     "in_market": false,
     "ema_up": false,
-    "stop": 3540.54
+    "stop": 3521.91
    },
    "tests": [
     {
      "name": "Mua và giữ",
-     "total_pct": 91.3,
-     "cagr_pct": 11.5,
+     "total_pct": 89.5,
+     "cagr_pct": 11.3,
      "max_dd_pct": -34.7,
      "trades": 0,
      "time_in_pct": 100.0
@@ -1321,8 +1321,8 @@
     },
     {
      "name": "AI-Trader: đứng ngoài khi vĩ mô Phòng thủ",
-     "total_pct": 30.7,
-     "cagr_pct": 4.6,
+     "total_pct": 29.5,
+     "cagr_pct": 4.4,
      "max_dd_pct": -39.1,
      "trades": 95,
      "time_in_pct": 78.0
@@ -1632,7 +1632,7 @@
      ],
      [
       "2026-12",
-      1.913
+      1.895
      ]
     ],
     "AI-Trader: đứng ngoài khi vĩ mô Phòng thủ": [
@@ -1922,7 +1922,7 @@
      ],
      [
       "2026-12",
-      1.3068
+      1.2945
      ]
     ],
     "hikyuu: SG_Flex + dừng vùng an toàn": [
@@ -2226,7 +2226,7 @@
     {
      "label": "Bán",
      "n": 215,
-     "avg": 0.69,
+     "avg": 0.68,
      "win": 59.5
     },
     {
