@@ -1,9 +1,9 @@
 {
-  "fetched_at_utc": "2026-12-28T19:10:54.956959+00:00",
+  "fetched_at_utc": "2026-12-29T16:36:56.338194+00:00",
   "headlines_count": 30,
-  "global_msci_spy_sentiment": 0.0471,
+  "global_msci_spy_sentiment": -0.0339,
   "vietnam_macro_sentiment": -0.056,
-  "safe_haven_demand": 0.0433,
+  "safe_haven_demand": 0.0333,
   "rumor_traps_discounted": 0,
   "news_regime_tone": "NEUTRAL_QUALITY_SCALP",
   "fetch_warnings": [],
@@ -11,9 +11,59 @@
     {
       "source": "Yahoo_Macro_SPY_MSCI",
       "scope": "GLOBAL",
-      "title": "This Strategy Beat the Market by Almost 2-to-1 in 2026. Here’s Why You Shouldn’t Use It.",
-      "published": "Mon, 28 Dec 2026 16:30:38 +0000",
-      "link": "https://247wallst.com/investing/etf/2026/12/28/this-strategy-beat-the-market-by-almost-2-to-1-in-2026-heres-why-you-shouldnt-use-it/?.tsrc=rss",
+      "title": "MercadoLibre Stock Is 42% Off Its High, and an Insider Is Buying",
+      "published": "Tue, 29 Dec 2026 16:12:33 +0000",
+      "link": "https://247wallst.com/investing/2026/12/29/mercadolibre-stock-is-42-off-its-high-and-an-insider-is-buying/?.tsrc=rss",
+      "sentiment_score": 0.0,
+      "safe_haven_bias": 0.0,
+      "rumor_discounted": false
+    },
+    {
+      "source": "Yahoo_Macro_SPY_MSCI",
+      "scope": "GLOBAL",
+      "title": "Case-Shiller Moderates, and Notes on Export Controls Act",
+      "published": "Tue, 29 Dec 2026 14:33:00 +0000",
+      "link": "https://finance.yahoo.com/real-estate/articles/case-shiller-moderates-notes-export-143300409.html?.tsrc=rss",
+      "sentiment_score": 0.0,
+      "safe_haven_bias": 0.0,
+      "rumor_discounted": false
+    },
+    {
+      "source": "Yahoo_Macro_SPY_MSCI",
+      "scope": "GLOBAL",
+      "title": "S&P 500 Today: What Investors Need to Know Before the Stock Market Opens",
+      "published": "Tue, 29 Dec 2026 14:28:57 +0000",
+      "link": "https://247wallst.com/investing/2026/12/29/sp-500-today-what-investors-need-to-know-before-the-stock-market-opens-4/?.tsrc=rss",
+      "sentiment_score": 0.0,
+      "safe_haven_bias": 0.0,
+      "rumor_discounted": false
+    },
+    {
+      "source": "Yahoo_Macro_SPY_MSCI",
+      "scope": "GLOBAL",
+      "title": "VIX Today: What Wall Street’s Fear Gauge Is Telling Investors Before the Opening Bell",
+      "published": "Tue, 29 Dec 2026 14:25:09 +0000",
+      "link": "https://247wallst.com/investing/2026/12/29/vix-today-what-wall-streets-fear-gauge-is-telling-investors-before-the-opening-bell/?.tsrc=rss",
+      "sentiment_score": 0.0,
+      "safe_haven_bias": 0.0,
+      "rumor_discounted": false
+    },
+    {
+      "source": "Yahoo_Macro_SPY_MSCI",
+      "scope": "GLOBAL",
+      "title": "Stock Market Today: Dow, S&P 500, and Nasdaq in Focus at the Opening Bell",
+      "published": "Tue, 29 Dec 2026 14:18:57 +0000",
+      "link": "https://247wallst.com/investing/2026/12/29/stock-market-today-dow-sp-500-and-nasdaq-in-focus-at-the-opening-bell-14/?.tsrc=rss",
+      "sentiment_score": 0.0,
+      "safe_haven_bias": 0.0,
+      "rumor_discounted": false
+    },
+    {
+      "source": "Yahoo_Macro_SPY_MSCI",
+      "scope": "GLOBAL",
+      "title": "Before the bell: Cuba strike fails to derail Bitcoin ETF inflows",
+      "published": "Tue, 29 Dec 2026 16:27:40 +0000",
+      "link": "https://www.thestreet.com/crypto/markets/before-the-bell-cuba-strike-fails-to-derail-bitcoin-etf-inflows?.tsrc=rss",
       "sentiment_score": 0.5005,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
@@ -21,9 +71,19 @@
     {
       "source": "Yahoo_Macro_SPY_MSCI",
       "scope": "GLOBAL",
-      "title": "What Does The Cuba Strike Mean For Stocks In 7 Days? In 5 Years?",
-      "published": "Mon, 28 Dec 2026 18:00:05 +0000",
-      "link": "https://www.trefis.com/stock/spy/articles/639233/what-does-the-cuba-strike-mean-for-stocks-in-7-days-in-5-years/2026-12-28?.tsrc=rss",
+      "title": "Wall Street Downgraded Coinbase Right After It Landed a Bank Charter. I’m Buying",
+      "published": "Tue, 29 Dec 2026 15:45:57 +0000",
+      "link": "https://247wallst.com/investing/2026/12/29/wall-street-downgraded-coinbase-right-after-it-landed-a-bank-charter-im-buying/?.tsrc=rss",
+      "sentiment_score": -0.5598,
+      "safe_haven_bias": 0.25,
+      "rumor_discounted": false
+    },
+    {
+      "source": "Yahoo_Macro_SPY_MSCI",
+      "scope": "GLOBAL",
+      "title": "When Could Bitcoin Realistically Trade Above $70,000 Again?",
+      "published": "Tue, 29 Dec 2026 15:45:24 +0000",
+      "link": "https://247wallst.com/investing/cryptocurrency/2026/12/29/when-could-bitcoin-realistically-trade-above-70000-again/?.tsrc=rss",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
@@ -31,9 +91,9 @@
     {
       "source": "Yahoo_Macro_SPY_MSCI",
       "scope": "GLOBAL",
-      "title": "Retired With $1 Million? What The Cuba Strike Could Do To Your Savings",
-      "published": "Mon, 28 Dec 2026 17:55:25 +0000",
-      "link": "https://www.trefis.com/stock/spy/articles/639222/retired-with-1-million-what-the-cuba-strike-could-do-to-your-savings/2026-12-28?.tsrc=rss",
+      "title": "Musk's Tesla and SpaceX see $1.2B paper loss on Bitcoin in 2026",
+      "published": "Tue, 29 Dec 2026 15:30:00 +0000",
+      "link": "https://www.thestreet.com/crypto/markets/musks-billion-dollar-bitcoin-hit-how-much-spacex-and-tesla-lost-in-2026?.tsrc=rss",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
@@ -41,70 +101,20 @@
     {
       "source": "Yahoo_Macro_SPY_MSCI",
       "scope": "GLOBAL",
-      "title": "US Attacks Cuba: 5 Things Investors Must Know",
-      "published": "Mon, 28 Dec 2026 17:55:24 +0000",
-      "link": "https://www.trefis.com/stock/rcl/articles/638817/us-attacks-cuba-5-things-investors-must-know/2026-12-28?.tsrc=rss",
+      "title": "Robinhood Fell 33.5% in 2026 as Customers Poured In $82.4 Billion: Sell, or Load Up?",
+      "published": "Tue, 29 Dec 2026 15:22:19 +0000",
+      "link": "https://www.tikr.com/blog/robinhood-fell-33-5-in-2026-as-customers-poured-in-82-4-billion-sell-or-load-up?ref=yahoofinance&tlnk=yf-261229-6x73fq2f&.tsrc=rss",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
     },
     {
-      "source": "Yahoo_Macro_SPY_MSCI",
+      "source": "Google_MSCI_SPY_News",
       "scope": "GLOBAL",
-      "title": "The US Struck Cuba. Stocks Rose In The Week After 11 Of 16 Past Strikes",
-      "published": "Mon, 28 Dec 2026 17:50:05 +0000",
-      "link": "https://www.trefis.com/stock/spy/articles/639210/the-us-struck-cuba-stocks-rose-in-the-week-after-11-of-16-past-strikes/2026-12-28?.tsrc=rss",
-      "sentiment_score": 0.0,
-      "safe_haven_bias": 0.0,
-      "rumor_discounted": false
-    },
-    {
-      "source": "Yahoo_Macro_SPY_MSCI",
-      "scope": "GLOBAL",
-      "title": "Donald Trump bombed Cuba, Bitcoin and gold both fell",
-      "published": "Mon, 28 Dec 2026 18:56:30 +0000",
-      "link": "https://www.thestreet.com/crypto/markets/donald-trump-bombed-cuba-bitcoin-and-gold-both-fell?.tsrc=rss",
-      "sentiment_score": 0.0,
-      "safe_haven_bias": 0.4,
-      "rumor_discounted": false
-    },
-    {
-      "source": "Yahoo_Macro_SPY_MSCI",
-      "scope": "GLOBAL",
-      "title": "Sector Update: Financial Stocks Edge Lower Monday Afternoon",
-      "published": "Mon, 28 Dec 2026 18:51:59 +0000",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/sector-financial-stocks-edge-lower-185159109.html?.tsrc=rss",
-      "sentiment_score": 0.0,
-      "safe_haven_bias": 0.0,
-      "rumor_discounted": false
-    },
-    {
-      "source": "Yahoo_Macro_SPY_MSCI",
-      "scope": "GLOBAL",
-      "title": "Bitcoin’s Mining Difficulty Has Fallen 14.6% in 2026. Could the Unusual Mining Slowdown Affect BTC’s Next Recovery?",
-      "published": "Mon, 28 Dec 2026 18:35:30 +0000",
-      "link": "https://247wallst.com/investing/cryptocurrency/2026/12/28/bitcoins-mining-difficulty-has-fallen-14-6-in-2026-could-the-unusual-mining-slowdown-affect-btcs-next-recovery/?.tsrc=rss",
+      "title": "Morgan Stanley Sees the S&P 500 Hitting 8,700 as the Bull Market Enters Its Next Phase - 24/7 Wall St.",
+      "published": "Tue, 29 Dec 2026 11:17:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOWElDN0tqNGtyWU9TSnJzVnRmQmZ1YlAweGtXTVBDYWVOZW90TDRLZEg3cWxQdk5STEc3VVVEemE1VHkyQUcweXltLWlINmd4RTJHWmMzTVphV01WUlpnTUl0SF9HemhLUmVnMWIxaW0xa2NkREVobnRjaVFvazVrczQ4aHkwNWhvM1Q3ZUgzOHVDa0JiYmJwZEFXVVRIdDZpMGhSMnJ3SEZqbXVoSXdpX2lZT09qMHJKSlpBQTJXX2JxTmdlenc0?oc=5",
       "sentiment_score": 0.5005,
-      "safe_haven_bias": 0.0,
-      "rumor_discounted": false
-    },
-    {
-      "source": "Yahoo_Macro_SPY_MSCI",
-      "scope": "GLOBAL",
-      "title": "XRP Has Lost 47% This Quarter. How Quickly Could It Recover?",
-      "published": "Mon, 28 Dec 2026 18:32:47 +0000",
-      "link": "https://247wallst.com/investing/cryptocurrency/2026/12/28/xrp-has-lost-47-this-quarter-how-quickly-could-it-recover/?.tsrc=rss",
-      "sentiment_score": 0.0,
-      "safe_haven_bias": 0.0,
-      "rumor_discounted": false
-    },
-    {
-      "source": "Yahoo_Macro_SPY_MSCI",
-      "scope": "GLOBAL",
-      "title": "Bitcoin support and resistance zones as BTC trades near $48,600",
-      "published": "Mon, 28 Dec 2026 18:16:32 +0000",
-      "link": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-support-resistance-zones-btc-181632063.html?.tsrc=rss",
-      "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
     },
@@ -131,9 +141,9 @@
     {
       "source": "Google_MSCI_SPY_News",
       "scope": "GLOBAL",
-      "title": "S&P 500 Today: What Investors Need to Know as Rate Hike Fears Grow - 24/7 Wall St.",
-      "published": "Wed, 23 Dec 2026 14:59:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPb1BtYVNYMkhndWlYNGxYV250RTFDT25rVnBzMTdySmpKclpsazRLWG5wSFpYVWNZRS1xUWJlR05vRjNyWUtYTTMzbFlCXzdwVzlGY3FvWmFsVDZVQWhPcUMtQkJFU2Exa3JERWM4bWJuQVZvSTl4UmdQeVZuaXYxQUxjZ2xQak84MVBpb3lxN29yS0VOVmZNeEpITm94ZkxvNFRMNGpBV0tkMHNr?oc=5",
+      "title": "Wall Street Sees a Fifth Straight Up Year for the S&P 500. The Last Fifth Year Was 2007 - 24/7 Wall St.",
+      "published": "Tue, 29 Dec 2026 12:02:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOd2NXVlhUTXVFUFByWnI0Nnl5SjVHNDVGaWk3cUk0ME5iRHZvZ2pobENjR0UzdmF2UkdlRzJoanhJRmh3S0EwMkx1LVM1SXZhUF9xOEUtQWd4dkpFb1pkdlREQXdpUW1ESFk5ZXdnMUp0bThad09CMDNoVzRkYzc4WGRQeWJCZndWemdORnBqSTI0T0w2ZTlxa01KMnVRVzliSmdjSnVXNmI4cEhIWkotV0pBZTZYNFhVZWh3Znh3ODVhSFBTNW9FWg?oc=5",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
@@ -141,29 +151,9 @@
     {
       "source": "Google_MSCI_SPY_News",
       "scope": "GLOBAL",
-      "title": "S&P 500: The Crash To Resume In January (NYSEARCA:SPY) - Seeking Alpha",
-      "published": "Wed, 23 Dec 2026 10:48:59 GMT",
-      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNLXU5eTBOSFQtNkZwcjB2Ukp0YXU1WWplQjJJZnVGbG03S1NManRCNFhBN2gzNWFjb0RZZXFKc0I1TGdDcFR5ZndibDBZWXZnVlNPaXZQbFQ2OTRGWTc1RHB6MGxsdzU4UWVRczBsa01ZeWhPVlRleTN6Mnk0aU5Tc0J3VTRtWG54TDFTcjlwWQ?oc=5",
-      "sentiment_score": -0.5598,
-      "safe_haven_bias": 0.25,
-      "rumor_discounted": false
-    },
-    {
-      "source": "Google_MSCI_SPY_News",
-      "scope": "GLOBAL",
-      "title": "Stock Market: Will S&P 500 Open Up or Down Today? - State Street SPDR S&P 500 ETF Trust (ARCA:SPY) - Benzinga",
-      "published": "Mon, 07 Dec 2026 08:00:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOQVgxaXNieHdXN1lxNHBWdWxLMVE3TEJfV0VnUDRYc1VlUXRqaDVab3ZPZ09MaXNYSTByZllWcU9WRVJ5bDY5dm1DeTVOMjlveEE2elExSXpkUmI4V1l1UjF2QjZtR0dGemdCYmk4a0Z6MHRZbVlxWWpjb1p3eFRFaUdtckM2cC0zNHozdGktZllETk5YdmpNNTlzUy01Z2EzcVpWNnZjYV90RW1LQUFjckZ5Q2Ywbm8?oc=5",
-      "sentiment_score": 0.0,
-      "safe_haven_bias": 0.0,
-      "rumor_discounted": false
-    },
-    {
-      "source": "Google_MSCI_SPY_News",
-      "scope": "GLOBAL",
-      "title": "Dow, S&P 500, Nasdaq Futures Slip Ahead Of Fed Rate Decision — Trump Demands ‘Lowest Interest Rate Of Any Country’ - TradingView",
-      "published": "Tue, 08 Dec 2026 08:00:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxNRDcxa0NoUFlNT0lmOG5YOHZoUElNUDI5U3NqOGthanBwdDRMREQ3WXdzalRDZzRCYk1nOU9oeGN2cDg1TF9FZ1NtNEZwd2Yxakt2UC0tWkVRRko2UjRDNWJKMlhTeGR5LTh6QXV3ZkNfUFdwa080UHRFLUNhZmIxczI5UHA3ZmpDRVFOLU1mdldZeE1UTjVDdkFVd01ycWNBNVlyZFRJREJ5MjZMYTJGd3NOOU9VeTVZT2RqOHZVWUlBeE1UODV3SU1TdFdBWjgyRFhOR1p0VWZfcVp1VG50N1IxdzhCcm9tU2N3Y21Nb2duVHk4Y0VmVUhhZDFtQQ?oc=5",
+      "title": "Dow, S&P 500 Futures, Nasdaq Futures Slip As Fed Rate Decision, 23-Hour Trading Launch, Nvidia Fallout Set Week’s Agenda: MSTR, GLXY, IONQ, USO In Focus - Yahoo Finance",
+      "published": "Sun, 06 Dec 2026 08:00:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOVi1OcThlNmwyNEU1Z0dobUFnUUs1TGNYV1hKa0wtTFEyRUkwSkVVSnZkS2Z3RnVNWUlpREk2ZXUyUEVVSlF6SkFoWV9DZVlYWnNEaGRNRXozWERsdWI2UlNLM1BUNG1KUTkxMHFwSGFMd3d2RFRyTVhyMFJlMmF4TGxnNHQwNklrTl9QLUtYbExlZG8?oc=5",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
@@ -181,9 +171,19 @@
     {
       "source": "Google_MSCI_SPY_News",
       "scope": "GLOBAL",
-      "title": "S&P 500 Today: What Investors Need to Know as Stock Market Awaits NVIDIA Filing - 24/7 Wall St.",
-      "published": "Wed, 09 Dec 2026 08:00:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNSGRScGdiQjRFME5FUXVSVG1UelBxWTlSRmJDT0stSEZiZXMwWDNlWWF4VGs1YzA1M3FRUjlRTHM5Zy1sRU1kWUYtRlRVekxUMkdMX0s4V2VreHFZZUc0X0FlclBzMmJ0Qmlzb0E4UXZGUjl0eXNSZnJFUFk0ODl4anRiUTY1MXdVYlFxN2YzRnp2NWlIc0p6ZU94N21BaW8xVThLSk5qVm13ck1CU2RsQTczRHM4ZUVZVXYwTkN3?oc=5",
+      "title": "S&P 500: The Crash To Resume In January (NYSEARCA:SPY) - Seeking Alpha",
+      "published": "Wed, 23 Dec 2026 10:48:59 GMT",
+      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNLXU5eTBOSFQtNkZwcjB2Ukp0YXU1WWplQjJJZnVGbG03S1NManRCNFhBN2gzNWFjb0RZZXFKc0I1TGdDcFR5ZndibDBZWXZnVlNPaXZQbFQ2OTRGWTc1RHB6MGxsdzU4UWVRczBsa01ZeWhPVlRleTN6Mnk0aU5Tc0J3VTRtWG54TDFTcjlwWQ?oc=5",
+      "sentiment_score": -0.5598,
+      "safe_haven_bias": 0.25,
+      "rumor_discounted": false
+    },
+    {
+      "source": "Google_MSCI_SPY_News",
+      "scope": "GLOBAL",
+      "title": "S&P 500 Today: What Investors Need to Know as Rate Hike Fears Grow - 24/7 Wall St.",
+      "published": "Wed, 23 Dec 2026 14:59:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPb1BtYVNYMkhndWlYNGxYV250RTFDT25rVnBzMTdySmpKclpsazRLWG5wSFpYVWNZRS1xUWJlR05vRjNyWUtYTTMzbFlCXzdwVzlGY3FvWmFsVDZVQWhPcUMtQkJFU2Exa3JERWM4bWJuQVZvSTl4UmdQeVZuaXYxQUxjZ2xQak84MVBpb3lxN29yS0VOVmZNeEpITm94ZkxvNFRMNGpBV0tkMHNr?oc=5",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
