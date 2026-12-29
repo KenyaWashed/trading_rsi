@@ -1,25 +1,25 @@
 {
- "generated_at_utc": "2026-12-29T16:37:19+00:00",
+ "generated_at_utc": "2026-12-29T17:18:03+00:00",
  "source": "XAUUSD nến ngày OANDA (Hugging Face bunqi/OANDA_XAUUSD_Gold)",
  "symbol": "XAUUSD",
  "snapshot": {
   "date": "2026-12-29",
-  "last": 3563.44,
-  "d1": -0.75,
-  "w1": -0.86,
-  "m1": -1.75,
-  "m3": -14.28,
-  "y1": -17.88,
-  "ytd": -17.56,
-  "atr14": 89.62,
-  "atr14_pct": 2.51,
-  "rsi14": 39.9,
-  "ema50": 3796.99,
-  "ema200": 4092.94,
-  "dist_ema200_pct": -12.94,
+  "last": 3556.77,
+  "d1": -0.94,
+  "w1": -1.05,
+  "m1": -1.93,
+  "m3": -14.44,
+  "y1": -18.04,
+  "ytd": -17.72,
+  "atr14": 90.06,
+  "atr14_pct": 2.53,
+  "rsi14": 39.6,
+  "ema50": 3796.73,
+  "ema200": 4092.87,
+  "dist_ema200_pct": -13.1,
   "high_52w": 5418.51,
   "low_52w": 3538.3,
-  "from_high_pct": -34.24,
+  "from_high_pct": -34.36,
   "trend": "giảm"
  },
  "series": [
@@ -3021,7 +3021,7 @@
   ],
   [
    "2026-12-29",
-   3563.44
+   3556.77
   ]
  ],
  "ema200": [
@@ -6023,7 +6023,7 @@
   ],
   [
    "2026-12-29",
-   4092.94
+   4092.87
   ]
  ],
  "factors": [
@@ -8944,10 +8944,10 @@
    "name": "Lợi suất trái phiếu Mỹ 10 năm",
    "expect": "ngược chiều",
    "why": "Vàng không trả lãi; lợi suất cao làm chi phí cơ hội giữ vàng tăng.",
-   "last": 5.062,
+   "last": 5.06,
    "date": "2026-12-29",
-   "w1": 0.051,
-   "m1": 0.126,
+   "w1": 0.049,
+   "m1": 0.124,
    "unit": "điểm %",
    "corr_60d": 0.19,
    "corr_1y": 0.02,
@@ -9360,10 +9360,10 @@
    "name": "Dầu WTI",
    "expect": "cùng chiều nhẹ",
    "why": "Dầu tăng đẩy lạm phát kỳ vọng và hay đi cùng căng thẳng địa chính trị.",
-   "last": 79.35,
+   "last": 79.43,
    "date": "2026-12-29",
-   "w1": -5.92,
-   "m1": -4.49,
+   "w1": -5.82,
+   "m1": -4.39,
    "unit": "%",
    "corr_60d": 0.11,
    "corr_1y": -0.02,
@@ -9776,12 +9776,12 @@
    "name": "Chỉ số USD (DXY)",
    "expect": "ngược chiều",
    "why": "Vàng định giá bằng USD; USD mạnh làm vàng đắt hơn với người mua dùng tiền khác.",
-   "last": 106.551,
+   "last": 106.701,
    "date": "2026-12-29",
-   "w1": 0.42,
-   "m1": 2.44,
+   "w1": 0.56,
+   "m1": 2.59,
    "unit": "%",
-   "corr_60d": -0.13,
+   "corr_60d": -0.14,
    "corr_1y": -0.01,
    "corr_3y": 0.06,
    "corr_roll": [
@@ -11045,7 +11045,7 @@
  "missing_factors": [],
  "forecast": {
   "horizon": 5,
-  "prob_up": 0.438,
+  "prob_up": 0.439,
   "hit_rate": 0.534,
   "hit_rate_1y": 0.442,
   "base_rate": 0.554,
@@ -12089,17 +12089,17 @@
    ],
    [
     "2026-12-29",
-    0.438
+    0.439
    ]
   ],
   "range_band": {
-   "last": 3563.44,
-   "q10": 3423.53,
-   "q25": 3507.62,
-   "q50": 3591.3,
-   "q75": 3675.86,
-   "q90": 3770.92,
-   "vol_now_pct": 1.66,
+   "last": 3556.77,
+   "q10": 3416.65,
+   "q25": 3500.86,
+   "q50": 3584.66,
+   "q75": 3669.35,
+   "q90": 3764.59,
+   "vol_now_pct": 1.67,
    "vol_3y_pct": 1.39,
    "event_var_ratio": 1.39,
    "event_mult": 1.0,
@@ -12181,7 +12181,7 @@
   "total_pct": 8.26,
   "cagr_pct": 1.34,
   "max_dd_pct": -20.26,
-  "gold_total_pct": 87.71,
+  "gold_total_pct": 87.35,
   "gold_max_dd_pct": -34.7,
   "sharpe": 0.18,
   "trades": 37,
@@ -16058,8 +16058,8 @@
   "last_days": [
    {
     "date": "2026-12-29",
-    "close": 3563.44,
-    "gold_pct": -0.75,
+    "close": 3556.77,
+    "gold_pct": -0.94,
     "pos": "–",
     "strategy_pct": 0.0
    },
@@ -16273,8 +16273,8 @@
     "start": "2026-12-28",
     "end": "2026-12-29",
     "open": 3633.79,
-    "close": 3563.44,
-    "gold_pct": -1.94,
+    "close": 3556.77,
+    "gold_pct": -2.12,
     "strategy_pct": 0.0,
     "days_in_market": 0,
     "days": 2
@@ -16561,8 +16561,8 @@
     "start": "2026-12-01",
     "end": "2026-12-29",
     "open": 3606.14,
-    "close": 3563.44,
-    "gold_pct": -1.18,
+    "close": 3556.77,
+    "gold_pct": -1.37,
     "strategy_pct": 0.0,
     "days_in_market": 0,
     "days": 19
@@ -17753,20 +17753,20 @@
    "end": "2026-12-29",
    "prev_close": 3633.79,
    "high": 3646.95,
-   "low": 3558.76,
-   "close": 3563.44,
-   "chg_pct": -1.94,
-   "range": 88.19,
-   "range_vs_atr": 0.98,
+   "low": 3552.58,
+   "close": 3556.77,
+   "chg_pct": -2.12,
+   "range": 94.36,
+   "range_vs_atr": 1.05,
    "best_day": {
     "date": "2026-12-29",
-    "pct": -0.75
+    "pct": -0.94
    },
    "worst_day": {
     "date": "2026-12-28",
     "pct": -1.2
    },
-   "rsi_end": 39.9,
+   "rsi_end": 39.6,
    "factors": [
     {
      "key": "SPY",
@@ -17801,13 +17801,13 @@
     {
      "key": "DXY",
      "name": "Chỉ số USD (DXY)",
-     "chg": 0.46,
+     "chg": 0.6,
      "unit": "%"
     },
     {
      "key": "US10Y",
      "name": "Lợi suất trái phiếu Mỹ 10 năm",
-     "chg": 0.034,
+     "chg": 0.032,
      "unit": "điểm %"
     },
     {
@@ -17831,7 +17831,7 @@
     {
      "key": "OIL",
      "name": "Dầu WTI",
-     "chg": -1.95,
+     "chg": -1.85,
      "unit": "%"
     },
     {
@@ -18515,11 +18515,11 @@
    "end": "2026-12-29",
    "prev_close": 3606.14,
    "high": 3854.38,
-   "low": 3558.76,
-   "close": 3563.44,
-   "chg_pct": -1.18,
-   "range": 295.62,
-   "range_vs_atr": 3.3,
+   "low": 3552.58,
+   "close": 3556.77,
+   "chg_pct": -1.37,
+   "range": 301.79,
+   "range_vs_atr": 3.35,
    "best_day": {
     "date": "2026-12-17",
     "pct": 2.63
@@ -18528,7 +18528,7 @@
     "date": "2026-12-09",
     "pct": -3.92
    },
-   "rsi_end": 39.9,
+   "rsi_end": 39.6,
    "factors": [
     {
      "key": "SPY",
@@ -18563,13 +18563,13 @@
     {
      "key": "DXY",
      "name": "Chỉ số USD (DXY)",
-     "chg": 2.07,
+     "chg": 2.21,
      "unit": "%"
     },
     {
      "key": "US10Y",
      "name": "Lợi suất trái phiếu Mỹ 10 năm",
-     "chg": 0.139,
+     "chg": 0.137,
      "unit": "điểm %"
     },
     {
@@ -18593,7 +18593,7 @@
     {
      "key": "OIL",
      "name": "Dầu WTI",
-     "chg": -3.7,
+     "chg": -3.6,
      "unit": "%"
     },
     {
@@ -19150,7 +19150,7 @@
    },
    {
     "month": 12,
-    "avg_pct": -0.04,
+    "avg_pct": -0.05,
     "up_pct": 47.1,
     "n": 17
    }
@@ -19418,7 +19418,7 @@
     "9": -3.49,
     "10": -7.22,
     "11": -6.95,
-    "12": -1.18
+    "12": -1.37
    }
   }
  }
