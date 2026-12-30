@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-30T16:15:52+00:00",
+ "generated_at_utc": "2026-12-30T17:02:06+00:00",
  "source": "XAUUSD nến ngày OANDA (Hugging Face bunqi/OANDA_XAUUSD_Gold)",
  "symbol": "XAUUSD",
  "snapshot": {
@@ -11,8 +11,8 @@
   "m3": -15.47,
   "y1": -18.31,
   "ytd": -18.31,
-  "atr14": 85.01,
-  "atr14_pct": 2.41,
+  "atr14": 335.05,
+  "atr14_pct": 9.49,
   "rsi14": 38.1,
   "ema50": 3786.12,
   "ema200": 4087.23,
@@ -8944,10 +8944,10 @@
    "name": "Lợi suất trái phiếu Mỹ 10 năm",
    "expect": "ngược chiều",
    "why": "Vàng không trả lãi; lợi suất cao làm chi phí cơ hội giữ vàng tăng.",
-   "last": 5.066,
+   "last": 5.062,
    "date": "2026-12-30",
-   "w1": 0.038,
-   "m1": 0.143,
+   "w1": 0.034,
+   "m1": 0.139,
    "unit": "điểm %",
    "corr_60d": 0.18,
    "corr_1y": 0.02,
@@ -9360,10 +9360,10 @@
    "name": "Dầu WTI",
    "expect": "cùng chiều nhẹ",
    "why": "Dầu tăng đẩy lạm phát kỳ vọng và hay đi cùng căng thẳng địa chính trị.",
-   "last": 76.82,
+   "last": 76.8,
    "date": "2026-12-30",
-   "w1": -5.5,
-   "m1": -6.77,
+   "w1": -5.52,
+   "m1": -6.8,
    "unit": "%",
    "corr_60d": 0.11,
    "corr_1y": -0.02,
@@ -9776,10 +9776,10 @@
    "name": "Chỉ số USD (DXY)",
    "expect": "ngược chiều",
    "why": "Vàng định giá bằng USD; USD mạnh làm vàng đắt hơn với người mua dùng tiền khác.",
-   "last": 106.825,
+   "last": 106.972,
    "date": "2026-12-30",
-   "w1": 0.43,
-   "m1": 2.33,
+   "w1": 0.57,
+   "m1": 2.47,
    "unit": "%",
    "corr_60d": -0.14,
    "corr_1y": -0.01,
@@ -11045,7 +11045,7 @@
  "missing_factors": [],
  "forecast": {
   "horizon": 5,
-  "prob_up": 0.429,
+  "prob_up": 0.427,
   "hit_rate": 0.534,
   "hit_rate_1y": 0.446,
   "base_rate": 0.554,
@@ -12089,7 +12089,7 @@
    ],
    [
     "2026-12-30",
-    0.429
+    0.427
    ]
   ],
   "range_band": {
@@ -17758,11 +17758,11 @@
    "end": "2026-12-30",
    "prev_close": 3633.79,
    "high": 3646.95,
-   "low": 3519.2,
+   "low": 0.0,
    "close": 3531.16,
    "chg_pct": -2.82,
-   "range": 127.75,
-   "range_vs_atr": 1.5,
+   "range": 3646.95,
+   "range_vs_atr": 10.88,
    "best_day": {
     "date": "2026-12-30",
     "pct": -0.58
@@ -17806,13 +17806,13 @@
     {
      "key": "DXY",
      "name": "Chỉ số USD (DXY)",
-     "chg": 0.72,
+     "chg": 0.86,
      "unit": "%"
     },
     {
      "key": "US10Y",
      "name": "Lợi suất trái phiếu Mỹ 10 năm",
-     "chg": 0.038,
+     "chg": 0.034,
      "unit": "điểm %"
     },
     {
@@ -17836,7 +17836,7 @@
     {
      "key": "OIL",
      "name": "Dầu WTI",
-     "chg": -5.08,
+     "chg": -5.1,
      "unit": "%"
     },
     {
@@ -18520,11 +18520,11 @@
    "end": "2026-12-30",
    "prev_close": 3606.14,
    "high": 3854.38,
-   "low": 3519.2,
+   "low": 0.0,
    "close": 3531.16,
    "chg_pct": -2.08,
-   "range": 335.18,
-   "range_vs_atr": 3.94,
+   "range": 3854.38,
+   "range_vs_atr": 11.5,
    "best_day": {
     "date": "2026-12-17",
     "pct": 2.63
@@ -18568,13 +18568,13 @@
     {
      "key": "DXY",
      "name": "Chỉ số USD (DXY)",
-     "chg": 2.33,
+     "chg": 2.47,
      "unit": "%"
     },
     {
      "key": "US10Y",
      "name": "Lợi suất trái phiếu Mỹ 10 năm",
-     "chg": 0.143,
+     "chg": 0.139,
      "unit": "điểm %"
     },
     {
@@ -18598,7 +18598,7 @@
     {
      "key": "OIL",
      "name": "Dầu WTI",
-     "chg": -6.77,
+     "chg": -6.8,
      "unit": "%"
     },
     {
