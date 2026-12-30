@@ -1,19 +1,21 @@
 {
-  "fetched_at_utc": "2026-12-29T16:37:03.589052+00:00",
-  "headlines_count": 30,
-  "global_msci_spy_sentiment": -0.0339,
-  "vietnam_macro_sentiment": -0.056,
-  "safe_haven_demand": 0.0333,
+  "fetched_at_utc": "2026-12-30T16:15:19.469604+00:00",
+  "headlines_count": 20,
+  "global_msci_spy_sentiment": -0.031,
+  "vietnam_macro_sentiment": -0.031,
+  "safe_haven_demand": 0.025,
   "rumor_traps_discounted": 0,
   "news_regime_tone": "NEUTRAL_QUALITY_SCALP",
-  "fetch_warnings": [],
+  "fetch_warnings": [
+    "VnExpress_KinhDoanh: TimeoutError"
+  ],
   "top_headlines": [
     {
       "source": "Yahoo_Macro_SPY_MSCI",
       "scope": "GLOBAL",
-      "title": "MercadoLibre Stock Is 42% Off Its High, and an Insider Is Buying",
-      "published": "Tue, 29 Dec 2026 16:12:33 +0000",
-      "link": "https://247wallst.com/investing/2026/12/29/mercadolibre-stock-is-42-off-its-high-and-an-insider-is-buying/?.tsrc=rss",
+      "title": "Same Cash For 10 Years: Dividend Fund SCHD Left $434,000 Less Than An S&P 500 Fund",
+      "published": "Wed, 30 Dec 2026 13:41:19 +0000",
+      "link": "https://www.trefis.com/stock/schd/articles/638555/schd-or-an-s-p-500-fund-for-10-years-of-income/2026-12-30?.tsrc=rss",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
@@ -21,9 +23,9 @@
     {
       "source": "Yahoo_Macro_SPY_MSCI",
       "scope": "GLOBAL",
-      "title": "Case-Shiller Moderates, and Notes on Export Controls Act",
-      "published": "Tue, 29 Dec 2026 14:33:00 +0000",
-      "link": "https://finance.yahoo.com/real-estate/articles/case-shiller-moderates-notes-export-143300409.html?.tsrc=rss",
+      "title": "5 Best-Performing Country ETFs of Q4 2026",
+      "published": "Wed, 30 Dec 2026 13:00:00 +0000",
+      "link": "https://finance.yahoo.com/markets/world-indices/articles/5-best-performing-country-etfs-130000150.html?.tsrc=rss",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
@@ -31,9 +33,9 @@
     {
       "source": "Yahoo_Macro_SPY_MSCI",
       "scope": "GLOBAL",
-      "title": "S&P 500 Today: What Investors Need to Know Before the Stock Market Opens",
-      "published": "Tue, 29 Dec 2026 14:28:57 +0000",
-      "link": "https://247wallst.com/investing/2026/12/29/sp-500-today-what-investors-need-to-know-before-the-stock-market-opens-4/?.tsrc=rss",
+      "title": "The Saudi Prince Who Got Rich on Citi Is Selling Citi Stock",
+      "published": "Wed, 30 Dec 2026 15:42:41 +0000",
+      "link": "https://247wallst.com/investing/2026/12/30/the-saudi-prince-who-got-rich-on-citi-is-selling-citi-stock/?.tsrc=rss",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
@@ -41,9 +43,9 @@
     {
       "source": "Yahoo_Macro_SPY_MSCI",
       "scope": "GLOBAL",
-      "title": "VIX Today: What Wall Street’s Fear Gauge Is Telling Investors Before the Opening Bell",
-      "published": "Tue, 29 Dec 2026 14:25:09 +0000",
-      "link": "https://247wallst.com/investing/2026/12/29/vix-today-what-wall-streets-fear-gauge-is-telling-investors-before-the-opening-bell/?.tsrc=rss",
+      "title": "Stock Market Today: Dow, S&P 500, and Nasdaq in Focus This Morning",
+      "published": "Wed, 30 Dec 2026 14:50:40 +0000",
+      "link": "https://247wallst.com/investing/2026/12/30/stock-market-today-dow-sp-500-and-nasdaq-in-focus-this-morning/?.tsrc=rss",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
@@ -51,9 +53,9 @@
     {
       "source": "Yahoo_Macro_SPY_MSCI",
       "scope": "GLOBAL",
-      "title": "Stock Market Today: Dow, S&P 500, and Nasdaq in Focus at the Opening Bell",
-      "published": "Tue, 29 Dec 2026 14:18:57 +0000",
-      "link": "https://247wallst.com/investing/2026/12/29/stock-market-today-dow-sp-500-and-nasdaq-in-focus-at-the-opening-bell-14/?.tsrc=rss",
+      "title": "Should You Wait For The Fed Before Buying Stocks? A Month’s Wait Cost $1,460 Per $100,000",
+      "published": "Wed, 30 Dec 2026 14:45:27 +0000",
+      "link": "https://www.trefis.com/stock/spy/articles/637992/should-you-wait-for-the-fed-before-buying-stocks-a-month-s-wait-cost-1-460-per-100-000/2026-12-30?.tsrc=rss",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
@@ -61,29 +63,9 @@
     {
       "source": "Yahoo_Macro_SPY_MSCI",
       "scope": "GLOBAL",
-      "title": "Before the bell: Cuba strike fails to derail Bitcoin ETF inflows",
-      "published": "Tue, 29 Dec 2026 16:27:40 +0000",
-      "link": "https://www.thestreet.com/crypto/markets/before-the-bell-cuba-strike-fails-to-derail-bitcoin-etf-inflows?.tsrc=rss",
-      "sentiment_score": 0.5005,
-      "safe_haven_bias": 0.0,
-      "rumor_discounted": false
-    },
-    {
-      "source": "Yahoo_Macro_SPY_MSCI",
-      "scope": "GLOBAL",
-      "title": "Wall Street Downgraded Coinbase Right After It Landed a Bank Charter. I’m Buying",
-      "published": "Tue, 29 Dec 2026 15:45:57 +0000",
-      "link": "https://247wallst.com/investing/2026/12/29/wall-street-downgraded-coinbase-right-after-it-landed-a-bank-charter-im-buying/?.tsrc=rss",
-      "sentiment_score": -0.5598,
-      "safe_haven_bias": 0.25,
-      "rumor_discounted": false
-    },
-    {
-      "source": "Yahoo_Macro_SPY_MSCI",
-      "scope": "GLOBAL",
-      "title": "When Could Bitcoin Realistically Trade Above $70,000 Again?",
-      "published": "Tue, 29 Dec 2026 15:45:24 +0000",
-      "link": "https://247wallst.com/investing/cryptocurrency/2026/12/29/when-could-bitcoin-realistically-trade-above-70000-again/?.tsrc=rss",
+      "title": "Trainers Earn $47,160. NFL Stars Earn Millions. Will AI Split Office Pay Too?",
+      "published": "Wed, 30 Dec 2026 14:40:07 +0000",
+      "link": "https://www.trefis.com/stock/spy/articles/638881/trainers-earn-47-160-nfl-stars-earn-millions-will-ai-split-office-pay-too/2026-12-30?.tsrc=rss",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
@@ -91,9 +73,9 @@
     {
       "source": "Yahoo_Macro_SPY_MSCI",
       "scope": "GLOBAL",
-      "title": "Musk's Tesla and SpaceX see $1.2B paper loss on Bitcoin in 2026",
-      "published": "Tue, 29 Dec 2026 15:30:00 +0000",
-      "link": "https://www.thestreet.com/crypto/markets/musks-billion-dollar-bitcoin-hit-how-much-spacex-and-tesla-lost-in-2026?.tsrc=rss",
+      "title": "3 Ways AI Could Change Our Minds By 2040. Which Is Likely?",
+      "published": "Wed, 30 Dec 2026 14:35:32 +0000",
+      "link": "https://www.trefis.com/stock/spy/articles/638887/3-ways-ai-could-change-our-minds-by-2040-which-is-likely/2026-12-30?.tsrc=rss",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
@@ -101,9 +83,29 @@
     {
       "source": "Yahoo_Macro_SPY_MSCI",
       "scope": "GLOBAL",
-      "title": "Robinhood Fell 33.5% in 2026 as Customers Poured In $82.4 Billion: Sell, or Load Up?",
-      "published": "Tue, 29 Dec 2026 15:22:19 +0000",
-      "link": "https://www.tikr.com/blog/robinhood-fell-33-5-in-2026-as-customers-poured-in-82-4-billion-sell-or-load-up?ref=yahoofinance&tlnk=yf-261229-6x73fq2f&.tsrc=rss",
+      "title": "Exchange-Traded Funds Higher, Equity Futures Mixed Pre-Bell Wednesday Ahead of FOMC Meeting Minutes",
+      "published": "Wed, 30 Dec 2026 14:15:45 +0000",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/exchange-traded-funds-higher-equity-141545248.html?.tsrc=rss",
+      "sentiment_score": 0.0,
+      "safe_haven_bias": 0.0,
+      "rumor_discounted": false
+    },
+    {
+      "source": "Yahoo_Macro_SPY_MSCI",
+      "scope": "GLOBAL",
+      "title": "$500,000 In The S&P 500: All At Once Or Over 12 Months?",
+      "published": "Wed, 30 Dec 2026 14:15:39 +0000",
+      "link": "https://www.trefis.com/stock/spy/articles/638623/500-000-in-the-s-p-500-all-at-once-or-over-12-months/2026-12-29?.tsrc=rss",
+      "sentiment_score": 0.0,
+      "safe_haven_bias": 0.0,
+      "rumor_discounted": false
+    },
+    {
+      "source": "Yahoo_Macro_SPY_MSCI",
+      "scope": "GLOBAL",
+      "title": "$1 Million In SPY Since 2003: Held, $11.8M. Sold After Weak Januaries, $4.3M",
+      "published": "Wed, 30 Dec 2026 14:05:21 +0000",
+      "link": "https://www.trefis.com/stock/spy/articles/638196/1-million-in-spy-since-2003-held-11-8m-sold-after-weak-januaries-4-3m/2026-12-29?.tsrc=rss",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
@@ -111,10 +113,30 @@
     {
       "source": "Google_MSCI_SPY_News",
       "scope": "GLOBAL",
-      "title": "Morgan Stanley Sees the S&P 500 Hitting 8,700 as the Bull Market Enters Its Next Phase - 24/7 Wall St.",
-      "published": "Tue, 29 Dec 2026 11:17:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOWElDN0tqNGtyWU9TSnJzVnRmQmZ1YlAweGtXTVBDYWVOZW90TDRLZEg3cWxQdk5STEc3VVVEemE1VHkyQUcweXltLWlINmd4RTJHWmMzTVphV01WUlpnTUl0SF9HemhLUmVnMWIxaW0xa2NkREVobnRjaVFvazVrczQ4aHkwNWhvM1Q3ZUgzOHVDa0JiYmJwZEFXVVRIdDZpMGhSMnJ3SEZqbXVoSXdpX2lZT09qMHJKSlpBQTJXX2JxTmdlenc0?oc=5",
-      "sentiment_score": 0.5005,
+      "title": "Stock Market Today: Dow, S&P 500, and Nasdaq in Focus This Morning - 24/7 Wall St.",
+      "published": "Wed, 30 Dec 2026 14:50:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPck1UTE5sQVdseWRGVVJPNUxwSXprdGIwb2tlMlNTVl9kMmtmbFJqYk5rS2owMXQxZjBObURpYjNIZDZBcTl4cWJ5UmdyeVVaLW95dGk4QU80S2YzUlBMT2RZWFVpOFppektublIxZk0zSHVwVFlMYkxBM01pYnVPdUQ5YllGYVcxRFVlRkdSdDI5cExVZC1zQTBCbXRySTgwbDN4Y29EdmhVdw?oc=5",
+      "sentiment_score": 0.0,
+      "safe_haven_bias": 0.0,
+      "rumor_discounted": false
+    },
+    {
+      "source": "Google_MSCI_SPY_News",
+      "scope": "GLOBAL",
+      "title": "Stock Market Today: Dow, S&P 500, and Nasdaq in Focus This Morning - The Globe and Mail",
+      "published": "Wed, 30 Dec 2026 14:58:16 GMT",
+      "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNNG8xQXoyaWlEc2tidThMOHVMNnlLVTltUS1uQ3A4em5oSHZ6SGZRSUN5U29qOUJCVWRrbTliRk5HZnItd1Y2NXhjNFJyYkY4VHlGSzZqZ3NTSzg0Z2FPbkZsd1hRR3l5Y1VWb3o0WUFPWU9MaE13eGhmamtTeHU5bFRzSjBqZVo0cXNlcHVldVhaZVF3alhXMFJzdFFFZ1hjOUNUNnlOVlBDQU9FMktweU95MkZsdlphWG55MFdval91NEdHUmwwOWFWUmxxa3ZyU0JEdEktak42RTZIR2hJ?oc=5",
+      "sentiment_score": 0.0,
+      "safe_haven_bias": 0.0,
+      "rumor_discounted": false
+    },
+    {
+      "source": "Google_MSCI_SPY_News",
+      "scope": "GLOBAL",
+      "title": "Dow, S&P 500, Nasdaq Futures Recover Overnight Ahead Of Fed December Minutes — PANW, RBLX, AAPL, FTNT In Focus - Stocktwits",
+      "published": "Wed, 30 Dec 2026 15:49:29 GMT",
+      "link": "https://news.google.com/rss/articles/CBMitAJBVV95cUxNcHk4elRDaDlyMmlOOG5lOU5QSWRyWEZDWXNXOVNOanpYd0V2VEZLaUJ1eU41ZkZTdEg0Q0ZRUXhEMGgwNk5wbG9kZ2VNS21HNktvWVI0Ny1EbzZlemlXM0E4M240TDJBSzI1b2lrczVLaE1hLXMtS3dKZjI3SXgwVGFSeUkzUFNKdWRFTkxFanoxS0hLdHoxZE82NjlPRHNiZjZWMFBqU3hTNVdBVXhSdlZLLU1Tc1lyZm45dWU1MXo3UGlheVplUU04X3F0QnMyLThCUGpFWnk4Szg5YXhodllySXVsLVlKUzV2dnZDV2MzYmoybWpORDJmOGdfZUZZbDBSc0hvekhSTFNyblR4M01ZZUQwX2xQVzlQOE5uX2k3VlV5SUJBckJhQUpwQ2l6ZFNYaQ?oc=5",
+      "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
     },
@@ -122,7 +144,7 @@
       "source": "Google_MSCI_SPY_News",
       "scope": "GLOBAL",
       "title": "E-mini S&P 500 Futures - CME Group",
-      "published": "Wed, 23 Dec 2026 08:00:00 GMT",
+      "published": "Mon, 28 Dec 2026 08:00:00 GMT",
       "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE4xWEJSUmxNNlg4ZmpIdzM0eUZFVzNWbDJHOU5RQkU4cnR0VkI4TkFZaWZUMGU4a3hDNXJnZ2pMTUpSWHB2RHJSLTNyR25sVzJnLUJVX1V6cTF3aFQzWmJvX3lXcXljZWNvV3NLdA?oc=5",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
@@ -141,16 +163,6 @@
     {
       "source": "Google_MSCI_SPY_News",
       "scope": "GLOBAL",
-      "title": "Wall Street Sees a Fifth Straight Up Year for the S&P 500. The Last Fifth Year Was 2007 - 24/7 Wall St.",
-      "published": "Tue, 29 Dec 2026 12:02:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOd2NXVlhUTXVFUFByWnI0Nnl5SjVHNDVGaWk3cUk0ME5iRHZvZ2pobENjR0UzdmF2UkdlRzJoanhJRmh3S0EwMkx1LVM1SXZhUF9xOEUtQWd4dkpFb1pkdlREQXdpUW1ESFk5ZXdnMUp0bThad09CMDNoVzRkYzc4WGRQeWJCZndWemdORnBqSTI0T0w2ZTlxa01KMnVRVzliSmdjSnVXNmI4cEhIWkotV0pBZTZYNFhVZWh3Znh3ODVhSFBTNW9FWg?oc=5",
-      "sentiment_score": 0.0,
-      "safe_haven_bias": 0.0,
-      "rumor_discounted": false
-    },
-    {
-      "source": "Google_MSCI_SPY_News",
-      "scope": "GLOBAL",
       "title": "Dow, S&P 500 Futures, Nasdaq Futures Slip As Fed Rate Decision, 23-Hour Trading Launch, Nvidia Fallout Set Week’s Agenda: MSTR, GLXY, IONQ, USO In Focus - Yahoo Finance",
       "published": "Sun, 06 Dec 2026 08:00:00 GMT",
       "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOVi1OcThlNmwyNEU1Z0dobUFnUUs1TGNYV1hKa0wtTFEyRUkwSkVVSnZkS2Z3RnVNWUlpREk2ZXUyUEVVSlF6SkFoWV9DZVlYWnNEaGRNRXozWERsdWI2UlNLM1BUNG1KUTkxMHFwSGFMd3d2RFRyTVhyMFJlMmF4TGxnNHQwNklrTl9QLUtYbExlZG8?oc=5",
@@ -161,31 +173,21 @@
     {
       "source": "Google_MSCI_SPY_News",
       "scope": "GLOBAL",
-      "title": "Stock Market: Will S&P 500 Open Up or Down Today? - State Street SPDR S&P 500 ETF Trust (ARCA:SPY) - Benzinga",
-      "published": "Thu, 10 Dec 2026 08:00:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNMHg3SzJ4S1pKY1dkYURKaUxZR1d2MXM0NFVBdjdxN2F3MjB2ZGVfY1JZXzdYckJfRThvVFR5Q3ZEM1RrdXZ6elZwM2NPLUJGb0FEbkZ0R2ZqWXpQTkJ6QXBrU2duT1ZYSW1CdXZvMDFpVVppV2hEZWh3UzU0bmNlTWpTTy1pS1NEMDVIU19KS2VEZ1FsdVhGWjUtTWJLbURhN1FfN0Q2M21Ldw?oc=5",
-      "sentiment_score": 0.0,
+      "title": "Morgan Stanley Sees the S&P 500 Hitting 8,700 as the Bull Market Enters Its Next Phase - 24/7 Wall St.",
+      "published": "Tue, 29 Dec 2026 11:17:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOWElDN0tqNGtyWU9TSnJzVnRmQmZ1YlAweGtXTVBDYWVOZW90TDRLZEg3cWxQdk5STEc3VVVEemE1VHkyQUcweXltLWlINmd4RTJHWmMzTVphV01WUlpnTUl0SF9HemhLUmVnMWIxaW0xa2NkREVobnRjaVFvazVrczQ4aHkwNWhvM1Q3ZUgzOHVDa0JiYmJwZEFXVVRIdDZpMGhSMnJ3SEZqbXVoSXdpX2lZT09qMHJKSlpBQTJXX2JxTmdlenc0?oc=5",
+      "sentiment_score": 0.5005,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
     },
     {
       "source": "Google_MSCI_SPY_News",
       "scope": "GLOBAL",
-      "title": "S&P 500: The Crash To Resume In January (NYSEARCA:SPY) - Seeking Alpha",
-      "published": "Wed, 23 Dec 2026 10:48:59 GMT",
-      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNLXU5eTBOSFQtNkZwcjB2Ukp0YXU1WWplQjJJZnVGbG03S1NManRCNFhBN2gzNWFjb0RZZXFKc0I1TGdDcFR5ZndibDBZWXZnVlNPaXZQbFQ2OTRGWTc1RHB6MGxsdzU4UWVRczBsa01ZeWhPVlRleTN6Mnk0aU5Tc0J3VTRtWG54TDFTcjlwWQ?oc=5",
+      "title": "2027 Market Outlook: Rate Hikes, AI Bubble, And War Could Flatten S&P 500 (SP500) - Seeking Alpha",
+      "published": "Tue, 29 Dec 2026 17:12:46 GMT",
+      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNS3FoUm9HNUp6MzlhT19iOVY1YWZrdDhKeEE0MllLZGhEZmJQd1lRWDBacXdyNmdIYTZiR25jQVRQSk16SmhCM09OMnRBWDhMc21VbGVGenUzRjFkNXB5Qi0yRDZyaklGSVlDbUFjU0E3c0hHUDBzdjNUUHM2Y1VQVW5wbi1DYU5LMDRpWnMwT0FfbHZqZzhvVnVlUGhJS252dkx1cDAtaUpITkZwNzlWaHBqa3g3dw?oc=5",
       "sentiment_score": -0.5598,
       "safe_haven_bias": 0.25,
-      "rumor_discounted": false
-    },
-    {
-      "source": "Google_MSCI_SPY_News",
-      "scope": "GLOBAL",
-      "title": "S&P 500 Today: What Investors Need to Know as Rate Hike Fears Grow - 24/7 Wall St.",
-      "published": "Wed, 23 Dec 2026 14:59:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPb1BtYVNYMkhndWlYNGxYV250RTFDT25rVnBzMTdySmpKclpsazRLWG5wSFpYVWNZRS1xUWJlR05vRjNyWUtYTTMzbFlCXzdwVzlGY3FvWmFsVDZVQWhPcUMtQkJFU2Exa3JERWM4bWJuQVZvSTl4UmdQeVZuaXYxQUxjZ2xQak84MVBpb3lxN29yS0VOVmZNeEpITm94ZkxvNFRMNGpBV0tkMHNr?oc=5",
-      "sentiment_score": 0.0,
-      "safe_haven_bias": 0.0,
       "rumor_discounted": false
     }
   ]

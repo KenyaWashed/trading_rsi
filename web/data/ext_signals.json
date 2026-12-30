@@ -1,27 +1,27 @@
 {
- "generated_at_utc": "2026-12-30T06:32:49+00:00",
+ "generated_at_utc": "2026-12-30T16:15:52+00:00",
  "regime": {
   "date": "2026-12-30",
   "verdict": "Ưa rủi ro",
   "votes": [
    {
     "name": "BTC 7 ngày",
-    "value": 3.6,
+    "value": 3.63,
     "vote": 0
    },
    {
     "name": "QQQ 20 phiên",
-    "value": 7.24,
+    "value": 6.3,
     "vote": 1
    },
    {
     "name": "QQQ so với nhóm phòng thủ",
-    "value": 5.95,
+    "value": 5.06,
     "vote": 1
    },
    {
     "name": "Tài sản trú ẩn (vàng, đô la)",
-    "value": 1.04,
+    "value": 1.09,
     "vote": 0
    }
   ],
@@ -271,28 +271,28 @@
  "series": [
   {
    "name": "VN-Index",
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "date_note": "Phiếu vĩ mô lùi 1 ngày vì phiên Mỹ đóng cửa sau phiên Việt Nam.",
-   "close": 1571.66,
+   "close": 1574.46,
    "trend": {
-    "score": -4.5,
+    "score": -3.5,
     "label": "Bán",
-    "ma20": 1633.57,
-    "ma60": 1691.29,
-    "r5": -2.96,
-    "r20": -6.23,
+    "ma20": 1628.8,
+    "ma60": 1688.21,
+    "r5": -1.94,
+    "r20": -5.71,
     "support": 1556.94,
     "resistance": 1672.03
    },
    "flex": {
     "in_market": false,
     "ema_up": false,
-    "stop": 1546.9
+    "stop": 1537.12
    },
    "tests": [
     {
      "name": "Mua và giữ",
-     "total_pct": 42.4,
+     "total_pct": 42.6,
      "cagr_pct": 6.1,
      "max_dd_pct": -40.3,
      "trades": 0,
@@ -316,7 +316,7 @@
     },
     {
      "name": "AI-Trader: đứng ngoài khi vĩ mô Phòng thủ",
-     "total_pct": 41.6,
+     "total_pct": 41.8,
      "cagr_pct": 6.0,
      "max_dd_pct": -26.6,
      "trades": 94,
@@ -627,7 +627,7 @@
      ],
      [
       "2026-12",
-      1.4238
+      1.4263
      ]
     ],
     "AI-Trader: đứng ngoài khi vĩ mô Phòng thủ": [
@@ -917,7 +917,7 @@
      ],
      [
       "2026-12",
-      1.4156
+      1.4181
      ]
     ],
     "hikyuu: SG_Flex + dừng vùng an toàn": [
@@ -1214,9 +1214,9 @@
    "by_trend_label": [
     {
      "label": "Mọi ngày (mốc)",
-     "n": 1455,
-     "avg": 0.63,
-     "win": 58.5
+     "n": 1456,
+     "avg": 0.62,
+     "win": 58.4
     },
     {
      "label": "Bán",
@@ -1238,17 +1238,17 @@
     },
     {
      "label": "Theo dõi",
-     "n": 396,
-     "avg": 0.74,
-     "win": 61.1
+     "n": 397,
+     "avg": 0.73,
+     "win": 61.0
     }
    ],
    "by_regime": [
     {
      "label": "Mọi ngày (mốc)",
-     "n": 1455,
-     "avg": 0.63,
-     "win": 58.5
+     "n": 1456,
+     "avg": 0.62,
+     "win": 58.4
     },
     {
      "label": "Phòng thủ",
@@ -1258,9 +1258,9 @@
     },
     {
      "label": "Trung tính",
-     "n": 813,
-     "avg": 0.97,
-     "win": 59.7
+     "n": 814,
+     "avg": 0.96,
+     "win": 59.6
     },
     {
      "label": "Ưa rủi ro",
@@ -1278,28 +1278,28 @@
    "name": "Vàng XAUUSD",
    "date": "2026-12-30",
    "date_note": "Nến ngày OANDA.",
-   "close": 3568.72,
+   "close": 3531.16,
    "trend": {
     "score": -2.5,
     "label": "Theo dõi",
-    "ma20": 3677.88,
-    "ma60": 3851.41,
-    "r5": -0.72,
-    "r20": -1.04,
-    "support": 3551.58,
+    "ma20": 3676.0,
+    "ma60": 3850.78,
+    "r5": -1.76,
+    "r20": -2.08,
+    "support": 3531.16,
     "resistance": 3833.47
    },
    "flex": {
     "in_market": false,
     "ema_up": false,
-    "stop": 3485.1
+    "stop": 3482.65
    },
    "tests": [
     {
      "name": "Mua và giữ",
-     "total_pct": 88.0,
-     "cagr_pct": 11.1,
-     "max_dd_pct": -34.7,
+     "total_pct": 86.0,
+     "cagr_pct": 10.9,
+     "max_dd_pct": -34.8,
      "trades": 0,
      "time_in_pct": 100.0
     },
@@ -1321,8 +1321,8 @@
     },
     {
      "name": "AI-Trader: đứng ngoài khi vĩ mô Phòng thủ",
-     "total_pct": 28.4,
-     "cagr_pct": 4.3,
+     "total_pct": 27.1,
+     "cagr_pct": 4.1,
      "max_dd_pct": -39.1,
      "trades": 95,
      "time_in_pct": 78.0
@@ -1632,7 +1632,7 @@
      ],
      [
       "2026-12",
-      1.8798
+      1.86
      ]
     ],
     "AI-Trader: đứng ngoài khi vĩ mô Phòng thủ": [
@@ -1922,7 +1922,7 @@
      ],
      [
       "2026-12",
-      1.2842
+      1.2706
      ]
     ],
     "hikyuu: SG_Flex + dừng vùng an toàn": [
@@ -2226,7 +2226,7 @@
     {
      "label": "Bán",
      "n": 217,
-     "avg": 0.66,
+     "avg": 0.65,
      "win": 59.0
     },
     {
@@ -2281,7 +2281,7 @@
   }
  ],
  "icir": {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "universe": [
    "BID",
    "CTG",
@@ -2308,44 +2308,44 @@
   "ir_window": 120,
   "top": [
    {
-    "symbol": "SAB",
-    "score": 0.51
+    "symbol": "CTG",
+    "score": 0.48
    },
    {
     "symbol": "MSN",
-    "score": 0.47
+    "score": 0.43
    },
    {
-    "symbol": "CTG",
-    "score": 0.45
+    "symbol": "VIC",
+    "score": 0.42
    },
    {
     "symbol": "REE",
-    "score": 0.39
+    "score": 0.38
    },
    {
-    "symbol": "PLX",
-    "score": 0.36
+    "symbol": "SAB",
+    "score": 0.32
    }
   ],
   "bottom": [
    {
-    "symbol": "KDH",
-    "score": -0.4
+    "symbol": "VHM",
+    "score": -0.26
    },
    {
-    "symbol": "DGC",
-    "score": -0.54
+    "symbol": "KDH",
+    "score": -0.33
    },
    {
     "symbol": "PNJ",
-    "score": -2.1
+    "score": -2.24
    }
   ],
   "weights": [
    {
     "factor": "Động lượng 20 phiên",
-    "icir": -0.23,
+    "icir": -0.22,
     "mean_ic": -0.011
    },
    {
@@ -2355,7 +2355,7 @@
    },
    {
     "factor": "RSI14",
-    "icir": -0.16,
+    "icir": -0.13,
     "mean_ic": -0.001
    },
    {
@@ -2365,38 +2365,38 @@
    },
    {
     "factor": "Biến động 20 phiên (ngược)",
-    "icir": 0.49,
+    "icir": 0.5,
     "mean_ic": 0.015
    },
    {
     "factor": "Thanh khoản 5 so với 20 phiên",
-    "icir": 0.05,
+    "icir": 0.06,
     "mean_ic": 0.003
    }
   ],
   "tests": [
    {
     "name": "ICIR, 3 mã điểm cao nhất",
-    "total_pct": 37.3,
-    "cagr_pct": 5.9,
+    "total_pct": 37.7,
+    "cagr_pct": 6.0,
     "max_dd_pct": -59.2
    },
    {
     "name": "ICIR, 5 mã điểm cao nhất",
-    "total_pct": 9.8,
-    "cagr_pct": 1.7,
+    "total_pct": 11.1,
+    "cagr_pct": 1.9,
     "max_dd_pct": -49.1
    },
    {
     "name": "Chỉ động lượng 60 phiên, 3 mã",
-    "total_pct": 34.6,
-    "cagr_pct": 5.6,
+    "total_pct": 37.3,
+    "cagr_pct": 5.9,
     "max_dd_pct": -56.9
    },
    {
     "name": "Chia đều cả rổ",
-    "total_pct": 20.2,
-    "cagr_pct": 3.4,
+    "total_pct": 20.8,
+    "cagr_pct": 3.5,
     "max_dd_pct": -33.7
    }
   ],
@@ -2664,7 +2664,7 @@
     ],
     [
      "2026-12",
-     1.3728
+     1.3775
     ]
    ],
    "ICIR, 5 mã điểm cao nhất": [
@@ -2930,7 +2930,7 @@
     ],
     [
      "2026-12",
-     1.0978
+     1.1106
     ]
    ],
    "Chỉ động lượng 60 phiên, 3 mã": [
@@ -3196,7 +3196,7 @@
     ],
     [
      "2026-12",
-     1.346
+     1.3726
     ]
    ],
    "Chia đều cả rổ": [
@@ -3462,7 +3462,7 @@
     ],
     [
      "2026-12",
-     1.2021
+     1.2079
     ]
    ]
   }
