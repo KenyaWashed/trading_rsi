@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-31T16:30:45+00:00",
+ "generated_at_utc": "2026-12-31T17:14:39+00:00",
  "source": "XAUUSD nến ngày OANDA (Hugging Face bunqi/OANDA_XAUUSD_Gold)",
  "symbol": "XAUUSD",
  "snapshot": {
@@ -8112,10 +8112,10 @@
    "name": "Lợi suất trái phiếu Mỹ 10 năm",
    "expect": "ngược chiều",
    "why": "Vàng không trả lãi; lợi suất cao làm chi phí cơ hội giữ vàng tăng.",
-   "last": 5.181,
+   "last": 5.179,
    "date": "2026-12-31",
-   "w1": 0.153,
-   "m1": 0.127,
+   "w1": 0.151,
+   "m1": 0.125,
    "unit": "điểm %",
    "corr_60d": 0.22,
    "corr_1y": 0.03,
@@ -9360,10 +9360,10 @@
    "name": "Chỉ số USD (DXY)",
    "expect": "ngược chiều",
    "why": "Vàng định giá bằng USD; USD mạnh làm vàng đắt hơn với người mua dùng tiền khác.",
-   "last": 107.278,
+   "last": 107.358,
    "date": "2026-12-31",
-   "w1": 1.15,
-   "m1": 2.44,
+   "w1": 1.22,
+   "m1": 2.52,
    "unit": "%",
    "corr_60d": -0.12,
    "corr_1y": -0.01,
@@ -11045,7 +11045,7 @@
  "missing_factors": [],
  "forecast": {
   "horizon": 5,
-  "prob_up": 0.428,
+  "prob_up": 0.426,
   "hit_rate": 0.535,
   "hit_rate_1y": 0.45,
   "base_rate": 0.554,
@@ -12089,7 +12089,7 @@
    ],
    [
     "2026-12-31",
-    0.428
+    0.426
    ]
   ],
   "range_band": {
@@ -17806,13 +17806,13 @@
     {
      "key": "DXY",
      "name": "Chỉ số USD (DXY)",
-     "chg": 1.15,
+     "chg": 1.22,
      "unit": "%"
     },
     {
      "key": "US10Y",
      "name": "Lợi suất trái phiếu Mỹ 10 năm",
-     "chg": 0.153,
+     "chg": 0.151,
      "unit": "điểm %"
     },
     {
@@ -18568,13 +18568,13 @@
     {
      "key": "DXY",
      "name": "Chỉ số USD (DXY)",
-     "chg": 2.77,
+     "chg": 2.84,
      "unit": "%"
     },
     {
      "key": "US10Y",
      "name": "Lợi suất trái phiếu Mỹ 10 năm",
-     "chg": 0.258,
+     "chg": 0.256,
      "unit": "điểm %"
     },
     {
