@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-30 03:49 UTC",
+ "generated_at": "2026-12-31 03:58 UTC",
  "model": "@cf/openai/gpt-oss-20b",
  "progress": {
-  "a_done": 71,
-  "b_done": 71,
-  "rubric_versions": 17
+  "a_done": 88,
+  "b_done": 88,
+  "rubric_versions": 21
  },
  "n_weeks_total": 129,
  "holdout_from": "2025-01-01",
@@ -648,6 +648,141 @@
     "winning": 8
    },
    "at": "2026-12-30T02:43:58.330Z"
+  },
+  {
+   "version": 18,
+   "week": 72,
+   "rubrics": [
+    {
+     "behavior": "Avoid picks when rsi14>70",
+     "context": "During selection",
+     "boundary": "Only if rsi14>70"
+    },
+    {
+     "behavior": "Avoid picks when vratio>2",
+     "context": "During selection",
+     "boundary": "Only if vratio>2"
+    }
+   ],
+   "evidence": {
+    "weeks": [
+     60,
+     61,
+     62,
+     63,
+     64,
+     65,
+     66,
+     67,
+     68,
+     69,
+     70,
+     71
+    ],
+    "losing": 14,
+    "winning": 8
+   },
+   "at": "2026-12-31T00:08:41.426Z"
+  },
+  {
+   "version": 19,
+   "week": 76,
+   "rubrics": [
+    {
+     "behavior": "Avoid picks when vratio>2",
+     "context": "During selection",
+     "boundary": "Only if vratio>2"
+    }
+   ],
+   "evidence": {
+    "weeks": [
+     64,
+     65,
+     66,
+     67,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73,
+     74,
+     75
+    ],
+    "losing": 16,
+    "winning": 8
+   },
+   "at": "2026-12-31T00:54:35.564Z"
+  },
+  {
+   "version": 20,
+   "week": 80,
+   "rubrics": [
+    {
+     "behavior": "Do not select a pick when vratio exceeds 2",
+     "context": "During selection",
+     "boundary": "Only if vratio>2"
+    },
+    {
+     "behavior": "Do not select a pick when vol20 is <=2.5",
+     "context": "During selection",
+     "boundary": "Only if vol20<=2.5"
+    }
+   ],
+   "evidence": {
+    "weeks": [
+     68,
+     69,
+     70,
+     71,
+     72,
+     73,
+     74,
+     75,
+     76,
+     77,
+     78,
+     79
+    ],
+    "losing": 16,
+    "winning": 8
+   },
+   "at": "2026-12-31T01:40:46.278Z"
+  },
+  {
+   "version": 21,
+   "week": 84,
+   "rubrics": [
+    {
+     "behavior": "Avoid picking when vratio > 1.6",
+     "context": "During selection",
+     "boundary": "Only if vratio>1.6"
+    },
+    {
+     "behavior": "Avoid picking when vol20 <= 2.5",
+     "context": "During selection",
+     "boundary": "Only if vol20<=2.5"
+    }
+   ],
+   "evidence": {
+    "weeks": [
+     72,
+     73,
+     74,
+     75,
+     76,
+     77,
+     78,
+     79,
+     80,
+     81,
+     82,
+     83
+    ],
+    "losing": 15,
+    "winning": 8
+   },
+   "at": "2026-12-31T02:26:41.772Z"
   }
  ],
  "usage": [
@@ -706,9 +841,16 @@
    "calls": 57,
    "errors": 15,
    "last_error": "trả lời rỗng: {\"id\":\"chatcmpl-ade800ea-da54-476b-b507-92c121fd1136\",\"object\":\"chat.completion\",\"created\":1798600178,\"model\":\"@cf/openai/gpt-oss-20b\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\""
+  },
+  {
+   "day": "2026-12-31",
+   "neurons": 5082.014455999997,
+   "calls": 60,
+   "errors": 11,
+   "last_error": "trả lời rỗng: {\"id\":\"chatcmpl-81bf67d7-aa39-4c65-9a42-f9e68ae94a64\",\"object\":\"chat.completion\",\"created\":1798685507,\"model\":\"@cf/openai/gpt-oss-20b\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\""
   }
  ],
- "weeks_done": 71,
+ "weeks_done": 88,
  "warmup": {
   "arm_a": {
    "weeks": 27,
@@ -726,17 +868,17 @@
   },
   "te_r0": {
    "weeks": 27,
-   "total_pct": -17.7,
-   "sharpe": -1.8,
-   "max_dd_pct": -21.5,
+   "total_pct": -17.3,
+   "sharpe": -1.57,
+   "max_dd_pct": -22.0,
    "hit_pct": 18.5
   },
   "te_r2": {
    "weeks": 27,
-   "total_pct": -4.8,
-   "sharpe": -1.92,
-   "max_dd_pct": -4.8,
-   "hit_pct": 3.7
+   "total_pct": -4.4,
+   "sharpe": -1.48,
+   "max_dd_pct": -4.4,
+   "hit_pct": 7.4
   },
   "rule": {
    "weeks": 27,
@@ -755,68 +897,68 @@
  },
  "holdout": {
   "arm_a": {
-   "weeks": 44,
-   "total_pct": 55.7,
-   "sharpe": 1.63,
-   "max_dd_pct": -15.5,
-   "hit_pct": 70.5
+   "weeks": 61,
+   "total_pct": 52.0,
+   "sharpe": 1.14,
+   "max_dd_pct": -21.4,
+   "hit_pct": 65.6
   },
   "arm_b": {
-   "weeks": 44,
-   "total_pct": 38.9,
-   "sharpe": 1.83,
-   "max_dd_pct": -6.2,
-   "hit_pct": 43.2
+   "weeks": 61,
+   "total_pct": 29.6,
+   "sharpe": 0.89,
+   "max_dd_pct": -17.3,
+   "hit_pct": 47.5
   },
   "te_r0": {
-   "weeks": 44,
-   "total_pct": 46.8,
-   "sharpe": 1.44,
-   "max_dd_pct": -22.3,
-   "hit_pct": 47.7
+   "weeks": 61,
+   "total_pct": 84.4,
+   "sharpe": 1.5,
+   "max_dd_pct": -12.8,
+   "hit_pct": 39.3
   },
   "te_r2": {
-   "weeks": 44,
-   "total_pct": 0.4,
-   "sharpe": 0.1,
-   "max_dd_pct": -10.3,
-   "hit_pct": 11.4
+   "weeks": 61,
+   "total_pct": -1.9,
+   "sharpe": -0.08,
+   "max_dd_pct": -9.0,
+   "hit_pct": 11.5
   },
   "rule": {
-   "weeks": 44,
-   "total_pct": 15.9,
-   "sharpe": 1.32,
-   "max_dd_pct": -3.6,
-   "hit_pct": 11.4
+   "weeks": 61,
+   "total_pct": 39.8,
+   "sharpe": 1.05,
+   "max_dd_pct": -13.1,
+   "hit_pct": 23.0
   },
   "hold": {
-   "weeks": 44,
-   "total_pct": 29.3,
-   "sharpe": 1.55,
-   "max_dd_pct": -9.9,
-   "hit_pct": 63.6
+   "weeks": 61,
+   "total_pct": 38.1,
+   "sharpe": 1.24,
+   "max_dd_pct": -12.8,
+   "hit_pct": 65.6
   }
  },
  "gate": {
   "b_vs_a": {
-   "n": 44,
-   "mean_diff_pct": -0.334,
-   "p": 0.6624
+   "n": 61,
+   "mean_diff_pct": -0.309,
+   "p": 0.6883
   },
   "b_vs_te_r0": {
-   "n": 44,
-   "mean_diff_pct": -0.193,
-   "p": 0.5938
+   "n": 61,
+   "mean_diff_pct": -0.638,
+   "p": 0.8029
   },
   "b_vs_rule": {
-   "n": 44,
-   "mean_diff_pct": 0.442,
-   "p": 0.2132
+   "n": 61,
+   "mean_diff_pct": -0.129,
+   "p": 0.5736
   },
   "b_vs_hold": {
-   "n": 44,
-   "mean_diff_pct": 0.168,
-   "p": 0.3589
+   "n": 61,
+   "mean_diff_pct": -0.079,
+   "p": 0.5669
   }
  },
  "cash_weeks": {
