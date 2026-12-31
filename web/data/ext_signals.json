@@ -1,12 +1,12 @@
 {
- "generated_at_utc": "2026-12-31T17:14:39+00:00",
+ "generated_at_utc": "2026-12-31T23:39:11+00:00",
  "regime": {
   "date": "2026-12-31",
   "verdict": "Ưa rủi ro",
   "votes": [
    {
     "name": "BTC 7 ngày",
-    "value": -0.27,
+    "value": -0.07,
     "vote": 0
    },
    {
@@ -21,7 +21,7 @@
    },
    {
     "name": "Tài sản trú ẩn (vàng, đô la)",
-    "value": 1.75,
+    "value": 1.84,
     "vote": 0
    }
   ],
@@ -1278,27 +1278,27 @@
    "name": "Vàng XAUUSD",
    "date": "2026-12-31",
    "date_note": "Nến ngày OANDA.",
-   "close": 3569.12,
+   "close": 3576.2,
    "trend": {
     "score": -2.5,
     "label": "Theo dõi",
-    "ma20": 3670.9,
-    "ma60": 3841.58,
-    "r5": -1.02,
-    "r20": -2.51,
+    "ma20": 3671.26,
+    "ma60": 3841.7,
+    "r5": -0.82,
+    "r20": -2.32,
     "support": 3521.09,
     "resistance": 3833.47
    },
    "flex": {
     "in_market": false,
     "ema_up": false,
-    "stop": 3489.27
+    "stop": 3496.35
    },
    "tests": [
     {
      "name": "Mua và giữ",
-     "total_pct": 88.0,
-     "cagr_pct": 11.1,
+     "total_pct": 88.4,
+     "cagr_pct": 11.2,
      "max_dd_pct": -35.0,
      "trades": 0,
      "time_in_pct": 100.0
@@ -1321,7 +1321,7 @@
     },
     {
      "name": "AI-Trader: đứng ngoài khi vĩ mô Phòng thủ",
-     "total_pct": 28.4,
+     "total_pct": 28.7,
      "cagr_pct": 4.3,
      "max_dd_pct": -39.1,
      "trades": 95,
@@ -1632,7 +1632,7 @@
      ],
      [
       "2026-12",
-      1.88
+      1.8838
      ]
     ],
     "AI-Trader: đứng ngoài khi vĩ mô Phòng thủ": [
@@ -1922,7 +1922,7 @@
      ],
      [
       "2026-12",
-      1.2843
+      1.2869
      ]
     ],
     "hikyuu: SG_Flex + dừng vùng an toàn": [
