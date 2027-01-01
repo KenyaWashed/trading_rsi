@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2027-01-01T16:48:17+00:00",
+ "generated_at_utc": "2027-01-01T17:27:21+00:00",
  "count": 120,
  "notable": [
   {
@@ -13,7 +13,7 @@
     "Tiền số",
     "Địa chính trị"
    ],
-   "score": 3.657,
+   "score": 3.608,
    "tone": 0
   },
   {
@@ -25,7 +25,7 @@
    "topics": [
     "Fed và vĩ mô"
    ],
-   "score": 2.955,
+   "score": 2.915,
    "tone": -1
   },
   {
@@ -38,7 +38,7 @@
     "Vàng",
     "Fed và vĩ mô"
    ],
-   "score": 2.919,
+   "score": 2.88,
    "tone": 1
   },
   {
@@ -50,7 +50,7 @@
    "topics": [
     "Fed và vĩ mô"
    ],
-   "score": 2.668,
+   "score": 2.632,
    "tone": 0
   },
   {
@@ -62,7 +62,7 @@
    "topics": [
     "Fed và vĩ mô"
    ],
-   "score": 2.557,
+   "score": 2.523,
    "tone": 0
   },
   {
@@ -75,7 +75,7 @@
     "Vàng",
     "Fed và vĩ mô"
    ],
-   "score": 2.075,
+   "score": 2.047,
    "tone": 0
   },
   {
@@ -87,7 +87,7 @@
    "topics": [
     "Fed và vĩ mô"
    ],
-   "score": 1.936,
+   "score": 1.91,
    "tone": 1
   },
   {
@@ -99,7 +99,7 @@
    "topics": [
     "Địa chính trị"
    ],
-   "score": 1.911,
+   "score": 1.885,
    "tone": 0
   },
   {
@@ -111,7 +111,7 @@
    "topics": [
     "Địa chính trị"
    ],
-   "score": 1.888,
+   "score": 1.863,
    "tone": 0
   },
   {
@@ -123,7 +123,7 @@
    "topics": [
     "Fed và vĩ mô"
    ],
-   "score": 1.871,
+   "score": 1.846,
    "tone": 0
   }
  ],
@@ -139,7 +139,7 @@
      "Vàng",
      "Fed và vĩ mô"
     ],
-    "score": 0.935,
+    "score": 0.923,
     "tone": 0
    },
    {
@@ -151,7 +151,7 @@
     "topics": [
      "Vàng"
     ],
-    "score": 0.921,
+    "score": 0.908,
     "tone": 1
    },
    {
@@ -163,7 +163,7 @@
     "topics": [
      "Vàng"
     ],
-    "score": 0.921,
+    "score": 0.908,
     "tone": 0
    },
    {
@@ -175,7 +175,7 @@
     "topics": [
      "Vàng"
     ],
-    "score": 0.887,
+    "score": 0.875,
     "tone": 0
    },
    {
@@ -188,7 +188,7 @@
      "Vàng",
      "Tiền số"
     ],
-    "score": 0.881,
+    "score": 0.87,
     "tone": 0
    },
    {
@@ -200,7 +200,7 @@
     "topics": [
      "Vàng"
     ],
-    "score": 0.879,
+    "score": 0.867,
     "tone": 0
    },
    {
@@ -212,7 +212,7 @@
     "topics": [
      "Vàng"
     ],
-    "score": 0.859,
+    "score": 0.847,
     "tone": 0
    },
    {
@@ -224,7 +224,7 @@
     "topics": [
      "Vàng"
     ],
-    "score": 0.853,
+    "score": 0.841,
     "tone": 0
    },
    {
@@ -236,7 +236,7 @@
     "topics": [
      "Vàng"
     ],
-    "score": 0.853,
+    "score": 0.841,
     "tone": 0
    },
    {
@@ -248,7 +248,7 @@
     "topics": [
      "Vàng"
     ],
-    "score": 0.841,
+    "score": 0.83,
     "tone": 1
    },
    {
@@ -272,7 +272,7 @@
     "topics": [
      "Vàng"
     ],
-    "score": 1.669,
+    "score": 1.647,
     "tone": 0
    },
    {
@@ -284,7 +284,7 @@
     "topics": [
      "Vàng"
     ],
-    "score": 0.835,
+    "score": 0.823,
     "tone": 0
    },
    {
@@ -296,7 +296,7 @@
     "topics": [
      "Vàng"
     ],
-    "score": 0.815,
+    "score": 0.804,
     "tone": 0
    },
    {
@@ -308,11 +308,48 @@
     "topics": [
      "Vàng"
     ],
-    "score": 0.81,
+    "score": 0.799,
     "tone": 0
    }
   ],
   "Chứng khoán VN": [
+   {
+    "title": "Bị loại khỏi rổ VN-Diamond, một cổ phiếu bất động sản bất ngờ được các quỹ gom ròng gần 30 triệu đơn vị",
+    "link": "https://cafef.vn/bi-loai-khoi-ro-vn-diamond-mot-co-phieu-bat-dong-san-bat-ngo-duoc-cac-quy-gom-rong-gan-30-trieu-don-vi-188270101224701258.chn",
+    "source": "CafeF Chứng khoán",
+    "feed": "CafeF Chứng khoán",
+    "published_utc": "2027-01-01T17:04+00:00",
+    "topics": [
+     "Chứng khoán VN"
+    ],
+    "score": 0.0,
+    "tone": 0
+   },
+   {
+    "title": "Một \"cá mập\" đình đám trên thị trường chứng khoán Việt Nam bị rút ròng hơn 19.000 tỷ đồng trong 3 năm",
+    "link": "https://cafef.vn/mot-ca-map-dinh-dam-tren-thi-truong-chung-khoan-viet-nam-bi-rut-rong-hon-19000-ty-dong-trong-3-nam-188270101224555908.chn",
+    "source": "CafeF Chứng khoán",
+    "feed": "CafeF Chứng khoán",
+    "published_utc": "2027-01-01T17:03+00:00",
+    "topics": [
+     "Chứng khoán VN"
+    ],
+    "score": 0.0,
+    "tone": 0
+   },
+   {
+    "title": "Gần 2 tỷ USD vốn ngoại đang chờ giải ngân vào chứng khoán Việt Nam",
+    "link": "https://cafef.vn/gan-2-ty-usd-von-ngoai-dang-cho-giai-ngan-vao-chung-khoan-viet-nam-1882701012244391.chn",
+    "source": "CafeF Chứng khoán",
+    "feed": "CafeF Chứng khoán",
+    "published_utc": "2027-01-01T17:01+00:00",
+    "topics": [
+     "Chứng khoán VN",
+     "Fed và vĩ mô"
+    ],
+    "score": 0.0,
+    "tone": 0
+   },
    {
     "title": "Chủ tịch Hodeco và người thân bị bán giải chấp hơn 4 triệu cổ phiếu HDC",
     "link": "https://cafef.vn/chu-tich-hodeco-va-nguoi-than-bi-ban-giai-chap-hon-4-trieu-co-phieu-hdc-188270101185834057.chn",
@@ -323,19 +360,6 @@
      "Chứng khoán VN"
     ],
     "score": 0.0,
-    "tone": 0
-   },
-   {
-    "title": "VinaCapital: Lợi nhuận dẫn dắt, lãi suất quyết định định giá chứng khoán năm 2027 - Báo Pháp Luật Việt Nam",
-    "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOV2h5VW5wbnNEaUhna05lMTVOdVRkd0xzd1MycVc1U2N4OHdBdVZLM3VDaFloNzJMb1ltX2FBdkFNd24tTnhpakREWUtLRnBlS21zeGdiclg5QUtlV19MajRBZVB5a083THY0QUhHR0RFMlJHdGNTVTB4cEEtOW9Ja1hZUUJYN3VqalQ0VFJGODlCOVc3N3MxS05UX0dqTlRtbTFFTUpVTkFReE5UQTdBSzNMZGVxSzFa?oc=5",
-    "source": "Báo Pháp Luật Việt Nam",
-    "feed": "Google News: chứng khoán VN",
-    "published_utc": "2027-01-01T11:19+00:00",
-    "topics": [
-     "Chứng khoán VN",
-     "Fed và vĩ mô"
-    ],
-    "score": 1.784,
     "tone": 0
    },
    {
@@ -375,18 +399,6 @@
     "tone": 0
    },
    {
-    "title": "Thị trường chứng khoán và bài toán chiến lược đầu tư năm 2027 - Tạp chí Kinh tế - Tài chính Online",
-    "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPTzRNS3NUeklKUkRsemNjQUp1RVFnUGxOQ0lVWTVSQ3FMbHRfbHdSR0dGbXEyM0dJQ0V2cEpISHpDY1EzSzVYUlhvZnViS0ozQU9ubDRkbERiN3dHYmUxVXp3SEFXMzEwMnQ5M2xWWVhoYU03ZlRJcS1wMS1KM3BwWkJQelRESjlyWVpNZ2hUdUxuWmxTb0dDTDRQS3JSX0NzcjlxS25hRFM?oc=5",
-    "source": "Tạp chí Kinh tế - Tài chính Online",
-    "feed": "Google News: chứng khoán VN",
-    "published_utc": "2027-01-01T02:28+00:00",
-    "topics": [
-     "Chứng khoán VN"
-    ],
-    "score": 0.0,
-    "tone": 0
-   },
-   {
     "title": "VN-Index kết năm tại 1.579,95 điểm, giảm 11,5% so với năm 2025, khối ngoại mua ròng phiên thứ tư liên tiếp - VnEconomy",
     "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNS3htUVU5VkFmejBjd2I2MGFZQ2ZDdC1IUTBoZ2dkWFdfZGN5OXNJT1pfVU9Ra3FseDQtYkF5RHRYT25ia3FHRm04NUVicW9ZUVpqV1pLRWU4N0Z1WTdFdXdkWFdrN2Vxb3Q0VjhuZzdfRU8waUdockwycVpvam5fMGs3YmJvZlRIOWF1TTF6ZTBYM1NKRHhMcjhvNTFXT1p0OHR1Tm9EbV80Mi1ZWVM2Vmg1cVdXYm1PYmlqXzRqU2F6bVE?oc=5",
     "source": "VnEconomy",
@@ -395,7 +407,7 @@
     "topics": [
      "Chứng khoán VN"
     ],
-    "score": 1.816,
+    "score": 1.792,
     "tone": -1
    },
    {
@@ -431,7 +443,7 @@
     "topics": [
      "Chứng khoán VN"
     ],
-    "score": 0.711,
+    "score": 0.701,
     "tone": -1
    },
    {
@@ -443,11 +455,37 @@
     "topics": [
      "Chứng khoán VN"
     ],
-    "score": 0.681,
+    "score": 0.672,
     "tone": 0
    }
   ],
   "Fed và vĩ mô": [
+   {
+    "title": "Bitcoin Price Forecast — BTC-USD ($49,540) $54,082 Upside Target on Iran Oil Shock and $7.33B 2026 ETF Outflow - TradingNEWS",
+    "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOLXBVTXZHdWx1U2NWUV8yTkN0T0ZLZklFNHFMZ2llSTd1RTk4OFpvUDlkUXdEOXA1X3B1S2lWb2pVcjJqaEVvVkp6S2ltQjNBQlNRU05TUDgwSE1mZlVuYVhWWUJMSzY4U0pIRzBJMFJFcC1rZmFjRG9fb1BCSkNPeWlabFQxc0h6N0QtaFFJdlNhTHBRZUNQVGJ4bG1maG00c2xYMms5MDJvcW1NUEx3?oc=5",
+    "source": "TradingNEWS",
+    "feed": "Google News: bitcoin",
+    "published_utc": "2027-01-01T17:14+00:00",
+    "topics": [
+     "Fed và vĩ mô",
+     "Tiền số"
+    ],
+    "score": 0.0,
+    "tone": 0
+   },
+   {
+    "title": "Gần 2 tỷ USD vốn ngoại đang chờ giải ngân vào chứng khoán Việt Nam",
+    "link": "https://cafef.vn/gan-2-ty-usd-von-ngoai-dang-cho-giai-ngan-vao-chung-khoan-viet-nam-1882701012244391.chn",
+    "source": "CafeF Chứng khoán",
+    "feed": "CafeF Chứng khoán",
+    "published_utc": "2027-01-01T17:01+00:00",
+    "topics": [
+     "Chứng khoán VN",
+     "Fed và vĩ mô"
+    ],
+    "score": 0.0,
+    "tone": 0
+   },
    {
     "title": "If the Fed Hikes Again in January, Here's What History Says Is Coming for the Stock Market - The Motley Fool",
     "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPRzZ4TEktTHgxUEV4c2lzaldRSnJWN21zd1ZKdVR4bklJdGtYQWZuNTF4SmhRcVlZcGJVR3pFWEdzdjZJcV9MdC10eHB3Y2FncXhISmZoZW93X2lISzU5SmZyaXNvZ1VFVk1TWWM2YURqdW10S3dkSHBaSC1uWVNJR0xiZHhlMk1qelhyY1dYcFdzVmpFa1dSdElVYmlNTUJkN0swYzF2WjNsUjcyS3BZaTdMMTBTVnJQUS1qQVhfanRpNXJKcFN4Mk5qWQ?oc=5",
@@ -457,7 +495,7 @@
     "topics": [
      "Fed và vĩ mô"
     ],
-    "score": 1.936,
+    "score": 1.91,
     "tone": 1
    },
    {
@@ -470,7 +508,7 @@
      "Vàng",
      "Fed và vĩ mô"
     ],
-    "score": 0.935,
+    "score": 0.923,
     "tone": 0
    },
    {
@@ -482,7 +520,7 @@
     "topics": [
      "Fed và vĩ mô"
     ],
-    "score": 1.871,
+    "score": 1.846,
     "tone": 0
    },
    {
@@ -496,20 +534,7 @@
      "Tiền số",
      "Địa chính trị"
     ],
-    "score": 3.657,
-    "tone": 0
-   },
-   {
-    "title": "VinaCapital: Lợi nhuận dẫn dắt, lãi suất quyết định định giá chứng khoán năm 2027 - Báo Pháp Luật Việt Nam",
-    "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOV2h5VW5wbnNEaUhna05lMTVOdVRkd0xzd1MycVc1U2N4OHdBdVZLM3VDaFloNzJMb1ltX2FBdkFNd24tTnhpakREWUtLRnBlS21zeGdiclg5QUtlV19MajRBZVB5a083THY0QUhHR0RFMlJHdGNTVTB4cEEtOW9Ja1hZUUJYN3VqalQ0VFJGODlCOVc3N3MxS05UX0dqTlRtbTFFTUpVTkFReE5UQTdBSzNMZGVxSzFa?oc=5",
-    "source": "Báo Pháp Luật Việt Nam",
-    "feed": "Google News: chứng khoán VN",
-    "published_utc": "2027-01-01T11:19+00:00",
-    "topics": [
-     "Chứng khoán VN",
-     "Fed và vĩ mô"
-    ],
-    "score": 1.784,
+    "score": 3.608,
     "tone": 0
    },
    {
@@ -533,7 +558,7 @@
     "topics": [
      "Fed và vĩ mô"
     ],
-    "score": 1.597,
+    "score": 1.575,
     "tone": 0
    },
    {
@@ -546,7 +571,7 @@
      "Vàng",
      "Fed và vĩ mô"
     ],
-    "score": 0.766,
+    "score": 0.755,
     "tone": 1
    },
    {
@@ -558,7 +583,7 @@
     "topics": [
      "Fed và vĩ mô"
     ],
-    "score": 2.955,
+    "score": 2.915,
     "tone": -1
    },
    {
@@ -571,7 +596,7 @@
      "Vàng",
      "Fed và vĩ mô"
     ],
-    "score": 2.075,
+    "score": 2.047,
     "tone": 0
    },
    {
@@ -583,7 +608,7 @@
     "topics": [
      "Fed và vĩ mô"
     ],
-    "score": 1.353,
+    "score": 1.334,
     "tone": 1
    },
    {
@@ -595,7 +620,7 @@
     "topics": [
      "Fed và vĩ mô"
     ],
-    "score": 2.668,
+    "score": 2.632,
     "tone": 0
    },
    {
@@ -608,7 +633,7 @@
      "Vàng",
      "Fed và vĩ mô"
     ],
-    "score": 2.919,
+    "score": 2.88,
     "tone": 1
    },
    {
@@ -622,21 +647,46 @@
     ],
     "score": 0.0,
     "tone": 0
-   },
-   {
-    "title": "Traders expect three Fed rate hikes by June as inflation risks rise - Reuters",
-    "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPTFRvOTJDZmJIemJfN0M3OHNkaWNsZmExUklvWUxuRGN2RmNnNmpTVzVjQUVORE54UnNkN0tsZHRoejhkYjdGWnJjT2ZvRFlJZDJ3Z1Y1S1lNS3F1OElTX3Qzc0pmcmttMmF5NHhkand4MHFlR1UxOWwwcXdtbzRqV0ljMVctYlRES2Q2ZEttMnVpdmVWTXBqd2JwalFtN2RuY1JnbXd4cUhZWGpYVFE?oc=5",
-    "source": "Reuters",
-    "feed": "Google News: Fed",
-    "published_utc": "2026-12-31T19:20+00:00",
-    "topics": [
-     "Fed và vĩ mô"
-    ],
-    "score": 2.557,
-    "tone": 0
    }
   ],
   "Tiền số": [
+   {
+    "title": "Bitcoin Price Forecast — BTC-USD ($49,540) $54,082 Upside Target on Iran Oil Shock and $7.33B 2026 ETF Outflow - TradingNEWS",
+    "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOLXBVTXZHdWx1U2NWUV8yTkN0T0ZLZklFNHFMZ2llSTd1RTk4OFpvUDlkUXdEOXA1X3B1S2lWb2pVcjJqaEVvVkp6S2ltQjNBQlNRU05TUDgwSE1mZlVuYVhWWUJMSzY4U0pIRzBJMFJFcC1rZmFjRG9fb1BCSkNPeWlabFQxc0h6N0QtaFFJdlNhTHBRZUNQVGJ4bG1maG00c2xYMms5MDJvcW1NUEx3?oc=5",
+    "source": "TradingNEWS",
+    "feed": "Google News: bitcoin",
+    "published_utc": "2027-01-01T17:14+00:00",
+    "topics": [
+     "Fed và vĩ mô",
+     "Tiền số"
+    ],
+    "score": 0.0,
+    "tone": 0
+   },
+   {
+    "title": "BTC price range on Jan 1, 2027 at 1pm EST Prediction Market - Robinhood",
+    "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxObldtc0dmbUk2STNTazl3ZlI2T01sOFYybmp6U18yZXBGalQ2aC1sbDYwT3hzVGpIQVdqMlJ5V29hZFk5QnZPWm0zSmdkS2JkX0xVbkFuU2Mwa0l0N3NsSEx6eWVOWElnQjJ3OVFHckYtWnZTTlhCbGp3WVd4RC1OQllZZ29yN2dhT0FGTnM5dm9LdnNEU2FOY05Fc3NBTlpzTzA4b3pfcTJaOVpIY1E5ZXJXYVo?oc=5",
+    "source": "Robinhood",
+    "feed": "Google News: bitcoin",
+    "published_utc": "2027-01-01T17:03+00:00",
+    "topics": [
+     "Tiền số"
+    ],
+    "score": 0.0,
+    "tone": 0
+   },
+   {
+    "title": "BTC price at 1 PM EST on Jan 1, 2027 - Robinhood",
+    "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQOC1tajEyeWhwVEs3eV9tTk5aVTc0OTBxTm1TXzF0a2NHY3N5cFBRb001VjRxdGpUTzZjRUZuN3ZlTUFnVnM4ckhHV2pOWU9uQjRQSEhxNHFVbjU0SVhIbW53cHJoNWs3ZnZOWm1QdnkxZC1RNGstYjlCNUtsV1NBanlWS0tQRGJPT2piZmFoTkxXZXc2dUM4QWFxVzlXWVhoTzhpaDNwXzRoQWdYbEE?oc=5",
+    "source": "Robinhood",
+    "feed": "Google News: bitcoin",
+    "published_utc": "2027-01-01T17:03+00:00",
+    "topics": [
+     "Tiền số"
+    ],
+    "score": 0.0,
+    "tone": 0
+   },
    {
     "title": "Bitcoin mining difficulty posts first annual decline as AI reshapes the industry - TradingView",
     "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPaGJLQmVEdEFlQzlMdEhBUGRVZmdhYTJMcVgxSER1aks5TW1YclJaWkFGa2ZmNTA4MGpVYkxlYlhZVUhfcUI4b1FSdElueWRCcEhxc3labHg2d3pQNnhoeVVsczBLLWlkUFFwZEtDV181SVozMnpkclpaZ0dqTng0RnY4Sm4tb1l4UG5ZVmVQb2JicmdpREhiN2k5ZndDRWQwc3huNTh3ZHR0MHhjMmJrX2RCOUxacDhTeHQ4am1OV0U5NkR6MDFyNTlsbUJxVGNJaWR1YldXcnFsUFAx?oc=5",
@@ -662,18 +712,6 @@
     "tone": 0
    },
    {
-    "title": "Bitcoin Forecast 2027: BTC Will Make a Comeback This Year If History Repeats - FXEmpire",
-    "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQdVNWcU9rNFc1STk4aG5GUnJaMVVZc2x4azNGRk9EMklLWEhMNHNpbmd1alk2R0MzWXpYWXF2VXMxdXZXMHlxWlZDSnlzZnV6MVNWYU1aVmZuM2hoVXR0V2M1MHJSalZLY1hOS0dmelloQ0U2anBqSUJkeHRGeGpkOVR3ajFUbWhIUzhyMEk3TVlGd2pZSzZRZEJ1ZTJXVWZtZHBobHhEazlmcFRpUzRHREQzYXlfRFB4WURTMVYxRW14V19h?oc=5",
-    "source": "FXEmpire",
-    "feed": "Google News: bitcoin",
-    "published_utc": "2027-01-01T15:32+00:00",
-    "topics": [
-     "Tiền số"
-    ],
-    "score": 0.0,
-    "tone": 0
-   },
-   {
     "title": "‘I Buy Bitcoin on Every Floor,’ Says Michael Saylor. Strategy Stock Plunged 58% in 2026 as Bitcoin’s Slide Weighed on MSTR - The Globe and Mail",
     "link": "https://news.google.com/rss/articles/CBMiqAJBVV95cUxQVk9CbmNQWDl4bGpFR0JSYTFsUlh4X2poSDdqRmVXeGJUWnIyYlJKXzdIV0dMNHN4WmJoU2xicE9vOW9wNWthS3hmSGJFSGFFdnZGWFdJT09yaFBMVDRkYjJIRGxzNGpxNTVtcUJMbDc2ekFlUEU2ZldfSGtZNFA0bWtHekc0c1dUUkZCenJObGNOUnkxNVA2ZldQb3hPOFVvSmsyZzdpSWhlaUhLYWh0NXFXam1wZ0FkMHdfeFlaV1Y0RDI1bHhiZExISVZCUV9XNEpJdWRRSFByRXp5UUwwTmROUUVDaGtic1lsdTcycllSekJBTlNYZUtmR1h3REtYQkFSLVVwYWxVRkQ1WUFmcndIMEFRYkRIek9vaFNDLXRvTGw5MnVRTg?oc=5",
     "source": "The Globe and Mail",
@@ -684,18 +722,6 @@
     ],
     "score": 0.0,
     "tone": -1
-   },
-   {
-    "title": "BTC price range on Jan 1, 2027 at 11am EST Prediction Market - Robinhood",
-    "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNOUdURkt0UFpuT2E4cThPWGhUcGdpLWxBREF2aS15S2t6aUlhb2diYkxpSDhvRVlTcl9rOHZraENselZ1NUk5TEQ5MFJiZ0Q4NVdKb3pxcHBKVThnNHU2SFllU1M3R3NSVnFkUXpCLXRxQjJkYlJfVlVGOTRkMC04N1EzZGpxdjI3WGZhd1Z3eVg0RTYzdzE1S05ub0V1TFJma2ZrZWt4TExXTW91TFVrWHFMTHRxdw?oc=5",
-    "source": "Robinhood",
-    "feed": "Google News: bitcoin",
-    "published_utc": "2027-01-01T15:03+00:00",
-    "topics": [
-     "Tiền số"
-    ],
-    "score": 0.0,
-    "tone": 0
    },
    {
     "title": "Bitcoin price struggles below $50,000 after ETF outflows - Crypto News",
@@ -720,7 +746,7 @@
      "Tiền số",
      "Địa chính trị"
     ],
-    "score": 3.657,
+    "score": 3.608,
     "tone": 0
    },
    {
@@ -733,7 +759,7 @@
      "Vàng",
      "Tiền số"
     ],
-    "score": 0.881,
+    "score": 0.87,
     "tone": 0
    },
    {
@@ -797,18 +823,6 @@
     "tone": 0
    },
    {
-    "title": "Current price of Bitcoin for December 31, 2026 - Fortune",
-    "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9EM3ZPdmRTb2cxbmozY3otRWN4cmJpdU9QUS10NlVTVkhvXzhzNzlIRGxxNlhHd0U5Ry1YWWl3bXVIckp6eFFiSVd5UWtVMFVneWZGQUFJdFNwcnZYYUpXM1ZJVnI0Ukk?oc=5",
-    "source": "Fortune",
-    "feed": "Google News: bitcoin",
-    "published_utc": "2026-12-31T23:42+00:00",
-    "topics": [
-     "Tiền số"
-    ],
-    "score": 0.0,
-    "tone": 0
-   },
-   {
     "title": "Bitcoin Has Erased 6 Years of Price Gains: What's Holding It Back? - Yahoo Finance",
     "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQdjJyVFJRU2M4NUdyYVl0ZTRDaW1iZGw5NHJKSUpTclo4TDJ4REhkQTlGaGZ3MW4zRHZweUticFZnWmNicGxGOWFHMU50WU1ydU4yZXlodEFQaE5vUjlRZ0JQXzRkYW5uN3MtSm80bDR5SmpMN1hkb1VOYUtVY2pBbENjdXphb0lWSlV2dWIzeEtzLUZiZGNjZg?oc=5",
     "source": "Yahoo Finance",
@@ -831,7 +845,7 @@
     "topics": [
      "Địa chính trị"
     ],
-    "score": 1.911,
+    "score": 1.885,
     "tone": 0
    },
    {
@@ -843,7 +857,7 @@
     "topics": [
      "Địa chính trị"
     ],
-    "score": 1.888,
+    "score": 1.863,
     "tone": 0
    },
    {
@@ -857,7 +871,7 @@
      "Tiền số",
      "Địa chính trị"
     ],
-    "score": 3.657,
+    "score": 3.608,
     "tone": 0
    },
    {
@@ -869,7 +883,7 @@
     "topics": [
      "Địa chính trị"
     ],
-    "score": 1.347,
+    "score": 1.328,
     "tone": 0
    },
    {
@@ -882,7 +896,7 @@
      "Tiền số",
      "Địa chính trị"
     ],
-    "score": 1.342,
+    "score": 1.324,
     "tone": 0
    }
   ],
@@ -980,7 +994,7 @@
     "topics": [
      "Khác"
     ],
-    "score": 1.848,
+    "score": 1.823,
     "tone": -1
    },
    {
