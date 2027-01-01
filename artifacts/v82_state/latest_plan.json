@@ -14,27 +14,27 @@
     "rebalance_band": 0.1,
     "description_vi": "2 mã động lượng mạnh nhất + rổ xu hướng, không margin, sàn sụt giảm 25%."
   },
-  "nav_vnd": 97501.0,
+  "nav_vnd": 97482.0,
   "governor": {
     "date": "2026-12-31",
-    "month_to_date": -0.0147,
+    "month_to_date": -0.0149,
     "monthly_stop_active": false,
     "rebalance_day": false,
     "trend_break_exits": [],
     "vol_scale": 1.0,
-    "dd_floor_mult": 0.902,
+    "dd_floor_mult": 0.901,
     "news_throttle": 1.0,
-    "gross_exposure": 0.902,
+    "gross_exposure": 0.901,
     "rolling_peak_nav": 100685.41,
     "derisk": false
   },
   "target_weights": {
-    "MSCI": 0.3763,
-    "XLV": 0.4527
+    "MSCI": 0.3761,
+    "XLV": 0.4529
   },
   "current_weights": {
-    "MSCI": 0.3763,
-    "XLV": 0.4527
+    "MSCI": 0.3761,
+    "XLV": 0.4529
   },
   "tickets": [],
   "warnings": [],
@@ -43,9 +43,9 @@
       "symbol": "MSCI",
       "display_name": "MSCI Inc.",
       "vote": 0.6,
-      "risk_adj_mom": 0.61,
-      "vol_ann": 0.169,
-      "close_vnd": 16823674.76
+      "risk_adj_mom": 0.59,
+      "vol_ann": 0.17,
+      "close_vnd": 16808992.07
     },
     {
       "symbol": "XLV",
@@ -53,55 +53,55 @@
       "vote": 0.2,
       "risk_adj_mom": 0.52,
       "vol_ann": 0.138,
-      "close_vnd": 4658015.47
+      "close_vnd": 4659482.19
     },
     {
       "symbol": "AAPL",
       "display_name": "Apple Inc.",
       "vote": 0.2,
-      "risk_adj_mom": 0.11,
-      "vol_ann": 0.182,
-      "close_vnd": 8736639.58
+      "risk_adj_mom": 0.14,
+      "vol_ann": 0.18,
+      "close_vnd": 8748653.2
     },
     {
       "symbol": "SPY",
       "display_name": "SPDR S&P 500 ETF",
       "vote": -0.6,
-      "risk_adj_mom": -0.2,
-      "vol_ann": 0.2,
-      "close_vnd": 18748695.52
+      "risk_adj_mom": -0.19,
+      "vol_ann": 0.199,
+      "close_vnd": 18761637.65
     },
     {
       "symbol": "QQQ",
       "display_name": "Invesco Nasdaq-100 ETF",
       "vote": -0.6,
-      "risk_adj_mom": -0.21,
-      "vol_ann": 0.27,
-      "close_vnd": 17143535.95
+      "risk_adj_mom": -0.19,
+      "vol_ann": 0.268,
+      "close_vnd": 17182456.71
     },
     {
       "symbol": "MSFT",
       "display_name": "Microsoft Corp.",
       "vote": -0.2,
-      "risk_adj_mom": -0.22,
-      "vol_ann": 0.281,
-      "close_vnd": 11846057.62
+      "risk_adj_mom": -0.21,
+      "vol_ann": 0.279,
+      "close_vnd": 11860334.79
     },
     {
       "symbol": "URTH",
       "display_name": "iShares MSCI World ETF",
       "vote": -0.6,
-      "risk_adj_mom": -0.23,
+      "risk_adj_mom": -0.22,
       "vol_ann": 0.182,
-      "close_vnd": 5074615.68
+      "close_vnd": 5077813.48
     },
     {
       "symbol": "ACWI",
       "display_name": "iShares MSCI ACWI ETF",
       "vote": -0.6,
-      "risk_adj_mom": -0.3,
+      "risk_adj_mom": -0.31,
       "vol_ann": 0.181,
-      "close_vnd": 3859921.96
+      "close_vnd": 3856794.02
     }
   ]
 }

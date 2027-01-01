@@ -1,22 +1,22 @@
 {
- "generated_at_utc": "2027-01-01T06:57:54+00:00",
+ "generated_at_utc": "2027-01-01T16:48:18+00:00",
  "regime": {
   "date": "2027-01-01",
   "verdict": "Ưa rủi ro",
   "votes": [
    {
     "name": "BTC 7 ngày",
-    "value": -1.06,
+    "value": -1.64,
     "vote": 0
    },
    {
     "name": "QQQ 20 phiên",
-    "value": 3.09,
+    "value": 3.61,
     "vote": 1
    },
    {
     "name": "QQQ so với nhóm phòng thủ",
-    "value": 2.88,
+    "value": 3.09,
     "vote": 1
    },
    {
@@ -2309,15 +2309,15 @@
   "top": [
    {
     "symbol": "VIC",
-    "score": 0.53
+    "score": 0.55
    },
    {
     "symbol": "CTG",
-    "score": 0.48
+    "score": 0.49
    },
    {
     "symbol": "MSN",
-    "score": 0.42
+    "score": 0.43
    },
    {
     "symbol": "REE",
@@ -2325,13 +2325,13 @@
    },
    {
     "symbol": "SAB",
-    "score": 0.38
+    "score": 0.4
    }
   ],
   "bottom": [
    {
-    "symbol": "VHM",
-    "score": -0.31
+    "symbol": "VJC",
+    "score": -0.36
    },
    {
     "symbol": "KDH",
@@ -2339,7 +2339,7 @@
    },
    {
     "symbol": "PNJ",
-    "score": -2.2
+    "score": -2.21
    }
   ],
   "weights": [
@@ -3140,7 +3140,7 @@
     ],
     [
      "2025-10",
-     2.3662
+     2.3663
     ],
     [
      "2025-11",

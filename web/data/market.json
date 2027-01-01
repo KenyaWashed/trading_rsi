@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2027-01-01T06:57:54+00:00",
+ "generated_at_utc": "2027-01-01T16:48:18+00:00",
  "vn_index": {
   "series": [
    [
@@ -2006,7 +2006,7 @@
   "up": 9,
   "down": 8,
   "flat": 3,
-  "total_value20_bn": 2381.9
+  "total_value20_bn": 2360.2
  },
  "heatmap": [
   {
@@ -2014,7 +2014,7 @@
    "close": 246800,
    "d1": 0.73,
    "w1": 4.58,
-   "value20_bn": 386.1,
+   "value20_bn": 386.0,
    "rsi14": 58.4,
    "spark": [
     225500,
@@ -2154,7 +2154,7 @@
    "close": 45250,
    "d1": 2.03,
    "w1": 2.72,
-   "value20_bn": 231.8,
+   "value20_bn": 231.5,
    "rsi14": 38.7,
    "spark": [
     56700,
@@ -2224,7 +2224,7 @@
    "close": 65200,
    "d1": -0.15,
    "w1": 1.56,
-   "value20_bn": 167.2,
+   "value20_bn": 166.7,
    "rsi14": 37.3,
    "spark": [
     75900,
@@ -2364,7 +2364,7 @@
    "close": 158000,
    "d1": 6.76,
    "w1": 13.26,
-   "value20_bn": 152.7,
+   "value20_bn": 134.2,
    "rsi14": 79.8,
    "spark": [
     129000,
@@ -2574,7 +2574,7 @@
    "close": 65000,
    "d1": -1.22,
    "w1": -1.52,
-   "value20_bn": 110.4,
+   "value20_bn": 109.3,
    "rsi14": 35.5,
    "spark": [
     67300,
@@ -2644,7 +2644,7 @@
    "close": 54800,
    "d1": -0.36,
    "w1": 1.67,
-   "value20_bn": 109.5,
+   "value20_bn": 109.3,
    "rsi14": 60.4,
    "spark": [
     53669,
@@ -2714,7 +2714,7 @@
    "close": 23150,
    "d1": 0.43,
    "w1": 0.43,
-   "value20_bn": 99.5,
+   "value20_bn": 99.3,
    "rsi14": 37.7,
    "spark": [
     28738,
@@ -2924,7 +2924,7 @@
    "close": 65500,
    "d1": -2.09,
    "w1": -3.68,
-   "value20_bn": 43.9,
+   "value20_bn": 43.1,
    "rsi14": 36.1,
    "spark": [
     80700,
@@ -3416,7 +3416,7 @@
    "close": 158000,
    "d1": 6.76,
    "w1": 13.26,
-   "value20_bn": 152.7,
+   "value20_bn": 134.2,
    "rsi14": 79.8,
    "spark": [
     129000,
@@ -3486,7 +3486,7 @@
    "close": 45250,
    "d1": 2.03,
    "w1": 2.72,
-   "value20_bn": 231.8,
+   "value20_bn": 231.5,
    "rsi14": 38.7,
    "spark": [
     56700,
@@ -3838,7 +3838,7 @@
    "close": 65500,
    "d1": -2.09,
    "w1": -3.68,
-   "value20_bn": 43.9,
+   "value20_bn": 43.1,
    "rsi14": 36.1,
    "spark": [
     80700,
@@ -4048,7 +4048,7 @@
    "close": 65000,
    "d1": -1.22,
    "w1": -1.52,
-   "value20_bn": 110.4,
+   "value20_bn": 109.3,
    "rsi14": 35.5,
    "spark": [
     67300,
@@ -4118,182 +4118,182 @@
   {
    "symbol": "SPY",
    "name": "SPDR S&P 500 ETF",
-   "last": 720.97,
+   "last": 723.41,
    "date": "2026-12-31",
-   "d1": -1.18,
-   "w1": -2.6,
-   "m1": -2.13,
-   "ytd": 6.9,
-   "y1": 6.9,
-   "from_peak": -7.16
+   "d1": -0.85,
+   "w1": -2.27,
+   "m1": -1.8,
+   "ytd": 7.26,
+   "y1": 7.26,
+   "from_peak": -6.84
   },
   {
    "symbol": "QQQ",
    "name": "Invesco Nasdaq-100 ETF",
-   "last": 659.24,
+   "last": 662.52,
    "date": "2026-12-31",
-   "d1": -1.55,
-   "w1": -3.17,
-   "m1": -1.44,
-   "ytd": 7.87,
-   "y1": 7.87,
-   "from_peak": -13.07
+   "d1": -1.06,
+   "w1": -2.69,
+   "m1": -0.94,
+   "ytd": 8.4,
+   "y1": 8.4,
+   "from_peak": -12.64
   },
   {
    "symbol": "URTH",
    "name": "iShares MSCI World ETF",
-   "last": 195.14,
+   "last": 195.79,
    "date": "2026-12-31",
-   "d1": -0.99,
-   "w1": -2.37,
-   "m1": -1.91,
-   "ytd": 6.32,
-   "y1": 6.32,
-   "from_peak": -7.24
+   "d1": -0.66,
+   "w1": -2.05,
+   "m1": -1.58,
+   "ytd": 6.67,
+   "y1": 6.67,
+   "from_peak": -6.93
   },
   {
    "symbol": "ACWI",
    "name": "iShares MSCI ACWI ETF",
-   "last": 148.43,
+   "last": 148.71,
    "date": "2026-12-31",
-   "d1": -0.97,
-   "w1": -2.32,
-   "m1": -2.28,
-   "ytd": 6.31,
-   "y1": 6.31,
-   "from_peak": -8.02
+   "d1": -0.78,
+   "w1": -2.13,
+   "m1": -2.09,
+   "ytd": 6.51,
+   "y1": 6.51,
+   "from_peak": -7.85
   },
   {
    "symbol": "EEM",
    "name": "iShares MSCI Emerging Markets",
-   "last": 56.47,
+   "last": 56.42,
    "date": "2026-12-31",
-   "d1": 0.18,
-   "w1": -1.12,
-   "m1": -5.22,
-   "ytd": 5.22,
-   "y1": 5.22,
-   "from_peak": -19.58
+   "d1": 0.09,
+   "w1": -1.21,
+   "m1": -5.3,
+   "ytd": 5.12,
+   "y1": 5.12,
+   "from_peak": -19.65
   },
   {
    "symbol": "VIX",
    "name": "VIX",
-   "last": 18.56,
-   "date": "2026-12-31",
-   "d1": 10.34,
-   "w1": 25.24,
-   "m1": -3.63,
-   "ytd": 24.15,
-   "y1": 24.15,
-   "from_peak": -77.55
+   "last": 17.69,
+   "date": "2027-01-01",
+   "d1": 0.0,
+   "w1": 19.37,
+   "m1": -3.75,
+   "ytd": 0.0,
+   "y1": 18.33,
+   "from_peak": -78.61
   },
   {
    "symbol": "GLD",
    "name": "SPDR Gold Shares (XAU Proxy)",
-   "last": 327.14,
+   "last": 326.88,
    "date": "2026-12-31",
-   "d1": 1.52,
-   "w1": -1.59,
-   "m1": -1.05,
-   "ytd": -17.45,
-   "y1": -17.45,
-   "from_peak": -34.03
+   "d1": 1.44,
+   "w1": -1.67,
+   "m1": -1.13,
+   "ytd": -17.52,
+   "y1": -17.52,
+   "from_peak": -34.08
   },
   {
    "symbol": "SLV",
    "name": "iShares Silver Trust",
-   "last": 38.05,
+   "last": 38.03,
    "date": "2026-12-31",
-   "d1": 4.48,
-   "w1": -0.65,
-   "m1": -2.49,
-   "ytd": -40.93,
-   "y1": -40.93,
-   "from_peak": -63.97
+   "d1": 4.42,
+   "w1": -0.7,
+   "m1": -2.54,
+   "ytd": -40.97,
+   "y1": -40.97,
+   "from_peak": -63.99
   },
   {
    "symbol": "BTC",
    "name": "Bitcoin Spot (BTC/USD)",
-   "last": 49161.03,
-   "date": "2026-12-31",
-   "d1": -1.56,
-   "w1": -0.05,
-   "m1": -17.54,
-   "ytd": -43.82,
-   "y1": -43.82,
-   "from_peak": -60.59
+   "last": 49012.84,
+   "date": "2027-01-01",
+   "d1": -0.63,
+   "w1": -1.69,
+   "m1": -16.74,
+   "ytd": -0.63,
+   "y1": -44.76,
+   "from_peak": -60.71
   },
   {
    "symbol": "ETH",
    "name": "Ethereum Spot (ETH/USD)",
-   "last": 1584.68,
-   "date": "2026-12-31",
-   "d1": -0.62,
-   "w1": 1.58,
-   "m1": -4.63,
-   "ytd": -46.59,
-   "y1": -46.59,
-   "from_peak": -67.2
+   "last": 1611.74,
+   "date": "2027-01-01",
+   "d1": 0.88,
+   "w1": 1.51,
+   "m1": -2.02,
+   "ytd": 0.88,
+   "y1": -46.28,
+   "from_peak": -66.64
   },
   {
    "symbol": "SOL",
    "name": "Solana Spot (SOL/USD)",
-   "last": 59.09,
-   "date": "2026-12-31",
-   "d1": -2.12,
-   "w1": -3.54,
-   "m1": -18.4,
-   "ytd": -52.53,
-   "y1": -52.53,
-   "from_peak": -77.44
+   "last": 60.59,
+   "date": "2027-01-01",
+   "d1": 1.39,
+   "w1": -1.25,
+   "m1": -13.98,
+   "ytd": 1.39,
+   "y1": -52.2,
+   "from_peak": -76.86
   },
   {
    "symbol": "NVDA",
    "name": "NVIDIA Corp.",
-   "last": 134.81,
+   "last": 134.85,
    "date": "2026-12-31",
-   "d1": -1.36,
-   "w1": -4.95,
-   "m1": -13.82,
-   "ytd": -27.43,
-   "y1": -27.43,
-   "from_peak": -43.56
+   "d1": -1.33,
+   "w1": -4.92,
+   "m1": -13.79,
+   "ytd": -27.41,
+   "y1": -27.41,
+   "from_peak": -43.54
   },
   {
    "symbol": "MSFT",
    "name": "Microsoft Corp.",
-   "last": 455.53,
+   "last": 457.31,
    "date": "2026-12-31",
-   "d1": -1.44,
-   "w1": -2.38,
-   "m1": -4.19,
-   "ytd": -5.03,
-   "y1": -5.03,
-   "from_peak": -17.88
+   "d1": -1.05,
+   "w1": -2.0,
+   "m1": -3.82,
+   "ytd": -4.66,
+   "y1": -4.66,
+   "from_peak": -17.56
   },
   {
    "symbol": "AAPL",
    "name": "Apple Inc.",
-   "last": 335.96,
+   "last": 337.33,
    "date": "2026-12-31",
-   "d1": -1.18,
-   "w1": -2.81,
-   "m1": -4.34,
-   "ytd": 24.01,
-   "y1": 24.01,
-   "from_peak": -6.3
+   "d1": -0.78,
+   "w1": -2.41,
+   "m1": -3.95,
+   "ytd": 24.51,
+   "y1": 24.51,
+   "from_peak": -5.92
   },
   {
    "symbol": "GOOGL",
    "name": "Alphabet Inc.",
-   "last": 278.87,
+   "last": 281.25,
    "date": "2026-12-31",
-   "d1": -1.13,
-   "w1": -4.79,
-   "m1": -6.97,
-   "ytd": -10.66,
-   "y1": -10.66,
-   "from_peak": -30.6
+   "d1": -0.28,
+   "w1": -3.98,
+   "m1": -6.17,
+   "ytd": -9.9,
+   "y1": -9.9,
+   "from_peak": -30.0
   }
  ],
  "gold": {
@@ -6296,107 +6296,107 @@
    ],
    [
     "2026-12-31",
-    327.14
+    326.88
    ]
   ],
-  "gld_rsi14": 41.0,
+  "gld_rsi14": 40.8,
   "symbol": "GLD",
   "name": "SPDR Gold Shares (theo giá vàng thế giới)",
-  "last": 327.14,
+  "last": 326.88,
   "date": "2026-12-31",
-  "d1": 1.52,
-  "w1": -1.59,
-  "m1": -1.05,
-  "ytd": -17.45,
-  "y1": -17.45,
-  "from_peak": -34.03
+  "d1": 1.44,
+  "w1": -1.67,
+  "m1": -1.13,
+  "ytd": -17.52,
+  "y1": -17.52,
+  "from_peak": -34.08
  },
  "news": {
-  "fetched_at_utc": "2026-12-31T16:30:20.115649+00:00",
+  "fetched_at_utc": "2027-01-01T16:46:36.493519+00:00",
   "tone": "NEUTRAL_QUALITY_SCALP",
   "items": [
    {
     "source": "Yahoo_Macro_SPY_MSCI",
-    "title": "Gold or Bitcoin? The Crisis Hedge Debate Through the Eyes of a 70-Year-Old",
-    "published": "Thu, 31 Dec 2026 15:00:48 +0000",
-    "link": "https://247wallst.com/personal-finance/2026/12/31/gold-or-bitcoin-the-crisis-hedge-debate-through-the-eyes-of-a-70-year-old/?.tsrc=rss",
-    "sentiment": -0.5598
+    "title": "Is Now the \"Right Time\" to Invest in the S&P 500? Here Are 3 Questions to Find Out.",
+    "published": "Fri, 01 Jan 2027 15:50:02 +0000",
+    "link": "https://www.fool.com/investing/2027/01/01/is-now-the-right-time-to-invest-in-the-s-and-p-500-here-are-3-questions-to-find-out/?.tsrc=rss",
+    "sentiment": 0.0
    },
    {
     "source": "Yahoo_Macro_SPY_MSCI",
-    "title": "Bitcoin (BTC-USD) Today: What the Cryptocurrency’s Latest Rally Tells Investors They Should Watch Next",
-    "published": "Thu, 31 Dec 2026 15:14:24 +0000",
-    "link": "https://247wallst.com/investing/2026/12/31/bitcoin-btc-usd-today-what-the-cryptocurrencys-latest-rally-tells-investors-they-should-watch-next/?.tsrc=rss",
+    "title": "Apple Stock Is Beating the S&P 500 by 12 Points Since Tim Cook Stepped Down",
+    "published": "Fri, 01 Jan 2027 15:12:44 +0000",
+    "link": "https://247wallst.com/investing/2027/01/01/apple-stock-is-beating-the-sp-500-by-12-points-since-tim-cook-stepped-down/?.tsrc=rss",
     "sentiment": 0.5005
    },
    {
     "source": "Yahoo_Macro_SPY_MSCI",
-    "title": "Gold Prices Today: What The Precious Metal’s Latest Move Is Telling Investors",
-    "published": "Thu, 31 Dec 2026 15:11:35 +0000",
-    "link": "https://247wallst.com/investing/2026/12/31/gold-prices-today-what-the-precious-metals-latest-move-is-telling-investors/?.tsrc=rss",
-    "sentiment": 0.0
-   },
-   {
-    "source": "Yahoo_Macro_SPY_MSCI",
-    "title": "Stock Market Today: Dow, S&P 500, and Nasdaq in Focus This Morning",
-    "published": "Thu, 31 Dec 2026 15:02:57 +0000",
-    "link": "https://247wallst.com/investing/2026/12/31/stock-market-today-dow-sp-500-and-nasdaq-in-focus-this-morning-2/?.tsrc=rss",
-    "sentiment": 0.0
-   },
-   {
-    "source": "Yahoo_Macro_SPY_MSCI",
-    "title": "Geopolitical Strains Lower Pre-Markets on New Year's Eve",
-    "published": "Thu, 31 Dec 2026 14:08:00 +0000",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/geopolitical-strains-lower-pre-markets-140800960.html?.tsrc=rss",
-    "sentiment": 0.0
-   },
-   {
-    "source": "Yahoo_Macro_SPY_MSCI",
-    "title": "The S&P 500 Isn't as Passive as Most Investors Think. Here's What Happens Behind the Scenes.",
-    "published": "Thu, 31 Dec 2026 13:55:02 +0000",
-    "link": "https://www.fool.com/investing/2026/12/31/sp-500-isnt-as-passive-as-most-investors-think-what-happens-behind-scenes/?.tsrc=rss",
-    "sentiment": 0.0
-   },
-   {
-    "source": "Yahoo_Macro_SPY_MSCI",
-    "title": "Bitcoin gets some year-end relief after a historically brutal 2026",
-    "published": "Thu, 31 Dec 2026 16:24:32 +0000",
-    "link": "https://finance.yahoo.com/markets/crypto/article/bitcoin-gets-some-year-end-relief-after-a-historically-brutal-2026-162432554.html?.tsrc=rss",
-    "sentiment": 0.0
-   },
-   {
-    "source": "Yahoo_Macro_SPY_MSCI",
-    "title": "Strategy Soars 5% as Bitcoin Tops $51,000 After US Agencies Say Encryption Assessment “Has Not Changed”",
-    "published": "Thu, 31 Dec 2026 16:20:17 +0000",
-    "link": "https://www.tikr.com/blog/strategy-soars-5-as-bitcoin-tops-51000-after-us-agencies-say-encryption-assessment-has-not-changed?ref=yahoofinance&tlnk=yf-261231-pg73vq44&.tsrc=rss",
-    "sentiment": 0.0
-   },
-   {
-    "source": "Yahoo_Macro_SPY_MSCI",
-    "title": "How AI and Quantum Fears Crashed Bitcoin in 2026",
-    "published": "Thu, 31 Dec 2026 16:01:03 +0000",
-    "link": "https://decrypt.co/385788/how-ai-quantum-fears-crashed-bitcoin-2026?.tsrc=rss",
+    "title": "Nvidia Is at 9.3 Times Forward Earnings, and Wall Street Is Losing Interest",
+    "published": "Fri, 01 Jan 2027 14:37:14 +0000",
+    "link": "https://247wallst.com/investing/2027/01/01/nvidia-is-at-9-3-times-forward-earnings-and-wall-street-is-losing-interest/?.tsrc=rss",
     "sentiment": -0.5598
    },
    {
     "source": "Yahoo_Macro_SPY_MSCI",
-    "title": "How MicroStrategy, BlackRock and Tesla handled Bitcoin crash in 2026",
-    "published": "Thu, 31 Dec 2026 15:30:00 +0000",
-    "link": "https://www.thestreet.com/crypto/markets/how-microstrategy-blackrock-and-tesla-handled-bitcoin-crash-in-2026?.tsrc=rss",
+    "title": "Warren Buffett’s Simple Investing Bet Returned 125.8%. 1 of Wall Street’s Handpicked Funds Managed Just 2.8%",
+    "published": "Fri, 01 Jan 2027 14:03:16 +0000",
+    "link": "https://247wallst.com/investing/2027/01/01/warren-buffetts-simple-investing-bet-returned-125-8-1-of-wall-streets-handpicked-funds-managed-just-2-8/?.tsrc=rss",
     "sentiment": -0.5598
    },
    {
-    "source": "Google_MSCI_SPY_News",
-    "title": "Stock Market Today: Dow, S&P 500, and Nasdaq in Focus This Morning - 24/7 Wall St.",
-    "published": "Wed, 30 Dec 2026 14:50:00 GMT",
-    "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPck1UTE5sQVdseWRGVVJPNUxwSXprdGIwb2tlMlNTVl9kMmtmbFJqYk5rS2owMXQxZjBObURpYjNIZDZBcTl4cWJ5UmdyeVVaLW95dGk4QU80S2YzUlBMT2RZWFVpOFppektublIxZk0zSHVwVFlMYkxBM01pYnVPdUQ5YllGYVcxRFVlRkdSdDI5cExVZC1zQTBCbXRySTgwbDN4Y29EdmhVdw?oc=5",
+    "source": "Yahoo_Macro_SPY_MSCI",
+    "title": "Stocks Rose Four Years Running. Should You Sell Some?",
+    "published": "Fri, 01 Jan 2027 13:25:19 +0000",
+    "link": "https://www.trefis.com/stock/spy/articles/640966/stocks-rose-four-years-running-should-you-sell-some/2027-01-01?.tsrc=rss",
+    "sentiment": 0.0
+   },
+   {
+    "source": "Yahoo_Macro_SPY_MSCI",
+    "title": "Death Cross: Should You Sell Your Stocks?",
+    "published": "Fri, 01 Jan 2027 13:20:33 +0000",
+    "link": "https://www.trefis.com/stock/spy/articles/640963/death-cross-should-you-sell-your-stocks/2027-01-01?.tsrc=rss",
+    "sentiment": 0.0
+   },
+   {
+    "source": "Yahoo_Macro_SPY_MSCI",
+    "title": "Should You Put 10% In Property Fund VNQ?",
+    "published": "Fri, 01 Jan 2027 13:10:55 +0000",
+    "link": "https://www.trefis.com/stock/vnq/articles/637809/put-10-of-1-million-in-property-fund-vnq-in-2004-you-d-be-492-000-behind-the-s-p-500/2027-01-01?.tsrc=rss",
+    "sentiment": 0.0
+   },
+   {
+    "source": "Yahoo_Macro_SPY_MSCI",
+    "title": "How Long Does $2 Million Last If AI Crashes?",
+    "published": "Fri, 01 Jan 2027 13:00:28 +0000",
+    "link": "https://www.trefis.com/stock/spy/articles/638777/2-million-in-retirement-if-ai-crashes-and-prices-keep-rising-how-long-does-it-last/2027-01-01?.tsrc=rss",
+    "sentiment": -0.5598
+   },
+   {
+    "source": "Yahoo_Macro_SPY_MSCI",
+    "title": "$100,000 To Invest: S&P 500 Fund Or Annuity?",
+    "published": "Fri, 01 Jan 2027 12:55:32 +0000",
+    "link": "https://www.trefis.com/stock/met/articles/629443/100-000-since-2000-737-000-in-an-s-p-500-fund-483-000-in-an-annuity/2027-01-01?.tsrc=rss",
+    "sentiment": 0.0
+   },
+   {
+    "source": "Yahoo_Macro_SPY_MSCI",
+    "title": "Pay Cash For A $50,000 Car, Or Borrow?",
+    "published": "Fri, 01 Jan 2027 12:45:29 +0000",
+    "link": "https://www.trefis.com/stock/spy/articles/638821/pay-cash-for-a-50-000-car-or-borrow/2027-01-01?.tsrc=rss",
     "sentiment": 0.0
    },
    {
     "source": "Google_MSCI_SPY_News",
-    "title": "S&P 500, Nasdaq Drop For Third Session Amid Broader Tech Weakness, While Fed Minutes Reveal Lingering Inflation — ANT, UBER, INTC, NVDA, SPCX In Focus - Stocktwits",
-    "published": "Wed, 30 Dec 2026 23:53:40 GMT",
-    "link": "https://news.google.com/rss/articles/CBMitAJBVV95cUxPZnI2SmZoOWlEVVdJNzRHOTUwSFpVcEctNFFMNjZleDllTndEZEdEWEZoSkUzQV9YUzI4RGNiVzlHTy1EQnRRUjYwcU54ejN1MTloZFBadmFSd3RoNnBSZjQtRnpLai1qcnVocE1XUTBpVVB6d0pyTXIzclk2Q1pfZ09YOGFaUXJWQ0NvcEdET0JTd0NaNXF6dlVhQjdVUUpMYzV3X3RsYmc2V05tQVVrVTc2MjFpYUFickgxQkppUDZudUZ5ZThFUDFpMjlRZEp0RWxmaENqMjVGVVdYaG40ZE5LVF81ZkZDZWg3MHZuN3JDVU9HTkF3YWpmWjBLOXdMcUczX3BnR0JYUHlhckg4LUZzOHdjS01Nc1picU1HYWlHbHo3dWxQWTFCTkRGcFFIclotbQ?oc=5",
+    "title": "E-mini S&P 500 Futures - CME Group",
+    "published": "Wed, 30 Dec 2026 15:05:59 GMT",
+    "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE4xWEJSUmxNNlg4ZmpIdzM0eUZFVzNWbDJHOU5RQkU4cnR0VkI4TkFZaWZUMGU4a3hDNXJnZ2pMTUpSWHB2RHJSLTNyR25sVzJnLUJVX1V6cTF3aFQzWmJvX3lXcXljZWNvV3NLdA?oc=5",
+    "sentiment": 0.0
+   },
+   {
+    "source": "Google_MSCI_SPY_News",
+    "title": "Dow, S&P 500, Nasdaq Futures Recover Overnight Ahead Of Fed December Minutes — PANW, RBLX, AAPL, FTNT In Focus - Stocktwits",
+    "published": "Fri, 01 Jan 2027 06:00:34 GMT",
+    "link": "https://news.google.com/rss/articles/CBMitAJBVV95cUxNcHk4elRDaDlyMmlOOG5lOU5QSWRyWEZDWXNXOVNOanpYd0V2VEZLaUJ1eU41ZkZTdEg0Q0ZRUXhEMGgwNk5wbG9kZ2VNS21HNktvWVI0Ny1EbzZlemlXM0E4M240TDJBSzI1b2lrczVLaE1hLXMtS3dKZjI3SXgwVGFSeUkzUFNKdWRFTkxFanoxS0hLdHoxZE82NjlPRHNiZjZWMFBqU3hTNVdBVXhSdlZLLU1Tc1lyZm45dWU1MXo3UGlheVplUU04X3F0QnMyLThCUGpFWnk4Szg5YXhodllySXVsLVlKUzV2dnZDV2MzYmoybWpORDJmOGdfZUZZbDBSc0hvekhSTFNyblR4M01ZZUQwX2xQVzlQOE5uX2k3VlV5SUJBckJhQUpwQ2l6ZFNYaQ?oc=5",
     "sentiment": 0.0
    }
   ]

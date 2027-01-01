@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2027-01-01T06:57:54+00:00",
+ "generated_at_utc": "2027-01-01T16:48:18+00:00",
  "source": "XAUUSD nến ngày OANDA (Hugging Face bunqi/OANDA_XAUUSD_Gold)",
  "symbol": "XAUUSD",
  "snapshot": {
@@ -6864,10 +6864,10 @@
    "name": "Bạc (SLV)",
    "expect": "cùng chiều mạnh",
    "why": "Bạc là kim loại quý đi cùng vàng nhưng biến động mạnh hơn; tỉ lệ vàng/bạc cho biết tâm lý.",
-   "last": 38.05,
+   "last": 38.03,
    "date": "2026-12-31",
-   "w1": -0.65,
-   "m1": -2.49,
+   "w1": -0.7,
+   "m1": -2.54,
    "unit": "%",
    "corr_60d": 0.12,
    "corr_1y": -0.06,
@@ -7280,10 +7280,10 @@
    "name": "Bitcoin",
    "expect": "yếu, thay đổi",
    "why": "Hay được gọi là 'vàng số' nhưng thực tế đi gần với cổ phiếu công nghệ hơn vàng.",
-   "last": 49161.03,
-   "date": "2026-12-31",
-   "w1": -0.05,
-   "m1": -17.54,
+   "last": 49012.84,
+   "date": "2027-01-01",
+   "w1": -1.69,
+   "m1": -16.74,
    "unit": "%",
    "corr_60d": -0.09,
    "corr_1y": 0.05,
@@ -8112,12 +8112,12 @@
    "name": "VIX (sợ hãi thị trường Mỹ)",
    "expect": "cùng chiều khi hoảng loạn",
    "why": "Lúc thị trường hoảng loạn, tiền tìm nơi trú ẩn; nhưng khi bán tháo mạnh vàng cũng có thể bị bán để lấy tiền mặt.",
-   "last": 18.56,
-   "date": "2026-12-31",
-   "w1": 25.24,
-   "m1": -3.63,
+   "last": 17.69,
+   "date": "2027-01-01",
+   "w1": 19.37,
+   "m1": -3.75,
    "unit": "%",
-   "corr_60d": -0.01,
+   "corr_60d": -0.02,
    "corr_1y": 0.03,
    "corr_3y": -0.01,
    "corr_roll": [
@@ -8944,10 +8944,10 @@
    "name": "Cổ phiếu mới nổi (EEM)",
    "expect": "thay đổi",
    "why": "Nhu cầu vàng vật chất lớn ở Trung Quốc, Ấn Độ đi cùng sức khoẻ các nền kinh tế mới nổi.",
-   "last": 56.47,
+   "last": 56.42,
    "date": "2026-12-31",
-   "w1": -1.12,
-   "m1": -5.22,
+   "w1": -1.21,
+   "m1": -5.3,
    "unit": "%",
    "corr_60d": -0.09,
    "corr_1y": -0.02,
@@ -9776,13 +9776,13 @@
    "name": "Cổ phiếu Mỹ (SPY)",
    "expect": "thay đổi theo giai đoạn",
    "why": "Khi rủi ro tăng tiền chuyển từ cổ phiếu sang vàng; khi thanh khoản dồi dào cả hai cùng tăng.",
-   "last": 720.97,
+   "last": 723.41,
    "date": "2026-12-31",
-   "w1": -2.6,
-   "m1": -2.13,
+   "w1": -2.27,
+   "m1": -1.8,
    "unit": "%",
-   "corr_60d": -0.01,
-   "corr_1y": -0.0,
+   "corr_60d": -0.0,
+   "corr_1y": 0.0,
    "corr_3y": 0.04,
    "corr_roll": [
     [
@@ -11045,7 +11045,7 @@
  "missing_factors": [],
  "forecast": {
   "horizon": 5,
-  "prob_up": 0.417,
+  "prob_up": 0.422,
   "hit_rate": 0.535,
   "hit_rate_1y": 0.45,
   "base_rate": 0.554,
@@ -12089,7 +12089,7 @@
    ],
    [
     "2026-12-31",
-    0.417
+    0.422
    ]
   ],
   "range_band": {
@@ -17782,31 +17782,31 @@
     {
      "key": "SPY",
      "name": "Cổ phiếu Mỹ (SPY)",
-     "chg": -2.6,
+     "chg": -2.27,
      "unit": "%"
     },
     {
      "key": "VIX",
      "name": "VIX (sợ hãi thị trường Mỹ)",
-     "chg": 25.24,
+     "chg": 19.37,
      "unit": "%"
     },
     {
      "key": "SLV",
      "name": "Bạc (SLV)",
-     "chg": -0.65,
+     "chg": -0.7,
      "unit": "%"
     },
     {
      "key": "BTC",
      "name": "Bitcoin",
-     "chg": -0.15,
+     "chg": 0.18,
      "unit": "%"
     },
     {
      "key": "EEM",
      "name": "Cổ phiếu mới nổi (EEM)",
-     "chg": -1.12,
+     "chg": -1.21,
      "unit": "%"
     },
     {
@@ -18544,31 +18544,31 @@
     {
      "key": "SPY",
      "name": "Cổ phiếu Mỹ (SPY)",
-     "chg": -1.31,
+     "chg": -0.98,
      "unit": "%"
     },
     {
      "key": "VIX",
      "name": "VIX (sợ hãi thị trường Mỹ)",
-     "chg": -15.48,
+     "chg": -19.44,
      "unit": "%"
     },
     {
      "key": "SLV",
      "name": "Bạc (SLV)",
-     "chg": -1.93,
+     "chg": -1.98,
      "unit": "%"
     },
     {
      "key": "BTC",
      "name": "Bitcoin",
-     "chg": -17.43,
+     "chg": -17.15,
      "unit": "%"
     },
     {
      "key": "EEM",
      "name": "Cổ phiếu mới nổi (EEM)",
-     "chg": -4.17,
+     "chg": -4.26,
      "unit": "%"
     },
     {
