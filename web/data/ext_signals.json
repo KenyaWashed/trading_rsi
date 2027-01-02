@@ -1,12 +1,12 @@
 {
- "generated_at_utc": "2027-01-01T23:40:27+00:00",
+ "generated_at_utc": "2027-01-02T06:21:21+00:00",
  "regime": {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "verdict": "Trung tính",
   "votes": [
    {
     "name": "BTC 7 ngày",
-    "value": -5.38,
+    "value": -4.91,
     "vote": -1
    },
    {
@@ -263,7 +263,7 @@
     "Ưa rủi ro"
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     "Trung tính"
    ]
   ]
